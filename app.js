@@ -1088,10 +1088,14 @@
     btnMatchSolo: document.getElementById("btn-match-solo"),
     btnMatchTeam: document.getElementById("btn-match-team"),
     soloNameWrap: document.getElementById("solo-name-wrap"),
+    lobbyTeamBanner: document.getElementById("lobby-team-banner"),
+    lobbyTeamBannerText: document.getElementById("lobby-team-banner-text"),
+    btnExitTeamMode: document.getElementById("btn-exit-team-mode"),
     teamNamesWrap: document.getElementById("team-names-wrap"),
     inputPlayerName: document.getElementById("input-player-name"),
     inputTeamA: document.getElementById("input-team-a"),
     inputTeamB: document.getElementById("input-team-b"),
+    btnTcStartTeam: document.getElementById("btn-tc-start-team"),
     nameError: document.getElementById("name-error"),
     gradeSelector: document.getElementById("grade-selector"),
     selectUnit: document.getElementById("select-unit"),
@@ -1179,6 +1183,7 @@
     teacherTabImport: document.getElementById("teacher-tab-import"),
     teacherTabQr: document.getElementById("teacher-tab-qr"),
     teacherTabAnalytics: document.getElementById("teacher-tab-analytics"),
+    teacherTabTeam: document.getElementById("teacher-tab-team"),
     teacherTabSecurity: document.getElementById("teacher-tab-security"),
 
     tcGrade: document.getElementById("tc-grade"),
@@ -1385,28 +1390,38 @@
    * -------------------------------------------------------------------------- */
   function renderMatchTypeUI() {
     const isTeam = state.matchType === "team";
-    dom.btnMatchSolo.className = `btn-game py-2.5 px-3 rounded-xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 ${
-      !isTeam
-        ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
-        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50"
-    }`;
-    dom.btnMatchTeam.className = `btn-game py-2.5 px-3 rounded-xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 ${
-      isTeam
-        ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
-        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50"
-    }`;
-    dom.soloNameWrap.classList.toggle("hidden", isTeam);
-    dom.teamNamesWrap.classList.toggle("hidden", !isTeam);
+    if (dom.btnMatchSolo) {
+      dom.btnMatchSolo.className = `btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 ${
+        !isTeam
+          ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50"
+      }`;
+    }
+    if (dom.btnMatchTeam) {
+      dom.btnMatchTeam.className = `btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 ${
+        isTeam
+          ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50"
+      }`;
+    }
+    if (dom.soloNameWrap) dom.soloNameWrap.classList.toggle("hidden", isTeam);
+    if (dom.teamNamesWrap) dom.teamNamesWrap.classList.toggle("hidden", !isTeam);
+    if (dom.lobbyTeamBanner) dom.lobbyTeamBanner.classList.toggle("hidden", !isTeam);
+    if (isTeam && dom.lobbyTeamBannerText) {
+      const teamA = (dom.inputTeamA?.value || "").trim() || "Đội A";
+      const teamB = (dom.inputTeamB?.value || "").trim() || "Đội B";
+      dom.lobbyTeamBannerText.textContent = `Đang bật Đấu Đội: ${teamA} vs ${teamB}`;
+    }
   }
 
   function renderPaceUI() {
     const isTimed = state.pace === "timed";
-    dom.btnPaceTimed.className = `btn-game p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 ${
+    dom.btnPaceTimed.className = `btn-game p-2.5 sm:p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-2.5 ${
       isTimed
         ? "bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200"
         : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50"
     }`;
-    dom.btnPacePractice.className = `btn-game p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 ${
+    dom.btnPacePractice.className = `btn-game p-2.5 sm:p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-2.5 ${
       !isTimed
         ? "bg-sky-50 border-sky-500 text-sky-950 ring-2 ring-sky-200"
         : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50"
@@ -1482,14 +1497,13 @@
 
     dom.btnOpenFlashcards.disabled = vLen === 0;
     if (dom.btnOpenGrammarGuide) {
-      const showGuideBtn = state.selectedMode === "grammar-ninja";
-      dom.btnOpenGrammarGuide.classList.toggle("hidden", !showGuideBtn);
+      dom.btnOpenGrammarGuide.classList.remove("hidden");
       dom.btnOpenGrammarGuide.disabled = gLen === 0;
     }
 
     if (playable) {
       dom.unitInfoBox.className =
-        "mt-3 p-3.5 rounded-2xl bg-indigo-50/90 border border-indigo-100 text-xs sm:text-sm text-indigo-900 space-y-1.5";
+        "mt-2.5 p-3 rounded-2xl bg-indigo-50/90 border border-indigo-100 text-xs sm:text-sm text-indigo-900 space-y-1.5";
       dom.unitInfoBox.innerHTML = `
         <div class="font-extrabold text-indigo-700">${escapeHtml(unit.topic)}</div>
         <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
@@ -1520,7 +1534,8 @@
     dom.modeCards.forEach((card) => {
       const mode = card.dataset.mode;
       const active = mode === state.selectedMode;
-      card.className = `mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-3 ${
+      const extraFlex = mode === "grammar-ninja" ? "flex-1 " : "";
+      card.className = `mode-card btn-game ${extraFlex}text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 ${
         active
           ? styleMap[mode]
           : "bg-slate-50/80 hover:bg-white border-slate-200"
@@ -4436,6 +4451,7 @@
     dom.teacherTabImport.classList.toggle("hidden", tab !== "import");
     dom.teacherTabQr.classList.toggle("hidden", tab !== "qr");
     dom.teacherTabAnalytics.classList.toggle("hidden", tab !== "analytics");
+    if (dom.teacherTabTeam) dom.teacherTabTeam.classList.toggle("hidden", tab !== "team");
     dom.teacherTabSecurity.classList.toggle("hidden", tab !== "security");
 
     dom.teacherTabBtns.forEach((btn) => {
@@ -4454,6 +4470,9 @@
         window.VGAAnalytics.renderTab();
       }
       renderIcons(dom.teacherTabAnalytics);
+    } else if (tab === "team") {
+      renderMatchTypeUI();
+      if (dom.teacherTabTeam) renderIcons(dom.teacherTabTeam);
     } else if (tab === "security") {
       dom.tcPinStatus.classList.add("hidden");
     }
@@ -4726,18 +4745,53 @@
     );
     dom.btnCloseLobbyNotice.addEventListener("click", hideLobbyNotice);
 
-    // Match type: Solo vs Team
-    dom.btnMatchSolo.addEventListener("click", () => {
-      sound.playClick();
-      state.matchType = "solo";
-      renderMatchTypeUI();
-    });
-    dom.btnMatchTeam.addEventListener("click", () => {
-      sound.playClick();
-      state.matchType = "team";
-      dom.nameError.classList.add("hidden");
-      renderMatchTypeUI();
-    });
+    // Match type: Solo vs Team (trong Chế độ Giáo viên + banner Sảnh chờ)
+    if (dom.btnMatchSolo) {
+      dom.btnMatchSolo.addEventListener("click", () => {
+        sound.playClick();
+        state.matchType = "solo";
+        renderMatchTypeUI();
+      });
+    }
+    if (dom.btnMatchTeam) {
+      dom.btnMatchTeam.addEventListener("click", () => {
+        sound.playClick();
+        state.matchType = "team";
+        dom.nameError.classList.add("hidden");
+        renderMatchTypeUI();
+      });
+    }
+    if (dom.btnExitTeamMode) {
+      dom.btnExitTeamMode.addEventListener("click", () => {
+        sound.playClick();
+        state.matchType = "solo";
+        renderMatchTypeUI();
+        showGlobalToast("Đã chuyển về chế độ Cá nhân.");
+      });
+    }
+    if (dom.inputTeamA) {
+      dom.inputTeamA.addEventListener("input", () => {
+        if (state.matchType === "team") renderMatchTypeUI();
+      });
+    }
+    if (dom.inputTeamB) {
+      dom.inputTeamB.addEventListener("input", () => {
+        if (state.matchType === "team") renderMatchTypeUI();
+      });
+    }
+    if (dom.btnTcStartTeam) {
+      dom.btnTcStartTeam.addEventListener("click", () => {
+        sound.playClick();
+        state.matchType = "team";
+        renderMatchTypeUI();
+        closeTeacherPanel();
+        if (state.screen === "lobby" && !dom.btnStartGame.disabled) {
+          startGame();
+        } else {
+          showGlobalToast("Đã bật chế độ Đấu Đội! Sẵn sàng bắt đầu ngoài Sảnh chờ.");
+        }
+      });
+    }
 
     // Pace mode: Timed 60s vs Practice
     dom.btnPaceTimed.addEventListener("click", () => {

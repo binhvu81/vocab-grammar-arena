@@ -427,6 +427,7 @@
       border-color: rgba(251, 191, 36, 0.45) !important;
     }
     body.dark-mode .bg-sky-50,
+    body.dark-mode .bg-sky-50\/90,
     body.dark-mode .bg-sky-50\/70,
     body.dark-mode .bg-sky-100 {
       background-color: rgba(14, 165, 233, 0.20) !important;
@@ -619,38 +620,37 @@
 
     <!-- ==================== MÀN HÌNH 1: SẢNH CHỜ (LOBBY) ==================== -->
     <section id="screen-lobby" class="space-y-4 sm:space-y-5">
-      <!-- Banner chào mừng gọn gàng cho máy chiếu 16:9 -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 text-white p-5 sm:p-7 shadow-game">
-        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <!-- Banner chào mừng gọn gàng (Mobile-first) -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 text-white p-4 sm:p-6 shadow-game max-w-3xl mx-auto">
+        <div class="relative z-10 flex items-center justify-between gap-3">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-extrabold mb-2">
-              <i data-lucide="flame" class="w-4 h-4 text-amber-300"></i>
-              <span>Đấu Trường Phản Xạ • Combo Streak x3</span>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[11px] sm:text-xs font-extrabold mb-1.5">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Làm theo 3 bước để vào đấu trường</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
+            <h1 class="text-xl sm:text-3xl font-black tracking-tight leading-snug">
               Sẵn sàng chinh phục Đấu Trường?
             </h1>
-            <p class="text-indigo-100 font-semibold text-sm sm:text-base mt-1">
-              Luyện phát âm chuẩn, phản xạ ngữ pháp siêu tốc và ghi tên lên Top 10 của lớp!
+            <p class="text-indigo-100 font-semibold text-xs sm:text-sm mt-0.5">
+              Luyện từ vựng, phản xạ ngữ pháp siêu tốc và ghi tên lên Top 10 lớp học!
             </p>
           </div>
-          <div class="hidden md:flex items-center gap-3 shrink-0">
-            <div class="px-4 py-3 rounded-2xl bg-white/15 backdrop-blur-sm text-center border border-white/20">
-              <div class="text-2xl font-black text-amber-300">00:00</div>
-              <div class="text-xs font-bold text-indigo-100">Bấm giờ xuôi</div>
+          <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+            <div class="px-3.5 py-2.5 rounded-2xl bg-white/15 backdrop-blur-sm text-center border border-white/20">
+              <div class="text-xl font-black text-amber-300">00:00</div>
+              <div class="text-[11px] font-bold text-indigo-100">Bấm giờ xuôi</div>
             </div>
-            <div class="px-4 py-3 rounded-2xl bg-white/15 backdrop-blur-sm text-center border border-white/20">
-              <div class="text-2xl font-black text-emerald-300">3</div>
-              <div class="text-xs font-bold text-indigo-100">Chế độ chơi</div>
+            <div class="px-3.5 py-2.5 rounded-2xl bg-white/15 backdrop-blur-sm text-center border border-white/20">
+              <div class="text-xl font-black text-emerald-300">48</div>
+              <div class="text-[11px] font-bold text-indigo-100">Unit lớp 6–9</div>
             </div>
           </div>
         </div>
-        <div class="absolute -right-10 -bottom-12 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
-        <div class="absolute right-28 -top-12 w-32 h-32 rounded-full bg-amber-300/20 pointer-events-none"></div>
+        <div class="absolute -right-8 -bottom-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none"></div>
       </div>
 
       <!-- Thông báo thông minh khi quét mã QR / lỗi link -->
-      <div id="lobby-notice" class="hidden rounded-2xl p-4 border-2 text-sm font-bold flex items-start justify-between gap-3 animate-pop">
+      <div id="lobby-notice" class="hidden max-w-3xl mx-auto rounded-2xl p-4 border-2 text-sm font-bold flex items-start justify-between gap-3 animate-pop">
         <div class="flex items-start gap-2.5">
           <i id="lobby-notice-icon" data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
           <div id="lobby-notice-text" class="leading-relaxed"></div>
@@ -661,223 +661,211 @@
         </button>
       </div>
 
-      <!-- Grid cấu hình trận đấu: 2 cột trên máy chiếu / laptop, 1 cột trên điện thoại -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Luồng thao tác tối giản 3 Bước (Mobile-first & Chống bối rối) -->
+      <div class="max-w-3xl mx-auto space-y-4">
 
-        <!-- CỘT TRÁI: Hình thức thi đấu, Tên học sinh/Đội, Khối & Unit -->
-        <div class="lg:col-span-5 card-base bg-white rounded-3xl p-5 sm:p-6 shadow-game border-2 border-slate-100 space-y-4">
-          <!-- Chọn hình thức: Cá nhân vs Đấu Đội (Baamboozle Style) -->
-          <div>
-            <div class="flex items-center gap-2 text-sm font-extrabold text-slate-700 mb-2">
-              <i data-lucide="users" class="w-4 h-4 text-indigo-500"></i>
-              <span>Hình thức thi đấu</span>
+        <!-- BƯỚC 1: NHẬP HỌ TÊN & LỚP -->
+        <div class="card-base bg-white rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0">1</span>
+              <h2 class="font-black text-base sm:text-lg text-slate-900">Bước 1: Nhập Họ tên &amp; Lớp</h2>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button id="btn-match-solo" type="button"
-                class="btn-game py-2.5 px-3 rounded-xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-indigo-600 text-white border-indigo-700">
-                <i data-lucide="user" class="w-4 h-4"></i>
-                <span>Cá nhân</span>
-              </button>
-              <button id="btn-match-team" type="button"
-                class="btn-game py-2.5 px-3 rounded-xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50">
-                <i data-lucide="swords" class="w-4 h-4"></i>
-                <span>Đội A vs Đội B</span>
-              </button>
-            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-extrabold shrink-0">
+              Bắt buộc
+            </span>
           </div>
 
-          <!-- Nhập tên học sinh & lớp (Cá nhân) -->
+          <!-- Nhập tên học sinh & lớp (Cá nhân - Mặc định) -->
           <div id="solo-name-wrap">
-            <label for="input-player-name" class="flex items-center gap-2 text-sm font-extrabold text-slate-700 mb-2">
-              <i data-lucide="user-round" class="w-4 h-4 text-indigo-500"></i>
-              <span>Họ tên học sinh &amp; Tên lớp</span>
-            </label>
+            <label for="input-player-name" class="sr-only">Họ tên học sinh &amp; Tên lớp</label>
             <input id="input-player-name" type="text" maxlength="48" autocomplete="off"
-              placeholder="Ví dụ: Nguyễn Văn An - Lớp 8A1 (Bắt buộc ghi kèm lớp)"
-              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-400 transition" />
-            <p id="name-error" class="hidden text-rose-600 text-xs sm:text-sm font-bold mt-1.5 flex items-center gap-1">
-              <i data-lucide="alert-circle" class="w-4 h-4"></i>
+              placeholder="Ví dụ: Nguyễn Văn An - Lớp 8A1 (Ghi kèm tên lớp)"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-400 transition" />
+            <p id="name-error" class="hidden text-rose-600 text-xs sm:text-sm font-bold mt-2 flex items-center gap-1.5">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
               <span>Vui lòng nhập Họ tên học sinh &amp; Tên lớp trước khi bắt đầu!</span>
             </p>
           </div>
 
-          <!-- Nhập tên 2 Đội (Chế độ Đấu Đội trên máy chiếu) -->
-          <div id="team-names-wrap" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-            <div class="text-xs font-black text-indigo-800 uppercase tracking-wider">Đấu Đội trên Máy chiếu (Có Cướp điểm)</div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label for="input-team-a" class="block text-[11px] font-extrabold text-sky-700 mb-1">Tên Đội 1</label>
-                <input id="input-team-a" type="text" maxlength="20" value="Đội A"
-                  class="w-full px-3 py-2 rounded-xl border-2 border-sky-200 focus:border-sky-500 outline-none text-sm font-black text-slate-800 bg-white" />
-              </div>
-              <div>
-                <label for="input-team-b" class="block text-[11px] font-extrabold text-rose-700 mb-1">Tên Đội 2</label>
-                <input id="input-team-b" type="text" maxlength="20" value="Đội B"
-                  class="w-full px-3 py-2 rounded-xl border-2 border-rose-200 focus:border-rose-500 outline-none text-sm font-black text-slate-800 bg-white" />
-              </div>
+          <!-- Biểu ngữ khi Giáo viên bật Đấu Đội (trong Chế độ Giáo viên) -->
+          <div id="lobby-team-banner" class="hidden p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-indigo-900 font-extrabold text-xs sm:text-sm">
+              <i data-lucide="swords" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+              <span id="lobby-team-banner-text">Đang bật Đấu Đội: Đội A vs Đội B</span>
             </div>
-            <p class="text-[11px] font-bold text-indigo-700 leading-snug">
-              Hai đội thay phiên trả lời. Nếu đội trước trả lời sai, đội kia được quyền bấm <strong>Cướp điểm</strong> 1 lần!
-            </p>
+            <button id="btn-exit-team-mode" type="button"
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-extrabold text-xs transition">
+              Chuyển về Cá nhân
+            </button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 2: CHỌN BÀI HỌC (KHỐI 6-9 VÀ UNIT) -->
+        <div class="card-base bg-white rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0">2</span>
+            <h2 class="font-black text-base sm:text-lg text-slate-900">Bước 2: Chọn Bài học</h2>
           </div>
 
           <!-- Chọn Khối lớp (6, 7, 8, 9) -->
           <div>
-            <div class="flex items-center gap-2 text-sm font-extrabold text-slate-700 mb-2">
-              <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500"></i>
-              <span>Chọn Khối lớp</span>
-            </div>
-            <div id="grade-selector" class="grid grid-cols-4 gap-2.5">
+            <div class="text-xs font-extrabold text-slate-500 mb-2">Chọn Khối lớp (6–9)</div>
+            <div id="grade-selector" class="grid grid-cols-4 gap-2 sm:gap-3">
               <!-- Render động từ app.js -->
             </div>
           </div>
 
           <!-- Chọn Unit -->
           <div>
-            <label for="select-unit" class="flex items-center gap-2 text-sm font-extrabold text-slate-700 mb-2">
-              <i data-lucide="book-open" class="w-4 h-4 text-indigo-500"></i>
-              <span>Chọn Bài học (Unit)</span>
-            </label>
+            <label for="select-unit" class="block text-xs font-extrabold text-slate-500 mb-1.5">Chọn Unit</label>
             <select id="select-unit"
               class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none bg-slate-50 text-sm sm:text-base font-extrabold text-slate-800 cursor-pointer transition">
               <!-- Render động từ app.js -->
             </select>
             <!-- Thông tin tóm tắt dữ liệu Unit -->
-            <div id="unit-info-box" class="mt-3 p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-100 text-xs sm:text-sm text-indigo-900">
+            <div id="unit-info-box" class="mt-2.5 p-3 rounded-2xl bg-indigo-50/80 border border-indigo-100 text-xs sm:text-sm text-indigo-900">
               <!-- Render động từ app.js -->
-            </div>
-
-            <!-- Ôn tập trước giờ G: Flashcards & Bí kíp Ngữ pháp (hiện khi chọn Grammar Ninja) -->
-            <div class="mt-3 flex flex-col sm:flex-row gap-2.5">
-              <button id="btn-open-flashcards" type="button"
-                class="btn-game flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-800 border-2 border-sky-200 border-b-4 font-black text-xs sm:text-sm shadow-sm">
-                <i data-lucide="layers" class="w-4 h-4 text-sky-600 shrink-0"></i>
-                <span>Lật thẻ học nhanh (Không giới hạn giờ)</span>
-              </button>
-              <button id="btn-open-grammar-guide" type="button"
-                class="hidden btn-game flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-violet-50 hover:bg-violet-100 text-violet-800 border-2 border-violet-200 border-b-4 font-black text-xs sm:text-sm shadow-sm">
-                <i data-lucide="book-open-check" class="w-4 h-4 text-violet-600 shrink-0"></i>
-                <span>Bí kíp Ngữ pháp</span>
-              </button>
             </div>
           </div>
         </div>
 
-        <!-- CỘT PHẢI: Chọn Chế độ chơi, Nhịp độ & Nút Bắt đầu -->
-        <div class="lg:col-span-7 card-base bg-white rounded-3xl p-5 sm:p-6 shadow-game border-2 border-slate-100 flex flex-col justify-between gap-5">
-          <div class="space-y-4">
-            <div>
-              <div class="flex items-center gap-2 text-sm font-extrabold text-slate-700 mb-3">
-                <i data-lucide="gamepad-2" class="w-4 h-4 text-indigo-500"></i>
-                <span>Chọn Chế độ thi đấu</span>
+        <!-- BƯỚC 3: CHỌN HOẠT ĐỘNG (TỪ DỄ ĐẾN KHÓ) & VÀO CHƠI -->
+        <div class="card-base bg-white rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0">3</span>
+              <h2 class="font-black text-base sm:text-lg text-slate-900">Bước 3: Chọn Hoạt động</h2>
+            </div>
+            <span class="text-[11px] font-extrabold text-slate-400">Thứ tự từ dễ đến khó</span>
+          </div>
+
+          <!-- 4 Hoạt động theo thứ tự: 1. Lật thẻ học từ -> 2. Speed Match -> 3. Grammar Ninja (+ Bí kíp Ngữ pháp) -> 4. Sentence Builder -->
+          <div id="mode-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 1. Lật thẻ học từ -->
+            <button id="btn-open-flashcards" type="button"
+              class="btn-game text-left p-4 rounded-2xl border-2 border-b-4 bg-sky-50/90 hover:bg-sky-100/80 border-sky-200 transition flex flex-col justify-between gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">
+                  Khởi động • Dễ nhất
+                </span>
               </div>
-
-              <div id="mode-selector" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <!-- Mode 1: Speed Match -->
-                <button type="button" data-mode="speed-match"
-                  class="mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-3">
-                  <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                      <i data-lucide="zap" class="w-6 h-6"></i>
-                    </div>
-                    <span class="mode-badge text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">
-                      Từ vựng
-                    </span>
-                  </div>
-                  <div>
-                    <div class="font-black text-base sm:text-lg text-slate-900">Speed Match</div>
-                    <div class="text-xs font-bold text-slate-500 mt-0.5">
-                      Nối từ tiếng Anh với nghĩa Việt siêu tốc, tự đọc khi nối đúng.
-                    </div>
-                  </div>
-                </button>
-
-                <!-- Mode 2: Grammar Ninja -->
-                <button type="button" data-mode="grammar-ninja"
-                  class="mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-3">
-                  <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
-                      <i data-lucide="brain" class="w-6 h-6"></i>
-                    </div>
-                    <span class="mode-badge text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">
-                      Ngữ pháp
-                    </span>
-                  </div>
-                  <div>
-                    <div class="font-black text-base sm:text-lg text-slate-900">Grammar Ninja</div>
-                    <div class="text-xs font-bold text-slate-500 mt-0.5">
-                      Trắc nghiệm 4 đáp án, Combo x5 nhận thẻ 50/50 &amp; giải thích chi tiết.
-                    </div>
-                  </div>
-                </button>
-
-                <!-- Mode 3: Sentence Builder -->
-                <button type="button" data-mode="sentence-builder"
-                  class="mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-3">
-                  <div class="flex items-center justify-between">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                      <i data-lucide="puzzle" class="w-6 h-6"></i>
-                    </div>
-                    <span class="mode-badge text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">
-                      Ghép câu
-                    </span>
-                  </div>
-                  <div>
-                    <div class="font-black text-base sm:text-lg text-slate-900">Sentence Builder</div>
-                    <div class="text-xs font-bold text-slate-500 mt-0.5">
-                      Sắp xếp các cụm từ (2–3 từ) có nghĩa thành câu tiếng Anh hoàn chỉnh.
-                    </div>
-                  </div>
-                </button>
+              <div>
+                <div class="font-black text-sm sm:text-base text-slate-900">1. Lật thẻ học từ</div>
+                <div class="text-xs font-bold text-slate-500 mt-0.5">
+                  Xem nhanh nghĩa, phiên âm &amp; nghe phát âm chuẩn trước khi thi đấu.
+                </div>
               </div>
+            </button>
+
+            <!-- 2. Speed Match (Mặc định) -->
+            <button type="button" data-mode="speed-match"
+              class="mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="zap" class="w-5 h-5"></i>
+                </div>
+                <span class="mode-badge text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                  Từ vựng
+                </span>
+              </div>
+              <div>
+                <div class="font-black text-sm sm:text-base text-slate-900">2. Speed Match (Nối từ)</div>
+                <div class="text-xs font-bold text-slate-500 mt-0.5">
+                  Nối từ tiếng Anh với nghĩa Việt siêu tốc, tự đọc khi nối đúng.
+                </div>
+              </div>
+            </button>
+
+            <!-- 3. Grammar Ninja + nút nhỏ Bí kíp Ngữ pháp ngay cạnh -->
+            <div class="flex flex-col gap-2">
+              <button type="button" data-mode="grammar-ninja"
+                class="mode-card btn-game flex-1 text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="brain" class="w-5 h-5"></i>
+                  </div>
+                  <span class="mode-badge text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+                    Ngữ pháp
+                  </span>
+                </div>
+                <div>
+                  <div class="font-black text-sm sm:text-base text-slate-900">3. Grammar Ninja (Ngữ pháp)</div>
+                  <div class="text-xs font-bold text-slate-500 mt-0.5">
+                    Trắc nghiệm 4 đáp án, Combo x5 nhận thẻ 50/50 &amp; giải thích chi tiết.
+                  </div>
+                </div>
+              </button>
+              <button id="btn-open-grammar-guide" type="button"
+                class="btn-game inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 border-2 border-violet-200 border-b-4 font-extrabold text-xs shadow-sm">
+                <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-violet-600 shrink-0"></i>
+                <span>Bí kíp Ngữ pháp Siêu tốc</span>
+              </button>
             </div>
 
-            <!-- Tùy chọn Nhịp độ: Thi đấu (Tính giờ xuôi 00:00) vs Luyện tập (Không tính giờ, 30% điểm) -->
-            <div class="pt-1">
-              <div class="flex items-center gap-2 text-sm font-extrabold text-slate-700 mb-2">
-                <i data-lucide="timer" class="w-4 h-4 text-indigo-500"></i>
-                <span>Chọn Chế độ Thời gian</span>
+            <!-- 4. Sentence Builder -->
+            <button type="button" data-mode="sentence-builder"
+              class="mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="puzzle" class="w-5 h-5"></i>
+                </div>
+                <span class="mode-badge text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">
+                  Ghép câu • Nâng cao
+                </span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button id="btn-pace-timed" type="button"
-                  class="btn-game p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 bg-emerald-50 border-emerald-500 text-emerald-950">
-                  <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
-                    <i data-lucide="timer" class="w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <div class="font-black text-sm">Chế độ Thi đấu (Tính giờ 00:00)</div>
-                    <div class="text-[11px] font-bold opacity-85">Đếm xuôi thời gian hoàn thành • 100% điểm &amp; Ghi Top 10</div>
-                  </div>
-                </button>
-                <button id="btn-pace-practice" type="button"
-                  class="btn-game p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50">
-                  <div class="w-9 h-9 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
-                    <i data-lucide="infinity" class="w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <div class="font-black text-sm">Chế độ Luyện tập (Không tính giờ)</div>
-                    <div class="text-[11px] font-bold opacity-85">Thoải mái tự học • Cộng 30% điểm mỗi câu đúng</div>
-                  </div>
-                </button>
+              <div>
+                <div class="font-black text-sm sm:text-base text-slate-900">4. Sentence Builder (Ghép câu)</div>
+                <div class="text-xs font-bold text-slate-500 mt-0.5">
+                  Sắp xếp các cụm từ (2–3 từ) có nghĩa thành câu tiếng Anh hoàn chỉnh.
+                </div>
               </div>
-            </div>
+            </button>
+          </div>
+
+          <!-- Tùy chọn Nhịp độ gọn gàng: Thi đấu (Mặc định) vs Luyện tập -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="btn-pace-timed" type="button"
+              class="btn-game p-2.5 sm:p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-2.5 bg-emerald-50 border-emerald-500 text-emerald-950">
+              <div class="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="timer" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-black text-xs sm:text-sm truncate">Thi đấu (00:00)</div>
+                <div class="text-[10px] sm:text-[11px] font-bold opacity-85 truncate">100% điểm &amp; Ghi Top 10</div>
+              </div>
+            </button>
+            <button id="btn-pace-practice" type="button"
+              class="btn-game p-2.5 sm:p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-2.5 bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50">
+              <div class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+                <i data-lucide="infinity" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="font-black text-xs sm:text-sm truncate">Luyện tập</div>
+                <div class="text-[10px] sm:text-[11px] font-bold opacity-85 truncate">Không giờ • +30% điểm</div>
+              </div>
+            </button>
           </div>
 
           <!-- Khu vực nút hành động chính -->
-          <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <button id="btn-start-game" type="button"
-              class="btn-game flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-[5px] font-black text-lg sm:text-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
-              <i data-lucide="play" class="w-6 h-6 fill-current"></i>
+              class="btn-game flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-[5px] font-black text-base sm:text-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+              <i data-lucide="play" class="w-5 h-5 sm:w-6 sm:h-6 fill-current"></i>
               <span>BẮT ĐẦU THI ĐẤU</span>
             </button>
 
             <button id="btn-lobby-leaderboard" type="button"
-              class="btn-game inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 border-b-[5px] font-extrabold text-base">
+              class="btn-game inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 border-b-[5px] font-extrabold text-sm sm:text-base">
               <i data-lucide="award" class="w-5 h-5 text-amber-600"></i>
               <span>Xem BXH Top 10</span>
             </button>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -904,11 +892,11 @@
       <div class="card-base bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-game border-2 border-slate-100 space-y-2.5 sm:space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <!-- Nút thoát & Thông tin chế độ -->
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 min-w-0 max-w-full flex-1 sm:flex-initial">
             <button id="btn-quit-arena" type="button"
               aria-label="Thoát về Sảnh chờ"
               title="Thoát về Sảnh chờ"
-              class="btn-game inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 border-2 border-slate-200 border-b-4">
+              class="btn-game shrink-0 inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 border-2 border-slate-200 border-b-4">
               <i data-lucide="arrow-left" class="w-5 h-5"></i>
             </button>
             <div class="leading-tight min-w-0">
@@ -1277,6 +1265,11 @@
           <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
           <span>Thống kê Điểm yếu Lớp học</span>
         </button>
+        <button type="button" data-teacher-tab="team"
+          class="teacher-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition bg-white text-slate-700 border-slate-200 hover:bg-indigo-50">
+          <i data-lucide="swords" class="w-4 h-4"></i>
+          <span>Đấu Đội (Máy chiếu)</span>
+        </button>
         <button type="button" data-teacher-tab="security"
           class="teacher-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition bg-white text-slate-700 border-slate-200 hover:bg-indigo-50">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -1599,6 +1592,51 @@
               class="btn-game inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               <span>Khôi phục PIN mặc định</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 5: THI ĐẤU NHÓM (ĐỘI A VS ĐỘI B - CHUYỂN TỪ SẢNH CHỜ VÀO CHẾ ĐỘ GIÁO VIÊN) -->
+        <div id="teacher-tab-team" class="hidden max-w-lg space-y-4">
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs sm:text-sm font-bold text-indigo-900 leading-relaxed">
+            Chế độ <strong>Thi đấu Nhóm (Đội A vs Đội B)</strong> dành cho giáo viên điều khiển trên máy chiếu lớp học. Khi đội trước trả lời sai ở Grammar Ninja hoặc Sentence Builder, đội kia được bấm nút <strong>Cướp điểm</strong> 1 lần.
+          </div>
+
+          <div>
+            <div class="text-xs font-extrabold text-slate-600 mb-2">Hình thức thi đấu hiện tại</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="btn-match-solo" type="button"
+                class="btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 bg-indigo-600 text-white border-indigo-700">
+                <i data-lucide="user" class="w-4 h-4"></i>
+                <span>Cá nhân (Mặc định)</span>
+              </button>
+              <button id="btn-match-team" type="button"
+                class="btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50">
+                <i data-lucide="swords" class="w-4 h-4"></i>
+                <span>Đội A vs Đội B</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="team-names-wrap" class="hidden space-y-3 p-4 rounded-2xl bg-slate-50 border-2 border-slate-200">
+            <div class="text-xs font-black text-indigo-800 uppercase tracking-wider">Đặt tên 2 Đội đối đầu</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="input-team-a" class="block text-xs font-extrabold text-sky-700 mb-1">Tên Đội 1</label>
+                <input id="input-team-a" type="text" maxlength="20" value="Đội A"
+                  class="w-full px-3 py-2.5 rounded-xl border-2 border-sky-200 focus:border-sky-500 outline-none text-sm font-black text-slate-800 bg-white" />
+              </div>
+              <div>
+                <label for="input-team-b" class="block text-xs font-extrabold text-rose-700 mb-1">Tên Đội 2</label>
+                <input id="input-team-b" type="text" maxlength="20" value="Đội B"
+                  class="w-full px-3 py-2.5 rounded-xl border-2 border-rose-200 focus:border-rose-500 outline-none text-sm font-black text-slate-800 bg-white" />
+              </div>
+            </div>
+
+            <button id="btn-tc-start-team" type="button"
+              class="btn-game w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-4 font-black text-sm shadow-md">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>Áp dụng &amp; Vào Đấu Đội ngay</span>
             </button>
           </div>
         </div>

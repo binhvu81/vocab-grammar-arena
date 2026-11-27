@@ -35,6 +35,9 @@
   <!-- QRCode.js CDN (Tạo mã QR trực tiếp trên trình duyệt để chiếu lên bảng) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+  <!-- Supabase JS v2 CDN (Đồng bộ BXH & Thống kê Điểm yếu thời gian thực) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <!-- CSS dự phòng Offline + Chế độ Máy chiếu + Chống nhìn trộm bảng từ -->
   <style id="offline-fallback-css">
     /* Bảo đảm .hidden luôn hoạt động kể cả khi mất mạng / lỗi Tailwind CDN */
@@ -1079,13 +1082,21 @@
         </div>
 
         <div class="lg:col-span-5 card-base bg-white rounded-3xl p-5 sm:p-6 shadow-game border-2 border-slate-100">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h3 class="flex items-center gap-2 text-lg sm:text-xl font-black text-slate-900">
-              <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
-              <span id="res-lb-title">Top 10 Khối 8</span>
-            </h3>
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <h3 class="flex items-center gap-2 text-lg sm:text-xl font-black text-slate-900">
+                <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+                <span id="res-lb-title">Top 10 Khối 8</span>
+              </h3>
+              <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                <span id="res-lb-scope" class="text-[11px] font-bold text-slate-500">Unit 7 • Speed Match</span>
+                <span id="res-lb-cloud-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200">
+                  Sẵn sàng
+                </span>
+              </div>
+            </div>
             <button id="btn-result-all-lb" type="button"
-              class="text-xs sm:text-sm font-extrabold text-indigo-600 hover:text-indigo-800 underline underline-offset-2">
+              class="text-xs sm:text-sm font-extrabold text-indigo-600 hover:text-indigo-800 underline underline-offset-2 shrink-0">
               Xem tất cả khối
             </button>
           </div>
@@ -1147,15 +1158,44 @@
         </button>
       </div>
 
-      <div class="px-5 sm:px-6 pt-4 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-        <div id="lb-grade-tabs" class="flex items-center gap-2">
-          <!-- Render động từ app.js -->
+      <div class="px-5 sm:px-6 pt-4 pb-3 border-b border-slate-100 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="lb-grade-tabs" class="flex items-center gap-2 flex-wrap">
+            <!-- Render động từ app.js -->
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-lb-refresh" type="button" title="Tải lại bảng xếp hạng từ Supabase"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Làm mới</span>
+            </button>
+            <button id="btn-clear-grade-lb" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span>Xóa BXH (Cần PIN)</span>
+            </button>
+          </div>
         </div>
-        <button id="btn-clear-grade-lb" type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
-          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-          <span>Xóa BXH (Cần PIN)</span>
-        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+          <select id="lb-filter-unit" aria-label="Lọc bảng xếp hạng theo Unit"
+            class="sm:col-span-5 px-3 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs text-slate-800 outline-none focus:border-indigo-500">
+            <option value="all">Tất cả các Unit</option>
+          </select>
+          <select id="lb-filter-mode" aria-label="Lọc bảng xếp hạng theo Chế độ"
+            class="sm:col-span-4 px-3 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs text-slate-800 outline-none focus:border-indigo-500">
+            <option value="all">Tất cả Chế độ</option>
+            <option value="speed-match">Speed Match</option>
+            <option value="grammar-ninja">Grammar Ninja</option>
+            <option value="sentence-builder">Sentence Builder</option>
+          </select>
+          <div class="sm:col-span-3 flex sm:justify-end">
+            <span id="lb-cloud-status"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200">
+              Sẵn sàng
+            </span>
+          </div>
+        </div>
       </div>
 
       <div id="modal-leaderboard-body" class="p-5 sm:p-6 overflow-y-auto space-y-2.5 flex-1">
@@ -1443,19 +1483,37 @@
         <!-- TAB 3: THỐNG KÊ ĐIỂM YẾU LỚP HỌC -->
         <div id="teacher-tab-analytics" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs sm:text-sm font-bold text-slate-600">
-              Hệ thống tự động ghi nhận và xếp hạng những câu hỏi / từ vựng lớp trả lời sai nhiều nhất để thầy/cô kịp thời giảng lại.
+            <div class="space-y-1">
+              <div class="text-xs sm:text-sm font-bold text-slate-600">
+                Hệ thống tự động ghi nhận và xếp hạng những câu hỏi / từ vựng lớp trả lời sai nhiều nhất để thầy/cô kịp thời giảng lại.
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="tc-stat-cloud-status"
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200">
+                  Sẵn sàng đồng bộ
+                </span>
+                <button id="btn-tc-refresh-stats" type="button"
+                  class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                  <span>Tải lại từ Supabase</span>
+                </button>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <button id="btn-tc-export-stats" type="button"
                 class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-extrabold text-xs">
                 <i data-lucide="file-down" class="w-4 h-4"></i>
                 <span>Xuất báo cáo HTML</span>
               </button>
               <button id="btn-tc-reset-stats" type="button"
-                class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-200 border-b-4 font-extrabold text-xs">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-300 border-b-4 font-extrabold text-xs">
+                <i data-lucide="eraser" class="w-4 h-4"></i>
                 <span>Đặt lại thống kê</span>
+              </button>
+              <button id="btn-tc-clear-all-cloud" type="button"
+                class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white border-2 border-rose-700 border-b-4 font-extrabold text-xs shadow-sm">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Xóa dữ liệu BXH / Thống kê (Yêu cầu mã PIN)</span>
               </button>
             </div>
           </div>
@@ -1505,7 +1563,7 @@
         <!-- TAB 4: ĐỔI MÃ PIN BẢO MẬT -->
         <div id="teacher-tab-security" class="hidden max-w-md space-y-4">
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-600">
-            Mã PIN được dùng để bảo vệ <strong>Bảng Điều Khiển Giáo Viên</strong> và quyền <strong>Xóa Bảng Xếp Hạng Top 10</strong>. Mã PIN được mã hóa băm trước khi lưu trong trình duyệt.
+            Mã PIN được dùng để bảo vệ <strong>Bảng Điều Khiển Giáo Viên</strong> và quyền <strong>Xóa dữ liệu BXH / Thống kê (trên Supabase &amp; cục bộ)</strong>. Mã PIN được mã hóa băm trước khi lưu trong trình duyệt.
           </div>
 
           <div class="space-y-3">
@@ -1756,6 +1814,7 @@
   <script src="data-7.js"></script>
   <script src="data-8.js"></script>
   <script src="data-9.js"></script>
+  <script src="supabase-client.js"></script>
   <script src="analytics.js"></script>
   <script src="export-sheet.js"></script>
   <script src="flashcards.js"></script>

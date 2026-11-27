@@ -748,13 +748,27 @@
       return rawList.filter((e) => this._isValidEntry(e)).sort((a, b) => this._compareEntries(a, b));
     }
 
+    getFiltered({ grade, unitId = "all", mode = "all", limit = 10 } = {}) {
+      const list = this.getByGrade(grade).filter((e) => {
+        if (unitId && unitId !== "all" && String(e.unitId || "") !== String(unitId)) return false;
+        if (mode && mode !== "all" && String(e.mode || "") !== String(mode)) return false;
+        return true;
+      });
+      return list.slice(0, Math.max(1, Number(limit) || 10));
+    }
+
     addEntry(rawEntry) {
       if (!rawEntry || rawEntry.score <= 0) {
         return {
           ok: true,
           skippedZero: true,
           isNewRecord: false,
-          list: this.getByGrade(rawEntry?.grade || "8")
+          list: this.getFiltered({
+            grade: rawEntry?.grade || "8",
+            unitId: rawEntry?.unitId || "all",
+            mode: rawEntry?.mode || "all",
+            limit: 10
+          })
         };
       }
 
@@ -765,11 +779,11 @@
 
       const all = this._readAll();
       const currentList = this.getByGrade(entry.grade);
-      const playerKey = `${this._normalizeName(entry.name)}::${entry.mode}`;
+      const playerKey = `${this._normalizeName(entry.name)}::${entry.unitId || ""}::${entry.mode}`;
 
       let isNewRecord = true;
       const existingIdx = currentList.findIndex(
-        (item) => `${this._normalizeName(item.name)}::${item.mode}` === playerKey
+        (item) => `${this._normalizeName(item.name)}::${item.unitId || ""}::${item.mode}` === playerKey
       );
 
       if (existingIdx >= 0) {
@@ -785,14 +799,19 @@
 
       currentList.sort((a, b) => this._compareEntries(a, b));
 
-      all[entry.grade] = currentList.slice(0, 10);
+      all[entry.grade] = currentList.slice(0, 50);
       const saveRes = this._writeAll(all);
       return {
         ok: saveRes.ok,
         error: saveRes.error,
         skippedZero: false,
         isNewRecord,
-        list: all[entry.grade]
+        list: this.getFiltered({
+          grade: entry.grade,
+          unitId: entry.unitId || "all",
+          mode: entry.mode || "all",
+          limit: 10
+        })
       };
     }
 
@@ -800,6 +819,32 @@
       const all = this._readAll();
       all[grade] = [];
       return this._writeAll(all);
+    }
+
+    clearFiltered({ grade = "all", unitId = "all", mode = "all" } = {}) {
+      const all = this._readAll();
+      if (grade === "all") {
+        Object.keys(all).forEach((g) => {
+          const list = Array.isArray(all[g]) ? all[g] : [];
+          all[g] = list.filter((e) => {
+            const matchUnit = unitId === "all" || String(e.unitId || "") === String(unitId);
+            const matchMode = mode === "all" || String(e.mode || "") === String(mode);
+            return !(matchUnit && matchMode);
+          });
+        });
+      } else {
+        const list = Array.isArray(all[grade]) ? all[grade] : [];
+        all[grade] = list.filter((e) => {
+          const matchUnit = unitId === "all" || String(e.unitId || "") === String(unitId);
+          const matchMode = mode === "all" || String(e.mode || "") === String(mode);
+          return !(matchUnit && matchMode);
+        });
+      }
+      return this._writeAll(all);
+    }
+
+    clearAll() {
+      return this._writeAll({});
     }
   }
 
@@ -942,6 +987,10 @@
     selectedUnitId: "g8-u7",
     selectedMode: "speed-match",
     modalLbGrade: "8",
+    modalLbUnit: "all",
+    modalLbMode: "all",
+    lbFetchSeq: 0,
+    resLbFetchSeq: 0,
     teacherTab: "import",
     jsonExportMode: "unit",
     lastExportedUnit: null,
@@ -1029,6 +1078,8 @@
     resWrongBadge: document.getElementById("res-wrong-badge"),
     resultWrongList: document.getElementById("result-wrong-list"),
     resLbTitle: document.getElementById("res-lb-title"),
+    resLbScope: document.getElementById("res-lb-scope"),
+    resLbCloudStatus: document.getElementById("res-lb-cloud-status"),
     resLbNote: document.getElementById("res-lb-note"),
     resultLeaderboardList: document.getElementById("result-leaderboard-list"),
     btnRetryMistakes: document.getElementById("btn-retry-mistakes"),
@@ -1042,6 +1093,10 @@
     modalLeaderboard: document.getElementById("modal-leaderboard"),
     btnCloseLeaderboard: document.getElementById("btn-close-leaderboard"),
     lbGradeTabs: document.getElementById("lb-grade-tabs"),
+    lbFilterUnit: document.getElementById("lb-filter-unit"),
+    lbFilterMode: document.getElementById("lb-filter-mode"),
+    lbCloudStatus: document.getElementById("lb-cloud-status"),
+    btnLbRefresh: document.getElementById("btn-lb-refresh"),
     btnClearGradeLb: document.getElementById("btn-clear-grade-lb"),
     modalLeaderboardBody: document.getElementById("modal-leaderboard-body"),
 
@@ -3182,8 +3237,14 @@
 
     sound.playFinish(accuracy >= 60);
 
-    let updatedTop10 = leaderboard.getByGrade(g.grade);
+    let updatedTop10 = leaderboard.getFiltered({
+      grade: g.grade,
+      unitId: g.unit.id,
+      mode: g.mode,
+      limit: 10
+    });
     let highlightEntryId = null;
+    let shouldSubmitCloud = false;
     dom.resLbNote.classList.add("hidden");
 
     if (g.isMistakeLoop) {
@@ -3219,14 +3280,17 @@
       if (lbResult.skippedZero) {
         dom.resLbNote.textContent = "Lượt chơi 0 điểm chưa được ghi vào Bảng xếp hạng Top 10.";
         dom.resLbNote.classList.remove("hidden");
-      } else if (!lbResult.ok && lbResult.error) {
-        dom.resLbNote.textContent = lbResult.error;
-        dom.resLbNote.classList.remove("hidden");
-      } else if (lbResult.isNewRecord) {
-        highlightEntryId = entryId;
       } else {
-        dom.resLbNote.textContent = "BXH giữ nguyên kỷ lục tốt hơn trước đó của bạn ở chế độ này.";
-        dom.resLbNote.classList.remove("hidden");
+        shouldSubmitCloud = true;
+        if (!lbResult.ok && lbResult.error) {
+          dom.resLbNote.textContent = lbResult.error;
+          dom.resLbNote.classList.remove("hidden");
+        } else if (lbResult.isNewRecord) {
+          highlightEntryId = entryId;
+        } else {
+          dom.resLbNote.textContent = "BXH giữ nguyên kỷ lục tốt hơn trước đó của bạn ở chế độ này.";
+          dom.resLbNote.classList.remove("hidden");
+        }
       }
     }
 
@@ -3365,10 +3429,15 @@
     }
 
     dom.resLbTitle.textContent = `Top 10 Khối ${g.grade}`;
+    if (dom.resLbScope) {
+      dom.resLbScope.textContent = `${g.unit.title} • ${MODE_META[g.mode].name}`;
+    }
     renderLeaderboardList(dom.resultLeaderboardList, updatedTop10, highlightEntryId);
 
     switchScreen("result");
     renderIcons(dom.screenResult);
+
+    syncResultLeaderboard(g, accuracy, shouldSubmitCloud);
   }
 
   function canBuildPracticeFromGame(g) {
@@ -3413,9 +3482,91 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 6E. BẢNG XẾP HẠNG TOP 10 (TRANG KẾT QUẢ & MODAL)
+   * 6E. BẢNG XẾP HẠNG TOP 10 (TRANG KẾT QUẢ & MODAL — ĐỒNG BỘ SUPABASE)
    * -------------------------------------------------------------------------- */
-  function renderLeaderboardList(container, entries, highlightId = null) {
+  function setCloudStatusBadge(el, tone, text) {
+    if (!el) return;
+    if (tone === "loading") {
+      el.className =
+        "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200";
+    } else if (tone === "cloud") {
+      el.className =
+        "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200";
+    } else {
+      el.className =
+        "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200";
+    }
+    el.textContent = text;
+  }
+
+  function resolveUnitShortTitle(grade, unitId) {
+    if (!unitId) return "";
+    const units = window.APP_DATA?.grades?.[String(grade)]?.units || [];
+    const found = units.find((u) => String(u.id) === String(unitId));
+    return found ? found.title : unitId;
+  }
+
+  async function syncResultLeaderboard(g, accuracy, shouldSubmitCloud) {
+    const seq = ++state.resLbFetchSeq;
+    const sb = window.VGASupabase;
+
+    if (!sb || typeof sb.fetchLeaderboard !== "function") {
+      setCloudStatusBadge(dom.resLbCloudStatus, "fallback", "Dự phòng cục bộ (localStorage)");
+      return;
+    }
+
+    setCloudStatusBadge(
+      dom.resLbCloudStatus,
+      "loading",
+      shouldSubmitCloud ? "Đang gửi điểm & tải BXH..." : "Đang tải từ Supabase..."
+    );
+
+    let submitFailedRes = null;
+    if (shouldSubmitCloud) {
+      const submitRes = await sb.submitLeaderboardEntry({
+        student_name: state.playerName,
+        grade: String(g.grade),
+        unit: String(g.unit.id),
+        mode: String(g.mode),
+        score: g.score,
+        accuracy,
+        time_seconds: g.elapsedSec
+      });
+      if (submitRes && !submitRes.ok) {
+        submitFailedRes = submitRes;
+      }
+    }
+
+    const fetchRes = await sb.fetchLeaderboard({
+      grade: String(g.grade),
+      unit: String(g.unit.id),
+      mode: String(g.mode),
+      limit: 10
+    });
+
+    if (seq !== state.resLbFetchSeq) return;
+
+    if (fetchRes && fetchRes.ok) {
+      const normalizedPlayer = String(state.playerName || "").trim().replace(/\s+/g, " ").toLowerCase();
+      const matched = fetchRes.entries.find(
+        (e) =>
+          e.name.trim().replace(/\s+/g, " ").toLowerCase() === normalizedPlayer &&
+          e.score === g.score &&
+          String(e.unitId) === String(g.unit.id) &&
+          String(e.mode) === String(g.mode)
+      );
+      setCloudStatusBadge(
+        dom.resLbCloudStatus,
+        submitFailedRes ? "fallback" : "cloud",
+        submitFailedRes ? sb.statusLabel(submitFailedRes) : "Đám mây Supabase"
+      );
+      renderLeaderboardList(dom.resultLeaderboardList, fetchRes.entries, matched ? matched.id : null);
+    } else {
+      setCloudStatusBadge(dom.resLbCloudStatus, "fallback", sb.statusLabel(fetchRes || submitFailedRes));
+    }
+  }
+
+  function renderLeaderboardList(container, entries, highlightId = null, { showUnitChip = false } = {}) {
     if (!entries || entries.length === 0) {
       container.innerHTML = `
         <div class="p-8 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 text-center space-y-2">
@@ -3433,6 +3584,7 @@
         const rank = index + 1;
         const isHighlight = entry.id === highlightId;
         const modeInfo = MODE_META[entry.mode] || { name: entry.mode, badgeClass: "bg-slate-100 text-slate-700" };
+        const unitLabel = showUnitChip && entry.unitId ? resolveUnitShortTitle(entry.grade, entry.unitId) : "";
 
         let rankBadgeHtml = `<span class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">${rank}</span>`;
         if (rank === 1) {
@@ -3464,6 +3616,13 @@
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${modeInfo.badgeClass}">
                     ${escapeHtml(modeInfo.name)}
                   </span>
+                  ${
+                    unitLabel
+                      ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600 truncate max-w-[160px]">
+                          ${escapeHtml(unitLabel)}
+                        </span>`
+                      : ""
+                  }
                   <span class="text-[11px] font-bold text-slate-500">Chính xác ${entry.accuracy}%</span>
                   ${
                     Number.isFinite(entry.durationSec)
@@ -3485,10 +3644,35 @@
     renderIcons(container);
   }
 
-  function openLeaderboardModal(defaultGrade = state.selectedGrade) {
+  function populateLbUnitDropdown() {
+    if (!dom.lbFilterUnit) return;
+    const units = window.APP_DATA?.grades?.[state.modalLbGrade]?.units || [];
+    const options = [`<option value="all">Tất cả các Unit (${units.length})</option>`];
+    units.forEach((u) => {
+      options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
+    });
+    dom.lbFilterUnit.innerHTML = options.join("");
+    if (units.some((u) => String(u.id) === String(state.modalLbUnit))) {
+      dom.lbFilterUnit.value = state.modalLbUnit;
+    } else {
+      state.modalLbUnit = "all";
+      dom.lbFilterUnit.value = "all";
+    }
+  }
+
+  function openLeaderboardModal(
+    defaultGrade = state.selectedGrade,
+    defaultUnitId = state.selectedUnitId || "all",
+    defaultMode = state.selectedMode || "all"
+  ) {
     if (state.screen === "arena") return;
     sound.playClick();
-    state.modalLbGrade = defaultGrade;
+    state.modalLbGrade = String(defaultGrade || state.selectedGrade);
+    state.modalLbUnit = String(defaultUnitId || "all");
+    state.modalLbMode = String(defaultMode || "all");
+    if (dom.lbFilterMode) {
+      dom.lbFilterMode.value = state.modalLbMode;
+    }
     dom.modalLeaderboard.classList.remove("hidden");
     renderModalLeaderboard();
   }
@@ -3497,7 +3681,7 @@
     dom.modalLeaderboard.classList.add("hidden");
   }
 
-  function renderModalLeaderboard() {
+  async function renderModalLeaderboard() {
     const grades = Object.keys(window.APP_DATA.grades);
     dom.lbGradeTabs.innerHTML = grades
       .map((g) => {
@@ -3519,12 +3703,49 @@
       btn.addEventListener("click", () => {
         sound.playClick();
         state.modalLbGrade = btn.dataset.lbGrade;
+        state.modalLbUnit = state.modalLbGrade === state.selectedGrade ? state.selectedUnitId || "all" : "all";
         renderModalLeaderboard();
       });
     });
 
-    const entries = leaderboard.getByGrade(state.modalLbGrade);
-    renderLeaderboardList(dom.modalLeaderboardBody, entries);
+    populateLbUnitDropdown();
+    if (dom.lbFilterMode) {
+      dom.lbFilterMode.value = state.modalLbMode;
+    }
+
+    const showUnitChip = state.modalLbUnit === "all";
+    const localEntries = leaderboard.getFiltered({
+      grade: state.modalLbGrade,
+      unitId: state.modalLbUnit,
+      mode: state.modalLbMode,
+      limit: 10
+    });
+    renderLeaderboardList(dom.modalLeaderboardBody, localEntries, null, { showUnitChip });
+
+    const seq = ++state.lbFetchSeq;
+    const sb = window.VGASupabase;
+    if (!sb || typeof sb.fetchLeaderboard !== "function") {
+      setCloudStatusBadge(dom.lbCloudStatus, "fallback", "Dự phòng cục bộ (localStorage)");
+      return;
+    }
+
+    setCloudStatusBadge(dom.lbCloudStatus, "loading", "Đang tải từ Supabase...");
+
+    const cloudRes = await sb.fetchLeaderboard({
+      grade: state.modalLbGrade,
+      unit: state.modalLbUnit,
+      mode: state.modalLbMode,
+      limit: 10
+    });
+
+    if (seq !== state.lbFetchSeq) return;
+
+    if (cloudRes && cloudRes.ok) {
+      setCloudStatusBadge(dom.lbCloudStatus, "cloud", "Đám mây Supabase");
+      renderLeaderboardList(dom.modalLeaderboardBody, cloudRes.entries, null, { showUnitChip });
+    } else {
+      setCloudStatusBadge(dom.lbCloudStatus, "fallback", sb.statusLabel(cloudRes));
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -4416,9 +4637,19 @@
       }
     });
 
-    dom.btnHeaderLeaderboard.addEventListener("click", () => openLeaderboardModal(state.selectedGrade));
-    dom.btnLobbyLeaderboard.addEventListener("click", () => openLeaderboardModal(state.selectedGrade));
-    dom.btnResultAllLb.addEventListener("click", () => openLeaderboardModal(state.selectedGrade));
+    dom.btnHeaderLeaderboard.addEventListener("click", () =>
+      openLeaderboardModal(state.selectedGrade, state.selectedUnitId || "all", state.selectedMode || "all")
+    );
+    dom.btnLobbyLeaderboard.addEventListener("click", () =>
+      openLeaderboardModal(state.selectedGrade, state.selectedUnitId || "all", state.selectedMode || "all")
+    );
+    dom.btnResultAllLb.addEventListener("click", () =>
+      openLeaderboardModal(
+        state.game?.grade || state.selectedGrade,
+        state.game?.unit?.id || state.selectedUnitId || "all",
+        state.game?.mode || state.selectedMode || "all"
+      )
+    );
     dom.btnCloseLobbyNotice.addEventListener("click", hideLobbyNotice);
 
     // Match type: Solo vs Team
@@ -4569,28 +4800,75 @@
     dom.modalLeaderboard.addEventListener("click", (e) => {
       if (e.target === dom.modalLeaderboard) closeLeaderboardModal();
     });
+    if (dom.lbFilterUnit) {
+      dom.lbFilterUnit.addEventListener("change", () => {
+        state.modalLbUnit = dom.lbFilterUnit.value || "all";
+        renderModalLeaderboard();
+      });
+    }
+    if (dom.lbFilterMode) {
+      dom.lbFilterMode.addEventListener("change", () => {
+        state.modalLbMode = dom.lbFilterMode.value || "all";
+        renderModalLeaderboard();
+      });
+    }
+    if (dom.btnLbRefresh) {
+      dom.btnLbRefresh.addEventListener("click", () => {
+        sound.playClick();
+        renderModalLeaderboard();
+      });
+    }
     dom.btnClearGradeLb.addEventListener("click", () => {
-      const entries = leaderboard.getByGrade(state.modalLbGrade);
-      if (entries.length === 0) {
-        showGlobalToast("Bảng xếp hạng khối này hiện đang trống.");
-        return;
-      }
+      const targetGrade = state.modalLbGrade;
+      const targetUnit = state.modalLbUnit || "all";
+      const targetMode = state.modalLbMode || "all";
+      const scopeDesc = `Khối ${targetGrade}${targetUnit !== "all" ? ` • ${resolveUnitShortTitle(targetGrade, targetUnit)}` : " • Tất cả Unit"}${
+        targetMode !== "all" ? ` • ${MODE_META[targetMode]?.name || targetMode}` : ""
+      }`;
+
       requestTeacherAuth({
         title: "Xác thực xóa Bảng xếp hạng",
-        desc: `Nhập mã PIN Giáo viên để xóa toàn bộ Top 10 của Khối ${state.modalLbGrade}.`,
+        desc: `Nhập mã PIN Giáo viên để xóa BXH (${scopeDesc}) trên Supabase & thiết bị.`,
         onSuccess: async () => {
           const ok = await showConfirm({
-            title: `Xóa Top 10 Khối ${state.modalLbGrade}`,
-            message: `Thao tác này sẽ xóa toàn bộ danh sách điểm của Khối ${state.modalLbGrade} trên thiết bị này.`,
+            title: `Xóa BXH Khối ${targetGrade}`,
+            message: `Thao tác này sẽ xóa điểm theo bộ lọc (${scopeDesc}) trên Supabase và thiết bị này.`,
             confirmText: "Xóa ngay"
           });
           if (!ok) return;
-          leaderboard.clearGrade(state.modalLbGrade);
-          renderModalLeaderboard();
-          if (state.screen === "result" && state.game?.grade === state.modalLbGrade) {
-            renderLeaderboardList(dom.resultLeaderboardList, []);
+
+          let cloudOk = false;
+          if (window.VGASupabase && typeof window.VGASupabase.clearLeaderboard === "function") {
+            const res = await window.VGASupabase.clearLeaderboard({
+              grade: targetGrade,
+              unit: targetUnit,
+              mode: targetMode
+            });
+            cloudOk = Boolean(res && res.ok);
           }
-          showGlobalToast(`Đã xóa Bảng xếp hạng Khối ${state.modalLbGrade}.`);
+
+          leaderboard.clearFiltered({
+            grade: targetGrade,
+            unitId: targetUnit,
+            mode: targetMode
+          });
+          await renderModalLeaderboard();
+          if (state.screen === "result" && state.game?.grade === targetGrade) {
+            renderLeaderboardList(
+              dom.resultLeaderboardList,
+              leaderboard.getFiltered({
+                grade: state.game.grade,
+                unitId: state.game.unit.id,
+                mode: state.game.mode,
+                limit: 10
+              })
+            );
+          }
+          showGlobalToast(
+            cloudOk
+              ? `Đã xóa Bảng xếp hạng (${scopeDesc}) trên Supabase & cục bộ.`
+              : `Đã xóa BXH cục bộ (${scopeDesc}). Supabase chưa cấp quyền xóa anon.`
+          );
         }
       });
     });
@@ -4917,7 +5195,25 @@
       window.VGAAnalytics.initUI({
         showConfirm,
         showTeacherToast,
-        copyText: copyTextToClipboard
+        copyText: copyTextToClipboard,
+        requestTeacherAuth,
+        clearAllLocalLeaderboards: () => leaderboard.clearAll(),
+        refreshLeaderboardUI: () => {
+          if (!dom.modalLeaderboard.classList.contains("hidden")) {
+            renderModalLeaderboard();
+          }
+          if (state.screen === "result" && state.game) {
+            renderLeaderboardList(
+              dom.resultLeaderboardList,
+              leaderboard.getFiltered({
+                grade: state.game.grade,
+                unitId: state.game.unit.id,
+                mode: state.game.mode,
+                limit: 10
+              })
+            );
+          }
+        }
       });
     }
 

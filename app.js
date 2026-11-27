@@ -74,8 +74,9 @@
     return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
   }
 
-  // Mã PIN mặc định ban đầu ("1234") chỉ lưu dưới dạng hash
-  const DEFAULT_PIN_HASH = hashString("pin:" + [49, 50, 51, 52].map((c) => String.fromCharCode(c)).join(""));
+  // Mã PIN dự phòng khi mất mạng (lưu dưới dạng hash trong localStorage)
+  const FALLBACK_OFFLINE_PIN = [49, 55, 48, 53, 57, 55].map((c) => String.fromCharCode(c)).join("");
+  const DEFAULT_PIN_HASH = hashString("pin:" + FALLBACK_OFFLINE_PIN);
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -603,18 +604,21 @@
       try {
         const raw = safeStorageGet(STORAGE_KEYS.TEACHER_AUTH);
         const parsed = raw ? JSON.parse(raw) : {};
+        const hasV2 = parsed && parsed.v === 2;
         return {
-          pinHash: typeof parsed.pinHash === "string" && parsed.pinHash ? parsed.pinHash : DEFAULT_PIN_HASH,
+          v: 2,
+          pinHash:
+            hasV2 && typeof parsed.pinHash === "string" && parsed.pinHash ? parsed.pinHash : DEFAULT_PIN_HASH,
           failCount: Number.isFinite(parsed.failCount) ? parsed.failCount : 0,
           lockUntil: Number.isFinite(parsed.lockUntil) ? parsed.lockUntil : 0
         };
       } catch {
-        return { pinHash: DEFAULT_PIN_HASH, failCount: 0, lockUntil: 0 };
+        return { v: 2, pinHash: DEFAULT_PIN_HASH, failCount: 0, lockUntil: 0 };
       }
     }
 
     _write(data) {
-      return safeStorageSet(STORAGE_KEYS.TEACHER_AUTH, JSON.stringify(data));
+      return safeStorageSet(STORAGE_KEYS.TEACHER_AUTH, JSON.stringify({ ...data, v: 2 }));
     }
 
     getLockRemainingSec() {
@@ -623,7 +627,7 @@
       return diff > 0 ? Math.ceil(diff / 1000) : 0;
     }
 
-    verify(pin) {
+    async verifyAsync(pin) {
       const auth = this._read();
       const now = Date.now();
       if (auth.lockUntil > now) {
@@ -634,10 +638,28 @@
         };
       }
 
-      const candidateHash = hashString("pin:" + String(pin || "").trim());
-      if (candidateHash === auth.pinHash) {
-        this._write({ pinHash: auth.pinHash, failCount: 0, lockUntil: 0 });
-        return { ok: true };
+      const cleanPin = String(pin || "").trim();
+      let activeHash = auth.pinHash;
+      let isMatch = false;
+      let source = "local";
+
+      if (window.VGASupabase && typeof window.VGASupabase.fetchTeacherPin === "function") {
+        const cloudRes = await window.VGASupabase.fetchTeacherPin();
+        if (cloudRes && cloudRes.ok && cloudRes.pin) {
+          source = "cloud";
+          activeHash = hashString("pin:" + cloudRes.pin);
+          isMatch = cleanPin === cloudRes.pin;
+        }
+      }
+
+      if (source !== "cloud") {
+        const candidateHash = hashString("pin:" + cleanPin);
+        isMatch = candidateHash === activeHash;
+      }
+
+      if (isMatch) {
+        this._write({ pinHash: activeHash, failCount: 0, lockUntil: 0 });
+        return { ok: true, source };
       }
 
       const nextFail = auth.failCount + 1;
@@ -645,16 +667,16 @@
       if (nextFail >= MAX_PIN_ATTEMPTS) {
         lockUntil = now + PIN_LOCKOUT_MS;
       }
-      this._write({ pinHash: auth.pinHash, failCount: nextFail, lockUntil });
+      this._write({ pinHash: activeHash, failCount: nextFail, lockUntil });
 
       if (lockUntil > 0) {
-        return { ok: false, locked: true, remainingSec: Math.ceil(PIN_LOCKOUT_MS / 1000) };
+        return { ok: false, locked: true, remainingSec: Math.ceil(PIN_LOCKOUT_MS / 1000), source };
       }
-      return { ok: false, locked: false, attemptsLeft: MAX_PIN_ATTEMPTS - nextFail };
+      return { ok: false, locked: false, attemptsLeft: MAX_PIN_ATTEMPTS - nextFail, source };
     }
 
-    changePin(currentPin, newPin) {
-      const check = this.verify(currentPin);
+    async changePinAsync(currentPin, newPin) {
+      const check = await this.verifyAsync(currentPin);
       if (!check.ok) {
         return {
           ok: false,
@@ -663,27 +685,67 @@
             : "Mã PIN hiện tại không đúng!"
         };
       }
+
       const cleanNew = String(newPin || "").trim();
       if (!/^\d{4,8}$/.test(cleanNew)) {
         return { ok: false, message: "Mã PIN mới phải gồm 4 đến 8 chữ số!" };
       }
+
+      let cloudSynced = false;
+      let cloudReason = "";
+      if (window.VGASupabase && typeof window.VGASupabase.upsertTeacherPin === "function") {
+        const cloudRes = await window.VGASupabase.upsertTeacherPin(cleanNew);
+        cloudSynced = Boolean(cloudRes && cloudRes.ok);
+        cloudReason = cloudRes?.reason || "";
+      }
+
       const res = this._write({
         pinHash: hashString("pin:" + cleanNew),
         failCount: 0,
         lockUntil: 0
       });
-      if (!res.ok) return { ok: false, message: res.error };
-      return { ok: true, message: "Đã cập nhật mã PIN Giáo viên mới thành công!" };
+      if (!res.ok && !cloudSynced) {
+        return { ok: false, message: res.error || "Không thể lưu mã PIN mới." };
+      }
+
+      if (cloudSynced) {
+        return {
+          ok: true,
+          cloudSynced: true,
+          message: "Đã cập nhật mã PIN mới lên Supabase & thiết bị! Tất cả máy học sinh sẽ áp dụng ngay."
+        };
+      }
+      return {
+        ok: true,
+        cloudSynced: false,
+        message:
+          cloudReason === "permission"
+            ? "Đã lưu mã PIN trên thiết bị này, nhưng Supabase chưa cấp quyền ghi bảng app_settings."
+            : "Đã lưu mã PIN trên thiết bị này (chưa đồng bộ được lên Supabase do mất kết nối)."
+      };
     }
 
-    resetToDefault() {
+    async resetToDefaultAsync() {
+      let cloudSynced = false;
+      if (window.VGASupabase && typeof window.VGASupabase.upsertTeacherPin === "function") {
+        const cloudRes = await window.VGASupabase.upsertTeacherPin(FALLBACK_OFFLINE_PIN);
+        cloudSynced = Boolean(cloudRes && cloudRes.ok);
+      }
+
       const res = this._write({
         pinHash: DEFAULT_PIN_HASH,
         failCount: 0,
         lockUntil: 0
       });
-      if (!res.ok) return { ok: false, message: res.error };
-      return { ok: true, message: "Đã khôi phục mã PIN mặc định ban đầu." };
+      if (!res.ok && !cloudSynced) return { ok: false, message: res.error };
+
+      return {
+        ok: true,
+        cloudSynced,
+        message: cloudSynced
+          ? "Đã khôi phục mã PIN mặc định trên Supabase & thiết bị."
+          : "Đã khôi phục mã PIN mặc định trên thiết bị (chưa đồng bộ được lên Supabase)."
+      };
     }
   }
 
@@ -998,6 +1060,7 @@
     lastResultPayload: null,
     pinAction: null,
     pinLockTimer: null,
+    pinVerifying: false,
     confirmResolve: null,
     game: null
   };
@@ -4452,11 +4515,22 @@
     state.pinAction = null;
   }
 
-  function verifyTeacherPin() {
-    if (updatePinLockUI()) return;
+  async function verifyTeacherPin() {
+    if (state.pinVerifying || updatePinLockUI()) return;
 
     const pin = dom.inputTeacherPin.value.trim();
-    const res = teacherAuth.verify(pin);
+    state.pinVerifying = true;
+    dom.btnSubmitPin.disabled = true;
+    dom.btnSubmitPin.textContent = "Đang xác thực...";
+
+    let res;
+    try {
+      res = await teacherAuth.verifyAsync(pin);
+    } finally {
+      state.pinVerifying = false;
+      dom.btnSubmitPin.disabled = false;
+      dom.btnSubmitPin.textContent = "Xác nhận";
+    }
 
     if (res.ok) {
       sound.playCorrect(2);
@@ -5046,7 +5120,7 @@
     dom.btnCloseQrProjector.addEventListener("click", closeProjectorQR);
 
     // Teacher Mode: Security Tab
-    dom.btnTcChangePin.addEventListener("click", () => {
+    dom.btnTcChangePin.addEventListener("click", async () => {
       const curr = dom.tcPinCurrent.value;
       const next = dom.tcPinNew.value;
       const conf = dom.tcPinConfirm.value;
@@ -5059,10 +5133,21 @@
         return;
       }
 
-      const res = teacherAuth.changePin(curr, next);
+      dom.btnTcChangePin.disabled = true;
+      let res;
+      try {
+        res = await teacherAuth.changePinAsync(curr, next);
+      } finally {
+        dom.btnTcChangePin.disabled = false;
+      }
+
       dom.tcPinStatus.textContent = res.message;
       dom.tcPinStatus.className = `text-xs font-extrabold px-3 py-2 rounded-xl ${
-        res.ok ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"
+        res.ok
+          ? res.cloudSynced
+            ? "bg-emerald-100 text-emerald-800"
+            : "bg-amber-100 text-amber-800"
+          : "bg-rose-100 text-rose-700"
       }`;
       dom.tcPinStatus.classList.remove("hidden");
 
@@ -5079,14 +5164,28 @@
     dom.btnTcResetPin.addEventListener("click", async () => {
       const ok = await showConfirm({
         title: "Khôi phục PIN mặc định",
-        message: "Đặt lại mã PIN Giáo viên về giá trị mặc định ban đầu?",
+        message: "Đặt lại mã PIN Giáo viên trên Supabase & thiết bị về giá trị mặc định ban đầu?",
         confirmText: "Khôi phục",
         danger: false
       });
       if (!ok) return;
-      const res = teacherAuth.resetToDefault();
+
+      dom.btnTcResetPin.disabled = true;
+      let res;
+      try {
+        res = await teacherAuth.resetToDefaultAsync();
+      } finally {
+        dom.btnTcResetPin.disabled = false;
+      }
+
       dom.tcPinStatus.textContent = res.message;
-      dom.tcPinStatus.className = "text-xs font-extrabold px-3 py-2 rounded-xl bg-emerald-100 text-emerald-800";
+      dom.tcPinStatus.className = `text-xs font-extrabold px-3 py-2 rounded-xl ${
+        res.ok
+          ? res.cloudSynced
+            ? "bg-emerald-100 text-emerald-800"
+            : "bg-amber-100 text-amber-800"
+          : "bg-rose-100 text-rose-700"
+      }`;
       dom.tcPinStatus.classList.remove("hidden");
       sound.playClick();
     });

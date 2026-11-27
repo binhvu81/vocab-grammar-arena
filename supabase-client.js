@@ -352,6 +352,62 @@
     }
   }
 
+  async function fetchTeacherPin() {
+    const client = getClient();
+    if (!client) {
+      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", pin: null };
+    }
+
+    try {
+      const { data, error } = await client
+        .from("app_settings")
+        .select("value")
+        .eq("key", "teacher_pin")
+        .maybeSingle();
+
+      if (error) {
+        return { ok: false, reason: classifyError(error), error: error.message || String(error), pin: null };
+      }
+
+      const rawPin = data && data.value != null ? String(data.value).trim() : "";
+      return { ok: true, pin: rawPin || null };
+    } catch (err) {
+      return { ok: false, reason: classifyError(err), error: err?.message || String(err), pin: null };
+    }
+  }
+
+  async function upsertTeacherPin(newPin) {
+    const cleanPin = String(newPin || "").trim();
+    if (!cleanPin) {
+      return { ok: false, reason: "invalid", error: "Mã PIN không hợp lệ." };
+    }
+
+    const client = getClient();
+    if (!client) {
+      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
+    }
+
+    try {
+      const { error } = await client.from("app_settings").upsert(
+        [
+          {
+            key: "teacher_pin",
+            value: cleanPin,
+            updated_at: new Date().toISOString()
+          }
+        ],
+        { onConflict: "key" }
+      );
+
+      if (error) {
+        return { ok: false, reason: classifyError(error), error: error.message || String(error) };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, reason: classifyError(err), error: err?.message || String(err) };
+    }
+  }
+
   window.VGASupabase = {
     isAvailable,
     getConfig,
@@ -362,6 +418,8 @@
     clearLeaderboard,
     recordMistakeAttempt,
     fetchMistakeAnalytics,
-    clearMistakeAnalytics
+    clearMistakeAnalytics,
+    fetchTeacherPin,
+    upsertTeacherPin
   };
 })();

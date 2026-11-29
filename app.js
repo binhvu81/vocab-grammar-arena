@@ -1,16 +1,16 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v3.0 — by Tiếng Anh cùng thầy Bình
+ * VOCAB & GRAMMAR ARENA v4.0 — by Tiếng Anh cùng thầy Bình
  * ============================================================================
  * Phân hệ:
- *   1. Config, Utils, Hash, Tokenizer & Sanitizer
+ *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
  *   2. IconHelper (cập nhật cục bộ DOM + SVG dự phòng khi mất CDN)
- *   3. SoundEngine (Web Audio API) & SpeechEngine (Web Speech API - Safari/iOS safe)
- *   4. Storage (TeacherAuthStore, LeaderboardStore, CustomUnitsStore)
+ *   3. SoundEngine (Web Audio API) & SpeechEngine (en-US Nam tự nhiên)
+ *   4. Storage (TeacherAuthStore PIN cố định, LeaderboardStore)
  *   5. DialogManager, ToastManager & Dark/Light + Projector Controls
- *   6. GameEngine (Timed 60s / Practice ∞, Team Steal Baamboozle, Duolingo Drawer,
- *      Combo x5 50/50, Speed Match, Grammar Ninja, Sentence Builder, Mistake Loop 100%)
- *   7. TeacherStudio (Bulk Import 2.0, QR Instant Pack, Analytics tab, Đổi PIN)
+ *   6. GameEngine (Thi đấu 00:00, Team Steal, Duolingo Drawer, Combo x5 50/50,
+ *      Speed Match, Grammar Ninja + Pop-up Bí kíp Ngữ pháp, Sentence Builder, Mistake Loop 100%)
+ *   7. TeacherStudio (Đấu Đội Máy chiếu & Xóa dữ liệu BXH Supabase)
  * ============================================================================
  */
 
@@ -24,8 +24,7 @@
     LEADERBOARD: "vga_leaderboard_v1",
     PLAYER_NAME: "vga_player_name_v1",
     SETTINGS: "vga_settings_v1",
-    CUSTOM_UNITS: "vga_custom_units_v1",
-    TEACHER_AUTH: "vga_teacher_auth_v2"
+    TEACHER_AUTH: "vga_teacher_auth_v3"
   };
 
   const MODE_META = {
@@ -48,9 +47,7 @@
 
   const MAX_PIN_ATTEMPTS = 5;
   const PIN_LOCKOUT_MS = 30000;
-  const MAX_QR_PACK_URL_LEN = 1800;
   const HINT_WORD_COST = 20;
-  const PRACTICE_BASE_POINTS = 30;
   const TIMED_BASE_POINTS = 100;
 
   function formatStopwatch(totalSeconds) {
@@ -74,9 +71,8 @@
     return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
   }
 
-  // Mã PIN dự phòng khi mất mạng (lưu dưới dạng hash trong localStorage)
-  const FALLBACK_OFFLINE_PIN = [49, 55, 48, 53, 57, 55].map((c) => String.fromCharCode(c)).join("");
-  const DEFAULT_PIN_HASH = hashString("pin:" + FALLBACK_OFFLINE_PIN);
+  // Mã PIN Giáo viên cố định (lưu dưới dạng hash)
+  const FIXED_PIN_HASH = hashString("pin:" + [49, 55, 48, 53, 57, 55].map((c) => String.fromCharCode(c)).join(""));
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -100,63 +96,34 @@
     return copy;
   }
 
-  // Gom từ thành các cụm có nghĩa gồm 2-3 từ, giữ nguyên chữ viết hoa đầu câu & dấu câu cuối câu
+  // Chia câu thành cụm ngắn 1–2 từ cho học sinh dễ ghép, giữ nguyên chữ hoa đầu câu & dấu câu cuối
   function splitIntoMeaningfulChunks(sentence) {
     const clean = String(sentence || "").trim().replace(/\s+/g, " ");
     if (!clean) return [];
 
     const allWords = clean.split(" ").filter(Boolean);
-    if (allWords.length <= 1) return allWords;
-    if (allWords.length <= 3) {
-      return [allWords.slice(0, allWords.length - 1).join(" "), allWords[allWords.length - 1]];
-    }
+    if (allWords.length <= 2) return allWords;
 
-    // Tách theo ranh giới dấu phẩy / chấm phẩy nếu mỗi vế có ít nhất 2 từ
     const rawClauses = clean.split(/([,;]\s+)/);
-    const mergedClauses = [];
+    const clauses = [];
     for (let i = 0; i < rawClauses.length; i += 2) {
       const text = rawClauses[i] || "";
       const punct = rawClauses[i + 1] ? rawClauses[i + 1].trim() : "";
       const piece = `${text}${punct}`.trim();
-      if (!piece) continue;
-
-      if (mergedClauses.length > 0 && piece.split(" ").filter(Boolean).length < 2) {
-        mergedClauses[mergedClauses.length - 1] += ` ${piece}`;
-      } else {
-        mergedClauses.push(piece);
-      }
-    }
-
-    // Nếu phần đầu sau tách chỉ có 1 từ thì gộp vào vế sau
-    if (mergedClauses.length > 1 && mergedClauses[0].split(" ").filter(Boolean).length < 2) {
-      mergedClauses[1] = `${mergedClauses[0]} ${mergedClauses[1]}`;
-      mergedClauses.shift();
+      if (piece) clauses.push(piece);
     }
 
     const chunks = [];
-    const clausesToSplit = mergedClauses.length > 0 ? mergedClauses : [clean];
-
-    clausesToSplit.forEach((clause) => {
+    const targetClauses = clauses.length > 0 ? clauses : [clean];
+    targetClauses.forEach((clause) => {
       const words = clause.split(" ").filter(Boolean);
-      const n = words.length;
-      if (n <= 3) {
-        chunks.push(words.join(" "));
-        return;
-      }
-      const numChunks = Math.max(1, Math.ceil(n / 3));
-      const baseSize = Math.floor(n / numChunks);
-      const extra = n % numChunks;
-      let cursor = 0;
-      for (let i = 0; i < numChunks; i++) {
-        const len = baseSize + (i < extra ? 1 : 0);
-        chunks.push(words.slice(cursor, cursor + len).join(" "));
-        cursor += len;
+      for (let i = 0; i < words.length; i += 2) {
+        chunks.push(words.slice(i, i + 2).join(" "));
       }
     });
 
     if (chunks.length < 2 && allWords.length >= 2) {
-      const mid = Math.ceil(allWords.length / 2);
-      return [allWords.slice(0, mid).join(" "), allWords.slice(mid).join(" ")];
+      return [allWords[0], allWords.slice(1).join(" ")];
     }
     return chunks;
   }
@@ -496,8 +463,8 @@
   }
 
   class SpeechEngine {
-    constructor(accent = "en-US", enabled = true) {
-      this.accent = accent;
+    constructor(enabled = true) {
+      this.accent = "en-US";
       this.enabled = enabled;
       this.voices = [];
       this._speakTimer = null;
@@ -516,8 +483,29 @@
       }
     }
 
-    setAccent(accent) {
-      this.accent = accent;
+    _pickBestUsMaleVoice() {
+      if (!this.voices.length) this._loadVoices();
+      const usVoices = this.voices.filter((v) => String(v.lang || "").replace("_", "-").toLowerCase().startsWith("en-us"));
+      const pool = usVoices.length
+        ? usVoices
+        : this.voices.filter((v) => String(v.lang || "").toLowerCase().startsWith("en"));
+
+      if (!pool.length) return null;
+
+      const scoreVoice = (v) => {
+        const name = String(v.name || "");
+        let score = 0;
+        if (String(v.lang || "").replace("_", "-").toLowerCase() === "en-us") score += 20;
+        if (/^(Alex|Aaron|Matthew|Guy)\b/i.test(name) || /\b(Alex|Aaron|Matthew|Guy)\b/i.test(name)) score += 100;
+        else if (/\b(Andrew|Brian|Christopher|Eric|Roger|Steffan|Davis|Brandon|Tony|Evan|Nathan)\b/i.test(name)) score += 85;
+        else if (/Google US English|Microsoft David|Microsoft Mark|\b(Fred|Tom|Male)\b/i.test(name)) score += 65;
+
+        if (/Enhanced|Premium|Natural|Online/i.test(name)) score += 25;
+        if (/Samantha|Victoria|Jenny|Aria|Zira|Karen|Moira|Tessa|Serena|Female/i.test(name)) score -= 80;
+        return score;
+      };
+
+      return [...pool].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || null;
     }
 
     setEnabled(enabled) {
@@ -556,20 +544,13 @@
         if (!this.enabled) return;
 
         const utterance = new SpeechSynthesisUtterance(cleaned);
-        utterance.lang = this.accent;
-        utterance.rate = 0.92;
-        utterance.pitch = 1.0;
+        utterance.lang = "en-US";
+        utterance.rate = 0.9;
+        utterance.pitch = 0.95;
 
-        if (!this.voices.length) {
-          this._loadVoices();
-        }
-        const exactVoice =
-          this.voices.find((v) => v.lang === this.accent && /Google|Samantha|Daniel|Alex|Karen/i.test(v.name)) ||
-          this.voices.find((v) => v.lang === this.accent) ||
-          this.voices.find((v) => v.lang.toLowerCase().startsWith(this.accent.toLowerCase().slice(0, 2)));
-
-        if (exactVoice) {
-          utterance.voice = exactVoice;
+        const preferredVoice = this._pickBestUsMaleVoice();
+        if (preferredVoice) {
+          utterance.voice = preferredVoice;
         }
 
         try {
@@ -597,28 +578,24 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 4. STORAGE (TEACHER AUTH, LEADERBOARD ANTI-CHEAT, CUSTOM UNITS)
+   * 4. STORAGE (TEACHER AUTH PIN CỐ ĐỊNH, LEADERBOARD STORE)
    * -------------------------------------------------------------------------- */
   class TeacherAuthStore {
     _read() {
       try {
         const raw = safeStorageGet(STORAGE_KEYS.TEACHER_AUTH);
         const parsed = raw ? JSON.parse(raw) : {};
-        const hasV2 = parsed && parsed.v === 2;
         return {
-          v: 2,
-          pinHash:
-            hasV2 && typeof parsed.pinHash === "string" && parsed.pinHash ? parsed.pinHash : DEFAULT_PIN_HASH,
           failCount: Number.isFinite(parsed.failCount) ? parsed.failCount : 0,
           lockUntil: Number.isFinite(parsed.lockUntil) ? parsed.lockUntil : 0
         };
       } catch {
-        return { v: 2, pinHash: DEFAULT_PIN_HASH, failCount: 0, lockUntil: 0 };
+        return { failCount: 0, lockUntil: 0 };
       }
     }
 
     _write(data) {
-      return safeStorageSet(STORAGE_KEYS.TEACHER_AUTH, JSON.stringify({ ...data, v: 2 }));
+      return safeStorageSet(STORAGE_KEYS.TEACHER_AUTH, JSON.stringify(data));
     }
 
     getLockRemainingSec() {
@@ -627,7 +604,7 @@
       return diff > 0 ? Math.ceil(diff / 1000) : 0;
     }
 
-    async verifyAsync(pin) {
+    verify(pin) {
       const auth = this._read();
       const now = Date.now();
       if (auth.lockUntil > now) {
@@ -638,28 +615,10 @@
         };
       }
 
-      const cleanPin = String(pin || "").trim();
-      let activeHash = auth.pinHash;
-      let isMatch = false;
-      let source = "local";
-
-      if (window.VGASupabase && typeof window.VGASupabase.fetchTeacherPin === "function") {
-        const cloudRes = await window.VGASupabase.fetchTeacherPin();
-        if (cloudRes && cloudRes.ok && cloudRes.pin) {
-          source = "cloud";
-          activeHash = hashString("pin:" + cloudRes.pin);
-          isMatch = cleanPin === cloudRes.pin;
-        }
-      }
-
-      if (source !== "cloud") {
-        const candidateHash = hashString("pin:" + cleanPin);
-        isMatch = candidateHash === activeHash;
-      }
-
-      if (isMatch) {
-        this._write({ pinHash: activeHash, failCount: 0, lockUntil: 0 });
-        return { ok: true, source };
+      const candidateHash = hashString("pin:" + String(pin || "").trim());
+      if (candidateHash === FIXED_PIN_HASH) {
+        this._write({ failCount: 0, lockUntil: 0 });
+        return { ok: true };
       }
 
       const nextFail = auth.failCount + 1;
@@ -667,85 +626,12 @@
       if (nextFail >= MAX_PIN_ATTEMPTS) {
         lockUntil = now + PIN_LOCKOUT_MS;
       }
-      this._write({ pinHash: activeHash, failCount: nextFail, lockUntil });
+      this._write({ failCount: nextFail, lockUntil });
 
       if (lockUntil > 0) {
-        return { ok: false, locked: true, remainingSec: Math.ceil(PIN_LOCKOUT_MS / 1000), source };
+        return { ok: false, locked: true, remainingSec: Math.ceil(PIN_LOCKOUT_MS / 1000) };
       }
-      return { ok: false, locked: false, attemptsLeft: MAX_PIN_ATTEMPTS - nextFail, source };
-    }
-
-    async changePinAsync(currentPin, newPin) {
-      const check = await this.verifyAsync(currentPin);
-      if (!check.ok) {
-        return {
-          ok: false,
-          message: check.locked
-            ? `Đang tạm khóa do nhập sai nhiều lần. Thử lại sau ${check.remainingSec} giây.`
-            : "Mã PIN hiện tại không đúng!"
-        };
-      }
-
-      const cleanNew = String(newPin || "").trim();
-      if (!/^\d{4,8}$/.test(cleanNew)) {
-        return { ok: false, message: "Mã PIN mới phải gồm 4 đến 8 chữ số!" };
-      }
-
-      let cloudSynced = false;
-      let cloudReason = "";
-      if (window.VGASupabase && typeof window.VGASupabase.upsertTeacherPin === "function") {
-        const cloudRes = await window.VGASupabase.upsertTeacherPin(cleanNew);
-        cloudSynced = Boolean(cloudRes && cloudRes.ok);
-        cloudReason = cloudRes?.reason || "";
-      }
-
-      const res = this._write({
-        pinHash: hashString("pin:" + cleanNew),
-        failCount: 0,
-        lockUntil: 0
-      });
-      if (!res.ok && !cloudSynced) {
-        return { ok: false, message: res.error || "Không thể lưu mã PIN mới." };
-      }
-
-      if (cloudSynced) {
-        return {
-          ok: true,
-          cloudSynced: true,
-          message: "Đã cập nhật mã PIN mới lên Supabase & thiết bị! Tất cả máy học sinh sẽ áp dụng ngay."
-        };
-      }
-      return {
-        ok: true,
-        cloudSynced: false,
-        message:
-          cloudReason === "permission"
-            ? "Đã lưu mã PIN trên thiết bị này, nhưng Supabase chưa cấp quyền ghi bảng app_settings."
-            : "Đã lưu mã PIN trên thiết bị này (chưa đồng bộ được lên Supabase do mất kết nối)."
-      };
-    }
-
-    async resetToDefaultAsync() {
-      let cloudSynced = false;
-      if (window.VGASupabase && typeof window.VGASupabase.upsertTeacherPin === "function") {
-        const cloudRes = await window.VGASupabase.upsertTeacherPin(FALLBACK_OFFLINE_PIN);
-        cloudSynced = Boolean(cloudRes && cloudRes.ok);
-      }
-
-      const res = this._write({
-        pinHash: DEFAULT_PIN_HASH,
-        failCount: 0,
-        lockUntil: 0
-      });
-      if (!res.ok && !cloudSynced) return { ok: false, message: res.error };
-
-      return {
-        ok: true,
-        cloudSynced,
-        message: cloudSynced
-          ? "Đã khôi phục mã PIN mặc định trên Supabase & thiết bị."
-          : "Đã khôi phục mã PIN mặc định trên thiết bị (chưa đồng bộ được lên Supabase)."
-      };
+      return { ok: false, locked: false, attemptsLeft: MAX_PIN_ATTEMPTS - nextFail };
     }
   }
 
@@ -910,109 +796,11 @@
     }
   }
 
-  const BUILTIN_UNITS_SNAPSHOT = {};
-  Object.keys(window.APP_DATA.grades).forEach((g) => {
-    const rawUnits = Array.isArray(window.APP_DATA.grades[g].units) ? window.APP_DATA.grades[g].units : [];
-    BUILTIN_UNITS_SNAPSHOT[g] = rawUnits.map((u) => sanitizeUnit(u)).filter(Boolean);
-  });
-
-  class CustomUnitsStore {
-    constructor() {
-      this.transientPacks = {};
-    }
-
-    _readAll() {
-      try {
-        const raw = safeStorageGet(STORAGE_KEYS.CUSTOM_UNITS);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return typeof parsed === "object" && parsed !== null ? parsed : {};
-      } catch {
-        return {};
-      }
-    }
-
-    _writeAll(data) {
-      return safeStorageSet(STORAGE_KEYS.CUSTOM_UNITS, JSON.stringify(data));
-    }
-
-    getAllList() {
-      const all = this._readAll();
-      const result = [];
-      Object.keys(all).forEach((grade) => {
-        if (Array.isArray(all[grade])) {
-          all[grade].forEach((raw) => {
-            const clean = sanitizeUnit({ ...raw, isCustom: true });
-            if (clean) result.push({ grade, unit: clean });
-          });
-        }
-      });
-      return result;
-    }
-
-    saveUnit(grade, unitObj) {
-      const clean = sanitizeUnit({ ...unitObj, isCustom: true });
-      if (!clean) return { ok: false, error: "Dữ liệu Unit không hợp lệ." };
-
-      const all = this._readAll();
-      const list = Array.isArray(all[grade]) ? all[grade].map((u) => sanitizeUnit(u)).filter(Boolean) : [];
-      const existingIdx = list.findIndex((u) => u.id === clean.id);
-      if (existingIdx >= 0) {
-        list[existingIdx] = clean;
-      } else {
-        list.push(clean);
-      }
-      all[grade] = list;
-      const writeRes = this._writeAll(all);
-      if (!writeRes.ok) {
-        return writeRes;
-      }
-      this.mergeIntoAppData();
-      return { ok: true };
-    }
-
-    deleteUnit(grade, unitId) {
-      const all = this._readAll();
-      if (!Array.isArray(all[grade])) return { ok: true };
-      all[grade] = all[grade].filter((u) => u && u.id !== unitId);
-      const res = this._writeAll(all);
-      this.mergeIntoAppData();
-      return res;
-    }
-
-    injectTransientPack(grade, unitObj) {
-      const clean = sanitizeUnit({ ...unitObj, isCustom: true });
-      if (!clean || !window.APP_DATA.grades[grade]) return null;
-      if (!Array.isArray(this.transientPacks[grade])) {
-        this.transientPacks[grade] = [];
-      }
-      this.transientPacks[grade] = this.transientPacks[grade].filter((u) => u.id !== clean.id);
-      this.transientPacks[grade].push(clean);
-      this.mergeIntoAppData();
-      return clean;
-    }
-
-    mergeIntoAppData() {
-      const all = this._readAll();
-      Object.keys(window.APP_DATA.grades).forEach((g) => {
-        const byId = new Map();
-        const baseUnits = BUILTIN_UNITS_SNAPSHOT[g] || [];
-        baseUnits.forEach((u) => byId.set(u.id, u));
-
-        const customRaw = Array.isArray(all[g]) ? all[g] : [];
-        customRaw.forEach((raw) => {
-          const clean = sanitizeUnit({ ...raw, isCustom: true });
-          if (clean) byId.set(clean.id, clean);
-        });
-
-        const transientRaw = Array.isArray(this.transientPacks[g]) ? this.transientPacks[g] : [];
-        transientRaw.forEach((u) => {
-          const clean = sanitizeUnit({ ...u, isCustom: true });
-          if (clean) byId.set(clean.id, clean);
-        });
-
-        window.APP_DATA.grades[g].units = Array.from(byId.values());
-      });
-    }
+  function normalizeBuiltinAppData() {
+    Object.keys(window.APP_DATA.grades).forEach((g) => {
+      const rawUnits = Array.isArray(window.APP_DATA.grades[g].units) ? window.APP_DATA.grades[g].units : [];
+      window.APP_DATA.grades[g].units = rawUnits.map((u) => sanitizeUnit(u)).filter(Boolean);
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -1023,20 +811,18 @@
       const saved = JSON.parse(safeStorageGet(STORAGE_KEYS.SETTINGS) || "{}");
       return {
         soundEnabled: saved.soundEnabled !== false,
-        accent: saved.accent === "en-GB" ? "en-GB" : "en-US",
         projectorMode: Boolean(saved.projectorMode),
         darkMode: Boolean(saved.darkMode)
       };
     } catch {
-      return { soundEnabled: true, accent: "en-US", projectorMode: false, darkMode: false };
+      return { soundEnabled: true, projectorMode: false, darkMode: false };
     }
   })();
 
   const sound = new SoundEngine(settings.soundEnabled);
-  const speech = new SpeechEngine(settings.accent, settings.soundEnabled);
+  const speech = new SpeechEngine(settings.soundEnabled);
   const teacherAuth = new TeacherAuthStore();
   const leaderboard = new LeaderboardStore();
-  const customUnitsStore = new CustomUnitsStore();
 
   const state = {
     screen: "lobby", // lobby | arena | result
@@ -1044,7 +830,6 @@
     matchType: "solo", // solo | team
     teamAName: "Đội A",
     teamBName: "Đội B",
-    pace: "timed", // timed | practice
     selectedGrade: "8",
     selectedUnitId: "g8-u7",
     selectedMode: "speed-match",
@@ -1053,14 +838,9 @@
     modalLbMode: "all",
     lbFetchSeq: 0,
     resLbFetchSeq: 0,
-    teacherTab: "import",
-    jsonExportMode: "unit",
-    lastExportedUnit: null,
-    lastExportedGrade: "7",
     lastResultPayload: null,
     pinAction: null,
     pinLockTimer: null,
-    pinVerifying: false,
     confirmResolve: null,
     game: null
   };
@@ -1069,11 +849,8 @@
     btnHeaderHome: document.getElementById("btn-header-home"),
     btnToggleTheme: document.getElementById("btn-toggle-theme"),
     btnToggleProjector: document.getElementById("btn-toggle-projector"),
-    btnToggleAccent: document.getElementById("btn-toggle-accent"),
-    accentLabel: document.getElementById("accent-label"),
     btnToggleSound: document.getElementById("btn-toggle-sound"),
     soundIcon: document.getElementById("sound-icon"),
-    btnHeaderLeaderboard: document.getElementById("btn-header-leaderboard"),
     toastGlobal: document.getElementById("toast-global"),
 
     screenLobby: document.getElementById("screen-lobby"),
@@ -1099,12 +876,8 @@
     nameError: document.getElementById("name-error"),
     gradeSelector: document.getElementById("grade-selector"),
     selectUnit: document.getElementById("select-unit"),
-    unitInfoBox: document.getElementById("unit-info-box"),
     btnOpenFlashcards: document.getElementById("btn-open-flashcards"),
-    btnOpenGrammarGuide: document.getElementById("btn-open-grammar-guide"),
     modeCards: document.querySelectorAll(".mode-card"),
-    btnPaceTimed: document.getElementById("btn-pace-timed"),
-    btnPacePractice: document.getElementById("btn-pace-practice"),
     btnStartGame: document.getElementById("btn-start-game"),
     btnLobbyLeaderboard: document.getElementById("btn-lobby-leaderboard"),
 
@@ -1179,60 +952,8 @@
 
     modalTeacherPanel: document.getElementById("modal-teacher-panel"),
     btnCloseTeacherPanel: document.getElementById("btn-close-teacher-panel"),
-    teacherTabBtns: document.querySelectorAll(".teacher-tab-btn"),
-    teacherTabImport: document.getElementById("teacher-tab-import"),
-    teacherTabQr: document.getElementById("teacher-tab-qr"),
-    teacherTabAnalytics: document.getElementById("teacher-tab-analytics"),
-    teacherTabTeam: document.getElementById("teacher-tab-team"),
-    teacherTabSecurity: document.getElementById("teacher-tab-security"),
-
-    tcGrade: document.getElementById("tc-grade"),
-    tcUnitTitle: document.getElementById("tc-unit-title"),
-    tcUnitTopic: document.getElementById("tc-unit-topic"),
-    btnTcSample: document.getElementById("btn-tc-sample"),
-    tcBulkInput: document.getElementById("tc-bulk-input"),
-    tcAutoGrammar: document.getElementById("tc-auto-grammar"),
-    tcGrammarInput: document.getElementById("tc-grammar-input"),
-    tcParseStatus: document.getElementById("tc-parse-status"),
-    btnTcSaveLocal: document.getElementById("btn-tc-save-local"),
-    btnTcExportJson: document.getElementById("btn-tc-export-json"),
-    tcToast: document.getElementById("tc-toast"),
-
-    tcJsonWrapper: document.getElementById("tc-json-wrapper"),
-    btnJsonModeUnit: document.getElementById("btn-json-mode-unit"),
-    btnJsonModeFull: document.getElementById("btn-json-mode-full"),
-    btnTcCopyJson: document.getElementById("btn-tc-copy-json"),
-    btnTcDownloadJson: document.getElementById("btn-tc-download-json"),
-    tcJsonHint: document.getElementById("tc-json-hint"),
-    tcZaloHint: document.getElementById("tc-zalo-hint"),
-    tcJsonOutput: document.getElementById("tc-json-output"),
-    tcCustomUnitsList: document.getElementById("tc-custom-units-list"),
-
-    tcQrUrl: document.getElementById("tc-qr-url"),
-    tcQrIncludeParams: document.getElementById("tc-qr-include-params"),
-    tcQrCurrentSelection: document.getElementById("tc-qr-current-selection"),
-    tcQrEmbedWrap: document.getElementById("tc-qr-embed-wrap"),
-    tcQrEmbedPack: document.getElementById("tc-qr-embed-pack"),
-    tcQrLocalWarning: document.getElementById("tc-qr-local-warning"),
-    tcQrWarningText: document.getElementById("tc-qr-warning-text"),
-    btnTcGenerateQr: document.getElementById("btn-tc-generate-qr"),
-    btnTcCopyUrl: document.getElementById("btn-tc-copy-url"),
-    btnTcFullscreenQr: document.getElementById("btn-tc-fullscreen-qr"),
-    tcQrCanvas: document.getElementById("tc-qr-canvas"),
-    tcQrCaption: document.getElementById("tc-qr-caption"),
-
-    tcPinCurrent: document.getElementById("tc-pin-current"),
-    tcPinNew: document.getElementById("tc-pin-new"),
-    tcPinConfirm: document.getElementById("tc-pin-confirm"),
-    tcPinStatus: document.getElementById("tc-pin-status"),
-    btnTcChangePin: document.getElementById("btn-tc-change-pin"),
-    btnTcResetPin: document.getElementById("btn-tc-reset-pin"),
-
-    modalQrProjector: document.getElementById("modal-qr-projector"),
-    btnCloseQrProjector: document.getElementById("btn-close-qr-projector"),
-    projectorQrMeta: document.getElementById("projector-qr-meta"),
-    projectorQrCanvas: document.getElementById("projector-qr-canvas"),
-    projectorQrUrl: document.getElementById("projector-qr-url"),
+    tcLbClearGrade: document.getElementById("tc-lb-clear-grade"),
+    btnTcClearLeaderboard: document.getElementById("btn-tc-clear-leaderboard"),
 
     modalConfirm: document.getElementById("modal-confirm"),
     confirmTitle: document.getElementById("confirm-title"),
@@ -1301,7 +1022,6 @@
       !dom.modalLeaderboard.classList.contains("hidden") ||
       !dom.modalTeacherPin.classList.contains("hidden") ||
       !dom.modalTeacherPanel.classList.contains("hidden") ||
-      !dom.modalQrProjector.classList.contains("hidden") ||
       !dom.modalConfirm.classList.contains("hidden") ||
       Boolean(window.VGAFlashcards && window.VGAFlashcards.isOpen()) ||
       Boolean(window.VGAGrammarGuide && window.VGAGrammarGuide.isOpen())
@@ -1313,8 +1033,6 @@
   }
 
   function updateHeaderControls() {
-    dom.accentLabel.textContent = settings.accent === "en-GB" ? "UK" : "US";
-
     // Dark Mode / Light Mode
     document.body.classList.toggle("dark-mode", settings.darkMode);
     const themeEl = document.getElementById("theme-icon") || dom.btnToggleTheme.querySelector("svg, [data-lucide]");
@@ -1356,10 +1074,6 @@
     dom.btnToggleProjector.classList.toggle("bg-slate-100", !settings.projectorMode);
     dom.btnToggleProjector.classList.toggle("text-slate-700", !settings.projectorMode);
     dom.btnToggleProjector.classList.toggle("border-slate-200", !settings.projectorMode);
-
-    const inArena = state.screen === "arena";
-    dom.btnHeaderLeaderboard.disabled = inArena;
-    dom.btnHeaderLeaderboard.classList.toggle("opacity-45", inArena);
   }
 
   function switchScreen(target) {
@@ -1414,20 +1128,6 @@
     }
   }
 
-  function renderPaceUI() {
-    const isTimed = state.pace === "timed";
-    dom.btnPaceTimed.className = `btn-game p-2.5 sm:p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-2.5 ${
-      isTimed
-        ? "bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200"
-        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50"
-    }`;
-    dom.btnPacePractice.className = `btn-game p-2.5 sm:p-3 rounded-2xl border-2 border-b-4 text-left flex items-center gap-2.5 ${
-      !isTimed
-        ? "bg-sky-50 border-sky-500 text-sky-950 ring-2 ring-sky-200"
-        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50"
-    }`;
-  }
-
   function renderGradeSelector() {
     const grades = Object.keys(window.APP_DATA.grades);
     dom.gradeSelector.innerHTML = grades
@@ -1478,49 +1178,19 @@
         const vocabLen = Array.isArray(u.vocab) ? u.vocab.length : 0;
         const gramLen = Array.isArray(u.grammar) ? u.grammar.length : 0;
         const ready = vocabLen > 0 || gramLen > 0;
-        const suffix = ready ? (u.isCustom ? " ★" : "") : " (Đang cập nhật)";
+        const suffix = ready ? "" : " (Đang cập nhật)";
         return `<option value="${escapeHtml(u.id)}" ${u.id === state.selectedUnitId ? "selected" : ""}>${escapeHtml(u.title + suffix)}</option>`;
       })
       .join("");
 
-    renderUnitInfo();
+    syncLobbyActionAvailability();
   }
 
-  function renderUnitInfo() {
+  function syncLobbyActionAvailability() {
     const unit = getSelectedUnit();
-    if (!unit) return;
-
-    const vLen = Array.isArray(unit.vocab) ? unit.vocab.length : 0;
-    const gLen = Array.isArray(unit.grammar) ? unit.grammar.length : 0;
-    const sLen = Array.isArray(unit.sentences) ? unit.sentences.length : 0;
-    const playable = isUnitPlayableForMode(unit, state.selectedMode);
-
-    dom.btnOpenFlashcards.disabled = vLen === 0;
-    if (dom.btnOpenGrammarGuide) {
-      dom.btnOpenGrammarGuide.classList.remove("hidden");
-      dom.btnOpenGrammarGuide.disabled = gLen === 0;
-    }
-
-    if (playable) {
-      dom.unitInfoBox.className =
-        "mt-2.5 p-3 rounded-2xl bg-indigo-50/90 border border-indigo-100 text-xs sm:text-sm text-indigo-900 space-y-1.5";
-      dom.unitInfoBox.innerHTML = `
-        <div class="font-extrabold text-indigo-700">${escapeHtml(unit.topic)}</div>
-        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <span class="px-2.5 py-1 rounded-lg bg-white text-emerald-700 border border-emerald-200">${vLen} Từ vựng</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white text-indigo-700 border border-indigo-200">${gLen} Ngữ pháp</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white text-amber-700 border border-amber-200">${sLen} Câu ghép</span>
-        </div>
-      `;
-    } else {
-      dom.unitInfoBox.className =
-        "mt-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900";
-      dom.unitInfoBox.innerHTML = `
-        <div class="font-extrabold">Unit này chưa có dữ liệu cho chế độ ${escapeHtml(MODE_META[state.selectedMode].name)}.</div>
-        <div class="text-xs font-semibold text-amber-800 mt-1">
-          Hãy chọn chế độ khác có dữ liệu hoặc chọn bài học đã hoàn thiện.
-        </div>
-      `;
+    const vLen = unit && Array.isArray(unit.vocab) ? unit.vocab.length : 0;
+    if (dom.btnOpenFlashcards) {
+      dom.btnOpenFlashcards.disabled = vLen === 0;
     }
   }
 
@@ -1534,8 +1204,7 @@
     dom.modeCards.forEach((card) => {
       const mode = card.dataset.mode;
       const active = mode === state.selectedMode;
-      const extraFlex = mode === "grammar-ninja" ? "flex-1 " : "";
-      card.className = `mode-card btn-game ${extraFlex}text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 ${
+      card.className = `mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 ${
         active
           ? styleMap[mode]
           : "bg-slate-50/80 hover:bg-white border-slate-200"
@@ -1628,7 +1297,7 @@
     return true;
   }
 
-  function startGame(practiceConfig = null) {
+  function startGame(practiceConfig = null, { skipGrammarGuide = false } = {}) {
     const isMistakeLoop = Boolean(practiceConfig);
     const isTeamMode = !isMistakeLoop && state.matchType === "team";
 
@@ -1657,9 +1326,28 @@
     const grade = isMistakeLoop ? practiceConfig.grade : state.selectedGrade;
     const mode = isMistakeLoop ? practiceConfig.mode : state.selectedMode;
     const unit = isMistakeLoop ? practiceConfig.unit : getSelectedUnit();
-    const pace = isMistakeLoop ? "practice" : state.pace;
+    const pace = isMistakeLoop ? "practice" : "timed";
 
     if (!isUnitPlayableForMode(unit, mode)) return;
+
+    // Pop-up tự động 'Bí kíp Ngữ pháp Siêu tốc' trước khi bắt đầu đếm giờ Grammar Ninja
+    if (
+      !isMistakeLoop &&
+      mode === "grammar-ninja" &&
+      !skipGrammarGuide &&
+      window.VGAGrammarGuide &&
+      typeof window.VGAGrammarGuide.open === "function"
+    ) {
+      sound.playClick();
+      window.VGAGrammarGuide.open({
+        unit,
+        grade,
+        inGame: false,
+        preStart: true,
+        isTimedPenalty: false
+      });
+      return;
+    }
 
     abortCurrentGame();
     sound.playClick();
@@ -1716,7 +1404,6 @@
 
     const tagParts = [];
     if (isMistakeLoop) tagParts.push("Luyện lại lỗi sai 100%");
-    else if (pace === "practice") tagParts.push("Luyện tập");
     if (isTeamMode) tagParts.push("Đấu Đội");
 
     dom.hudModeTitle.textContent = `${MODE_META[mode].name} — ${MODE_META[mode].shortName}${
@@ -1744,7 +1431,7 @@
   function startTimer() {
     stopActiveTimer();
     const g = state.game;
-    if (!g || g.pace === "practice" || g.isMistakeLoop) return;
+    if (!g || g.isMistakeLoop) return;
     g.lastTickAt = Date.now();
 
     g.timerId = setInterval(() => {
@@ -1775,7 +1462,7 @@
 
   function registerCorrect() {
     const g = state.game;
-    const basePoints = !g.isMistakeLoop && g.pace === "practice" ? PRACTICE_BASE_POINTS : TIMED_BASE_POINTS;
+    const basePoints = TIMED_BASE_POINTS;
     let currentStreak = 0;
 
     if (g.isTeamMode) {
@@ -1837,24 +1524,6 @@
     showScorePopup(`-${points}đ`, true);
     updateHUD();
     updateTeamScoreboard();
-  }
-
-  function recordAttemptToAnalytics(itemKey, prompt, correctAnswer, explanation, isCorrect) {
-    const g = state.game;
-    if (!g || g.isMistakeLoop) return;
-    if (window.VGAAnalytics && typeof window.VGAAnalytics.recordAttempt === "function") {
-      window.VGAAnalytics.recordAttempt({
-        grade: g.grade,
-        unitId: g.unit.id,
-        unitTitle: g.unit.title,
-        mode: g.mode,
-        key: itemKey,
-        prompt,
-        correctAnswer,
-        explanation,
-        isCorrect
-      });
-    }
   }
 
   function registerWrong(wrongRecord, sourceBucket = null, sourceObj = null, { countAsCompleted = true } = {}) {
@@ -1990,8 +1659,8 @@
       dom.hudStreakText.textContent = displayStreak > 0 ? `Chuỗi ${displayStreak}` : "x1";
     }
 
-    if (g.pace === "practice" || g.isMistakeLoop) {
-      dom.hudTimerText.textContent = g.isMistakeLoop ? "∞ Ôn 100%" : "∞ Luyện tập";
+    if (g.isMistakeLoop) {
+      dom.hudTimerText.textContent = "∞ Ôn 100%";
       dom.hudTimeBar.style.width = "100%";
       dom.hudTimeBar.className = "h-full bg-sky-500 rounded-full transition-all duration-200";
       dom.hudTimerBox.className =
@@ -2175,7 +1844,7 @@
     const g = state.game;
     const md = g.modeData;
     const totalBatches = md.batches.length;
-    const hideCardSpeaker = g.pace === "timed";
+    const hideCardSpeaker = !g.isMistakeLoop;
 
     dom.arenaStage.innerHTML = `
       <div class="space-y-2.5 sm:space-y-4">
@@ -2185,7 +1854,7 @@
             <span>Đợt ${md.batchIndex + 1} / ${totalBatches}: Chạm 1 từ Anh &amp; 1 nghĩa Việt</span>
           </div>
           <div class="hidden sm:block text-xs font-bold text-slate-500">
-            ${hideCardSpeaker ? "Loa tự động đọc tiếng Anh khi nối đúng cặp từ" : "Chế độ Luyện tập: Bấm loa để nghe phát âm"}
+            ${hideCardSpeaker ? "Loa tự động đọc tiếng Anh khi nối đúng cặp từ" : "Vòng sửa lỗi: Bấm loa để nghe phát âm"}
           </div>
         </div>
 
@@ -2326,13 +1995,6 @@
       if (matchedItem) {
         // Chỉ tự động đọc tiếng Anh 1 lần khi nối đúng
         speech.speak(matchedItem.word);
-        recordAttemptToAnalytics(
-          `vocab-${matchedItem.id}`,
-          formatWordWithPhonetic(matchedItem.word, matchedItem.phonetic),
-          matchedItem.meaning,
-          matchedItem.example ? `Ví dụ: ${matchedItem.example}` : "",
-          true
-        );
       }
 
       registerCorrect();
@@ -2382,7 +2044,6 @@
       const wordLabel = formatWordWithPhonetic(engWord.word, engWord.phonetic);
       const expText = engWord.example ? `Ví dụ: ${engWord.example}` : `Nghĩa đúng: ${engWord.meaning}`;
 
-      recordAttemptToAnalytics(`vocab-${engWord.id}`, wordLabel, engWord.meaning, expText, false);
       if (g.isMistakeLoop) {
         md.roundMistakes.set(engWord.id, engWord);
       }
@@ -2534,7 +2195,7 @@
     const canShow5050 = avail5050 > 0 && !md.used5050OnCurrent && !md.stealOfferPending && !md.stealActive;
     const stealingTeam = g.isTeamMode ? g.teams[1 - g.baseTurnTeam] : null;
     const origTeam = g.isTeamMode ? g.teams[g.baseTurnTeam] : null;
-    const isTimedPenalty = g.pace === "timed" && !g.isMistakeLoop;
+    const isTimedPenalty = !g.isMistakeLoop;
 
     dom.arenaStage.innerHTML = `
       <div class="space-y-4 sm:space-y-5">
@@ -2637,7 +2298,7 @@
       btnFormula.addEventListener("click", () => {
         if (!state.game || state.game !== g || g.locked || g.finished || md.stealOfferPending) return;
         sound.playClick();
-        const applyPenalty = g.pace === "timed" && !g.isMistakeLoop;
+        const applyPenalty = !g.isMistakeLoop;
         if (applyPenalty) {
           g.elapsedMs += 5000;
           g.elapsedSec = Math.floor(g.elapsedMs / 1000);
@@ -2769,10 +2430,6 @@
       chosenBtn.className =
         "gn-option btn-game w-full p-3.5 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 bg-emerald-500 text-white border-emerald-600 animate-pop";
 
-      if (!md.stealActive) {
-        recordAttemptToAnalytics(`grammar-${q.id}`, q.question, correctText, q.explanation, true);
-      }
-
       registerCorrect();
       const winTitle = md.stealActive
         ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
@@ -2794,7 +2451,6 @@
         md.stealOfferPending = true;
         setGamePaused(true);
 
-        recordAttemptToAnalytics(`grammar-${q.id}`, q.question, correctText, q.explanation, false);
         registerWrong(
           {
             key: `grammar-${q.id}`,
@@ -2813,10 +2469,6 @@
       }
 
       g.locked = true;
-      if (!md.stealActive) {
-        recordAttemptToAnalytics(`grammar-${q.id}`, q.question, correctText, q.explanation, false);
-      }
-
       if (!g.isMistakeLoop) {
         g.completedCount += 1;
       }
@@ -2843,7 +2495,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 6C. CHẾ ĐỘ 3: SENTENCE BUILDER (CỤM 2-3 TỪ + GỢI Ý -20 ĐIỂM + STEAL)
+   * 6C. CHẾ ĐỘ 3: SENTENCE BUILDER (CỤM 1-2 TỪ + GỢI Ý -20 ĐIỂM + STEAL)
    * -------------------------------------------------------------------------- */
   function buildSentenceItem(s, salt = "") {
     const tokens = splitIntoMeaningfulChunks(s.sentence);
@@ -2899,7 +2551,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-extrabold text-xs sm:text-sm">
             <i data-lucide="puzzle" class="w-4 h-4 text-amber-600"></i>
-            <span>Câu ${md.currentIndex + 1} / ${md.items.length}: Sắp xếp các cụm từ (2–3 từ) theo đúng thứ tự</span>
+            <span>Câu ${md.currentIndex + 1} / ${md.items.length}: Sắp xếp các cụm ngắn (1–2 từ) theo đúng thứ tự</span>
           </span>
           <button type="button" id="btn-sb-hint-word" ${allPlaced || md.stealOfferPending ? "disabled" : ""}
             title="Điền đúng 1 cụm từ kế tiếp và trừ ${HINT_WORD_COST} điểm"
@@ -2970,7 +2622,7 @@
         </div>
 
         <div class="space-y-2">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Ngân hàng cụm từ (2–3 từ)</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Ngân hàng cụm ngắn (1–2 từ)</div>
           <div class="flex flex-wrap gap-2 sm:gap-2.5">
             ${item.bank
               .map((c) => {
@@ -3184,9 +2836,6 @@
       if (zone) {
         zone.classList.add("!bg-emerald-50", "!border-emerald-400", "animate-pop");
       }
-      if (!md.stealActive) {
-        recordAttemptToAnalytics(`sentence-${item.id}`, item.meaning, item.sentence, item.note, true);
-      }
       registerCorrect();
       speech.speak(item.sentence);
 
@@ -3212,7 +2861,6 @@
         md.stealOfferPending = true;
         setGamePaused(true);
 
-        recordAttemptToAnalytics(`sentence-${item.id}`, item.meaning, item.sentence, item.note, false);
         registerWrong(
           {
             key: `sentence-${item.id}`,
@@ -3231,9 +2879,6 @@
       }
 
       g.locked = true;
-      if (!md.stealActive) {
-        recordAttemptToAnalytics(`sentence-${item.id}`, item.meaning, item.sentence, item.note, false);
-      }
       if (!g.isMistakeLoop) {
         g.completedCount += 1;
       }
@@ -3331,9 +2976,6 @@
     } else if (g.isTeamMode) {
       dom.resLbNote.textContent = "Chế độ Thi đấu Nhóm hiển thị bảng tỷ số Đội A vs Đội B riêng.";
       dom.resLbNote.classList.remove("hidden");
-    } else if (g.pace === "practice") {
-      dom.resLbNote.textContent = "Chế độ Luyện tập (cộng 30% điểm tạo động lực) không ghi lên BXH Top 10 Thi đấu.";
-      dom.resLbNote.classList.remove("hidden");
     } else if (!completedAll) {
       dom.resLbNote.textContent = "Cần hoàn thành trọn bộ câu hỏi mới được ghi danh lên Bảng xếp hạng Top 10.";
       dom.resLbNote.classList.remove("hidden");
@@ -3420,8 +3062,6 @@
     dom.resultMetaSubtitle.textContent = `Khối ${g.grade} • ${g.unit.title} • ${MODE_META[g.mode].name}${
       g.isMistakeLoop
         ? " (Vòng sửa lỗi 100%)"
-        : g.pace === "practice"
-        ? " (Luyện tập • +30% điểm)"
         : ` • Thời gian ${formatStopwatch(g.elapsedSec)}`
     }`;
 
@@ -3827,657 +3467,8 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 7. TEACHER STUDIO (PIN AUTH, BULK IMPORT 2.0, QR PACK, ANALYTICS TAB)
+   * 7. TEACHER STUDIO (PIN CỐ ĐỊNH, ĐẤU ĐỘI MÁY CHIẾU, XÓA BXH SUPABASE)
    * -------------------------------------------------------------------------- */
-  function slugifyUnitId(grade, title) {
-    const clean = String(title || "unit")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 28);
-    return `g${grade}-${clean || "custom"}`;
-  }
-
-  function splitSentenceIntoChunks(sentence) {
-    const clean = String(sentence || "").trim().replace(/\s+/g, " ");
-    if (!clean) return [];
-    const words = clean.split(" ").filter(Boolean);
-    if (words.length <= 4) return words;
-
-    let targetChunks = 5;
-    if (words.length <= 7) targetChunks = 4;
-    else if (words.length > 12) targetChunks = 6;
-
-    const commaParts = clean.split(/,\s*/).map((p, idx, arr) => (idx < arr.length - 1 ? `${p},` : p));
-    if (commaParts.length >= 2 && commaParts.length <= 3) {
-      const result = [];
-      commaParts.forEach((part) => {
-        const pw = part.split(/\s+/).filter(Boolean);
-        const subCount = Math.max(1, Math.round((pw.length / words.length) * targetChunks));
-        const base = Math.floor(pw.length / subCount);
-        const rem = pw.length % subCount;
-        let c = 0;
-        for (let i = 0; i < subCount; i++) {
-          const len = base + (i < rem ? 1 : 0);
-          if (len > 0) result.push(pw.slice(c, c + len).join(" "));
-          c += len;
-        }
-      });
-      if (result.length >= 3) return result;
-    }
-
-    const baseSize = Math.floor(words.length / targetChunks);
-    const extra = words.length % targetChunks;
-    const chunks = [];
-    let cursor = 0;
-    for (let i = 0; i < targetChunks; i++) {
-      const len = baseSize + (i < extra ? 1 : 0);
-      if (len > 0) chunks.push(words.slice(cursor, cursor + len).join(" "));
-      cursor += len;
-    }
-    return chunks;
-  }
-
-  function parseBulkVocab(rawText) {
-    const lines = String(rawText || "").split(/\r?\n/);
-    const vocab = [];
-    const sentences = [];
-    const invalidLines = [];
-
-    lines.forEach((rawLine, idx) => {
-      const line = rawLine.trim();
-      if (!line) return;
-
-      const parts = line.split("|").map((p) => p.trim());
-      if (parts.length < 2 || !parts[0] || !parts[1]) {
-        invalidLines.push(idx + 1);
-        return;
-      }
-
-      const word = parts[0];
-      let phonetic = "";
-      let meaning = parts[1];
-      let example = parts[2] || "";
-      let sentenceMeaning = parts[3] || "";
-
-      if (parts.length >= 3 && /^\/.*\/$/.test(parts[1])) {
-        phonetic = parts[1];
-        meaning = parts[2] || "";
-        example = parts[3] || "";
-        sentenceMeaning = parts.slice(4).join(" | ").trim();
-      } else if (parts.length > 4) {
-        sentenceMeaning = parts.slice(3).join(" | ").trim();
-      }
-
-      if (!word || !meaning) {
-        invalidLines.push(idx + 1);
-        return;
-      }
-
-      const itemNum = vocab.length + 1;
-      vocab.push({
-        id: `cv${itemNum}`,
-        word,
-        phonetic,
-        meaning,
-        example: example || `Example with "${word}".`
-      });
-
-      if (example && example.split(/\s+/).filter(Boolean).length >= 3) {
-        sentences.push({
-          id: `cs${sentences.length + 1}`,
-          sentence: example,
-          chunks: splitSentenceIntoChunks(example),
-          meaning: sentenceMeaning || `Đặt câu dùng "${word}" (${meaning})`,
-          note: `Ôn từ vựng: ${word} = ${meaning}`
-        });
-      }
-    });
-
-    return { vocab, sentences, invalidLines };
-  }
-
-  function parseBulkGrammar(rawText) {
-    const lines = String(rawText || "").split(/\r?\n/);
-    const grammar = [];
-    const invalidLines = [];
-
-    lines.forEach((rawLine, idx) => {
-      const line = rawLine.trim();
-      if (!line) return;
-
-      const parts = line.split("|").map((p) => p.trim());
-      if (parts.length < 3) {
-        invalidLines.push(idx + 1);
-        return;
-      }
-
-      const question = parts[0];
-      const explanation = parts.length >= 6 ? parts.slice(5).join(" | ").trim() : "Chọn đáp án đúng theo ngữ cảnh câu.";
-      const rawOptions = parts.slice(1, 5).filter(Boolean);
-      if (!question || rawOptions.length < 2) {
-        invalidLines.push(idx + 1);
-        return;
-      }
-
-      let answerIdx = 0;
-      const options = rawOptions.map((opt, oIdx) => {
-        if (opt.endsWith("*")) {
-          answerIdx = oIdx;
-          return opt.slice(0, -1).trim();
-        }
-        return opt;
-      });
-
-      grammar.push({
-        id: `cg${grammar.length + 1}`,
-        question,
-        options,
-        answer: answerIdx,
-        explanation
-      });
-    });
-
-    return { grammar, invalidLines };
-  }
-
-  function generateContextGrammarFromVocab(vocab) {
-    if (!Array.isArray(vocab) || vocab.length < 4) return [];
-    const generated = [];
-
-    vocab.forEach((item) => {
-      if (!item.example || !item.word) return;
-      const regex = new RegExp(`\\b(${escapeRegExp(item.word)})\\b`, "i");
-      if (!regex.test(item.example)) return;
-
-      const maskedQuestion = item.example.replace(regex, "________");
-      const distractors = shuffleArray(vocab.filter((v) => v.id !== item.id && v.word !== item.word))
-        .slice(0, 3)
-        .map((v) => v.word);
-
-      if (distractors.length < 3) return;
-
-      generated.push({
-        id: `ag${generated.length + 1}`,
-        question: maskedQuestion,
-        options: [item.word, ...distractors],
-        answer: 0,
-        explanation: `"${item.word}" có nghĩa là "${item.meaning}".`
-      });
-    });
-
-    return generated;
-  }
-
-  function updateBulkParsePreview() {
-    const { vocab, sentences, invalidLines } = parseBulkVocab(dom.tcBulkInput.value);
-    const manualGram = parseBulkGrammar(dom.tcGrammarInput.value);
-
-    if (!dom.tcBulkInput.value.trim() && !dom.tcGrammarInput.value.trim()) {
-      dom.tcParseStatus.innerHTML = `<span class="text-slate-500">Nhập ít nhất 2 từ vựng theo định dạng <code>Từ tiếng Anh | Nghĩa tiếng Việt | Câu ví dụ</code>.</span>`;
-      return;
-    }
-
-    const autoGram = dom.tcAutoGrammar.checked ? generateContextGrammarFromVocab(vocab) : [];
-    const totalGrammar = manualGram.grammar.length + autoGram.length;
-
-    const badges = [
-      `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">${vocab.length} từ vựng hợp lệ</span>`
-    ];
-    if (totalGrammar > 0) {
-      badges.push(`<span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">${totalGrammar} câu Grammar Ninja</span>`);
-    }
-    if (sentences.length > 0) {
-      badges.push(`<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">${sentences.length} câu Sentence Builder</span>`);
-    }
-    if (invalidLines.length > 0) {
-      badges.push(`<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700">Lỗi định dạng từ vựng dòng: ${invalidLines.join(", ")}</span>`);
-    }
-    if (manualGram.invalidLines.length > 0) {
-      badges.push(`<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700">Lỗi định dạng ngữ pháp dòng: ${manualGram.invalidLines.join(", ")}</span>`);
-    }
-    dom.tcParseStatus.innerHTML = badges.join("");
-  }
-
-  function showTeacherToast(message, isError = false) {
-    dom.tcToast.textContent = message;
-    dom.tcToast.className = `px-3 py-1.5 rounded-xl font-extrabold text-xs ${
-      isError ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-800"
-    }`;
-    dom.tcToast.classList.remove("hidden");
-    clearTimeout(showTeacherToast._tid);
-    showTeacherToast._tid = setTimeout(() => {
-      dom.tcToast.classList.add("hidden");
-    }, 3600);
-  }
-
-  function buildUnitFromTeacherForm() {
-    const grade = dom.tcGrade.value;
-    const title = dom.tcUnitTitle.value.trim();
-    const topic = dom.tcUnitTopic.value.trim();
-
-    if (!title) {
-      showTeacherToast("Vui lòng nhập Tên / Mã Unit mới (VD: Unit 8: Films)!", true);
-      dom.tcUnitTitle.focus();
-      sound.playWrong();
-      return null;
-    }
-
-    const { vocab, sentences } = parseBulkVocab(dom.tcBulkInput.value);
-    const manualGram = parseBulkGrammar(dom.tcGrammarInput.value);
-    const autoGram = dom.tcAutoGrammar.checked ? generateContextGrammarFromVocab(vocab) : [];
-    const grammar = [...manualGram.grammar, ...autoGram];
-
-    if (vocab.length < 2 && grammar.length < 1) {
-      showTeacherToast("Cần ít nhất 2 dòng từ vựng hợp lệ hoặc 1 câu hỏi ngữ pháp!", true);
-      dom.tcBulkInput.focus();
-      sound.playWrong();
-      return null;
-    }
-
-    return {
-      grade,
-      unit: {
-        id: slugifyUnitId(grade, title),
-        title,
-        topic: topic || `Bộ bài học tự soạn (${vocab.length} từ, ${grammar.length} câu ngữ pháp)`,
-        vocab,
-        grammar,
-        sentences
-      }
-    };
-  }
-
-  function renderJsonExportOutput() {
-    if (!state.lastExportedUnit) return;
-    const gradeKey = String(state.lastExportedGrade || "7");
-    const gradeFile = `data-${gradeKey}.js`;
-    const cleanUnit = { ...state.lastExportedUnit };
-    delete cleanUnit.isCustom;
-
-    dom.tcJsonWrapper.classList.remove("hidden");
-    dom.tcZaloHint.classList.toggle("hidden", !isZaloOrInAppWebView());
-
-    const isFull = state.jsonExportMode === "full";
-    dom.btnJsonModeUnit.className = `px-2.5 py-1 rounded-md ${isFull ? "text-slate-300 hover:text-white" : "bg-indigo-600 text-white"}`;
-    dom.btnJsonModeFull.className = `px-2.5 py-1 rounded-md ${isFull ? "bg-indigo-600 text-white" : "text-slate-300 hover:text-white"}`;
-    dom.btnJsonModeFull.textContent = `Toàn bộ file ${gradeFile}`;
-
-    if (!isFull) {
-      dom.tcJsonHint.innerHTML = `Dán đoạn JSON này vào trong mảng <code>units: [ ... ]</code> của tệp <code>${escapeHtml(gradeFile)}</code> để dùng vĩnh viễn.`;
-      dom.tcJsonOutput.textContent = JSON.stringify(cleanUnit, null, 2);
-    } else {
-      dom.tcJsonHint.innerHTML = `Sao chép toàn bộ nội dung bên dưới và <strong>dán đè vào tệp <code>${escapeHtml(gradeFile)}</code></strong> để lưu vĩnh viễn tất cả Unit của Khối ${escapeHtml(gradeKey)}.`;
-      const clonedGrade = JSON.parse(JSON.stringify(window.APP_DATA.grades[gradeKey] || { label: `Khối ${gradeKey}`, subtitle: `Global Success ${gradeKey}`, units: [] }));
-      const targetList = Array.isArray(clonedGrade.units) ? clonedGrade.units : [];
-      const existIdx = targetList.findIndex((u) => u.id === cleanUnit.id);
-      if (existIdx >= 0) {
-        targetList[existIdx] = cleanUnit;
-      } else {
-        targetList.push(cleanUnit);
-      }
-      targetList.forEach((u) => delete u.isCustom);
-      clonedGrade.units = targetList;
-      dom.tcJsonOutput.textContent = `window.APP_DATA = window.APP_DATA || { grades: {} };\n\nwindow.APP_DATA.grades["${gradeKey}"] = ${JSON.stringify(clonedGrade, null, 2)};\n`;
-    }
-  }
-
-  function renderCustomUnitsList() {
-    const items = customUnitsStore.getAllList();
-    if (items.length === 0) {
-      dom.tcCustomUnitsList.innerHTML = `
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs font-bold text-slate-400 text-center">
-          Chưa có Unit nào được tạo thêm trong trình duyệt này.
-        </div>
-      `;
-      return;
-    }
-
-    dom.tcCustomUnitsList.innerHTML = items
-      .map(
-        ({ grade, unit }) => `
-      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="font-black text-sm text-slate-800 flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs">Khối ${escapeHtml(grade)}</span>
-            <span class="truncate">${escapeHtml(unit.title)}</span>
-          </div>
-          <div class="text-xs font-bold text-slate-500 mt-0.5">
-            ${unit.vocab.length} từ vựng • ${unit.grammar.length} ngữ pháp • ${unit.sentences.length} câu ghép
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-action="select" data-grade="${escapeHtml(grade)}" data-unit-id="${escapeHtml(unit.id)}"
-            class="tc-unit-act px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold text-xs transition">
-            Chọn chơi
-          </button>
-          <button type="button" data-action="export" data-grade="${escapeHtml(grade)}" data-unit-id="${escapeHtml(unit.id)}"
-            class="tc-unit-act px-2.5 py-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-extrabold text-xs transition">
-            Xuất JSON
-          </button>
-          <button type="button" data-action="delete" data-grade="${escapeHtml(grade)}" data-unit-id="${escapeHtml(unit.id)}"
-            class="tc-unit-act px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-xs transition">
-            Xóa
-          </button>
-        </div>
-      </div>
-    `
-      )
-      .join("");
-
-    dom.tcCustomUnitsList.querySelectorAll(".tc-unit-act").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const { action, grade, unitId } = btn.dataset;
-        const found = window.APP_DATA.grades[grade]?.units.find((u) => u.id === unitId);
-        if (action === "select" && found) {
-          sound.playClick();
-          state.selectedGrade = grade;
-          state.selectedUnitId = unitId;
-          if (!isUnitPlayableForMode(found, state.selectedMode)) {
-            state.selectedMode = found.vocab.length >= 2 ? "speed-match" : "grammar-ninja";
-          }
-          renderGradeSelector();
-          renderUnitSelector();
-          renderModeCards();
-          updateStartButtonState();
-          closeTeacherPanel();
-        } else if (action === "export" && found) {
-          sound.playClick();
-          state.lastExportedGrade = grade;
-          state.lastExportedUnit = found;
-          renderJsonExportOutput();
-          dom.tcJsonWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        } else if (action === "delete") {
-          const ok = await showConfirm({
-            title: "Xóa Unit tự tạo",
-            message: "Bạn có chắc muốn xóa Unit tự tạo này khỏi bộ nhớ trình duyệt?",
-            confirmText: "Xóa Unit"
-          });
-          if (!ok) return;
-          customUnitsStore.deleteUnit(grade, unitId);
-          if (state.selectedGrade === grade && state.selectedUnitId === unitId) {
-            state.selectedUnitId = window.APP_DATA.grades[grade].units[0]?.id || "";
-          }
-          renderGradeSelector();
-          renderUnitSelector();
-          updateStartButtonState();
-          renderCustomUnitsList();
-          showTeacherToast("Đã xóa Unit khỏi trình duyệt.");
-        }
-      });
-    });
-  }
-
-  function copyTextToClipboard(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise((resolve, reject) => {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        resolve();
-      } catch (err) {
-        reject(err);
-      } finally {
-        ta.remove();
-      }
-    });
-  }
-
-  function encodeUtf8Base64Url(str) {
-    const bytes = new TextEncoder().encode(str);
-    let binary = "";
-    for (let i = 0; i < bytes.length; i++) {
-      binary += String.fromCharCode(bytes[i]);
-    }
-    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-  }
-
-  function decodeUtf8Base64Url(b64Url) {
-    let b64 = String(b64Url || "").replace(/-/g, "+").replace(/_/g, "/");
-    while (b64.length % 4) b64 += "=";
-    const binary = atob(b64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    return new TextDecoder().decode(bytes);
-  }
-
-  function encodeInstantPack(grade, unit) {
-    const manualGrammar = (unit.grammar || []).filter((q) => !String(q.id || "").startsWith("ag"));
-    const hasAutoGrammar = (unit.grammar || []).some((q) => String(q.id || "").startsWith("ag"));
-    const compact = {
-      g: grade,
-      i: unit.id,
-      t: unit.title,
-      p: unit.topic || "",
-      v: (unit.vocab || []).slice(0, 12).map((v) => [v.word, v.phonetic || "", v.meaning, v.example || ""]),
-      gr: manualGrammar.slice(0, 6).map((q) => [q.question, q.options, q.answer, q.explanation || ""]),
-      ag: hasAutoGrammar ? 1 : 0
-    };
-    return encodeUtf8Base64Url(JSON.stringify(compact));
-  }
-
-  function decodeInstantPack(encoded) {
-    try {
-      const parsed = JSON.parse(decodeUtf8Base64Url(encoded));
-      if (!parsed || typeof parsed !== "object" || !parsed.g || !parsed.t) return null;
-
-      const vocab = Array.isArray(parsed.v)
-        ? parsed.v
-            .filter((arr) => Array.isArray(arr) && arr[0] && arr[2])
-            .map((arr, idx) => ({
-              id: `pv${idx + 1}`,
-              word: String(arr[0]),
-              phonetic: String(arr[1] || ""),
-              meaning: String(arr[2]),
-              example: String(arr[3] || "")
-            }))
-        : [];
-
-      const sentences = vocab
-        .filter((v) => v.example && v.example.split(/\s+/).filter(Boolean).length >= 3)
-        .map((v, idx) => ({
-          id: `ps${idx + 1}`,
-          sentence: v.example,
-          chunks: splitSentenceIntoChunks(v.example),
-          meaning: `Đặt câu dùng "${v.word}" (${v.meaning})`,
-          note: `Ôn từ vựng: ${v.word} = ${v.meaning}`
-        }));
-
-      const manualGrammar = Array.isArray(parsed.gr)
-        ? parsed.gr
-            .filter((arr) => Array.isArray(arr) && arr[0] && Array.isArray(arr[1]))
-            .map((arr, idx) => ({
-              id: `pg${idx + 1}`,
-              question: String(arr[0]),
-              options: arr[1].map((o) => String(o)),
-              answer: Number(arr[2]) || 0,
-              explanation: String(arr[3] || "")
-            }))
-        : [];
-
-      const autoGrammar = parsed.ag || manualGrammar.length === 0 ? generateContextGrammarFromVocab(vocab) : [];
-      const grammar = [...manualGrammar, ...autoGrammar];
-
-      return {
-        grade: String(parsed.g),
-        unit: sanitizeUnit({
-          id: String(parsed.i || slugifyUnitId(parsed.g, parsed.t)),
-          title: String(parsed.t),
-          topic: String(parsed.p || `Bộ bài học chia sẻ qua mã QR (${vocab.length} từ)`),
-          vocab,
-          grammar,
-          sentences,
-          isCustom: true
-        })
-      };
-    } catch {
-      return null;
-    }
-  }
-
-  function buildShareUrl() {
-    let rawBase = dom.tcQrUrl.value.trim();
-    if (!rawBase) {
-      rawBase =
-        window.location.origin === "null"
-          ? window.location.href.split("#")[0].split("?")[0]
-          : window.location.origin + window.location.pathname;
-    }
-
-    const baseWithoutQuery = rawBase.split("#")[0].split("?")[0];
-    if (!dom.tcQrIncludeParams.checked) {
-      return { url: baseWithoutQuery, packed: false, packTooLong: false };
-    }
-
-    const params = new URLSearchParams();
-    params.set("grade", state.selectedGrade);
-    params.set("unit", state.selectedUnitId);
-    params.set("mode", state.selectedMode);
-
-    let fullUrl = `${baseWithoutQuery}?${params.toString()}`;
-    let packed = false;
-    let packTooLong = false;
-
-    const unit = getSelectedUnit();
-    if (unit && unit.isCustom && dom.tcQrEmbedPack.checked) {
-      const encoded = encodeInstantPack(state.selectedGrade, unit);
-      const candidateUrl = `${fullUrl}#pack=${encoded}`;
-      if (candidateUrl.length <= MAX_QR_PACK_URL_LEN) {
-        fullUrl = candidateUrl;
-        packed = true;
-      } else {
-        packTooLong = true;
-      }
-    }
-
-    return { url: fullUrl, packed, packTooLong };
-  }
-
-  function drawQRCode(container, text, size = 210, useLowCorrection = false) {
-    container.innerHTML = "";
-    if (!text) return;
-
-    if (typeof window.QRCode === "function") {
-      try {
-        new window.QRCode(container, {
-          text,
-          width: size,
-          height: size,
-          colorDark: "#0f172a",
-          colorLight: "#ffffff",
-          correctLevel: useLowCorrection ? window.QRCode.CorrectLevel.L : window.QRCode.CorrectLevel.M
-        });
-      } catch {
-        container.innerHTML = `
-          <div class="p-4 text-center text-xs font-bold text-rose-600 max-w-[210px]">
-            Đường dẫn quá dài để tạo mã QR. Hãy tắt tùy chọn đóng gói #pack hoặc giảm bớt số từ.
-          </div>
-        `;
-      }
-    } else {
-      container.innerHTML = `
-        <div class="p-4 text-center text-xs font-bold text-rose-600 max-w-[200px]">
-          Chưa tải được thư viện QRCode (cần kết nối Internet để nạp CDN).
-        </div>
-      `;
-    }
-  }
-
-  function refreshTeacherQR(resetInput = false) {
-    const unit = getSelectedUnit();
-    const modeInfo = MODE_META[state.selectedMode];
-    dom.tcQrCurrentSelection.textContent = `Khối ${state.selectedGrade} • ${unit ? unit.title : ""} • ${modeInfo.name}`;
-    dom.tcQrEmbedWrap.classList.toggle("hidden", !(unit && unit.isCustom));
-
-    if (resetInput || !dom.tcQrUrl.value.trim()) {
-      const cleanHref = window.location.href.split("#")[0].split("?")[0];
-      dom.tcQrUrl.value = cleanHref;
-    }
-
-    const { url: finalUrl, packed, packTooLong } = buildShareUrl();
-    drawQRCode(dom.tcQrCanvas, finalUrl, 210, packed);
-    dom.tcQrCaption.textContent = packed
-      ? `${finalUrl.split("#")[0]}#pack=... (đã nhúng ${unit.vocab.length} từ vào QR)`
-      : finalUrl;
-
-    const warnings = [];
-    if (/^(file:|http:\/\/localhost|http:\/\/127\.0\.0\.1)/i.test(finalUrl)) {
-      warnings.push("Link hiện tại đang mở trên máy cục bộ. Để điện thoại học sinh truy cập được, hãy dán đường link Web (GitHub Pages / Netlify) hoặc IP Wi-Fi nội bộ vào ô phía trên.");
-    }
-    if (packTooLong) {
-      warnings.push("Bộ từ này hơi dài vượt mức nhúng trực tiếp vào mã QR (≤ 1800 ký tự). Hãy xuất JSON sang file data.js để chia sẻ cho lớp.");
-    } else if (unit && unit.isCustom && dom.tcQrIncludeParams.checked && !packed) {
-      warnings.push("Unit này mới lưu cục bộ trên máy thầy/cô. Hãy bật đóng gói #pack=... hoặc dán JSON vào data.js để máy học sinh nhận được bài mới.");
-    }
-
-    if (warnings.length > 0) {
-      dom.tcQrWarningText.innerHTML = warnings.map((w) => `• ${escapeHtml(w)}`).join("<br>");
-      dom.tcQrLocalWarning.classList.remove("hidden");
-    } else {
-      dom.tcQrLocalWarning.classList.add("hidden");
-    }
-    renderIcons(dom.teacherTabQr);
-  }
-
-  function openProjectorQR() {
-    sound.playClick();
-    const { url: finalUrl, packed } = buildShareUrl();
-    const unit = getSelectedUnit();
-    const modeInfo = MODE_META[state.selectedMode];
-    dom.projectorQrMeta.textContent = `Khối ${state.selectedGrade} • ${unit ? unit.title : ""} • ${modeInfo.name}`;
-    dom.projectorQrUrl.textContent = packed ? `${finalUrl.split("#")[0]}#pack=...` : finalUrl;
-    dom.modalQrProjector.classList.remove("hidden");
-    drawQRCode(dom.projectorQrCanvas, finalUrl, 320, packed);
-    renderIcons(dom.modalQrProjector);
-  }
-
-  function closeProjectorQR() {
-    dom.modalQrProjector.classList.add("hidden");
-  }
-
-  function switchTeacherTab(tab) {
-    state.teacherTab = tab;
-    dom.teacherTabImport.classList.toggle("hidden", tab !== "import");
-    dom.teacherTabQr.classList.toggle("hidden", tab !== "qr");
-    dom.teacherTabAnalytics.classList.toggle("hidden", tab !== "analytics");
-    if (dom.teacherTabTeam) dom.teacherTabTeam.classList.toggle("hidden", tab !== "team");
-    dom.teacherTabSecurity.classList.toggle("hidden", tab !== "security");
-
-    dom.teacherTabBtns.forEach((btn) => {
-      const active = btn.dataset.teacherTab === tab;
-      btn.className = `teacher-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 transition ${
-        active
-          ? "bg-indigo-600 text-white border-indigo-700"
-          : "bg-white text-slate-700 border-slate-200 hover:bg-indigo-50"
-      }`;
-    });
-
-    if (tab === "qr") {
-      refreshTeacherQR(false);
-    } else if (tab === "analytics") {
-      if (window.VGAAnalytics && typeof window.VGAAnalytics.renderTab === "function") {
-        window.VGAAnalytics.renderTab();
-      }
-      renderIcons(dom.teacherTabAnalytics);
-    } else if (tab === "team") {
-      renderMatchTypeUI();
-      if (dom.teacherTabTeam) renderIcons(dom.teacherTabTeam);
-    } else if (tab === "security") {
-      dom.tcPinStatus.classList.add("hidden");
-    }
-  }
-
   function stopPinLockCountdown() {
     if (state.pinLockTimer) {
       clearInterval(state.pinLockTimer);
@@ -4534,22 +3525,11 @@
     state.pinAction = null;
   }
 
-  async function verifyTeacherPin() {
-    if (state.pinVerifying || updatePinLockUI()) return;
+  function verifyTeacherPin() {
+    if (updatePinLockUI()) return;
 
     const pin = dom.inputTeacherPin.value.trim();
-    state.pinVerifying = true;
-    dom.btnSubmitPin.disabled = true;
-    dom.btnSubmitPin.textContent = "Đang xác thực...";
-
-    let res;
-    try {
-      res = await teacherAuth.verifyAsync(pin);
-    } finally {
-      state.pinVerifying = false;
-      dom.btnSubmitPin.disabled = false;
-      dom.btnSubmitPin.textContent = "Xác nhận";
-    }
+    const res = teacherAuth.verify(pin);
 
     if (res.ok) {
       sound.playCorrect(2);
@@ -4580,9 +3560,7 @@
 
   function openTeacherPanel() {
     dom.modalTeacherPanel.classList.remove("hidden");
-    renderCustomUnitsList();
-    updateBulkParsePreview();
-    switchTeacherTab(state.teacherTab);
+    renderMatchTypeUI();
     renderIcons(dom.modalTeacherPanel);
   }
 
@@ -4592,33 +3570,6 @@
 
   function applyUrlParams() {
     try {
-      const hash = window.location.hash || "";
-      if (hash.startsWith("#pack=")) {
-        const encoded = hash.slice(6);
-        const decoded = decodeInstantPack(encoded);
-        if (decoded && decoded.unit && window.APP_DATA.grades[decoded.grade]) {
-          const injected = customUnitsStore.injectTransientPack(decoded.grade, decoded.unit);
-          if (injected) {
-            state.selectedGrade = decoded.grade;
-            state.selectedUnitId = injected.id;
-            const params = new URLSearchParams(window.location.search);
-            const qMode = params.get("mode");
-            if (qMode && MODE_META[qMode] && isUnitPlayableForMode(injected, qMode)) {
-              state.selectedMode = qMode;
-            } else {
-              state.selectedMode = injected.vocab.length >= 2 ? "speed-match" : "grammar-ninja";
-            }
-            showLobbyNotice(
-              `Đã nhận bộ bài học "${injected.title}" (Khối ${decoded.grade}) từ mã QR của Giáo viên! Nhập tên và bấm Bắt đầu ngay.`,
-              "success"
-            );
-            return;
-          }
-        } else {
-          showLobbyNotice("Gói bài học trong đường link QR không hợp lệ hoặc bị cắt ngắn.", "warning");
-        }
-      }
-
       const params = new URLSearchParams(window.location.search);
       const qGrade = params.get("grade");
       const qUnit = params.get("unit");
@@ -4636,7 +3587,6 @@
             state.selectedUnitId = found.id;
           } else {
             state.selectedUnitId = units.find((u) => u.vocab.length > 0 || u.grammar.length > 0)?.id || units[0]?.id || "";
-            noticeNotes.push("Unit trong link QR chưa có trên máy này (nếu là bài tự soạn, thầy/cô hãy bật tùy chọn đóng gói #pack vào mã QR).");
           }
         } else if (units[0]) {
           state.selectedUnitId = units[0].id;
@@ -4706,17 +3656,6 @@
       showGlobalToast(settings.projectorMode ? "Đã bật Chế độ Máy chiếu (Chữ lớn)" : "Đã tắt Chế độ Máy chiếu");
     });
 
-    dom.btnToggleAccent.addEventListener("click", () => {
-      settings.accent = settings.accent === "en-US" ? "en-GB" : "en-US";
-      speech.setAccent(settings.accent);
-      saveSettings();
-      updateHeaderControls();
-      sound.playClick();
-      if (settings.soundEnabled) {
-        speech.speak(settings.accent === "en-GB" ? "British English" : "American English");
-      }
-    });
-
     dom.btnToggleSound.addEventListener("click", () => {
       settings.soundEnabled = !settings.soundEnabled;
       sound.enabled = settings.soundEnabled;
@@ -4730,9 +3669,6 @@
       }
     });
 
-    dom.btnHeaderLeaderboard.addEventListener("click", () =>
-      openLeaderboardModal(state.selectedGrade, state.selectedUnitId || "all", state.selectedMode || "all")
-    );
     dom.btnLobbyLeaderboard.addEventListener("click", () =>
       openLeaderboardModal(state.selectedGrade, state.selectedUnitId || "all", state.selectedMode || "all")
     );
@@ -4793,19 +3729,7 @@
       });
     }
 
-    // Pace mode: Timed 60s vs Practice
-    dom.btnPaceTimed.addEventListener("click", () => {
-      sound.playClick();
-      state.pace = "timed";
-      renderPaceUI();
-    });
-    dom.btnPacePractice.addEventListener("click", () => {
-      sound.playClick();
-      state.pace = "practice";
-      renderPaceUI();
-    });
-
-    // Pre-game Flashcards & Bí kíp Ngữ pháp
+    // Pre-game Flashcards
     dom.btnOpenFlashcards.addEventListener("click", () => {
       const unit = getSelectedUnit();
       if (!unit || !unit.vocab.length) {
@@ -4817,22 +3741,6 @@
         window.VGAFlashcards.open(unit, state.selectedGrade);
       }
     });
-
-    if (dom.btnOpenGrammarGuide) {
-      dom.btnOpenGrammarGuide.addEventListener("click", () => {
-        const unit = getSelectedUnit();
-        if (!unit) return;
-        sound.playClick();
-        if (window.VGAGrammarGuide && typeof window.VGAGrammarGuide.open === "function") {
-          window.VGAGrammarGuide.open({
-            unit,
-            grade: state.selectedGrade,
-            inGame: false,
-            isTimedPenalty: false
-          });
-        }
-      });
-    }
 
     dom.inputPlayerName.value = state.playerName;
     dom.inputPlayerName.addEventListener("input", () => {
@@ -4850,7 +3758,7 @@
     dom.selectUnit.addEventListener("change", () => {
       sound.playClick();
       state.selectedUnitId = dom.selectUnit.value;
-      renderUnitInfo();
+      syncLobbyActionAvailability();
       updateStartButtonState();
     });
 
@@ -4859,7 +3767,7 @@
         sound.playClick();
         state.selectedMode = card.dataset.mode;
         renderModeCards();
-        renderUnitInfo();
+        syncLobbyActionAvailability();
         updateStartButtonState();
       });
     });
@@ -5013,7 +3921,7 @@
     dom.btnOpenTeacher.addEventListener("click", () => {
       requestTeacherAuth({
         title: "Chế độ Giáo viên",
-        desc: "Nhập mã PIN Giáo viên để mở công cụ Nhập liệu nhanh, QR, Thống kê Điểm yếu và Bảo mật.",
+        desc: "Nhập mã PIN Giáo viên để bật Đấu Đội hoặc xóa Bảng xếp hạng.",
         onSuccess: openTeacherPanel
       });
     });
@@ -5027,232 +3935,73 @@
       if (e.key === "Enter") verifyTeacherPin();
     });
 
-    // Teacher Mode: Panel & Tabs
+    // Teacher Mode: Panel (Đấu Đội & Xóa dữ liệu BXH Supabase)
     dom.btnCloseTeacherPanel.addEventListener("click", closeTeacherPanel);
     dom.modalTeacherPanel.addEventListener("click", (e) => {
       if (e.target === dom.modalTeacherPanel) closeTeacherPanel();
     });
-    dom.teacherTabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        sound.playClick();
-        switchTeacherTab(btn.dataset.teacherTab);
-      });
-    });
 
-    // Teacher Mode: Bulk Import 2.0 & JSON Export
-    dom.tcBulkInput.addEventListener("input", updateBulkParsePreview);
-    dom.tcGrammarInput.addEventListener("input", updateBulkParsePreview);
-    dom.tcAutoGrammar.addEventListener("change", updateBulkParsePreview);
+    if (dom.btnTcClearLeaderboard) {
+      dom.btnTcClearLeaderboard.addEventListener("click", async () => {
+        const targetGrade = dom.tcLbClearGrade ? dom.tcLbClearGrade.value || "all" : "all";
+        const scopeLabel = targetGrade === "all" ? "toàn bộ Bảng xếp hạng tất cả các Khối" : `Bảng xếp hạng Khối ${targetGrade}`;
+        const ok = await showConfirm({
+          title: "Xóa dữ liệu Bảng xếp hạng",
+          message: `Thao tác này sẽ xóa ${scopeLabel} trên Supabase và bộ nhớ cục bộ để làm mới lớp học. Tiếp tục?`,
+          confirmText: "Xóa ngay",
+          danger: true
+        });
+        if (!ok) return;
 
-    dom.btnTcSample.addEventListener("click", () => {
-      sound.playClick();
-      dom.tcGrade.value = "7";
-      dom.tcUnitTitle.value = "Unit 8: Films";
-      dom.tcUnitTopic.value = "Từ vựng chủ đề Phim ảnh (Global Success 7)";
-      dom.tcBulkInput.value = [
-        "documentary | phim tài liệu | We watched an interesting documentary about wildlife.",
-        "comedy | phim hài | My sister loves watching a funny comedy at weekends.",
-        "frightening | đáng sợ | That horror film was too frightening for young children.",
-        "moving | cảm động | The ending of the film was really moving.",
-        "science fiction | phim khoa học viễn tưởng | Many teenagers enjoy watching science fiction films.",
-        "cartoon | phim hoạt hình | Children around the world love watching a colourful cartoon."
-      ].join("\n");
-      dom.tcAutoGrammar.checked = true;
-      updateBulkParsePreview();
-    });
-
-    dom.btnTcSaveLocal.addEventListener("click", () => {
-      const built = buildUnitFromTeacherForm();
-      if (!built) return;
-
-      const saveRes = customUnitsStore.saveUnit(built.grade, built.unit);
-      if (!saveRes.ok) {
-        sound.playWrong();
-        showTeacherToast(saveRes.error || "Không thể lưu dữ liệu vào trình duyệt!", true);
-        return;
-      }
-
-      state.selectedGrade = built.grade;
-      state.selectedUnitId = built.unit.id;
-      if (!isUnitPlayableForMode(built.unit, state.selectedMode)) {
-        state.selectedMode = built.unit.vocab.length >= 2 ? "speed-match" : "grammar-ninja";
-      }
-
-      renderGradeSelector();
-      renderUnitSelector();
-      renderModeCards();
-      updateStartButtonState();
-      renderCustomUnitsList();
-
-      sound.playCorrect(3);
-      showTeacherToast(`Đã lưu "${built.unit.title}" (Khối ${built.grade}) vào trình duyệt & chọn sẵn ngoài Sảnh!`);
-    });
-
-    dom.btnTcExportJson.addEventListener("click", () => {
-      const built = buildUnitFromTeacherForm();
-      if (!built) return;
-      sound.playClick();
-      state.lastExportedGrade = built.grade;
-      state.lastExportedUnit = built.unit;
-      renderJsonExportOutput();
-      dom.tcJsonWrapper.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    dom.btnJsonModeUnit.addEventListener("click", () => {
-      sound.playClick();
-      state.jsonExportMode = "unit";
-      renderJsonExportOutput();
-    });
-
-    dom.btnJsonModeFull.addEventListener("click", () => {
-      sound.playClick();
-      state.jsonExportMode = "full";
-      renderJsonExportOutput();
-    });
-
-    dom.btnTcCopyJson.addEventListener("click", () => {
-      const text = dom.tcJsonOutput.textContent;
-      if (!text) return;
-      copyTextToClipboard(text)
-        .then(() => {
-          sound.playClick();
-          showTeacherToast("Đã sao chép mã JSON vào bộ nhớ tạm!");
-        })
-        .catch(() => showTeacherToast("Không thể tự động sao chép, vui lòng bôi đen để copy.", true));
-    });
-
-    dom.btnTcDownloadJson.addEventListener("click", () => {
-      const text = dom.tcJsonOutput.textContent;
-      if (!text) return;
-      if (isZaloOrInAppWebView()) {
-        showTeacherToast("Trình duyệt Zalo/In-App thường chặn tải file — hãy bấm nút Sao chép.", true);
-      }
-      const isFull = state.jsonExportMode === "full";
-      const fileName = isFull ? `data-${state.lastExportedGrade || "7"}.js` : `${state.lastExportedUnit?.id || "unit"}.json`;
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      sound.playClick();
-      showTeacherToast(`Đã tải xuống tệp ${fileName}!`);
-    });
-
-    // Teacher Mode: QR Code Generator & Projector
-    dom.btnTcGenerateQr.addEventListener("click", () => {
-      sound.playClick();
-      refreshTeacherQR(false);
-    });
-    dom.tcQrIncludeParams.addEventListener("change", () => refreshTeacherQR(false));
-    dom.tcQrEmbedPack.addEventListener("change", () => refreshTeacherQR(false));
-    dom.tcQrUrl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        refreshTeacherQR(false);
-      }
-    });
-    dom.btnTcCopyUrl.addEventListener("click", () => {
-      const { url } = buildShareUrl();
-      copyTextToClipboard(url)
-        .then(() => {
-          sound.playClick();
-          const span = dom.btnTcCopyUrl.querySelector("span");
-          if (span) {
-            span.textContent = "Đã sao chép!";
-            setTimeout(() => {
-              span.textContent = "Sao chép link";
-            }, 1800);
+        dom.btnTcClearLeaderboard.disabled = true;
+        let cloudOk = false;
+        let cloudReason = "";
+        try {
+          if (window.VGASupabase && typeof window.VGASupabase.clearLeaderboard === "function") {
+            const res = await window.VGASupabase.clearLeaderboard({ grade: targetGrade });
+            cloudOk = Boolean(res && res.ok);
+            cloudReason = res?.reason || "";
           }
-        })
-        .catch(() => showGlobalToast("Không thể sao chép tự động trong trình duyệt này."));
-    });
-    dom.btnTcFullscreenQr.addEventListener("click", openProjectorQR);
-    dom.btnCloseQrProjector.addEventListener("click", closeProjectorQR);
+        } finally {
+          dom.btnTcClearLeaderboard.disabled = false;
+        }
 
-    // Teacher Mode: Security Tab
-    dom.btnTcChangePin.addEventListener("click", async () => {
-      const curr = dom.tcPinCurrent.value;
-      const next = dom.tcPinNew.value;
-      const conf = dom.tcPinConfirm.value;
+        if (targetGrade === "all") {
+          leaderboard.clearAll();
+        } else {
+          leaderboard.clearGrade(targetGrade);
+        }
 
-      if (next !== conf) {
-        sound.playWrong();
-        dom.tcPinStatus.textContent = "Mã PIN mới nhập lại chưa khớp!";
-        dom.tcPinStatus.className = "text-xs font-extrabold px-3 py-2 rounded-xl bg-rose-100 text-rose-700";
-        dom.tcPinStatus.classList.remove("hidden");
-        return;
-      }
+        if (!dom.modalLeaderboard.classList.contains("hidden")) {
+          renderModalLeaderboard();
+        }
+        if (state.screen === "result" && state.game) {
+          renderLeaderboardList(
+            dom.resultLeaderboardList,
+            leaderboard.getFiltered({
+              grade: state.game.grade,
+              unitId: state.game.unit.id,
+              mode: state.game.mode,
+              limit: 10
+            })
+          );
+        }
 
-      dom.btnTcChangePin.disabled = true;
-      let res;
-      try {
-        res = await teacherAuth.changePinAsync(curr, next);
-      } finally {
-        dom.btnTcChangePin.disabled = false;
-      }
-
-      dom.tcPinStatus.textContent = res.message;
-      dom.tcPinStatus.className = `text-xs font-extrabold px-3 py-2 rounded-xl ${
-        res.ok
-          ? res.cloudSynced
-            ? "bg-emerald-100 text-emerald-800"
-            : "bg-amber-100 text-amber-800"
-          : "bg-rose-100 text-rose-700"
-      }`;
-      dom.tcPinStatus.classList.remove("hidden");
-
-      if (res.ok) {
-        sound.playCorrect(2);
-        dom.tcPinCurrent.value = "";
-        dom.tcPinNew.value = "";
-        dom.tcPinConfirm.value = "";
-      } else {
-        sound.playWrong();
-      }
-    });
-
-    dom.btnTcResetPin.addEventListener("click", async () => {
-      const ok = await showConfirm({
-        title: "Khôi phục PIN mặc định",
-        message: "Đặt lại mã PIN Giáo viên trên Supabase & thiết bị về giá trị mặc định ban đầu?",
-        confirmText: "Khôi phục",
-        danger: false
+        showGlobalToast(
+          cloudOk
+            ? `Đã xóa ${scopeLabel} trên Supabase & cục bộ!`
+            : cloudReason === "permission"
+            ? `Đã xóa cục bộ ${scopeLabel}; Supabase đang chặn quyền xóa anon.`
+            : `Đã xóa cục bộ ${scopeLabel} (mất kết nối Supabase).`
+        );
       });
-      if (!ok) return;
-
-      dom.btnTcResetPin.disabled = true;
-      let res;
-      try {
-        res = await teacherAuth.resetToDefaultAsync();
-      } finally {
-        dom.btnTcResetPin.disabled = false;
-      }
-
-      dom.tcPinStatus.textContent = res.message;
-      dom.tcPinStatus.className = `text-xs font-extrabold px-3 py-2 rounded-xl ${
-        res.ok
-          ? res.cloudSynced
-            ? "bg-emerald-100 text-emerald-800"
-            : "bg-amber-100 text-amber-800"
-          : "bg-rose-100 text-rose-700"
-      }`;
-      dom.tcPinStatus.classList.remove("hidden");
-      sound.playClick();
-    });
+    }
 
     // Global Keyboard Shortcuts (1-4 chọn đáp án, Enter tiếp tục/kiểm tra, Space nghe phát âm, H dùng 50/50)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!dom.modalConfirm.classList.contains("hidden")) {
           closeConfirmModal(false);
-          return;
-        }
-        if (!dom.modalQrProjector.classList.contains("hidden")) {
-          closeProjectorQR();
           return;
         }
         if (!dom.modalTeacherPin.classList.contains("hidden")) {
@@ -5315,11 +4064,10 @@
   }
 
   function init() {
-    customUnitsStore.mergeIntoAppData();
+    normalizeBuiltinAppData();
     applyUrlParams();
     updateHeaderControls();
     renderMatchTypeUI();
-    renderPaceUI();
     renderGradeSelector();
     renderUnitSelector();
     renderModeCards();
@@ -5340,33 +4088,7 @@
       window.VGAGrammarGuide.init({
         sound,
         renderIcons,
-        onStartFromGuide: () => startGame()
-      });
-    }
-
-    if (window.VGAAnalytics && typeof window.VGAAnalytics.initUI === "function") {
-      window.VGAAnalytics.initUI({
-        showConfirm,
-        showTeacherToast,
-        copyText: copyTextToClipboard,
-        requestTeacherAuth,
-        clearAllLocalLeaderboards: () => leaderboard.clearAll(),
-        refreshLeaderboardUI: () => {
-          if (!dom.modalLeaderboard.classList.contains("hidden")) {
-            renderModalLeaderboard();
-          }
-          if (state.screen === "result" && state.game) {
-            renderLeaderboardList(
-              dom.resultLeaderboardList,
-              leaderboard.getFiltered({
-                grade: state.game.grade,
-                unitId: state.game.unit.id,
-                mode: state.game.mode,
-                limit: 10
-              })
-            );
-          }
-        }
+        onStartFromGuide: () => startGame(null, { skipGrammarGuide: true })
       });
     }
 

@@ -1,7 +1,7 @@
 /* ============================================================================
- * Vocab & Grammar Arena — Supabase Cloud Sync Module (v3.3)
+ * Vocab & Grammar Arena — Supabase Cloud Sync Module (v4.0)
  * Thương hiệu: by Tiếng Anh cùng thầy Bình
- * Cung cấp window.VGASupabase cho đồng bộ Bảng xếp hạng & Thống kê Điểm yếu.
+ * Cung cấp window.VGASupabase cho đồng bộ Bảng xếp hạng (leaderboard).
  * Tự động chuẩn hóa URL và dự phòng an toàn sang localStorage khi mất mạng.
  * ========================================================================== */
 (function initVGASupabase() {
@@ -183,7 +183,6 @@
         normalizeLeaderboardRow(row, idx, grade)
       );
 
-      // Giữ kỷ lục tốt nhất của mỗi học sinh theo (tên, unit, mode)
       const bestByStudent = new Map();
       normalized.forEach((entry) => {
         const key = `${entry.name.toLowerCase()}::${entry.unitId}::${entry.mode}`;
@@ -239,175 +238,6 @@
     }
   }
 
-  async function recordMistakeAttempt({ grade, unit, mode, question_id, question_text, is_correct }) {
-    const client = getClient();
-    if (!client) {
-      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
-    }
-
-    const payload = {
-      grade: String(grade || ""),
-      unit: String(unit || ""),
-      mode: String(mode || ""),
-      question_id: String(question_id || ""),
-      question_text: String(question_text || "").trim().slice(0, 500),
-      is_correct: Boolean(is_correct)
-    };
-
-    if (!payload.grade || !payload.unit || !payload.mode || !payload.question_id) {
-      return { ok: false, reason: "invalid", error: "Thiếu dữ liệu câu hỏi." };
-    }
-
-    try {
-      const { error } = await client.from("mistake_analytics").insert([payload]);
-      if (error) {
-        return { ok: false, reason: classifyError(error), error: error.message || String(error) };
-      }
-      return { ok: true };
-    } catch (err) {
-      return { ok: false, reason: classifyError(err), error: err?.message || String(err) };
-    }
-  }
-
-  async function fetchMistakeAnalytics({ grade = "all", unit = "all", mode = "all" } = {}) {
-    const client = getClient();
-    if (!client) {
-      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", rows: [] };
-    }
-
-    const PAGE_SIZE = 1000;
-    const MAX_PAGES = 5;
-    const allRows = [];
-
-    try {
-      for (let page = 0; page < MAX_PAGES; page += 1) {
-        const from = page * PAGE_SIZE;
-        const to = from + PAGE_SIZE - 1;
-
-        let query = client
-          .from("mistake_analytics")
-          .select("grade, unit, mode, question_id, question_text, is_correct");
-
-        if (grade && grade !== "all") {
-          query = query.eq("grade", String(grade));
-        }
-        if (unit && unit !== "all") {
-          query = query.eq("unit", String(unit));
-        }
-        if (mode && mode !== "all") {
-          query = query.eq("mode", String(mode));
-        }
-
-        const { data, error } = await query.range(from, to);
-        if (error) {
-          return { ok: false, reason: classifyError(error), error: error.message || String(error), rows: [] };
-        }
-
-        const chunk = Array.isArray(data) ? data : [];
-        allRows.push(...chunk);
-        if (chunk.length < PAGE_SIZE) {
-          break;
-        }
-      }
-
-      return { ok: true, rows: allRows, source: "cloud" };
-    } catch (err) {
-      return { ok: false, reason: classifyError(err), error: err?.message || String(err), rows: [] };
-    }
-  }
-
-  async function clearMistakeAnalytics({ grade = "all", unit = "all", mode = "all" } = {}) {
-    const client = getClient();
-    if (!client) {
-      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
-    }
-
-    try {
-      let query = client.from("mistake_analytics").delete();
-      let hasFilter = false;
-
-      if (grade && grade !== "all") {
-        query = query.eq("grade", String(grade));
-        hasFilter = true;
-      }
-      if (unit && unit !== "all") {
-        query = query.eq("unit", String(unit));
-        hasFilter = true;
-      }
-      if (mode && mode !== "all") {
-        query = query.eq("mode", String(mode));
-        hasFilter = true;
-      }
-      if (!hasFilter) {
-        query = query.neq("mode", "__never_match__");
-      }
-
-      const { error } = await query;
-      if (error) {
-        return { ok: false, reason: classifyError(error), error: error.message || String(error) };
-      }
-      return { ok: true };
-    } catch (err) {
-      return { ok: false, reason: classifyError(err), error: err?.message || String(err) };
-    }
-  }
-
-  async function fetchTeacherPin() {
-    const client = getClient();
-    if (!client) {
-      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", pin: null };
-    }
-
-    try {
-      const { data, error } = await client
-        .from("app_settings")
-        .select("value")
-        .eq("key", "teacher_pin")
-        .maybeSingle();
-
-      if (error) {
-        return { ok: false, reason: classifyError(error), error: error.message || String(error), pin: null };
-      }
-
-      const rawPin = data && data.value != null ? String(data.value).trim() : "";
-      return { ok: true, pin: rawPin || null };
-    } catch (err) {
-      return { ok: false, reason: classifyError(err), error: err?.message || String(err), pin: null };
-    }
-  }
-
-  async function upsertTeacherPin(newPin) {
-    const cleanPin = String(newPin || "").trim();
-    if (!cleanPin) {
-      return { ok: false, reason: "invalid", error: "Mã PIN không hợp lệ." };
-    }
-
-    const client = getClient();
-    if (!client) {
-      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
-    }
-
-    try {
-      const { error } = await client.from("app_settings").upsert(
-        [
-          {
-            key: "teacher_pin",
-            value: cleanPin,
-            updated_at: new Date().toISOString()
-          }
-        ],
-        { onConflict: "key" }
-      );
-
-      if (error) {
-        return { ok: false, reason: classifyError(error), error: error.message || String(error) };
-      }
-      return { ok: true };
-    } catch (err) {
-      return { ok: false, reason: classifyError(err), error: err?.message || String(err) };
-    }
-  }
-
   window.VGASupabase = {
     isAvailable,
     getConfig,
@@ -415,11 +245,6 @@
     statusLabel,
     submitLeaderboardEntry,
     fetchLeaderboard,
-    clearLeaderboard,
-    recordMistakeAttempt,
-    fetchMistakeAnalytics,
-    clearMistakeAnalytics,
-    fetchTeacherPin,
-    upsertTeacherPin
+    clearLeaderboard
   };
 })();

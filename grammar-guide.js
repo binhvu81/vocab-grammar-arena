@@ -530,7 +530,7 @@
     bindEventsOnce();
   }
 
-  function open({ unit, grade, inGame = false, isTimedPenalty = false, onClose = null } = {}) {
+  function open({ unit, grade, inGame = false, preStart = false, isTimedPenalty = false, onClose = null } = {}) {
     bindEventsOnce();
     if (!unit) return;
 
@@ -541,13 +541,14 @@
     const focusEl = getEl("gg-focus-title");
     const penaltyEl = getEl("gg-penalty-badge");
     const bulletsEl = getEl("gg-bullets-list");
+    const closeActionBtn = getEl("btn-gg-close-action");
     const startBtn = getEl("btn-gg-start-arena");
 
     if (metaEl) metaEl.textContent = `Khối ${grade} • ${unit.title}`;
     if (focusEl) focusEl.textContent = guide.focus;
 
     if (penaltyEl) {
-      if (!inGame) {
+      if (!inGame || preStart) {
         penaltyEl.classList.add("hidden");
       } else if (isTimedPenalty) {
         penaltyEl.className =
@@ -556,7 +557,7 @@
       } else {
         penaltyEl.className =
           "p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-black text-xs sm:text-sm flex items-center gap-2";
-        penaltyEl.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>Chế độ Luyện tập: Xem Bí kíp Ngữ pháp hoàn toàn miễn phí!</span>`;
+        penaltyEl.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i><span>Vòng sửa lỗi sai: Xem Bí kíp Ngữ pháp miễn phí!</span>`;
       }
     }
 
@@ -574,6 +575,9 @@
         .join("");
     }
 
+    if (closeActionBtn) {
+      closeActionBtn.textContent = inGame ? "Đã hiểu — Tiếp tục làm bài" : "Quay lại";
+    }
     if (startBtn) {
       startBtn.classList.toggle("hidden", inGame);
     }

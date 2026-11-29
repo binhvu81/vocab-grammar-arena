@@ -299,74 +299,9 @@
     }
   }
 
-  function downloadWeaknessReportHtml(report, { showToast } = {}) {
-    const { filterLabel = "", summary = {}, items = [] } = report || {};
-    const rows = items
-      .map(
-        (it, i) => `
-      <tr>
-        <td style="text-align:center;font-weight:800;">${i + 1}</td>
-        <td>Khối ${escapeHtml(it.grade)} • ${escapeHtml(it.unitTitle)}</td>
-        <td>${escapeHtml(it.mode)}</td>
-        <td><strong>${escapeHtml(it.prompt)}</strong></td>
-        <td style="color:#065f46;font-weight:700;">${escapeHtml(it.correctAnswer)}</td>
-        <td style="color:#be123c;font-weight:800;text-align:center;">${it.wrongRate}% (${it.wrongCount}/${it.attempts})</td>
-        <td>${escapeHtml(it.explanation || "")}</td>
-      </tr>`
-      )
-      .join("");
-
-    const html = `<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <title>Báo cáo Điểm yếu Lớp học — Tiếng Anh cùng thầy Bình</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; padding: 24px; color: #0f172a; background: #f8fafc; }
-    .box { max-width: 1050px; margin: 0 auto; background: #fff; padding: 26px; border-radius: 16px; border: 1px solid #cbd5e1; }
-    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
-    th, td { border: 1px solid #cbd5e1; padding: 9px 10px; text-align: left; vertical-align: top; }
-    th { background: #1e1b4b; color: #fff; }
-    .kpi { display: flex; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
-    .kpi div { padding: 10px 14px; border-radius: 10px; background: #f1f5f9; font-weight: 700; font-size: 13px; }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <div style="font-size:12px;font-weight:800;color:#4338ca;">Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình</div>
-    <h1 style="margin:6px 0;">BÁO CÁO THỐNG KÊ ĐIỂM YẾU LỚP HỌC</h1>
-    <div style="font-size:13px;color:#475569;font-weight:700;">Bộ lọc: ${escapeHtml(filterLabel)} • Xuất lúc: ${escapeHtml(formatTimestamp())}</div>
-    <div class="kpi">
-      <div>Tổng lượt trả lời: ${summary.totalAttempts || 0}</div>
-      <div>Tổng lượt sai: ${summary.totalWrong || 0}</div>
-      <div>Câu báo động (sai ≥ 40%): ${summary.urgentCount || 0}</div>
-    </div>
-    <table>
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Khối / Unit</th>
-          <th>Chế độ</th>
-          <th>Câu hỏi / Từ vựng</th>
-          <th>Đáp án đúng</th>
-          <th>Tỷ lệ sai</th>
-          <th>Giải thích</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-    </table>
-  </div>
-</body>
-</html>`;
-
-    triggerBlobDownload("thong-ke-diem-yeu-lop-hoc.html", html);
-    if (showToast) showToast("Đã xuất báo cáo Thống kê Điểm yếu Lớp học!");
-  }
-
   window.VGAExportSheet = {
     buildMistakeSheetHtml,
     buildMistakePlainText,
-    downloadMistakeSheet,
-    downloadWeaknessReportHtml
+    downloadMistakeSheet
   };
 })();

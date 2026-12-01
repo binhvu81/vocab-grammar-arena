@@ -1,13 +1,13 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v4.0 — by Tiếng Anh cùng thầy Bình
+ * VOCAB & GRAMMAR ARENA v4.1 — by Tiếng Anh cùng thầy Bình
  * ============================================================================
  * Phân hệ:
  *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
  *   2. IconHelper (cập nhật cục bộ DOM + SVG dự phòng khi mất CDN)
  *   3. SoundEngine (Web Audio API) & SpeechEngine (en-US Nam tự nhiên)
- *   4. Storage (TeacherAuthStore PIN cố định, LeaderboardStore)
- *   5. DialogManager, ToastManager & Dark/Light + Projector Controls
+ *   4. Storage (TeacherAuthStore PIN cố định, LeaderboardStore chống trùng tên)
+ *   5. DialogManager, ToastManager & Dark/Light Mode Control
  *   6. GameEngine (Thi đấu 00:00, Team Steal, Duolingo Drawer, Combo x5 50/50,
  *      Speed Match, Grammar Ninja + Pop-up Bí kíp Ngữ pháp, Sentence Builder, Mistake Loop 100%)
  *   7. TeacherStudio (Đấu Đội Máy chiếu & Xóa dữ liệu BXH Supabase)
@@ -516,13 +516,7 @@
     }
 
     speak(text, { userInitiated = false } = {}) {
-      if (!this.enabled) {
-        if (userInitiated) {
-          showGlobalToast("Âm thanh đang tắt — bấm biểu tượng loa trên thanh đầu trang để bật lại.");
-        }
-        return;
-      }
-      if (!text || !("speechSynthesis" in window)) return;
+      if (!this.enabled || !text || !("speechSynthesis" in window)) return;
 
       const synth = window.speechSynthesis;
       const cleaned = String(text).replace(/_{2,}/g, "blank").trim();
@@ -660,13 +654,11 @@
 
     _compareEntries(a, b) {
       if (b.score !== a.score) return b.score - a.score;
-      const corrDiff = (Number(b.correctCount) || 0) - (Number(a.correctCount) || 0);
-      if (corrDiff !== 0) return corrDiff;
-      if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
       const durA = Number.isFinite(a.durationSec) ? a.durationSec : 999999;
       const durB = Number.isFinite(b.durationSec) ? b.durationSec : 999999;
-      if (durA !== durB) return durA - durB; // Thời gian ít hơn xếp trên
-      return b.createdAt - a.createdAt;
+      if (durA !== durB) return durA - durB; // Bằng điểm thì ưu tiên thời gian ngắn hơn
+      if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+      return (b.createdAt || 0) - (a.createdAt || 0);
     }
 
     _normalizeName(name) {
@@ -674,6 +666,12 @@
         .trim()
         .replace(/\s+/g, " ")
         .toLowerCase();
+    }
+
+    _cleanDisplayName(name) {
+      return String(name || "")
+        .trim()
+        .replace(/\s+/g, " ");
     }
 
     _readAll() {
@@ -697,12 +695,27 @@
     }
 
     getFiltered({ grade, unitId = "all", mode = "all", limit = 10 } = {}) {
-      const list = this.getByGrade(grade).filter((e) => {
+      const filtered = this.getByGrade(grade).filter((e) => {
         if (unitId && unitId !== "all" && String(e.unitId || "") !== String(unitId)) return false;
         if (mode && mode !== "all" && String(e.mode || "") !== String(mode)) return false;
         return true;
       });
-      return list.slice(0, Math.max(1, Number(limit) || 10));
+
+      const bestByStudent = new Map();
+      filtered.forEach((rawItem) => {
+        const displayName = this._cleanDisplayName(rawItem.name) || "Ẩn danh";
+        const key = this._normalizeName(displayName);
+        if (!key) return;
+        const item = displayName === rawItem.name ? rawItem : { ...rawItem, name: displayName };
+        const prev = bestByStudent.get(key);
+        if (!prev || this._compareEntries(item, prev) < 0) {
+          bestByStudent.set(key, item);
+        }
+      });
+
+      return Array.from(bestByStudent.values())
+        .sort((a, b) => this._compareEntries(a, b))
+        .slice(0, Math.max(1, Number(limit) || 10));
     }
 
     addEntry(rawEntry) {
@@ -720,9 +733,13 @@
         };
       }
 
-      const entry = {
+      const cleanEntry = {
         ...rawEntry,
-        sig: this._computeSignature(rawEntry)
+        name: this._cleanDisplayName(rawEntry.name) || "Ẩn danh"
+      };
+      const entry = {
+        ...cleanEntry,
+        sig: this._computeSignature(cleanEntry)
       };
 
       const all = this._readAll();
@@ -747,7 +764,7 @@
 
       currentList.sort((a, b) => this._compareEntries(a, b));
 
-      all[entry.grade] = currentList.slice(0, 50);
+      all[entry.grade] = currentList.slice(0, 200);
       const saveRes = this._writeAll(all);
       return {
         ok: saveRes.ok,
@@ -810,17 +827,15 @@
     try {
       const saved = JSON.parse(safeStorageGet(STORAGE_KEYS.SETTINGS) || "{}");
       return {
-        soundEnabled: saved.soundEnabled !== false,
-        projectorMode: Boolean(saved.projectorMode),
         darkMode: Boolean(saved.darkMode)
       };
     } catch {
-      return { soundEnabled: true, projectorMode: false, darkMode: false };
+      return { darkMode: false };
     }
   })();
 
-  const sound = new SoundEngine(settings.soundEnabled);
-  const speech = new SpeechEngine(settings.soundEnabled);
+  const sound = new SoundEngine(true);
+  const speech = new SpeechEngine(true);
   const teacherAuth = new TeacherAuthStore();
   const leaderboard = new LeaderboardStore();
 
@@ -832,7 +847,7 @@
     teamBName: "Đội B",
     selectedGrade: "8",
     selectedUnitId: "g8-u7",
-    selectedMode: "speed-match",
+    selectedMode: null,
     modalLbGrade: "8",
     modalLbUnit: "all",
     modalLbMode: "all",
@@ -848,9 +863,6 @@
   const dom = {
     btnHeaderHome: document.getElementById("btn-header-home"),
     btnToggleTheme: document.getElementById("btn-toggle-theme"),
-    btnToggleProjector: document.getElementById("btn-toggle-projector"),
-    btnToggleSound: document.getElementById("btn-toggle-sound"),
-    soundIcon: document.getElementById("sound-icon"),
     toastGlobal: document.getElementById("toast-global"),
 
     screenLobby: document.getElementById("screen-lobby"),
@@ -877,7 +889,9 @@
     gradeSelector: document.getElementById("grade-selector"),
     selectUnit: document.getElementById("select-unit"),
     btnOpenFlashcards: document.getElementById("btn-open-flashcards"),
+    modeSelector: document.getElementById("mode-selector"),
     modeCards: document.querySelectorAll(".mode-card"),
+    modeError: document.getElementById("mode-error"),
     btnStartGame: document.getElementById("btn-start-game"),
     btnLobbyLeaderboard: document.getElementById("btn-lobby-leaderboard"),
 
@@ -1049,31 +1063,6 @@
         ? "bg-amber-400 text-amber-950 border-amber-500"
         : "bg-slate-100 hover:bg-indigo-50 text-slate-700 border-slate-200"
     }`;
-
-    const soundEl = document.getElementById("sound-icon") || dom.btnToggleSound.querySelector("svg, [data-lucide]");
-    if (soundEl) {
-      const placeholder = document.createElement("i");
-      placeholder.id = "sound-icon";
-      placeholder.setAttribute("data-lucide", settings.soundEnabled ? "volume-2" : "volume-x");
-      placeholder.setAttribute("class", "w-5 h-5");
-      soundEl.replaceWith(placeholder);
-      renderIcons(dom.btnToggleSound);
-    }
-
-    dom.btnToggleSound.classList.toggle("bg-slate-100", !settings.soundEnabled);
-    dom.btnToggleSound.classList.toggle("text-slate-400", !settings.soundEnabled);
-    dom.btnToggleSound.classList.toggle("border-slate-200", !settings.soundEnabled);
-    dom.btnToggleSound.classList.toggle("bg-amber-50", settings.soundEnabled);
-    dom.btnToggleSound.classList.toggle("text-amber-700", settings.soundEnabled);
-    dom.btnToggleSound.classList.toggle("border-amber-200", settings.soundEnabled);
-
-    document.body.classList.toggle("projector-mode", settings.projectorMode);
-    dom.btnToggleProjector.classList.toggle("bg-indigo-600", settings.projectorMode);
-    dom.btnToggleProjector.classList.toggle("text-white", settings.projectorMode);
-    dom.btnToggleProjector.classList.toggle("border-indigo-700", settings.projectorMode);
-    dom.btnToggleProjector.classList.toggle("bg-slate-100", !settings.projectorMode);
-    dom.btnToggleProjector.classList.toggle("text-slate-700", !settings.projectorMode);
-    dom.btnToggleProjector.classList.toggle("border-slate-200", !settings.projectorMode);
   }
 
   function switchScreen(target) {
@@ -1212,8 +1201,33 @@
     });
   }
 
+  function showModeSelectionReminder() {
+    const reminder = "Con hãy lật thẻ học từ hoặc chọn một trò chơi ở Bước 3 trước nhé!";
+    if (dom.modeError) {
+      dom.modeError.classList.remove("hidden");
+      renderIcons(dom.modeError);
+    }
+    if (dom.modeSelector) {
+      dom.modeSelector.classList.add("animate-shake");
+      setTimeout(() => dom.modeSelector.classList.remove("animate-shake"), 400);
+      dom.modeSelector.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    showGlobalToast(reminder);
+    sound.playWrong();
+  }
+
+  function clearModeSelectionReminder() {
+    if (dom.modeError) {
+      dom.modeError.classList.add("hidden");
+    }
+  }
+
   function updateStartButtonState() {
     const unit = getSelectedUnit();
+    if (!state.selectedMode) {
+      dom.btnStartGame.disabled = !unit;
+      return;
+    }
     const playable = isUnitPlayableForMode(unit, state.selectedMode);
     dom.btnStartGame.disabled = !playable;
   }
@@ -1301,6 +1315,17 @@
     const isMistakeLoop = Boolean(practiceConfig);
     const isTeamMode = !isMistakeLoop && state.matchType === "team";
 
+    const grade = isMistakeLoop ? practiceConfig.grade : state.selectedGrade;
+    const mode = isMistakeLoop ? practiceConfig.mode : state.selectedMode;
+    const unit = isMistakeLoop ? practiceConfig.unit : getSelectedUnit();
+    const pace = isMistakeLoop ? "practice" : "timed";
+
+    if (!isMistakeLoop && !mode) {
+      showModeSelectionReminder();
+      return;
+    }
+    clearModeSelectionReminder();
+
     let playerLabel = state.playerName;
     if (!isMistakeLoop && !isTeamMode) {
       const name = dom.inputPlayerName.value.trim();
@@ -1322,11 +1347,6 @@
       state.teamBName = (dom.inputTeamB.value || "").trim() || "Đội B";
       playerLabel = `${state.teamAName} vs ${state.teamBName}`;
     }
-
-    const grade = isMistakeLoop ? practiceConfig.grade : state.selectedGrade;
-    const mode = isMistakeLoop ? practiceConfig.mode : state.selectedMode;
-    const unit = isMistakeLoop ? practiceConfig.unit : getSelectedUnit();
-    const pace = isMistakeLoop ? "practice" : "timed";
 
     if (!isUnitPlayableForMode(unit, mode)) return;
 
@@ -1573,56 +1593,49 @@
     const renderCard = (idx, colorScheme) => {
       const team = g.teams[idx];
       const active = g.activeTeam === idx;
-      const borderCls = active
-        ? isStealing
-          ? "border-amber-500 ring-4 ring-amber-200 bg-amber-50/70"
-          : colorScheme === "sky"
-          ? "border-sky-500 ring-4 ring-sky-200 bg-sky-50/70"
-          : "border-rose-500 ring-4 ring-rose-200 bg-rose-50/70"
-        : "border-slate-200 opacity-75";
 
       const badge = active
         ? isStealing
-          ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 font-black text-[10px] sm:text-xs animate-pulse">⚡ CƯỚP ĐIỂM!</span>`
-          : `<span class="px-2 py-0.5 rounded-full ${
+          ? `<span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-amber-400 text-amber-950 font-black text-[11px] sm:text-sm animate-pulse shrink-0">⚡ CƯỚP ĐIỂM!</span>`
+          : `<span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full ${
               colorScheme === "sky" ? "bg-sky-600 text-white" : "bg-rose-600 text-white"
-            } font-black text-[10px] sm:text-xs">ĐANG LƯỢT</span>`
-        : `<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold text-[10px] sm:text-xs">Đang chờ</span>`;
+            } font-black text-[11px] sm:text-sm shrink-0">ĐANG LƯỢT</span>`
+        : `<span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-200 text-slate-600 font-bold text-[11px] sm:text-sm shrink-0">Đang chờ</span>`;
 
       return `
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 sm:gap-4">
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-black text-xs sm:text-base text-slate-900 truncate">${escapeHtml(team.name)}</span>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span class="font-black text-base sm:text-2xl lg:text-3xl tracking-tight text-slate-900 truncate leading-tight">${escapeHtml(team.name)}</span>
               ${badge}
             </div>
-            <div class="text-[11px] font-bold text-slate-500 mt-0.5 flex items-center gap-2">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-600 mt-1 flex flex-wrap items-center gap-2">
               <span>Chuỗi: ${team.streak}</span>
               ${team.powerup5050 > 0 ? `<span class="text-amber-600 font-black">⚡ 50/50 x${team.powerup5050}</span>` : ""}
             </div>
           </div>
           <div class="text-right shrink-0">
-            <div class="text-lg sm:text-2xl font-black ${colorScheme === "sky" ? "text-sky-700" : "text-rose-600"}">
+            <div class="text-2xl sm:text-4xl lg:text-5xl font-black leading-none tabular-nums ${colorScheme === "sky" ? "text-sky-700" : "text-rose-600"}">
               ${team.score.toLocaleString("vi-VN")}
             </div>
-            <div class="text-[10px] font-extrabold text-slate-400 uppercase">điểm</div>
+            <div class="text-[10px] sm:text-xs font-extrabold text-slate-500 uppercase tracking-wider mt-0.5">điểm</div>
           </div>
         </div>
       `;
     };
 
-    dom.teamACard.className = `col-span-5 card-base bg-white rounded-2xl p-2.5 sm:p-4 border-2 transition-all ${
+    dom.teamACard.className = `col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 transition-all ${
       g.activeTeam === 0
         ? isStealing
-          ? "border-amber-500 ring-4 ring-amber-200"
-          : "border-sky-500 ring-4 ring-sky-200"
+          ? "border-amber-500 ring-4 ring-amber-200 bg-amber-50/70"
+          : "border-sky-500 ring-4 ring-sky-200 bg-sky-50/70"
         : "border-slate-200 opacity-75"
     }`;
-    dom.teamBCard.className = `col-span-5 card-base bg-white rounded-2xl p-2.5 sm:p-4 border-2 transition-all ${
+    dom.teamBCard.className = `col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 transition-all ${
       g.activeTeam === 1
         ? isStealing
-          ? "border-amber-500 ring-4 ring-amber-200"
-          : "border-rose-500 ring-4 ring-rose-200"
+          ? "border-amber-500 ring-4 ring-amber-200 bg-amber-50/70"
+          : "border-rose-500 ring-4 ring-rose-200 bg-rose-50/70"
         : "border-slate-200 opacity-75"
     }`;
 
@@ -3648,27 +3661,6 @@
       showGlobalToast(settings.darkMode ? "Đã bật Dark Mode dịu mắt" : "Đã chuyển về Light Mode");
     });
 
-    dom.btnToggleProjector.addEventListener("click", () => {
-      settings.projectorMode = !settings.projectorMode;
-      saveSettings();
-      updateHeaderControls();
-      sound.playClick();
-      showGlobalToast(settings.projectorMode ? "Đã bật Chế độ Máy chiếu (Chữ lớn)" : "Đã tắt Chế độ Máy chiếu");
-    });
-
-    dom.btnToggleSound.addEventListener("click", () => {
-      settings.soundEnabled = !settings.soundEnabled;
-      sound.enabled = settings.soundEnabled;
-      speech.setEnabled(settings.soundEnabled);
-      saveSettings();
-      updateHeaderControls();
-      if (settings.soundEnabled) {
-        sound.playClick();
-      } else {
-        showGlobalToast("Đã tắt toàn bộ âm thanh và giọng đọc.");
-      }
-    });
-
     dom.btnLobbyLeaderboard.addEventListener("click", () =>
       openLeaderboardModal(state.selectedGrade, state.selectedUnitId || "all", state.selectedMode || "all")
     );
@@ -3721,10 +3713,10 @@
         state.matchType = "team";
         renderMatchTypeUI();
         closeTeacherPanel();
-        if (state.screen === "lobby" && !dom.btnStartGame.disabled) {
+        if (state.screen === "lobby" && state.selectedMode && !dom.btnStartGame.disabled) {
           startGame();
         } else {
-          showGlobalToast("Đã bật chế độ Đấu Đội! Sẵn sàng bắt đầu ngoài Sảnh chờ.");
+          showGlobalToast("Đã bật chế độ Đấu Đội! Hãy chọn một trò chơi ở Bước 3 để bắt đầu.");
         }
       });
     }
@@ -3766,6 +3758,7 @@
       card.addEventListener("click", () => {
         sound.playClick();
         state.selectedMode = card.dataset.mode;
+        clearModeSelectionReminder();
         renderModeCards();
         syncLobbyActionAvailability();
         updateStartButtonState();

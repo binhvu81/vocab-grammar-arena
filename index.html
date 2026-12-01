@@ -35,7 +35,7 @@
   <!-- Supabase JS v2 CDN (Đồng bộ Bảng xếp hạng thời gian thực) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- CSS dự phòng Offline + Chế độ Máy chiếu + Chống nhìn trộm bảng từ -->
+  <!-- CSS dự phòng Offline + Chống nhìn trộm bảng từ -->
   <style id="offline-fallback-css">
     /* Bảo đảm .hidden luôn hoạt động kể cả khi mất mạng / lỗi Tailwind CDN */
     .hidden {
@@ -101,43 +101,6 @@
       pointer-events: none;
       user-select: none;
       transition: filter 0.2s ease, opacity 0.2s ease;
-    }
-
-    /* Chế độ Máy chiếu lớp học 16:9 (Chữ siêu lớn, tương phản cao) */
-    body.projector-mode {
-      font-size: 1.15rem;
-      background: #f1f5f9;
-    }
-    body.projector-mode main {
-      max-width: 82rem;
-    }
-    body.projector-mode .card-base,
-    body.projector-mode #arena-stage,
-    body.projector-mode #arena-feedback {
-      border-color: #cbd5e1;
-    }
-    body.projector-mode .sm-card .sm-word-text {
-      font-size: 1.45rem !important;
-      line-height: 1.25;
-    }
-    body.projector-mode .sm-card .sm-meaning-text {
-      font-size: 1.3rem !important;
-      line-height: 1.3;
-    }
-    body.projector-mode .gn-question-text {
-      font-size: 2.15rem !important;
-      line-height: 1.3;
-    }
-    body.projector-mode .gn-option-text {
-      font-size: 1.45rem !important;
-    }
-    body.projector-mode .sb-meaning-text {
-      font-size: 1.7rem !important;
-    }
-    body.projector-mode .sb-bank-chunk,
-    body.projector-mode .sb-selected-chunk {
-      font-size: 1.3rem !important;
-      padding: 0.75rem 1.15rem !important;
     }
 
     /* Hiệu ứng rung khi sai */
@@ -565,28 +528,13 @@
         </div>
       </button>
 
-      <!-- Điều khiển nhanh: Dark Mode, Máy chiếu, Âm thanh -->
+      <!-- Điều khiển nhanh: Dark Mode / Light Mode -->
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <button id="btn-toggle-theme" type="button"
           aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
           title="Chuyển đổi Dark Mode / Light Mode"
           class="btn-game inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 border-2 border-slate-200 border-b-4">
           <i id="theme-icon" data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-        </button>
-
-        <button id="btn-toggle-projector" type="button"
-          aria-label="Bật hoặc tắt chế độ chữ lớn cho máy chiếu"
-          title="Chế độ Máy chiếu (Chữ lớn & Tương phản cao)"
-          class="btn-game inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-xs sm:text-sm">
-          <i data-lucide="monitor" class="w-4 h-4"></i>
-          <span class="hidden md:inline">Máy chiếu</span>
-        </button>
-
-        <button id="btn-toggle-sound" type="button"
-          aria-label="Bật hoặc tắt âm thanh và giọng đọc"
-          title="Bật / Tắt âm thanh và giọng đọc"
-          class="btn-game inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border-2 border-amber-200 border-b-4">
-          <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
       </div>
     </div>
@@ -739,7 +687,7 @@
               </div>
             </button>
 
-            <!-- 2. Speed Match (Mặc định) -->
+            <!-- 2. Speed Match -->
             <button type="button" data-mode="speed-match"
               class="mode-card btn-game text-left p-4 rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5">
               <div class="flex items-center justify-between gap-2">
@@ -797,6 +745,11 @@
             </button>
           </div>
 
+          <p id="mode-error" class="hidden text-amber-700 bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-amber-600"></i>
+            <span>Con hãy lật thẻ học từ hoặc chọn một trò chơi ở Bước 3 trước nhé!</span>
+          </p>
+
           <!-- Khu vực nút hành động chính (Luôn Thi đấu 00:00 & 1 nút Xem BXH duy nhất) -->
           <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <button id="btn-start-game" type="button"
@@ -818,23 +771,6 @@
 
     <!-- ==================== MÀN HÌNH 2: KHU VỰC THI ĐẤU (ARENA) ==================== -->
     <section id="screen-arena" class="hidden space-y-3 sm:space-y-4">
-      <!-- Bảng điểm Đối đầu 2 Đội (Baamboozle Style - chỉ hiện khi Đấu Đội) -->
-      <div id="arena-team-bar" class="hidden grid grid-cols-11 gap-2 sm:gap-3 items-stretch">
-        <div id="team-a-card" class="col-span-5 card-base bg-white rounded-2xl p-2.5 sm:p-4 border-2 border-sky-300 transition-all">
-          <!-- Render động từ app.js -->
-        </div>
-        <div class="col-span-1 flex flex-col items-center justify-center gap-1">
-          <span class="text-[11px] sm:text-xs font-black text-slate-400">VS</span>
-          <button id="btn-team-swap" type="button" title="Đổi lượt đội đang trả lời"
-            class="btn-game w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-700 border border-slate-300 flex items-center justify-center">
-            <i data-lucide="repeat" class="w-4 h-4"></i>
-          </button>
-        </div>
-        <div id="team-b-card" class="col-span-5 card-base bg-white rounded-2xl p-2.5 sm:p-4 border-2 border-rose-300 transition-all">
-          <!-- Render động từ app.js -->
-        </div>
-      </div>
-
       <!-- Thanh HUD Thi đấu (gọn trên Mobile để Speed Match vừa 1 màn hình) -->
       <div class="card-base bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-game border-2 border-slate-100 space-y-2.5 sm:space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
@@ -912,9 +848,29 @@
         </div>
       </div>
 
-      <!-- Khu vực thi đấu chính -->
-      <div id="arena-stage" class="card-base bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-7 shadow-game border-2 border-slate-100 min-h-[300px]">
-        <!-- Nội dung từng chế độ chơi sẽ được render tại đây -->
+      <!-- Cụm trung tâm thi đấu: Bảng tỷ số Đấu Đội nằm sát ngay trên khung câu hỏi -->
+      <div id="arena-play-cluster" class="space-y-1.5 sm:space-y-2">
+        <!-- Bảng điểm Đối đầu 2 Đội (Baamboozle Style - chỉ hiện khi Đấu Đội) -->
+        <div id="arena-team-bar" class="hidden grid grid-cols-11 gap-2 sm:gap-3 items-stretch">
+          <div id="team-a-card" class="col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 border-sky-300 transition-all">
+            <!-- Render động từ app.js -->
+          </div>
+          <div class="col-span-1 flex flex-col items-center justify-center gap-1">
+            <span class="text-xs sm:text-base lg:text-lg font-black text-slate-500">VS</span>
+            <button id="btn-team-swap" type="button" title="Đổi lượt đội đang trả lời"
+              class="btn-game w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-700 border border-slate-300 flex items-center justify-center">
+              <i data-lucide="repeat" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            </button>
+          </div>
+          <div id="team-b-card" class="col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 border-rose-300 transition-all">
+            <!-- Render động từ app.js -->
+          </div>
+        </div>
+
+        <!-- Khu vực thi đấu chính -->
+        <div id="arena-stage" class="card-base bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-7 shadow-game border-2 border-slate-100 min-h-[300px]">
+          <!-- Nội dung từng chế độ chơi sẽ được render tại đây -->
+        </div>
       </div>
     </section>
 

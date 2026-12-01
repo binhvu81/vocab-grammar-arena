@@ -1,8 +1,8 @@
 /* ============================================================================
- * Vocab & Grammar Arena — Supabase Cloud Sync Module (v4.0)
+ * Vocab & Grammar Arena — Supabase Cloud Sync Module (v4.1)
  * Thương hiệu: by Tiếng Anh cùng thầy Bình
  * Cung cấp window.VGASupabase cho đồng bộ Bảng xếp hạng (leaderboard).
- * Tự động chuẩn hóa URL và dự phòng an toàn sang localStorage khi mất mạng.
+ * Tự động chuẩn hóa tên học sinh, lọc điểm cao nhất và dự phòng localStorage.
  * ========================================================================== */
 (function initVGASupabase() {
   "use strict";
@@ -87,16 +87,25 @@
     };
   }
 
+  function normalizeStudentNameDisplay(name) {
+    return String(name || "").trim().replace(/\s+/g, " ");
+  }
+
+  function normalizeStudentNameKey(name) {
+    return normalizeStudentNameDisplay(name).toLowerCase();
+  }
+
   function normalizeLeaderboardRow(row, idx = 0, fallbackGrade = "") {
     const score = Math.round(Number(row.score) || 0);
     const accuracy = Math.max(0, Math.min(100, Math.round(Number(row.accuracy) || 0)));
     const parsedTime = Number(row.time_seconds);
     const durationSec = Number.isFinite(parsedTime) ? Math.max(0, Math.round(parsedTime)) : null;
     const createdAt = row.created_at ? Date.parse(row.created_at) || Date.now() : Date.now();
+    const displayName = normalizeStudentNameDisplay(row.student_name) || "Ẩn danh";
 
     return {
       id: row.id != null ? `sb-${row.id}` : `sb-${idx}-${createdAt}`,
-      name: String(row.student_name || "Ẩn danh").trim() || "Ẩn danh",
+      name: displayName,
       grade: String(row.grade || fallbackGrade || ""),
       unitId: String(row.unit || ""),
       mode: String(row.mode || ""),
@@ -115,6 +124,36 @@
     if (durA !== durB) return durA - durB;
     if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
     return (b.createdAt || 0) - (a.createdAt || 0);
+  }
+
+  function dedupeLeaderboardEntries(entries, limit = 10) {
+    const cleanLimit = Math.max(1, Math.min(50, Number(limit) || 10));
+    const bestByStudent = new Map();
+
+    (Array.isArray(entries) ? entries : []).forEach((rawEntry) => {
+      if (!rawEntry) return;
+      const displayName = normalizeStudentNameDisplay(rawEntry.name || rawEntry.student_name) || "Ẩn danh";
+      const nameKey = normalizeStudentNameKey(displayName);
+      if (!nameKey) return;
+
+      const parsedDuration = Number(rawEntry.durationSec ?? rawEntry.time_seconds);
+      const normalized = {
+        ...rawEntry,
+        name: displayName,
+        score: Math.round(Number(rawEntry.score) || 0),
+        accuracy: Math.max(0, Math.min(100, Math.round(Number(rawEntry.accuracy) || 0))),
+        durationSec: Number.isFinite(parsedDuration) ? Math.max(0, Math.round(parsedDuration)) : null
+      };
+
+      const prev = bestByStudent.get(nameKey);
+      if (!prev || compareLeaderboardEntries(normalized, prev) < 0) {
+        bestByStudent.set(nameKey, normalized);
+      }
+    });
+
+    return Array.from(bestByStudent.values())
+      .sort(compareLeaderboardEntries)
+      .slice(0, cleanLimit);
   }
 
   async function submitLeaderboardEntry({ student_name, grade, unit, mode, score, accuracy, time_seconds }) {
@@ -173,7 +212,7 @@
       const { data, error } = await query
         .order("score", { ascending: false })
         .order("time_seconds", { ascending: true })
-        .limit(Math.max(cleanLimit * 5, 60));
+        .limit(Math.max(cleanLimit * 30, 300));
 
       if (error) {
         return { ok: false, reason: classifyError(error), error: error.message || String(error), entries: [] };
@@ -183,18 +222,7 @@
         normalizeLeaderboardRow(row, idx, grade)
       );
 
-      const bestByStudent = new Map();
-      normalized.forEach((entry) => {
-        const key = `${entry.name.toLowerCase()}::${entry.unitId}::${entry.mode}`;
-        const prev = bestByStudent.get(key);
-        if (!prev || compareLeaderboardEntries(entry, prev) < 0) {
-          bestByStudent.set(key, entry);
-        }
-      });
-
-      const entries = Array.from(bestByStudent.values())
-        .sort(compareLeaderboardEntries)
-        .slice(0, cleanLimit);
+      const entries = dedupeLeaderboardEntries(normalized, cleanLimit);
 
       return { ok: true, entries, source: "cloud" };
     } catch (err) {
@@ -243,6 +271,8 @@
     getConfig,
     classifyError,
     statusLabel,
+    normalizeStudentNameKey,
+    dedupeLeaderboardEntries,
     submitLeaderboardEntry,
     fetchLeaderboard,
     clearLeaderboard

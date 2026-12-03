@@ -1,16 +1,16 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v4.1 — by Tiếng Anh cùng thầy Bình
+ * VOCAB & GRAMMAR ARENA v4.2 — by Tiếng Anh cùng thầy Bình
  * ============================================================================
  * Phân hệ:
  *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
  *   2. IconHelper (cập nhật cục bộ DOM + SVG dự phòng khi mất CDN)
  *   3. SoundEngine (Web Audio API) & SpeechEngine (en-US Nam tự nhiên)
- *   4. Storage (TeacherAuthStore PIN cố định, LeaderboardStore chống trùng tên)
+ *   4. Storage (TeacherAuthStore PIN cố định, LeaderboardStore mở rộng)
  *   5. DialogManager, ToastManager & Dark/Light Mode Control
  *   6. GameEngine (Thi đấu 00:00, Team Steal, Duolingo Drawer, Combo x5 50/50,
  *      Speed Match, Grammar Ninja + Pop-up Bí kíp Ngữ pháp, Sentence Builder, Mistake Loop 100%)
- *   7. TeacherStudio (Đấu Đội Máy chiếu & Xóa dữ liệu BXH Supabase)
+ *   7. TeacherStudio (Đấu Đội Máy chiếu & Tab Quản lý BXH Supabase)
  * ============================================================================
  */
 
@@ -55,6 +55,18 @@
     const mins = Math.floor(sec / 60);
     const rem = sec % 60;
     return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  function formatDateTimeVN(value) {
+    if (!value) return "--";
+    const dt = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(dt.getTime())) return "--";
+    const d = String(dt.getDate()).padStart(2, "0");
+    const m = String(dt.getMonth() + 1).padStart(2, "0");
+    const y = dt.getFullYear();
+    const hh = String(dt.getHours()).padStart(2, "0");
+    const mm = String(dt.getMinutes()).padStart(2, "0");
+    return `${d}/${m}/${y} ${hh}:${mm}`;
   }
 
   function hashString(input) {
@@ -331,7 +343,9 @@
     "chevron-left": `<path d="m15 18-6-6 6-6"/>`,
     "chevron-right": `<path d="m9 18 6-6-6-6"/>`,
     infinity: `<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/>`,
-    split: `<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>`
+    split: `<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/>`,
+    search: `<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>`,
+    "alert-triangle": `<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>`
   };
 
   function toPascalCase(name) {
@@ -694,7 +708,7 @@
       return rawList.filter((e) => this._isValidEntry(e)).sort((a, b) => this._compareEntries(a, b));
     }
 
-    getFiltered({ grade, unitId = "all", mode = "all", limit = 10 } = {}) {
+    getFiltered({ grade, unitId = "all", mode = "all", limit = null } = {}) {
       const filtered = this.getByGrade(grade).filter((e) => {
         if (unitId && unitId !== "all" && String(e.unitId || "") !== String(unitId)) return false;
         if (mode && mode !== "all" && String(e.mode || "") !== String(mode)) return false;
@@ -713,9 +727,71 @@
         }
       });
 
-      return Array.from(bestByStudent.values())
-        .sort((a, b) => this._compareEntries(a, b))
-        .slice(0, Math.max(1, Number(limit) || 10));
+      const sorted = Array.from(bestByStudent.values()).sort((a, b) => this._compareEntries(a, b));
+      const hasPositiveLimit = Number.isFinite(Number(limit)) && Number(limit) > 0;
+      return hasPositiveLimit ? sorted.slice(0, Math.min(1000, Number(limit))) : sorted;
+    }
+
+    getRawFiltered({ grade = "all", unitId = "all", mode = "all" } = {}) {
+      const all = this._readAll();
+      const grades = grade && grade !== "all" ? [String(grade)] : Object.keys(all);
+      const rawRows = [];
+
+      grades.forEach((g) => {
+        const list = Array.isArray(all[g]) ? all[g] : [];
+        list.forEach((e) => {
+          if (!this._isValidEntry(e)) return;
+          if (unitId && unitId !== "all" && String(e.unitId || "") !== String(unitId)) return;
+          if (mode && mode !== "all" && String(e.mode || "") !== String(mode)) return;
+          rawRows.push({
+            id: e.id,
+            student_name: this._cleanDisplayName(e.name) || "Ẩn danh",
+            grade: String(e.grade || g),
+            unit: String(e.unitId || ""),
+            mode: String(e.mode || ""),
+            score: Math.round(Number(e.score) || 0),
+            accuracy: Math.max(0, Math.min(100, Math.round(Number(e.accuracy) || 0))),
+            time_seconds: Number.isFinite(Number(e.durationSec)) ? Math.max(0, Math.round(Number(e.durationSec))) : null,
+            created_at: e.createdAt ? new Date(e.createdAt).toISOString() : null,
+            source: "local"
+          });
+        });
+      });
+
+      rawRows.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const durA = Number.isFinite(a.time_seconds) ? a.time_seconds : 999999;
+        const durB = Number.isFinite(b.time_seconds) ? b.time_seconds : 999999;
+        if (durA !== durB) return durA - durB;
+        const tA = a.created_at ? Date.parse(a.created_at) || 0 : 0;
+        const tB = b.created_at ? Date.parse(b.created_at) || 0 : 0;
+        return tB - tA;
+      });
+      return rawRows;
+    }
+
+    removeByIds(ids) {
+      const idSet = new Set();
+      (Array.isArray(ids) ? ids : [ids]).forEach((item) => {
+        if (item == null) return;
+        const s = String(item).trim();
+        if (!s) return;
+        idSet.add(s);
+        if (s.startsWith("sb-")) idSet.add(s.slice(3));
+        else idSet.add(`sb-${s}`);
+      });
+      if (idSet.size === 0) return { ok: true };
+
+      const all = this._readAll();
+      Object.keys(all).forEach((g) => {
+        const list = Array.isArray(all[g]) ? all[g] : [];
+        all[g] = list.filter((e) => e && !idSet.has(String(e.id || "")));
+      });
+      return this._writeAll(all);
+    }
+
+    removeById(id) {
+      return this.removeByIds([id]);
     }
 
     addEntry(rawEntry) {
@@ -727,8 +803,7 @@
           list: this.getFiltered({
             grade: rawEntry?.grade || "8",
             unitId: rawEntry?.unitId || "all",
-            mode: rawEntry?.mode || "all",
-            limit: 10
+            mode: rawEntry?.mode || "all"
           })
         };
       }
@@ -764,7 +839,7 @@
 
       currentList.sort((a, b) => this._compareEntries(a, b));
 
-      all[entry.grade] = currentList.slice(0, 200);
+      all[entry.grade] = currentList.slice(0, 1000);
       const saveRes = this._writeAll(all);
       return {
         ok: saveRes.ok,
@@ -774,8 +849,7 @@
         list: this.getFiltered({
           grade: entry.grade,
           unitId: entry.unitId || "all",
-          mode: entry.mode || "all",
-          limit: 10
+          mode: entry.mode || "all"
         })
       };
     }
@@ -853,6 +927,14 @@
     modalLbMode: "all",
     lbFetchSeq: 0,
     resLbFetchSeq: 0,
+    teacherTab: "team",
+    tcLbGrade: "all",
+    tcLbUnit: "all",
+    tcLbMode: "all",
+    tcLbSearch: "",
+    tcLbRawEntries: [],
+    tcLbSource: "cloud",
+    tcLbFetchSeq: 0,
     lastResultPayload: null,
     pinAction: null,
     pinLockTimer: null,
@@ -933,6 +1015,7 @@
     resultWrongList: document.getElementById("result-wrong-list"),
     resLbTitle: document.getElementById("res-lb-title"),
     resLbScope: document.getElementById("res-lb-scope"),
+    resLbTotalCount: document.getElementById("res-lb-total-count"),
     resLbCloudStatus: document.getElementById("res-lb-cloud-status"),
     resLbNote: document.getElementById("res-lb-note"),
     resultLeaderboardList: document.getElementById("result-leaderboard-list"),
@@ -946,6 +1029,7 @@
 
     modalLeaderboard: document.getElementById("modal-leaderboard"),
     btnCloseLeaderboard: document.getElementById("btn-close-leaderboard"),
+    lbTotalCount: document.getElementById("lb-total-count"),
     lbGradeTabs: document.getElementById("lb-grade-tabs"),
     lbFilterUnit: document.getElementById("lb-filter-unit"),
     lbFilterMode: document.getElementById("lb-filter-mode"),
@@ -966,6 +1050,21 @@
 
     modalTeacherPanel: document.getElementById("modal-teacher-panel"),
     btnCloseTeacherPanel: document.getElementById("btn-close-teacher-panel"),
+    btnTcTabTeam: document.getElementById("btn-tc-tab-team"),
+    btnTcTabLb: document.getElementById("btn-tc-tab-lb"),
+    tcTabLbBadge: document.getElementById("tc-tab-lb-badge"),
+    tcPanelTeam: document.getElementById("tc-panel-team"),
+    tcPanelLb: document.getElementById("tc-panel-lb"),
+    tcLbFilterGrade: document.getElementById("tc-lb-filter-grade"),
+    tcLbFilterUnit: document.getElementById("tc-lb-filter-unit"),
+    tcLbFilterMode: document.getElementById("tc-lb-filter-mode"),
+    tcLbSearch: document.getElementById("tc-lb-search"),
+    btnTcLbRefresh: document.getElementById("btn-tc-lb-refresh"),
+    tcLbSummary: document.getElementById("tc-lb-summary"),
+    tcLbCloudStatus: document.getElementById("tc-lb-cloud-status"),
+    btnTcDedupeLb: document.getElementById("btn-tc-dedupe-lb"),
+    btnTcDedupeLabel: document.getElementById("btn-tc-dedupe-label"),
+    tcLbList: document.getElementById("tc-lb-list"),
     tcLbClearGrade: document.getElementById("tc-lb-clear-grade"),
     btnTcClearLeaderboard: document.getElementById("btn-tc-clear-leaderboard"),
 
@@ -2973,24 +3072,23 @@
 
     sound.playFinish(accuracy >= 60);
 
-    let updatedTop10 = leaderboard.getFiltered({
+    let updatedClassList = leaderboard.getFiltered({
       grade: g.grade,
       unitId: g.unit.id,
-      mode: g.mode,
-      limit: 10
+      mode: g.mode
     });
     let highlightEntryId = null;
     let shouldSubmitCloud = false;
     dom.resLbNote.classList.add("hidden");
 
     if (g.isMistakeLoop) {
-      dom.resLbNote.textContent = "Phiên Luyện lại câu sai không ghi đè vào Bảng xếp hạng Thi đấu.";
+      dom.resLbNote.textContent = "Phiên Luyện lại câu sai không ghi đè vào Bảng Xếp Hạng Lớp.";
       dom.resLbNote.classList.remove("hidden");
     } else if (g.isTeamMode) {
       dom.resLbNote.textContent = "Chế độ Thi đấu Nhóm hiển thị bảng tỷ số Đội A vs Đội B riêng.";
       dom.resLbNote.classList.remove("hidden");
     } else if (!completedAll) {
-      dom.resLbNote.textContent = "Cần hoàn thành trọn bộ câu hỏi mới được ghi danh lên Bảng xếp hạng Top 10.";
+      dom.resLbNote.textContent = "Cần hoàn thành trọn bộ câu hỏi mới được ghi danh lên Bảng Xếp Hạng Lớp.";
       dom.resLbNote.classList.remove("hidden");
     } else {
       const entryId = `entry-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -3008,10 +3106,10 @@
         maxStreak: g.maxStreak,
         createdAt: Date.now()
       });
-      updatedTop10 = lbResult.list;
+      updatedClassList = lbResult.list;
 
       if (lbResult.skippedZero) {
-        dom.resLbNote.textContent = "Lượt chơi 0 điểm chưa được ghi vào Bảng xếp hạng Top 10.";
+        dom.resLbNote.textContent = "Lượt chơi 0 điểm chưa được ghi vào Bảng Xếp Hạng Lớp.";
         dom.resLbNote.classList.remove("hidden");
       } else {
         shouldSubmitCloud = true;
@@ -3159,11 +3257,14 @@
       });
     }
 
-    dom.resLbTitle.textContent = `Top 10 Khối ${g.grade}`;
+    dom.resLbTitle.textContent = `Bảng Xếp Hạng Lớp • Khối ${g.grade}`;
     if (dom.resLbScope) {
       dom.resLbScope.textContent = `${g.unit.title} • ${MODE_META[g.mode].name}`;
     }
-    renderLeaderboardList(dom.resultLeaderboardList, updatedTop10, highlightEntryId);
+    if (dom.resLbTotalCount) {
+      dom.resLbTotalCount.textContent = `Tổng: ${updatedClassList.length} học sinh`;
+    }
+    renderLeaderboardList(dom.resultLeaderboardList, updatedClassList, highlightEntryId);
 
     switchScreen("result");
     renderIcons(dom.screenResult);
@@ -3213,7 +3314,7 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 6E. BẢNG XẾP HẠNG TOP 10 (TRANG KẾT QUẢ & MODAL — ĐỒNG BỘ SUPABASE)
+   * 6E. BẢNG XẾP HẠNG LỚP ĐẦY ĐỦ (TRANG KẾT QUẢ & MODAL — ĐỒNG BỘ SUPABASE)
    * -------------------------------------------------------------------------- */
   function setCloudStatusBadge(el, tone, text) {
     if (!el) return;
@@ -3271,8 +3372,7 @@
     const fetchRes = await sb.fetchLeaderboard({
       grade: String(g.grade),
       unit: String(g.unit.id),
-      mode: String(g.mode),
-      limit: 10
+      mode: String(g.mode)
     });
 
     if (seq !== state.resLbFetchSeq) return;
@@ -3291,6 +3391,9 @@
         submitFailedRes ? "fallback" : "cloud",
         submitFailedRes ? sb.statusLabel(submitFailedRes) : "Đám mây Supabase"
       );
+      if (dom.resLbTotalCount) {
+        dom.resLbTotalCount.textContent = `Tổng: ${fetchRes.entries.length} học sinh`;
+      }
       renderLeaderboardList(dom.resultLeaderboardList, fetchRes.entries, matched ? matched.id : null);
     } else {
       setCloudStatusBadge(dom.resLbCloudStatus, "fallback", sb.statusLabel(fetchRes || submitFailedRes));
@@ -3448,9 +3551,11 @@
     const localEntries = leaderboard.getFiltered({
       grade: state.modalLbGrade,
       unitId: state.modalLbUnit,
-      mode: state.modalLbMode,
-      limit: 10
+      mode: state.modalLbMode
     });
+    if (dom.lbTotalCount) {
+      dom.lbTotalCount.textContent = `Tổng: ${localEntries.length} học sinh`;
+    }
     renderLeaderboardList(dom.modalLeaderboardBody, localEntries, null, { showUnitChip });
 
     const seq = ++state.lbFetchSeq;
@@ -3465,14 +3570,16 @@
     const cloudRes = await sb.fetchLeaderboard({
       grade: state.modalLbGrade,
       unit: state.modalLbUnit,
-      mode: state.modalLbMode,
-      limit: 10
+      mode: state.modalLbMode
     });
 
     if (seq !== state.lbFetchSeq) return;
 
     if (cloudRes && cloudRes.ok) {
       setCloudStatusBadge(dom.lbCloudStatus, "cloud", "Đám mây Supabase");
+      if (dom.lbTotalCount) {
+        dom.lbTotalCount.textContent = `Tổng: ${cloudRes.entries.length} học sinh`;
+      }
       renderLeaderboardList(dom.modalLeaderboardBody, cloudRes.entries, null, { showUnitChip });
     } else {
       setCloudStatusBadge(dom.lbCloudStatus, "fallback", sb.statusLabel(cloudRes));
@@ -3571,9 +3678,286 @@
     }
   }
 
+  function normalizeTeacherStudentKey(name) {
+    return String(name || "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
+  function populateTcLbUnitDropdown() {
+    if (!dom.tcLbFilterUnit) return;
+    const grade = state.tcLbGrade || "all";
+    const options = [`<option value="all">Tất cả các Unit</option>`];
+    if (grade !== "all" && window.APP_DATA?.grades?.[grade]?.units) {
+      const units = window.APP_DATA.grades[grade].units;
+      units.forEach((u) => {
+        options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
+      });
+      dom.tcLbFilterUnit.innerHTML = options.join("");
+      if (units.some((u) => String(u.id) === String(state.tcLbUnit))) {
+        dom.tcLbFilterUnit.value = state.tcLbUnit;
+      } else {
+        state.tcLbUnit = "all";
+        dom.tcLbFilterUnit.value = "all";
+      }
+    } else {
+      dom.tcLbFilterUnit.innerHTML = `<option value="all">Tất cả các Unit (chọn Khối để lọc Unit)</option>`;
+      state.tcLbUnit = "all";
+      dom.tcLbFilterUnit.value = "all";
+    }
+  }
+
+  function analyzeTeacherDuplicates(rawEntries) {
+    const list = Array.isArray(rawEntries) ? rawEntries : [];
+    const grouped = new Map();
+
+    list.forEach((entry) => {
+      const key = normalizeTeacherStudentKey(entry.student_name);
+      if (!key) return;
+      if (!grouped.has(key)) {
+        grouped.set(key, []);
+      }
+      grouped.get(key).push(entry);
+    });
+
+    const compareRaw = (a, b) => {
+      if ((Number(b.score) || 0) !== (Number(a.score) || 0)) {
+        return (Number(b.score) || 0) - (Number(a.score) || 0);
+      }
+      const durA = Number.isFinite(Number(a.time_seconds)) ? Number(a.time_seconds) : 999999;
+      const durB = Number.isFinite(Number(b.time_seconds)) ? Number(b.time_seconds) : 999999;
+      if (durA !== durB) return durA - durB;
+      if ((Number(b.accuracy) || 0) !== (Number(a.accuracy) || 0)) {
+        return (Number(b.accuracy) || 0) - (Number(a.accuracy) || 0);
+      }
+      const tA = a.created_at ? Date.parse(a.created_at) || 0 : 0;
+      const tB = b.created_at ? Date.parse(b.created_at) || 0 : 0;
+      return tB - tA;
+    };
+
+    const duplicateKeys = new Set();
+    const redundantEntries = [];
+
+    grouped.forEach((group, key) => {
+      if (group.length >= 2) {
+        duplicateKeys.add(key);
+        const sortedGroup = [...group].sort(compareRaw);
+        sortedGroup.slice(1).forEach((item) => redundantEntries.push(item));
+      }
+    });
+
+    return {
+      uniqueCount: grouped.size,
+      duplicateKeys,
+      redundantEntries
+    };
+  }
+
+  function renderTeacherLeaderboard() {
+    if (!dom.tcLbList) return;
+    const rawList = Array.isArray(state.tcLbRawEntries) ? state.tcLbRawEntries : [];
+    const { uniqueCount, duplicateKeys, redundantEntries } = analyzeTeacherDuplicates(rawList);
+
+    if (dom.tcLbSummary) {
+      dom.tcLbSummary.textContent = `Tổng: ${rawList.length} lượt nộp • ${uniqueCount} học sinh • ${redundantEntries.length} bản ghi trùng`;
+    }
+    if (dom.tcTabLbBadge) {
+      dom.tcTabLbBadge.textContent = String(rawList.length);
+      dom.tcTabLbBadge.classList.toggle("hidden", rawList.length === 0);
+    }
+    if (dom.btnTcDedupeLb && dom.btnTcDedupeLabel) {
+      dom.btnTcDedupeLb.disabled = redundantEntries.length === 0;
+      dom.btnTcDedupeLabel.textContent = `Dọn tự động bản ghi trùng tên (${redundantEntries.length})`;
+    }
+
+    const searchKey = normalizeTeacherStudentKey(state.tcLbSearch);
+    const rankedList = rawList.map((entry, idx) => ({
+      ...entry,
+      _rank: idx + 1,
+      _isDuplicate: duplicateKeys.has(normalizeTeacherStudentKey(entry.student_name))
+    }));
+
+    const visibleList = searchKey
+      ? rankedList.filter((entry) => normalizeTeacherStudentKey(entry.student_name).includes(searchKey))
+      : rankedList;
+
+    if (visibleList.length === 0) {
+      dom.tcLbList.innerHTML = `
+        <div class="p-6 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 text-center space-y-1.5">
+          <div class="font-black text-slate-600 text-sm">
+            ${rawList.length === 0 ? "Chưa có dữ liệu bảng xếp hạng trong bộ lọc này" : "Không tìm thấy học sinh phù hợp từ khóa tìm kiếm"}
+          </div>
+          <p class="text-xs font-bold text-slate-400">
+            ${rawList.length === 0 ? "Hãy chọn bộ lọc Khối / Unit khác hoặc bấm Tải lại." : "Thử xóa bớt từ khóa tìm kiếm để xem đầy đủ danh sách."}
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    dom.tcLbList.innerHTML = visibleList
+      .map((entry) => {
+        const rank = entry._rank;
+        const modeInfo = MODE_META[entry.mode] || { name: entry.mode || "—", badgeClass: "bg-slate-100 text-slate-700" };
+        const unitLabel = entry.unit ? resolveUnitShortTitle(entry.grade, entry.unit) : "";
+        const rankCls =
+          rank === 1
+            ? "bg-amber-400 text-amber-950"
+            : rank === 2
+            ? "bg-slate-300 text-slate-800"
+            : rank === 3
+            ? "bg-orange-300 text-orange-950"
+            : "bg-slate-200 text-slate-700";
+
+        return `
+          <div class="p-3 rounded-2xl border-2 ${
+            entry._isDuplicate ? "bg-amber-50/70 border-amber-300" : "bg-white border-slate-200/80"
+          } flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl ${rankCls} font-black text-xs sm:text-sm flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                ${rank}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-black text-sm sm:text-base text-slate-900 break-words">${escapeHtml(entry.student_name)}</span>
+                  ${
+                    entry._isDuplicate
+                      ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-black uppercase">Trùng tên</span>`
+                      : ""
+                  }
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  ${
+                    entry.grade
+                      ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-slate-100 text-slate-700">Khối ${escapeHtml(entry.grade)}</span>`
+                      : ""
+                  }
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${modeInfo.badgeClass}">
+                    ${escapeHtml(modeInfo.name)}
+                  </span>
+                  ${
+                    unitLabel
+                      ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 truncate max-w-[170px]">${escapeHtml(unitLabel)}</span>`
+                      : ""
+                  }
+                  <span class="text-[11px] font-bold text-slate-600">Chính xác ${entry.accuracy}%</span>
+                  ${
+                    Number.isFinite(entry.time_seconds)
+                      ? `<span class="text-[11px] font-extrabold text-indigo-600">⏱ ${formatStopwatch(entry.time_seconds)}</span>`
+                      : ""
+                  }
+                  <span class="text-[11px] font-bold text-slate-400">• ${escapeHtml(formatDateTimeVN(entry.created_at))}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pl-10 sm:pl-0">
+              <div class="text-left sm:text-right">
+                <div class="font-black text-base sm:text-lg text-indigo-700 leading-tight">${Number(entry.score || 0).toLocaleString("vi-VN")}</div>
+                <div class="text-[10px] font-extrabold text-slate-400 uppercase">điểm</div>
+              </div>
+              <button type="button" data-tc-delete-id="${escapeHtml(String(entry.id))}"
+                aria-label="Xóa lượt chơi của ${escapeHtml(entry.student_name)}"
+                title="Xóa bản ghi này"
+                class="tc-delete-row-btn btn-game w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border-2 border-rose-200 border-b-4 flex items-center justify-center shrink-0 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    renderIcons(dom.tcLbList);
+  }
+
+  async function loadTeacherLeaderboard() {
+    if (!dom.tcLbList) return;
+    const seq = ++state.tcLbFetchSeq;
+    const sb = window.VGASupabase;
+
+    if (dom.tcLbList) {
+      dom.tcLbList.innerHTML = `
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs sm:text-sm font-bold text-slate-500">
+          Đang tải danh sách bản ghi gốc...
+        </div>
+      `;
+    }
+
+    if (sb && typeof sb.fetchRawLeaderboard === "function") {
+      setCloudStatusBadge(dom.tcLbCloudStatus, "loading", "Đang tải từ Supabase...");
+      const res = await sb.fetchRawLeaderboard({
+        grade: state.tcLbGrade || "all",
+        unit: state.tcLbUnit || "all",
+        mode: state.tcLbMode || "all"
+      });
+      if (seq !== state.tcLbFetchSeq) return;
+
+      if (res && res.ok) {
+        state.tcLbRawEntries = res.entries;
+        state.tcLbSource = "cloud";
+        setCloudStatusBadge(dom.tcLbCloudStatus, "cloud", "Đám mây Supabase");
+        renderTeacherLeaderboard();
+        return;
+      }
+      setCloudStatusBadge(dom.tcLbCloudStatus, "fallback", sb.statusLabel(res));
+    } else {
+      setCloudStatusBadge(dom.tcLbCloudStatus, "fallback", "Dự phòng cục bộ (localStorage)");
+    }
+
+    state.tcLbRawEntries = leaderboard.getRawFiltered({
+      grade: state.tcLbGrade || "all",
+      unitId: state.tcLbUnit || "all",
+      mode: state.tcLbMode || "all"
+    });
+    state.tcLbSource = "local";
+    renderTeacherLeaderboard();
+  }
+
+  function refreshVisiblePublicLeaderboards() {
+    if (dom.modalLeaderboard && !dom.modalLeaderboard.classList.contains("hidden")) {
+      renderModalLeaderboard();
+    }
+    if (state.screen === "result" && state.game) {
+      syncResultLeaderboard(state.game, 0, false);
+    }
+  }
+
+  function switchTeacherTab(tab = "team") {
+    state.teacherTab = tab === "lb" ? "lb" : "team";
+    const isLb = state.teacherTab === "lb";
+
+    if (dom.btnTcTabTeam) {
+      dom.btnTcTabTeam.className = `btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
+        !isLb
+          ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+          : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
+      }`;
+    }
+    if (dom.btnTcTabLb) {
+      dom.btnTcTabLb.className = `btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
+        isLb
+          ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+          : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
+      }`;
+    }
+    if (dom.tcPanelTeam) dom.tcPanelTeam.classList.toggle("hidden", isLb);
+    if (dom.tcPanelLb) dom.tcPanelLb.classList.toggle("hidden", !isLb);
+
+    if (isLb) {
+      if (dom.tcLbFilterGrade) dom.tcLbFilterGrade.value = state.tcLbGrade;
+      populateTcLbUnitDropdown();
+      if (dom.tcLbFilterMode) dom.tcLbFilterMode.value = state.tcLbMode;
+      if (dom.tcLbSearch) dom.tcLbSearch.value = state.tcLbSearch;
+      loadTeacherLeaderboard();
+    }
+  }
+
   function openTeacherPanel() {
     dom.modalTeacherPanel.classList.remove("hidden");
     renderMatchTypeUI();
+    switchTeacherTab(state.teacherTab || "team");
     renderIcons(dom.modalTeacherPanel);
   }
 
@@ -3883,15 +4267,15 @@
           });
           await renderModalLeaderboard();
           if (state.screen === "result" && state.game?.grade === targetGrade) {
-            renderLeaderboardList(
-              dom.resultLeaderboardList,
-              leaderboard.getFiltered({
-                grade: state.game.grade,
-                unitId: state.game.unit.id,
-                mode: state.game.mode,
-                limit: 10
-              })
-            );
+            const refreshed = leaderboard.getFiltered({
+              grade: state.game.grade,
+              unitId: state.game.unit.id,
+              mode: state.game.mode
+            });
+            if (dom.resLbTotalCount) {
+              dom.resLbTotalCount.textContent = `Tổng: ${refreshed.length} học sinh`;
+            }
+            renderLeaderboardList(dom.resultLeaderboardList, refreshed);
           }
           showGlobalToast(
             cloudOk
@@ -3914,7 +4298,7 @@
     dom.btnOpenTeacher.addEventListener("click", () => {
       requestTeacherAuth({
         title: "Chế độ Giáo viên",
-        desc: "Nhập mã PIN Giáo viên để bật Đấu Đội hoặc xóa Bảng xếp hạng.",
+        desc: "Nhập mã PIN Giáo viên để bật Đấu Đội hoặc quản lý Bảng xếp hạng.",
         onSuccess: openTeacherPanel
       });
     });
@@ -3928,11 +4312,151 @@
       if (e.key === "Enter") verifyTeacherPin();
     });
 
-    // Teacher Mode: Panel (Đấu Đội & Xóa dữ liệu BXH Supabase)
+    // Teacher Mode: Panel (Tab Đấu Đội & Tab Quản lý BXH Supabase)
     dom.btnCloseTeacherPanel.addEventListener("click", closeTeacherPanel);
     dom.modalTeacherPanel.addEventListener("click", (e) => {
       if (e.target === dom.modalTeacherPanel) closeTeacherPanel();
     });
+
+    if (dom.btnTcTabTeam) {
+      dom.btnTcTabTeam.addEventListener("click", () => {
+        sound.playClick();
+        switchTeacherTab("team");
+      });
+    }
+    if (dom.btnTcTabLb) {
+      dom.btnTcTabLb.addEventListener("click", () => {
+        sound.playClick();
+        switchTeacherTab("lb");
+      });
+    }
+    if (dom.tcLbFilterGrade) {
+      dom.tcLbFilterGrade.addEventListener("change", () => {
+        state.tcLbGrade = dom.tcLbFilterGrade.value || "all";
+        state.tcLbUnit = "all";
+        populateTcLbUnitDropdown();
+        loadTeacherLeaderboard();
+      });
+    }
+    if (dom.tcLbFilterUnit) {
+      dom.tcLbFilterUnit.addEventListener("change", () => {
+        state.tcLbUnit = dom.tcLbFilterUnit.value || "all";
+        loadTeacherLeaderboard();
+      });
+    }
+    if (dom.tcLbFilterMode) {
+      dom.tcLbFilterMode.addEventListener("change", () => {
+        state.tcLbMode = dom.tcLbFilterMode.value || "all";
+        loadTeacherLeaderboard();
+      });
+    }
+    if (dom.tcLbSearch) {
+      dom.tcLbSearch.addEventListener("input", () => {
+        state.tcLbSearch = dom.tcLbSearch.value || "";
+        renderTeacherLeaderboard();
+      });
+    }
+    if (dom.btnTcLbRefresh) {
+      dom.btnTcLbRefresh.addEventListener("click", () => {
+        sound.playClick();
+        loadTeacherLeaderboard();
+      });
+    }
+
+    if (dom.tcLbList) {
+      dom.tcLbList.addEventListener("click", async (e) => {
+        const delBtn = e.target.closest(".tc-delete-row-btn");
+        if (!delBtn) return;
+        const targetId = delBtn.dataset.tcDeleteId;
+        const entry = (state.tcLbRawEntries || []).find((row) => String(row.id) === String(targetId));
+        if (!entry) return;
+
+        const ok = await showConfirm({
+          title: "Xóa lượt ghi danh",
+          message: `Xóa bản ghi của "${entry.student_name}" (${Number(entry.score || 0).toLocaleString("vi-VN")} điểm) khỏi Bảng xếp hạng?`,
+          confirmText: "Xóa bản ghi",
+          danger: true
+        });
+        if (!ok) return;
+
+        delBtn.disabled = true;
+        let cloudOk = false;
+        let cloudReason = "";
+        try {
+          if (state.tcLbSource === "cloud" && window.VGASupabase?.deleteLeaderboardEntry) {
+            const res = await window.VGASupabase.deleteLeaderboardEntry(entry.id);
+            cloudOk = Boolean(res && res.ok);
+            cloudReason = res?.reason || "";
+          }
+          leaderboard.removeById(entry.id);
+        } finally {
+          delBtn.disabled = false;
+        }
+
+        if (state.tcLbSource === "cloud" && !cloudOk) {
+          showGlobalToast(
+            cloudReason === "permission"
+              ? "Supabase đang chặn quyền xóa theo dòng cho anon."
+              : "Không xóa được trên Supabase (kiểm tra mạng)."
+          );
+          return;
+        }
+
+        state.tcLbRawEntries = state.tcLbRawEntries.filter((row) => String(row.id) !== String(targetId));
+        renderTeacherLeaderboard();
+        refreshVisiblePublicLeaderboards();
+        sound.playClick();
+        showGlobalToast(`Đã xóa bản ghi của "${entry.student_name}"!`);
+      });
+    }
+
+    if (dom.btnTcDedupeLb) {
+      dom.btnTcDedupeLb.addEventListener("click", async () => {
+        const { redundantEntries } = analyzeTeacherDuplicates(state.tcLbRawEntries);
+        if (!redundantEntries.length) {
+          showGlobalToast("Không có bản ghi trùng tên nào cần dọn.");
+          return;
+        }
+
+        const ok = await showConfirm({
+          title: "Dọn tự động bản ghi trùng tên",
+          message: `Hệ thống sẽ giữ lại 1 bản ghi điểm cao nhất (thời gian nhanh nhất) cho mỗi học sinh trong bộ lọc hiện tại và xóa ${redundantEntries.length} bản ghi điểm thấp hơn trên Supabase. Tiếp tục?`,
+          confirmText: `Dọn ${redundantEntries.length} bản ghi`,
+          danger: true
+        });
+        if (!ok) return;
+
+        dom.btnTcDedupeLb.disabled = true;
+        const redundantIds = redundantEntries.map((row) => row.id);
+        let cloudOk = false;
+        let cloudReason = "";
+
+        try {
+          if (state.tcLbSource === "cloud" && window.VGASupabase?.deleteLeaderboardEntries) {
+            const res = await window.VGASupabase.deleteLeaderboardEntries(redundantIds);
+            cloudOk = Boolean(res && res.ok);
+            cloudReason = res?.reason || "";
+          }
+          leaderboard.removeByIds(redundantIds);
+        } finally {
+          renderTeacherLeaderboard();
+        }
+
+        if (state.tcLbSource === "cloud" && !cloudOk) {
+          showGlobalToast(
+            cloudReason === "permission"
+              ? "Supabase đang chặn quyền xóa hàng loạt cho anon."
+              : "Không thể dọn trùng trên Supabase (kiểm tra mạng)."
+          );
+          return;
+        }
+
+        await loadTeacherLeaderboard();
+        refreshVisiblePublicLeaderboards();
+        sound.playCorrect(2);
+        showGlobalToast(`Đã dọn sạch ${redundantIds.length} bản ghi trùng tên điểm thấp hơn!`);
+      });
+    }
 
     if (dom.btnTcClearLeaderboard) {
       dom.btnTcClearLeaderboard.addEventListener("click", async () => {
@@ -3965,19 +4489,22 @@
           leaderboard.clearGrade(targetGrade);
         }
 
+        if (state.teacherTab === "lb") {
+          await loadTeacherLeaderboard();
+        }
         if (!dom.modalLeaderboard.classList.contains("hidden")) {
           renderModalLeaderboard();
         }
         if (state.screen === "result" && state.game) {
-          renderLeaderboardList(
-            dom.resultLeaderboardList,
-            leaderboard.getFiltered({
-              grade: state.game.grade,
-              unitId: state.game.unit.id,
-              mode: state.game.mode,
-              limit: 10
-            })
-          );
+          const refreshed = leaderboard.getFiltered({
+            grade: state.game.grade,
+            unitId: state.game.unit.id,
+            mode: state.game.mode
+          });
+          if (dom.resLbTotalCount) {
+            dom.resLbTotalCount.textContent = `Tổng: ${refreshed.length} học sinh`;
+          }
+          renderLeaderboardList(dom.resultLeaderboardList, refreshed);
         }
 
         showGlobalToast(

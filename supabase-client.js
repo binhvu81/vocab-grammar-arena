@@ -1,8 +1,8 @@
 /* ============================================================================
- * Vocab & Grammar Arena — Supabase Cloud Sync Module (v4.1)
+ * Vocab & Grammar Arena — Supabase Cloud Sync Module (v4.2)
  * Thương hiệu: by Tiếng Anh cùng thầy Bình
- * Cung cấp window.VGASupabase cho đồng bộ Bảng xếp hạng (leaderboard).
- * Tự động chuẩn hóa tên học sinh, lọc điểm cao nhất và dự phòng localStorage.
+ * Cung cấp window.VGASupabase cho Bảng Xếp Hạng Lớp (tối đa 1000 bản ghi),
+ * lấy danh sách gốc cho Giáo viên, xóa từng bản ghi theo id và dự phòng localStorage.
  * ========================================================================== */
 (function initVGASupabase() {
   "use strict";
@@ -10,6 +10,8 @@
   const RAW_SUPABASE_URL = "https://xhyisqbcgbovwuppttwy.supabase.co/rest/v1/";
   const SUPABASE_URL = RAW_SUPABASE_URL.replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
   const SUPABASE_ANON_KEY = "sb_publishable_33HILVxE_MNvszVv9NQf5Q_6_8GJcLP";
+  const LOCAL_LEADERBOARD_KEY = "vga_leaderboard_v1";
+  const MAX_LEADERBOARD_QUERY = 1000;
 
   let cachedClient = null;
   let clientInitFailed = false;
@@ -105,6 +107,7 @@
 
     return {
       id: row.id != null ? `sb-${row.id}` : `sb-${idx}-${createdAt}`,
+      rawId: row.id ?? null,
       name: displayName,
       grade: String(row.grade || fallbackGrade || ""),
       unitId: String(row.unit || ""),
@@ -126,8 +129,9 @@
     return (b.createdAt || 0) - (a.createdAt || 0);
   }
 
-  function dedupeLeaderboardEntries(entries, limit = 10) {
-    const cleanLimit = Math.max(1, Math.min(50, Number(limit) || 10));
+  function dedupeLeaderboardEntries(entries, limit = null) {
+    const hasPositiveLimit = Number.isFinite(Number(limit)) && Number(limit) > 0;
+    const cleanLimit = hasPositiveLimit ? Math.max(1, Math.min(MAX_LEADERBOARD_QUERY, Number(limit))) : null;
     const bestByStudent = new Map();
 
     (Array.isArray(entries) ? entries : []).forEach((rawEntry) => {
@@ -151,9 +155,65 @@
       }
     });
 
-    return Array.from(bestByStudent.values())
-      .sort(compareLeaderboardEntries)
-      .slice(0, cleanLimit);
+    const sorted = Array.from(bestByStudent.values()).sort(compareLeaderboardEntries);
+    return cleanLimit ? sorted.slice(0, cleanLimit) : sorted;
+  }
+
+  function unwrapRawId(id) {
+    if (id == null) return null;
+    const str = String(id).trim();
+    if (!str) return null;
+    const stripped = str.startsWith("sb-") ? str.slice(3) : str;
+    if (/^\d+$/.test(stripped)) {
+      return Number(stripped);
+    }
+    return stripped;
+  }
+
+  function removeLocalLeaderboardIds(ids) {
+    try {
+      if (typeof localStorage === "undefined") return;
+      const raw = localStorage.getItem(LOCAL_LEADERBOARD_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return;
+
+      const idSet = new Set();
+      (Array.isArray(ids) ? ids : [ids]).forEach((item) => {
+        if (item == null) return;
+        const s = String(item).trim();
+        if (!s) return;
+        idSet.add(s);
+        const unwrapped = unwrapRawId(s);
+        if (unwrapped != null) {
+          idSet.add(String(unwrapped));
+          idSet.add(`sb-${unwrapped}`);
+        }
+      });
+
+      if (idSet.size === 0) return;
+
+      let changed = false;
+      Object.keys(parsed).forEach((gradeKey) => {
+        const list = parsed[gradeKey];
+        if (!Array.isArray(list)) return;
+        const nextList = list.filter((entry) => {
+          if (!entry) return false;
+          const entryId = entry.id != null ? String(entry.id) : "";
+          const entryRawId = entry.rawId != null ? String(entry.rawId) : "";
+          const matched = (entryId && idSet.has(entryId)) || (entryRawId && idSet.has(entryRawId));
+          if (matched) changed = true;
+          return !matched;
+        });
+        parsed[gradeKey] = nextList;
+      });
+
+      if (changed) {
+        localStorage.setItem(LOCAL_LEADERBOARD_KEY, JSON.stringify(parsed));
+      }
+    } catch {
+      // Bỏ qua nếu localStorage bị khóa trong WebView riêng tư
+    }
   }
 
   async function submitLeaderboardEntry({ student_name, grade, unit, mode, score, accuracy, time_seconds }) {
@@ -189,13 +249,14 @@
     }
   }
 
-  async function fetchLeaderboard({ grade, unit = "all", mode = "all", limit = 10 } = {}) {
+  async function fetchLeaderboard({ grade, unit = "all", mode = "all", limit = null } = {}) {
     const client = getClient();
     if (!client) {
       return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", entries: [] };
     }
 
-    const cleanLimit = Math.max(1, Math.min(50, Number(limit) || 10));
+    const hasPositiveLimit = Number.isFinite(Number(limit)) && Number(limit) > 0;
+    const cleanLimit = hasPositiveLimit ? Math.max(1, Math.min(MAX_LEADERBOARD_QUERY, Number(limit))) : null;
 
     try {
       let query = client.from("leaderboard").select("*");
@@ -212,7 +273,7 @@
       const { data, error } = await query
         .order("score", { ascending: false })
         .order("time_seconds", { ascending: true })
-        .limit(Math.max(cleanLimit * 30, 300));
+        .limit(MAX_LEADERBOARD_QUERY);
 
       if (error) {
         return { ok: false, reason: classifyError(error), error: error.message || String(error), entries: [] };
@@ -227,6 +288,114 @@
       return { ok: true, entries, source: "cloud" };
     } catch (err) {
       return { ok: false, reason: classifyError(err), error: err?.message || String(err), entries: [] };
+    }
+  }
+
+  async function fetchRawLeaderboard({ grade = "all", unit = "all", mode = "all" } = {}) {
+    const client = getClient();
+    if (!client) {
+      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", entries: [] };
+    }
+
+    try {
+      let query = client
+        .from("leaderboard")
+        .select("id, student_name, grade, unit, mode, score, accuracy, time_seconds, created_at");
+
+      if (grade && grade !== "all") {
+        query = query.eq("grade", String(grade));
+      }
+      if (unit && unit !== "all") {
+        query = query.eq("unit", String(unit));
+      }
+      if (mode && mode !== "all") {
+        query = query.eq("mode", String(mode));
+      }
+
+      const { data, error } = await query
+        .order("score", { ascending: false })
+        .order("time_seconds", { ascending: true })
+        .order("created_at", { ascending: false })
+        .limit(MAX_LEADERBOARD_QUERY);
+
+      if (error) {
+        return { ok: false, reason: classifyError(error), error: error.message || String(error), entries: [] };
+      }
+
+      const entries = (Array.isArray(data) ? data : []).map((row) => ({
+        id: row.id,
+        student_name: String(row.student_name || "").trim() || "Ẩn danh",
+        grade: String(row.grade || ""),
+        unit: String(row.unit || ""),
+        mode: String(row.mode || ""),
+        score: Math.round(Number(row.score) || 0),
+        accuracy: Math.max(0, Math.min(100, Math.round(Number(row.accuracy) || 0))),
+        time_seconds: Number.isFinite(Number(row.time_seconds)) ? Math.max(0, Math.round(Number(row.time_seconds))) : null,
+        created_at: row.created_at || null
+      }));
+
+      return { ok: true, entries, source: "cloud" };
+    } catch (err) {
+      return { ok: false, reason: classifyError(err), error: err?.message || String(err), entries: [] };
+    }
+  }
+
+  async function deleteLeaderboardEntry(id) {
+    const rawId = unwrapRawId(id);
+    if (rawId == null || rawId === "") {
+      return { ok: false, reason: "unknown", error: "Thiếu mã bản ghi (id) để xóa." };
+    }
+
+    removeLocalLeaderboardIds([id, rawId]);
+
+    const client = getClient();
+    if (!client) {
+      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
+    }
+
+    try {
+      const { error } = await client.from("leaderboard").delete().eq("id", rawId);
+      if (error) {
+        return { ok: false, reason: classifyError(error), error: error.message || String(error) };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, reason: classifyError(err), error: err?.message || String(err) };
+    }
+  }
+
+  async function deleteLeaderboardEntries(ids) {
+    const rawIds = Array.from(
+      new Set(
+        (Array.isArray(ids) ? ids : [])
+          .map((item) => unwrapRawId(item))
+          .filter((item) => item != null && item !== "")
+      )
+    );
+
+    if (rawIds.length === 0) {
+      return { ok: true, deletedCount: 0 };
+    }
+
+    removeLocalLeaderboardIds([...(Array.isArray(ids) ? ids : []), ...rawIds]);
+
+    const client = getClient();
+    if (!client) {
+      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
+    }
+
+    try {
+      const chunkSize = 100;
+      for (let i = 0; i < rawIds.length; i += chunkSize) {
+        const chunk = rawIds.slice(i, i + chunkSize);
+        const { error } = await client.from("leaderboard").delete().in("id", chunk);
+        if (error) {
+          return { ok: false, reason: classifyError(error), error: error.message || String(error) };
+        }
+      }
+      return { ok: true, deletedCount: rawIds.length };
+    } catch (err) {
+      return { ok: false, reason: classifyError(err), error: err?.message || String(err) };
     }
   }
 
@@ -271,10 +440,15 @@
     getConfig,
     classifyError,
     statusLabel,
+    normalizeStudentNameDisplay,
     normalizeStudentNameKey,
+    compareLeaderboardEntries,
     dedupeLeaderboardEntries,
     submitLeaderboardEntry,
     fetchLeaderboard,
+    fetchRawLeaderboard,
+    deleteLeaderboardEntry,
+    deleteLeaderboardEntries,
     clearLeaderboard
   };
 })();

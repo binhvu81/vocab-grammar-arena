@@ -1,14 +1,14 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v5.0 — by Tiếng Anh cùng thầy Bình
+ * VOCAB & GRAMMAR ARENA v5.1 — by Tiếng Anh cùng thầy Bình
  * ============================================================================
  * Phân hệ:
  *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
  *   2. IconHelper (cập nhật cục bộ DOM + SVG dự phòng khi mất CDN)
- *   3. SoundEngine (Web Audio API) & SpeechEngine (en-US Nam tự nhiên + mở khóa WebView)
+ *   3. SoundEngine (Web Audio API) & SpeechEngine (Neural MP3 ưu tiên + fallback SpeechSynthesis)
  *   4. Storage (TeacherAuthStore PIN cố định, LeaderboardStore mở rộng)
- *   5. DialogManager, ToastManager, WebView Rescue & Reaction Overlay
- *   6. GameEngine (Picture Guess, Speed Match, Grammar Ninja, Sentence Builder, Mistake Loop)
+ *   5. DialogManager, ToastManager, WebView Rescue & Trendy Reaction Overlay
+ *   6. GameEngine (Picture Guess A-B-C-D, Speed Match, Grammar Ninja, Sentence Builder, Mistake Loop)
  *   7. TeacherStudio (Đấu Đội Máy chiếu & Tab Quản lý BXH Supabase)
  * ============================================================================
  */
@@ -223,6 +223,7 @@
             example: String(v.example || "").trim(),
             visual: String(v.visual || "").trim(),
             image: String(v.image || "").trim(),
+            audio: String(v.audio || "").trim(),
             visualDirect: Boolean(v.visualDirect)
           }))
       : [];
@@ -458,14 +459,30 @@
     }
 
     playCorrect(streak = 1) {
-      const boost = Math.min(streak - 1, 6) * 35;
-      this._playTone(587 + boost, 0, 0.11, "sine", 0.15);
-      this._playTone(880 + boost * 1.2, 0.08, 0.18, "triangle", 0.16);
+      const step = Math.min(Math.max(0, (Number(streak) || 1) - 1), 7);
+      const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
+      const root = scale[step];
+      this._playTone(root, 0, 0.11, "triangle", 0.14);
+      this._playTone(root * 1.25, 0.065, 0.13, "sine", 0.13);
+      this._playTone(root * 1.5, 0.13, 0.22, "triangle", 0.15);
     }
 
     playWrong() {
-      this._playTone(230, 0, 0.14, "sawtooth", 0.10);
-      this._playTone(170, 0.11, 0.22, "sawtooth", 0.11);
+      const ctx = this._ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(310, now);
+      osc.frequency.exponentialRampToValueAtTime(195, now + 0.26);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
     }
 
     playTick() {
@@ -489,10 +506,42 @@
       this.enabled = enabled;
       this.voices = [];
       this._speakTimer = null;
+      this._playSeq = 0;
+      this._wordAudioMap = new Map();
+      this._audioUnlocked = false;
+      this._audio = typeof Audio === "function" ? new Audio() : null;
+      if (this._audio) {
+        this._audio.preload = "auto";
+      }
       this._loadVoices();
       if ("speechSynthesis" in window) {
         window.speechSynthesis.onvoiceschanged = () => this._loadVoices();
       }
+    }
+
+    _normalizeWordKey(word) {
+      return String(word || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    indexVocabularyAudio(appData) {
+      this._wordAudioMap.clear();
+      const grades = appData && appData.grades ? Object.values(appData.grades) : [];
+      grades.forEach((g) => {
+        const units = Array.isArray(g?.units) ? g.units : [];
+        units.forEach((u) => {
+          const vocab = Array.isArray(u?.vocab) ? u.vocab : [];
+          vocab.forEach((v) => {
+            const key = this._normalizeWordKey(v?.word);
+            const audio = String(v?.audio || "").trim();
+            if (key && audio && !this._wordAudioMap.has(key)) {
+              this._wordAudioMap.set(key, audio);
+            }
+          });
+        });
+      });
     }
 
     _loadVoices() {
@@ -537,28 +586,49 @@
     }
 
     unlock() {
-      if (!("speechSynthesis" in window)) return;
       this._loadVoices();
+      if (this._audio && !this._audioUnlocked) {
+        this._audioUnlocked = true;
+      }
+      if (!("speechSynthesis" in window)) return;
       try {
         const synth = window.speechSynthesis;
         if (synth.paused) synth.resume();
-        if (!this._unlocked) {
-          this._unlocked = true;
-          const ping = new SpeechSynthesisUtterance(" ");
-          ping.lang = "en-US";
-          ping.volume = 0;
-          ping.rate = 10;
-          synth.speak(ping);
-        }
       } catch {
         // Ignore WebView restrictions
       }
     }
 
-    speak(text, { userInitiated = false, immediate = false } = {}) {
-      if (!this.enabled || !text || !("speechSynthesis" in window)) return;
-
+    _speakWithSynthesis(cleaned) {
+      if (!this.enabled || !cleaned || !("speechSynthesis" in window)) return;
       const synth = window.speechSynthesis;
+      try {
+        synth.cancel();
+      } catch {
+        // Ignore
+      }
+
+      const utterance = new SpeechSynthesisUtterance(cleaned);
+      utterance.lang = "en-US";
+      utterance.rate = 0.92;
+      utterance.pitch = 0.96;
+
+      const preferredVoice = this._pickBestUsMaleVoice();
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      try {
+        if (synth.paused) synth.resume();
+        synth.speak(utterance);
+      } catch {
+        // Ignore WebView restrictions
+      }
+    }
+
+    speak(text, { audioUrl = "", userInitiated = false, immediate = false } = {}) {
+      if (!this.enabled || !text) return;
+
       const cleaned = String(text).replace(/_{2,}/g, "blank").trim();
       if (!cleaned) return;
 
@@ -567,46 +637,76 @@
         this._speakTimer = null;
       }
 
-      try {
-        synth.cancel();
-      } catch {
-        // Ignore
+      const seq = ++this._playSeq;
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore
+        }
       }
 
-      const runSpeak = () => {
-        if (!this.enabled) return;
-        const utterance = new SpeechSynthesisUtterance(cleaned);
-        utterance.lang = "en-US";
-        utterance.rate = 0.9;
-        utterance.pitch = 0.95;
+      const resolvedAudio = String(audioUrl || "").trim() || this._wordAudioMap.get(this._normalizeWordKey(cleaned)) || "";
 
-        const preferredVoice = this._pickBestUsMaleVoice();
-        if (preferredVoice) {
-          utterance.voice = preferredVoice;
-        }
-
+      if (resolvedAudio && this._audio) {
         try {
-          if (synth.paused) synth.resume();
-          synth.speak(utterance);
+          const audio = this._audio;
+          audio.pause();
+          audio.onended = null;
+          audio.onerror = () => {
+            if (this._playSeq !== seq) return;
+            this._speakWithSynthesis(cleaned);
+          };
+          audio.src = resolvedAudio;
+          audio.currentTime = 0;
+          const playPromise = audio.play();
+          this._audioUnlocked = true;
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch((err) => {
+              if (this._playSeq !== seq) return;
+              if (err && err.name === "AbortError") return;
+              this._speakWithSynthesis(cleaned);
+            });
+          }
+          return;
         } catch {
-          // Ignore WebView restrictions
+          // Fallback to Web Speech below
         }
-      };
+      } else if (this._audio) {
+        try {
+          this._audio.pause();
+        } catch {
+          // Ignore
+        }
+      }
 
-      if (immediate) {
-        runSpeak();
+      if (immediate || userInitiated) {
+        this._speakWithSynthesis(cleaned);
       } else {
         this._speakTimer = setTimeout(() => {
           this._speakTimer = null;
-          runSpeak();
+          if (this._playSeq === seq) {
+            this._speakWithSynthesis(cleaned);
+          }
         }, 40);
       }
     }
 
     stop() {
+      this._playSeq += 1;
       if (this._speakTimer) {
         clearTimeout(this._speakTimer);
         this._speakTimer = null;
+      }
+      if (this._audio) {
+        try {
+          this._audio.onended = null;
+          this._audio.onerror = null;
+          this._audio.pause();
+          this._audio.currentTime = 0;
+        } catch {
+          // Ignore
+        }
       }
       if ("speechSynthesis" in window) {
         try {
@@ -925,6 +1025,9 @@
       const rawUnits = Array.isArray(window.APP_DATA.grades[g].units) ? window.APP_DATA.grades[g].units : [];
       window.APP_DATA.grades[g].units = rawUnits.map((u) => sanitizeUnit(u)).filter(Boolean);
     });
+    if (typeof speech !== "undefined" && typeof speech.indexVocabularyAudio === "function") {
+      speech.indexVocabularyAudio(window.APP_DATA);
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -1250,14 +1353,41 @@
     }
   }
 
-  /* --- Hiệu ứng phản hồi Mặt vui / Mặt buồn đồng bộ toàn bộ trò chơi --- */
-  function showAnswerReaction(type = "happy") {
+  /* --- Hiệu ứng phản hồi Mặt vui / Mặt buồn & câu Trendy đồng bộ toàn bộ trò chơi --- */
+  const TRENDY_CORRECT_MESSAGES = [
+    "Đỉnh nóc! 🔥",
+    "Out trình! ⚡",
+    "Quá cháy! 🚀",
+    "10 điểm không có nhưng! 💯",
+    "Chuẩn đét! ✨",
+    "Mượt quá luôn! 😎"
+  ];
+  const TRENDY_WRONG_MESSAGES = [
+    "Hơi xu rồi 😅",
+    "Suýt nữa trúng! 👀",
+    "Bị lừa rồi nha 🤭",
+    "Ối dồi ôi, câu sau gỡ! 💪",
+    "Chưa chuẩn lắm nè"
+  ];
+
+  function pickTrendyReactionMessage(type = "happy") {
+    const pool = type === "happy" ? TRENDY_CORRECT_MESSAGES : TRENDY_WRONG_MESSAGES;
+    const prev = showAnswerReaction._lastMsgByType?.[type] || "";
+    const filtered = pool.length > 1 ? pool.filter((m) => m !== prev) : pool;
+    const chosen = filtered[Math.floor(Math.random() * filtered.length)] || pool[0];
+    if (!showAnswerReaction._lastMsgByType) showAnswerReaction._lastMsgByType = {};
+    showAnswerReaction._lastMsgByType[type] = chosen;
+    return chosen;
+  }
+
+  function showAnswerReaction(type = "happy", messageOverride = "") {
     const overlay = dom.answerReactionOverlay;
-    if (!overlay) return;
+    const isHappy = type === "happy";
+    const phrase = messageOverride || pickTrendyReactionMessage(isHappy ? "happy" : "sad");
+    if (!overlay) return phrase;
 
     clearTimeout(showAnswerReaction._tid);
-    const isHappy = type === "happy";
-    const durationMs = isHappy ? 750 : 1100;
+    const durationMs = isHappy ? 800 : 1150;
 
     const svgFace = isHappy
       ? `<svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -1274,6 +1404,7 @@
          </svg>`;
 
     overlay.dataset.reaction = isHappy ? "happy" : "sad";
+    state.lastReactionText = phrase;
     overlay.innerHTML = `
       <div class="${isHappy ? "reaction-happy-anim reaction-badge-happy" : "reaction-sad-anim reaction-badge-sad"} inline-flex items-center gap-3 px-5 py-2.5 rounded-full shadow-xl border-2 ${
         isHappy
@@ -1282,7 +1413,7 @@
       }">
         ${svgFace}
         <span class="font-black text-base sm:text-lg whitespace-nowrap">
-          ${isHappy ? "Chính xác!" : "Tiếc quá!"}
+          ${escapeHtml(phrase)}
         </span>
       </div>
     `;
@@ -1293,6 +1424,7 @@
       delete overlay.dataset.reaction;
       overlay.innerHTML = "";
     }, durationMs);
+    return phrase;
   }
 
   function showLobbyNotice(message, type = "info") {
@@ -1686,6 +1818,11 @@
 
     const pictureGuessSelection =
       mode === "picture-guess" ? selectPictureGuessVocab(unit, isMistakeLoop) : null;
+    const distractorPool = Array.isArray(practiceConfig?.distractorPool)
+      ? practiceConfig.distractorPool
+      : Array.isArray(unit?.vocab)
+      ? unit.vocab
+      : [];
 
     const totalTarget =
       mode === "picture-guess"
@@ -1704,6 +1841,7 @@
       mode,
       grade,
       unit,
+      distractorPool,
       elapsedMs: 0,
       elapsedSec: 0,
       lastTickAt: Date.now(),
@@ -1712,6 +1850,7 @@
       pendingTimeouts: [],
       pendingContinue: null,
       currentFeedbackSpeakText: "",
+      currentFeedbackSpeakAudio: "",
       score: 0,
       streak: 0,
       maxStreak: 0,
@@ -2021,6 +2160,7 @@
     correctAnswer,
     explanation,
     speakText,
+    speakAudio = "",
     extraExample,
     maskBoard = false,
     continueLabel = "Tiếp tục (Enter)",
@@ -2035,6 +2175,7 @@
     setGamePaused(true);
     g.locked = true;
     g.currentFeedbackSpeakText = speakText || "";
+    g.currentFeedbackSpeakAudio = speakAudio || "";
 
     if (maskBoard) {
       const board = document.getElementById("sm-board-grid");
@@ -2112,7 +2253,9 @@
 
     const speakBtn = document.getElementById("btn-feedback-speak");
     if (speakBtn && speakText) {
-      speakBtn.addEventListener("click", () => speech.speak(speakText, { userInitiated: true }));
+      speakBtn.addEventListener("click", () =>
+        speech.speak(speakText, { audioUrl: speakAudio || "", userInitiated: true, immediate: true })
+      );
     }
 
     const continueBtn = document.getElementById("btn-feedback-continue");
@@ -2141,19 +2284,20 @@
     if (state.game) {
       state.game.pendingContinue = null;
       state.game.currentFeedbackSpeakText = "";
+      state.game.currentFeedbackSpeakAudio = "";
     }
   }
 
   /* --------------------------------------------------------------------------
-   * 6A-0. CHẾ ĐỘ MỚI (v5.0): NHÌN HÌNH ĐOÁN TỪ (PICTURE GUESS — 15 TỪ/LƯỢT + GỢI Ý)
+   * 6A-0. CHẾ ĐỘ MỚI (v5.1): NHÌN HÌNH ĐOÁN TỪ (TRẮC NGHIỆM A–B–C–D • 15 CÂU/VÁN)
    * -------------------------------------------------------------------------- */
   const PICTURE_GUESS_ROUND_LIMIT = 15;
-  const PG_HINT1_COST = 10;
-  const PG_HINT2_COST = 15;
+  const PG_HINT1_COST = 10; // Nấc 1: Bỏ 2 đáp án sai (50/50)
+  const PG_HINT2_COST = 10; // Nấc 2: Hiện nghĩa tiếng Việt
 
   function buildEmojiFallbackDataUri(emoji) {
     const glyph = String(emoji || "📘").trim() || "📘";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#fdf4ff"/><text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" font-size="68">${glyph}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" rx="24" fill="#fdf4ff"/><text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" font-size="64">${glyph}</text></svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
@@ -2167,38 +2311,53 @@
     return [...direct, ...fallback].slice(0, PICTURE_GUESS_ROUND_LIMIT);
   }
 
-  function normalizePictureGuessAnswer(str) {
+  function normalizePictureGuessWord(str) {
     return String(str || "")
       .trim()
       .toLowerCase()
-      .replace(/[’‘]/g, "'")
-      .replace(/[-–—]/g, " ")
-      .replace(/[.,!?;:"]/g, "")
       .replace(/\s+/g, " ");
   }
 
-  function buildPictureGuessSlotModel(word, revealFirstLetters = false) {
-    const words = String(word || "").trim().split(/\s+/).filter(Boolean);
-    let totalLetters = 0;
-    const tokenModels = words.map((token) => {
-      const letterChars = Array.from(token).filter((ch) => /[a-z0-9]/i.test(ch));
-      const revealQuota = !revealFirstLetters ? 0 : letterChars.length <= 3 ? 1 : 2;
-      let letterSeen = 0;
-      const chars = Array.from(token).map((ch) => {
-        if (!/[a-z0-9]/i.test(ch)) {
-          return { char: ch, isSep: true, revealed: true };
-        }
-        totalLetters += 1;
-        letterSeen += 1;
-        return {
-          char: ch,
-          isSep: false,
-          revealed: letterSeen <= revealQuota
-        };
-      });
-      return chars;
-    });
-    return { tokenModels, totalLetters, wordCount: words.length };
+  function buildPictureGuessQuestion(targetItem) {
+    const g = state.game;
+    const unitPool = Array.isArray(g?.distractorPool) && g.distractorPool.length
+      ? g.distractorPool
+      : Array.isArray(g?.unit?.vocab)
+      ? g.unit.vocab
+      : [];
+    const targetNorm = normalizePictureGuessWord(targetItem.word);
+    const seenWords = new Set([targetNorm]);
+    const distractors = [];
+
+    for (const cand of shuffleArray(unitPool)) {
+      if (distractors.length >= 3) break;
+      const candNorm = normalizePictureGuessWord(cand?.word);
+      if (!candNorm || seenWords.has(candNorm)) continue;
+      seenWords.add(candNorm);
+      distractors.push(cand);
+    }
+
+    if (distractors.length < 3 && g?.grade) {
+      const gradeUnits = Array.isArray(window.APP_DATA?.grades?.[g.grade]?.units)
+        ? window.APP_DATA.grades[g.grade].units
+        : [];
+      const extraPool = shuffleArray(gradeUnits.flatMap((u) => (Array.isArray(u.vocab) ? u.vocab : [])));
+      for (const cand of extraPool) {
+        if (distractors.length >= 3) break;
+        const candNorm = normalizePictureGuessWord(cand?.word);
+        if (!candNorm || seenWords.has(candNorm)) continue;
+        seenWords.add(candNorm);
+        distractors.push(cand);
+      }
+    }
+
+    const combined = shuffleArray([targetItem, ...distractors]);
+    const correctIdx = combined.findIndex((o) => normalizePictureGuessWord(o.word) === targetNorm);
+    return {
+      item: targetItem,
+      options: combined,
+      correctIdx: correctIdx >= 0 ? correctIdx : 0
+    };
   }
 
   function initPictureGuess(selectedVocab = null) {
@@ -2206,13 +2365,16 @@
       ? selectedVocab
       : selectPictureGuessVocab(state.game.unit, state.game.isMistakeLoop);
 
+    const questions = list.map((item) => buildPictureGuessQuestion(item));
+
     state.game.modeData = {
-      items: list,
+      questions,
       currentIndex: 0,
-      hintLevel: 0, // 0: chỉ ảnh + _ _ _ _, 1: + nghĩa tiếng Việt (-10đ), 2: + mở 1-2 chữ cái đầu (-15đ)
+      hintLevel: 0, // 0: chưa gợi ý, 1: đã bỏ 2 đáp án sai (-10đ), 2: + hiện nghĩa Việt (-10đ)
+      eliminatedIndices: new Set(),
       stealOfferPending: false,
       stealActive: false,
-      lastWrongInput: "",
+      stealWrongIdx: null,
       solvedCorrectly: false
     };
     renderPictureGuess();
@@ -2220,9 +2382,10 @@
 
   function resetPictureGuessTransient(md) {
     md.hintLevel = 0;
+    md.eliminatedIndices = new Set();
     md.stealOfferPending = false;
     md.stealActive = false;
-    md.lastWrongInput = "";
+    md.stealWrongIdx = null;
     md.solvedCorrectly = false;
   }
 
@@ -2237,7 +2400,7 @@
       g.activeTeam = g.baseTurnTeam;
       updateTeamScoreboard();
     }
-    if (md.currentIndex < md.items.length) {
+    if (md.currentIndex < md.questions.length) {
       renderPictureGuess();
     } else {
       finishGame(true);
@@ -2247,76 +2410,67 @@
   function renderPictureGuess() {
     const g = state.game;
     const md = g.modeData;
-    const item = md.items[md.currentIndex];
-    if (!item) {
+    const q = md.questions[md.currentIndex];
+    if (!q || !q.item) {
       finishGame(true);
       return;
     }
 
-    const slotModel = buildPictureGuessSlotModel(item.word, md.hintLevel >= 2);
+    const item = q.item;
+    const letters = ["A", "B", "C", "D"];
+    const btnThemes = [
+      "bg-sky-50 hover:bg-sky-100 border-sky-200 text-sky-950",
+      "bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-950",
+      "bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-950",
+      "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-950"
+    ];
+    const badgeThemes = [
+      "bg-sky-500 text-white",
+      "bg-violet-500 text-white",
+      "bg-amber-500 text-white",
+      "bg-emerald-500 text-white"
+    ];
+
     const stealingTeam = g.isTeamMode ? g.teams[1 - g.baseTurnTeam] : null;
     const origTeam = g.isTeamMode ? g.teams[g.baseTurnTeam] : null;
     const fallbackDataUri = buildEmojiFallbackDataUri(item.visual);
 
     const hintBtnLabel =
       md.hintLevel === 0
-        ? `Gợi ý 1: Hiện nghĩa (-${PG_HINT1_COST}đ)`
+        ? `Gợi ý 1: Bỏ 2 đáp án sai (-${PG_HINT1_COST}đ)`
         : md.hintLevel === 1
-        ? `Gợi ý 2: Mở chữ đầu (-${PG_HINT2_COST}đ)`
+        ? `Gợi ý 2: Hiện nghĩa tiếng Việt (-${PG_HINT2_COST}đ)`
         : "Đã mở hết gợi ý";
-
-    const slotsHtml = slotModel.tokenModels
-      .map(
-        (chars) => `
-          <div class="inline-flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 px-1.5 py-1">
-            ${chars
-              .map((c) => {
-                if (c.isSep) {
-                  return `<span class="font-black text-lg sm:text-xl text-slate-500 px-0.5">${escapeHtml(c.char)}</span>`;
-                }
-                if (md.solvedCorrectly) {
-                  return `<span class="pg-slot-box inline-flex items-center justify-center min-w-[26px] sm:min-w-[32px] h-9 sm:h-10 px-1.5 rounded-xl bg-emerald-100 text-emerald-800 border-2 border-emerald-400 font-black text-base sm:text-xl uppercase">${escapeHtml(c.char)}</span>`;
-                }
-                if (c.revealed) {
-                  return `<span class="pg-slot-box pg-slot-revealed inline-flex items-center justify-center min-w-[26px] sm:min-w-[32px] h-9 sm:h-10 px-1.5 rounded-xl bg-indigo-100 text-indigo-800 border-2 border-indigo-400 font-black text-base sm:text-xl uppercase animate-pop">${escapeHtml(c.char)}</span>`;
-                }
-                return `<span class="pg-slot-box inline-flex items-center justify-center min-w-[24px] sm:min-w-[30px] h-9 sm:h-10 px-1 rounded-xl bg-white text-slate-400 border-2 border-b-4 border-slate-300 font-black text-base sm:text-xl">_</span>`;
-              })
-              .join("")}
-          </div>
-        `
-      )
-      .join('<span class="w-2.5 sm:w-4 shrink-0"></span>');
 
     dom.arenaStage.innerHTML = `
       <div class="space-y-4 sm:space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-fuchsia-50 text-fuchsia-800 border border-fuchsia-200 font-extrabold text-xs sm:text-sm whitespace-nowrap">
             <i data-lucide="image" class="w-4 h-4 text-fuchsia-600 shrink-0"></i>
-            <span>Từ ${md.currentIndex + 1} / ${md.items.length}</span>
+            <span>Câu ${md.currentIndex + 1} / ${md.questions.length}</span>
           </span>
-          <span class="text-xs sm:text-sm font-extrabold text-slate-500 whitespace-nowrap">
-            ${slotModel.totalLetters} chữ cái • ${slotModel.wordCount} từ
-          </span>
+
+          <button type="button" id="btn-pg-hint"
+            ${md.hintLevel >= 2 || g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
+            class="btn-game min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 border-b-4 font-black text-xs sm:text-sm whitespace-nowrap disabled:opacity-45 shadow-sm">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <span>${escapeHtml(hintBtnLabel)}</span>
+          </button>
         </div>
 
-        <!-- Khung hình ảnh + Dãy ô chữ cái _ _ _ _ -->
-        <div class="pg-visual-stage p-4 sm:p-6 rounded-3xl bg-gradient-to-br from-fuchsia-50/70 via-white to-indigo-50/70 border-2 border-fuchsia-200/80 flex flex-col items-center text-center gap-4">
-          <div class="vga-visual-frame w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-white border-2 border-fuchsia-200 shadow-sm p-4 flex items-center justify-center">
-            <img id="pg-image" src="${escapeHtml(item.image || fallbackDataUri)}" alt="Minh họa từ vựng"
-              class="w-full h-full object-contain select-none" />
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-1 max-w-full" aria-label="Ô chữ gợi ý số chữ cái">
-            ${slotsHtml}
+        <!-- Khung ảnh chụp thật bo tròn rõ nét (aspect 4/3) -->
+        <div class="pg-visual-stage p-4 sm:p-6 rounded-3xl bg-gradient-to-br from-fuchsia-50/70 via-white to-indigo-50/70 border-2 border-fuchsia-200/80 flex flex-col items-center text-center gap-3.5">
+          <div class="vga-photo-frame w-full max-w-[330px] sm:max-w-[390px] aspect-[4/3] rounded-3xl bg-slate-100 border-2 border-fuchsia-200 shadow-md overflow-hidden">
+            <img id="pg-image" src="${escapeHtml(item.image || fallbackDataUri)}" alt="Ảnh minh họa từ vựng"
+              class="w-full h-full object-cover select-none" />
           </div>
 
           ${
-            md.hintLevel >= 1
+            md.hintLevel >= 2
               ? `<div id="pg-meaning-hint" class="w-full max-w-md px-4 py-3 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-black text-base sm:text-lg leading-snug animate-pop">
                    💡 Nghĩa tiếng Việt: <span class="text-indigo-700">${escapeHtml(item.meaning)}</span>
                  </div>`
-              : `<div class="text-sm font-bold text-slate-500">Nhìn hình và gõ từ/cụm từ tiếng Anh tương ứng bên dưới</div>`
+              : `<div class="text-sm sm:text-base font-bold text-slate-600 text-balance">Nhìn hình và chọn từ tiếng Anh tương ứng (A–B–C–D)</div>`
           }
         </div>
 
@@ -2326,7 +2480,7 @@
                 <div class="space-y-0.5">
                   <div class="font-black text-amber-950 text-sm sm:text-base flex items-center gap-1.5">
                     <i data-lucide="zap" class="w-5 h-5 text-amber-600 shrink-0"></i>
-                    <span>${escapeHtml(origTeam.name)} đoán chưa đúng! Cơ hội CƯỚP ĐIỂM cho ${escapeHtml(stealingTeam.name)}!</span>
+                    <span>${escapeHtml(origTeam.name)} chọn chưa đúng! Cơ hội CƯỚP ĐIỂM cho ${escapeHtml(stealingTeam.name)}!</span>
                   </div>
                   <div class="text-xs sm:text-sm font-bold text-amber-800">Đáp án chuẩn vẫn đang được giữ bí mật.</div>
                 </div>
@@ -2345,41 +2499,39 @@
             : ""
         }
 
-        <!-- Ô nhập đáp án chống tự gợi ý trên điện thoại + Các nút hành động -->
-        <form id="pg-form" class="space-y-3" autocomplete="off">
-          <div>
-            <label for="pg-input" class="sr-only">Nhập từ tiếng Anh</label>
-            <input id="pg-input" name="vga-pg-answer" type="text"
-              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-              inputmode="text" enterkeyhint="done"
-              ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
-              placeholder="Gõ từ tiếng Anh vào đây..."
-              class="w-full min-h-[54px] px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-fuchsia-500 focus:ring-4 focus:ring-fuchsia-100 outline-none text-lg sm:text-xl font-black text-center text-slate-900 placeholder:text-slate-400 transition" />
-          </div>
+        <!-- 4 nút lựa chọn lớn A, B, C, D -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          ${q.options
+            .map((opt, idx) => {
+              const isEliminated = md.eliminatedIndices.has(idx);
+              const isStealWrong = md.stealWrongIdx === idx;
+              const isSolvedChoice = md.solvedCorrectly && idx === q.correctIdx;
+              const disabled = isEliminated || isStealWrong || md.stealOfferPending || g.locked || md.solvedCorrectly;
+              const cls = isSolvedChoice
+                ? "bg-emerald-500 text-white border-emerald-600 animate-pop"
+                : isStealWrong
+                ? "bg-rose-500 text-white border-rose-600 opacity-75 cursor-not-allowed"
+                : isEliminated
+                ? "bg-slate-100 text-slate-400 border-slate-200 opacity-30 line-through cursor-not-allowed"
+                : btnThemes[idx];
+              const badgeCls = isSolvedChoice
+                ? "bg-emerald-700 text-white"
+                : isStealWrong
+                ? "bg-rose-700 text-white"
+                : badgeThemes[idx];
 
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <button type="button" id="btn-pg-hint"
-              ${md.hintLevel >= 2 || g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
-              class="btn-game sm:col-span-5 min-h-[50px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 border-b-4 font-black text-sm sm:text-base whitespace-nowrap disabled:opacity-45">
-              <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 shrink-0"></i>
-              <span>${escapeHtml(hintBtnLabel)}</span>
-            </button>
-
-            <button type="button" id="btn-pg-skip"
-              ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
-              class="btn-game sm:col-span-3 min-h-[50px] inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 border-b-4 font-extrabold text-sm sm:text-base whitespace-nowrap disabled:opacity-45">
-              <i data-lucide="skip-forward" class="w-4 h-4 shrink-0"></i>
-              <span>Bỏ qua</span>
-            </button>
-
-            <button type="submit" id="btn-pg-submit"
-              ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
-              class="btn-game sm:col-span-4 min-h-[50px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white border-2 border-fuchsia-700 border-b-4 font-black text-base sm:text-lg shadow-md whitespace-nowrap disabled:opacity-45">
-              <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
-              <span>Kiểm tra</span>
-            </button>
-          </div>
-        </form>
+              return `
+                <button type="button" data-idx="${idx}" ${disabled ? "disabled" : ""}
+                  class="pg-option btn-game w-full min-h-[58px] sm:min-h-[66px] p-4 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 transition ${cls}">
+                  <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${badgeCls} font-black text-base sm:text-lg flex items-center justify-center shrink-0 shadow-sm">
+                    ${letters[idx]}
+                  </span>
+                  <span class="font-extrabold text-lg sm:text-xl leading-snug break-words flex-1">${escapeHtml(opt.word)}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
       </div>
     `;
     renderIcons(dom.arenaStage);
@@ -2393,21 +2545,11 @@
       };
     }
 
-    const pgForm = document.getElementById("pg-form");
-    const pgInput = document.getElementById("pg-input");
     const hintBtn = document.getElementById("btn-pg-hint");
-    const skipBtn = document.getElementById("btn-pg-skip");
     const stealBtn = document.getElementById("btn-pg-steal");
     const skipStealBtn = document.getElementById("btn-pg-skip-steal");
 
-    if (pgForm) {
-      pgForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        handlePictureGuessSubmit();
-      });
-    }
     if (hintBtn) hintBtn.addEventListener("click", handlePictureGuessHint);
-    if (skipBtn) skipBtn.addEventListener("click", handlePictureGuessSkip);
 
     if (stealBtn) {
       stealBtn.addEventListener("click", () => {
@@ -2427,109 +2569,90 @@
         sound.playClick();
         md.stealOfferPending = false;
         g.completedCount += 1;
-        revealPictureGuessWrongAndShowDrawer(item, md.lastWrongInput);
+        revealPictureGuessWrongAndShowDrawer(q, md.stealWrongIdx);
       });
     }
 
-    if (pgInput && !g.locked && !md.stealOfferPending && !md.solvedCorrectly) {
-      pgInput.focus({ preventScroll: true });
-    }
+    dom.arenaStage.querySelectorAll(".pg-option").forEach((btn) => {
+      btn.addEventListener("click", () => handlePictureGuessAnswer(Number(btn.dataset.idx)));
+    });
   }
 
   function handlePictureGuessHint() {
     const g = state.game;
     if (!g || g.mode !== "picture-guess" || g.locked || g.finished) return;
     const md = g.modeData;
-    if (!md || md.stealOfferPending || md.hintLevel >= 2) return;
+    if (!md || md.stealOfferPending || md.solvedCorrectly || md.hintLevel >= 2) return;
+    const q = md.questions[md.currentIndex];
+    if (!q) return;
 
     sound.playClick();
     if (md.hintLevel === 0) {
+      const wrongIndices = q.options
+        .map((_, idx) => idx)
+        .filter((idx) => idx !== q.correctIdx && idx !== md.stealWrongIdx && !md.eliminatedIndices.has(idx));
+      shuffleArray(wrongIndices)
+        .slice(0, 2)
+        .forEach((idx) => md.eliminatedIndices.add(idx));
       md.hintLevel = 1;
       applyHintPenalty(PG_HINT1_COST);
-      showGlobalToast(`Đã mở Gợi ý 1: Nghĩa tiếng Việt (-${PG_HINT1_COST}đ)`);
+      showGlobalToast(`Đã mở Gợi ý 1: Loại 2 đáp án sai (-${PG_HINT1_COST}đ)`);
     } else if (md.hintLevel === 1) {
       md.hintLevel = 2;
       applyHintPenalty(PG_HINT2_COST);
-      showGlobalToast(`Đã mở Gợi ý 2: Hé lộ chữ cái đầu (-${PG_HINT2_COST}đ)`);
+      showGlobalToast(`Đã mở Gợi ý 2: Nghĩa tiếng Việt (-${PG_HINT2_COST}đ)`);
     }
     renderPictureGuess();
   }
 
-  function revealPictureGuessWrongAndShowDrawer(item, userInputText, customTitle = null) {
-    const g = state.game;
+  function revealPictureGuessWrongAndShowDrawer(q, wrongIdx, customTitle = null) {
+    const item = q.item;
+    const buttons = dom.arenaStage.querySelectorAll(".pg-option");
+    if (Number.isInteger(wrongIdx) && buttons[wrongIdx]) {
+      buttons[wrongIdx].className =
+        "pg-option btn-game w-full min-h-[58px] sm:min-h-[66px] p-4 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 bg-rose-500 text-white border-rose-600 animate-shake";
+    }
+    if (buttons[q.correctIdx]) {
+      buttons[q.correctIdx].className =
+        "pg-option btn-game w-full min-h-[58px] sm:min-h-[66px] p-4 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 bg-emerald-500 text-white border-emerald-600";
+    }
+    const banner = document.getElementById("team-steal-banner");
+    if (banner) banner.classList.add("hidden");
+
     showFeedbackDrawer({
       status: "wrong",
-      title: customTitle || "Chưa chính xác! Ghi nhớ từ này nhé:",
+      title: customTitle || `${state.lastReactionText || pickTrendyReactionMessage("sad")} — Ghi nhớ từ này nhé:`,
       correctAnswer: formatWordWithPhonetic(item.word, item.phonetic),
       explanation: `Nghĩa tiếng Việt: ${item.meaning}`,
       extraExample: item.example ? `Ví dụ: "${item.example}"` : "",
       speakText: item.word,
+      speakAudio: item.audio || "",
       onContinue: advancePictureGuessToNext
     });
   }
 
-  function handlePictureGuessSkip() {
-    const g = state.game;
-    if (!g || g.mode !== "picture-guess" || g.locked || g.finished) return;
-    const md = g.modeData;
-    const item = md.items[md.currentIndex];
-    if (!item || md.stealOfferPending) return;
-
-    g.locked = true;
-    if (!g.isMistakeLoop) {
-      g.completedCount += 1;
-    }
-
-    registerWrong(
-      {
-        key: `pg-${item.id}`,
-        prompt: `${item.visual || "🖼️"} ${item.meaning}`,
-        yourAnswer: "(Bỏ qua)",
-        correctAnswer: formatWordWithPhonetic(item.word, item.phonetic),
-        explanation: item.example ? `Ví dụ: "${item.example}"` : `Nghĩa tiếng Việt: ${item.meaning}`,
-        speakText: item.word
-      },
-      "vocab",
-      item
-    );
-
-    revealPictureGuessWrongAndShowDrawer(item, "(Bỏ qua)", "Đã bỏ qua! Xem đáp án chuẩn nhé:");
-  }
-
-  function handlePictureGuessSubmit() {
+  function handlePictureGuessAnswer(chosenIdx) {
     const g = state.game;
     if (!g || g.mode !== "picture-guess" || g.locked || g.finished) return;
     const md = g.modeData;
     if (!md || md.stealOfferPending || md.solvedCorrectly) return;
+    if (md.eliminatedIndices.has(chosenIdx) || md.stealWrongIdx === chosenIdx) return;
 
-    const item = md.items[md.currentIndex];
-    const pgInput = document.getElementById("pg-input");
-    const rawVal = String(pgInput?.value || "").trim();
-    if (!rawVal) {
-      if (pgInput) {
-        pgInput.classList.add("animate-shake", "border-rose-400");
-        pgInput.focus();
-        setTimeout(() => pgInput.classList.remove("animate-shake", "border-rose-400"), 400);
-      }
-      sound.playWrong();
-      return;
-    }
+    const q = md.questions[md.currentIndex];
+    if (!q || chosenIdx < 0 || chosenIdx >= q.options.length) return;
+    const item = q.item;
+    const chosenText = q.options[chosenIdx]?.word || "";
 
-    const isCorrect = normalizePictureGuessAnswer(rawVal) === normalizePictureGuessAnswer(item.word);
-    if (isCorrect) {
+    if (chosenIdx === q.correctIdx) {
       g.locked = true;
       md.solvedCorrectly = true;
-      speech.speak(item.word, { userInitiated: true, immediate: true });
+      speech.speak(item.word, { audioUrl: item.audio || "", userInitiated: true, immediate: true });
       registerCorrect();
       renderPictureGuess();
-      scheduleGameTimeout(advancePictureGuessToNext, 750);
+      scheduleGameTimeout(advancePictureGuessToNext, 850);
     } else {
-      if (pgInput) {
-        pgInput.classList.add("animate-shake", "border-rose-500");
-      }
-
       if (g.isTeamMode && !md.stealActive) {
-        md.lastWrongInput = rawVal;
+        md.stealWrongIdx = chosenIdx;
         md.stealOfferPending = true;
         setGamePaused(true);
 
@@ -2537,10 +2660,11 @@
           {
             key: `pg-${item.id}`,
             prompt: `${item.visual || "🖼️"} ${item.meaning}`,
-            yourAnswer: rawVal,
+            yourAnswer: chosenText,
             correctAnswer: formatWordWithPhonetic(item.word, item.phonetic),
             explanation: item.example ? `Ví dụ: "${item.example}"` : `Nghĩa tiếng Việt: ${item.meaning}`,
-            speakText: item.word
+            speakText: item.word,
+            speakAudio: item.audio || ""
           },
           "vocab",
           item
@@ -2559,18 +2683,19 @@
         {
           key: `pg-${item.id}`,
           prompt: `${item.visual || "🖼️"} ${item.meaning}`,
-          yourAnswer: rawVal,
+          yourAnswer: chosenText,
           correctAnswer: formatWordWithPhonetic(item.word, item.phonetic),
           explanation: item.example ? `Ví dụ: "${item.example}"` : `Nghĩa tiếng Việt: ${item.meaning}`,
-          speakText: item.word
+          speakText: item.word,
+          speakAudio: item.audio || ""
         },
         "vocab",
         item
       );
 
       revealPictureGuessWrongAndShowDrawer(
-        item,
-        rawVal,
+        q,
+        chosenIdx,
         md.stealActive ? "Cả 2 đội đều đoán chưa đúng! Xem đáp án chuẩn nhé:" : null
       );
     }
@@ -2763,8 +2888,12 @@
       md.selectedRightId = null;
 
       if (matchedItem) {
-        // Chỉ tự động đọc tiếng Anh 1 lần khi nối đúng
-        speech.speak(matchedItem.word);
+        // Tự động phát MP3 chuẩn phòng thu khi nối đúng
+        speech.speak(matchedItem.word, {
+          audioUrl: matchedItem.audio || "",
+          userInitiated: true,
+          immediate: true
+        });
       }
 
       registerCorrect();
@@ -2825,7 +2954,8 @@
           yourAnswer: chosenVie ? chosenVie.meaning : "",
           correctAnswer: engWord.meaning,
           explanation: expText,
-          speakText: engWord.word
+          speakText: engWord.word,
+          speakAudio: engWord.audio || ""
         },
         "vocab",
         engWord
@@ -2833,11 +2963,12 @@
 
       showFeedbackDrawer({
         status: "wrong",
-        title: `Chưa chính xác! Ghi nhớ từ "${engWord.word}" nhé:`,
+        title: `${state.lastReactionText || pickTrendyReactionMessage("sad")} — Ghi nhớ từ "${engWord.word}" nhé:`,
         correctAnswer: `${wordLabel} = ${engWord.meaning}`,
         explanation: `Bạn vừa nối nhầm với "${chosenVie?.meaning || ""}". Bấm Space để nghe phát âm chuẩn!`,
         extraExample: engWord.example ? `Ví dụ: "${engWord.example}"` : "",
         speakText: engWord.word,
+        speakAudio: engWord.audio || "",
         maskBoard: true,
         onContinue: () => {
           md.selectedLeftId = null;
@@ -2986,7 +3117,7 @@
             }
           </div>
           <span class="hidden md:inline-flex items-center gap-1 text-xs font-bold text-slate-400">
-            Phím 1–4 chọn đáp án • Space nghe phát âm sau khi trả lời
+            Phím 1–4 hoặc A–D chọn đáp án
           </span>
         </div>
 
@@ -3162,11 +3293,10 @@
 
     showFeedbackDrawer({
       status: "wrong",
-      title: customTitle || "Chưa đúng rồi! Xem giải thích ngữ pháp nhé:",
+      title: customTitle || `${state.lastReactionText || pickTrendyReactionMessage("sad")} — Xem giải thích ngữ pháp nhé:`,
       correctAnswer: correctText,
       explanation: q.explanation,
       extraExample: `Câu hoàn chỉnh: "${fullCorrectSentence}"`,
-      speakText: fullCorrectSentence,
       onContinue: () => {
         if (g.isMistakeLoop) {
           // Đẩy xuống cuối hàng đợi để ép làm lại đến khi đúng 100%
@@ -3203,7 +3333,7 @@
       registerCorrect();
       const winTitle = md.stealActive
         ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
-        : "Chính xác! Làm tốt lắm!";
+        : (state.lastReactionText || pickTrendyReactionMessage("happy"));
 
       showFeedbackDrawer({
         status: "correct",
@@ -3211,7 +3341,6 @@
         correctAnswer: correctText,
         explanation: q.explanation,
         extraExample: `Câu hoàn chỉnh: "${fullCorrectSentence}"`,
-        speakText: fullCorrectSentence,
         onContinue: advanceGrammarToNext
       });
     } else {
@@ -3227,8 +3356,7 @@
             prompt: q.question,
             yourAnswer: chosenText,
             correctAnswer: correctText,
-            explanation: q.explanation,
-            speakText: fullCorrectSentence
+            explanation: q.explanation
           },
           "grammar",
           q
@@ -3249,8 +3377,7 @@
           prompt: q.question,
           yourAnswer: chosenText,
           correctAnswer: correctText,
-          explanation: q.explanation,
-          speakText: fullCorrectSentence
+          explanation: q.explanation
         },
         "grammar",
         q
@@ -3566,11 +3693,10 @@
 
     showFeedbackDrawer({
       status: "wrong",
-      title: customTitle || "Thứ tự từ chưa đúng! Xem câu chuẩn nhé:",
+      title: customTitle || `${state.lastReactionText || pickTrendyReactionMessage("sad")} — Xem câu chuẩn nhé:`,
       correctAnswer: item.sentence,
       explanation: item.note || `Nghĩa: ${item.meaning}`,
       extraExample: `Câu bạn vừa ghép: ${builtSentence}`,
-      speakText: item.sentence,
       onContinue: () => {
         if (g.isMistakeLoop) {
           md.items.push(buildSentenceItem(item, `-r${Date.now()}`));
@@ -3607,18 +3733,16 @@
         zone.classList.add("!bg-emerald-50", "!border-emerald-400", "animate-pop");
       }
       registerCorrect();
-      speech.speak(item.sentence);
 
       const winTitle = md.stealActive
         ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
-        : "Chính xác tuyệt đối!";
+        : (state.lastReactionText || pickTrendyReactionMessage("happy"));
 
       showFeedbackDrawer({
         status: "correct",
         title: winTitle,
         correctAnswer: item.sentence,
         explanation: item.note || `Nghĩa tiếng Việt: ${item.meaning}`,
-        speakText: item.sentence,
         onContinue: advanceSentenceToNext
       });
     } else {
@@ -3637,8 +3761,7 @@
             prompt: item.meaning,
             yourAnswer: builtSentence,
             correctAnswer: item.sentence,
-            explanation: item.note,
-            speakText: item.sentence
+            explanation: item.note
           },
           "sentences",
           item
@@ -3659,8 +3782,7 @@
           prompt: item.meaning,
           yourAnswer: builtSentence,
           correctAnswer: item.sentence,
-          explanation: item.note,
-          speakText: item.sentence
+          explanation: item.note
         },
         "sentences",
         item
@@ -3886,7 +4008,7 @@
             </div>
             ${
               item.speakText
-                ? `<button type="button" data-review-speak="${escapeHtml(item.speakText)}"
+                ? `<button type="button" data-review-speak="${escapeHtml(item.speakText)}" data-review-audio="${escapeHtml(item.speakAudio || "")}"
                     aria-label="Nghe phát âm câu sai ${i + 1}" title="Nghe phát âm chuẩn"
                     class="review-speak-btn btn-game shrink-0 w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 border border-sky-300 flex items-center justify-center">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
@@ -3911,7 +4033,13 @@
         .join("");
 
       dom.resultWrongList.querySelectorAll(".review-speak-btn").forEach((btn) => {
-        btn.addEventListener("click", () => speech.speak(btn.dataset.reviewSpeak, { userInitiated: true }));
+        btn.addEventListener("click", () =>
+          speech.speak(btn.dataset.reviewSpeak, {
+            audioUrl: btn.dataset.reviewAudio || "",
+            userInitiated: true,
+            immediate: true
+          })
+        );
       });
     }
 
@@ -3970,7 +4098,8 @@
     startGame({
       grade: g.grade,
       mode: g.mode,
-      unit: practiceUnit
+      unit: practiceUnit,
+      distractorPool: Array.isArray(g.distractorPool) && g.distractorPool.length ? g.distractorPool : (g.unit?.vocab || [])
     });
   }
 
@@ -4773,7 +4902,6 @@
         showGlobalToast("Unit này chưa có từ vựng để ôn tập!");
         return;
       }
-      speech.unlock();
       sound.playClick();
       if (window.VGAFlashcards && typeof window.VGAFlashcards.open === "function") {
         window.VGAFlashcards.open(unit, state.selectedGrade);
@@ -5207,12 +5335,16 @@
 
       const g = state.game;
 
-      // Ngăn kéo đang mở: Space đọc câu hoàn chỉnh, Enter tiếp tục sang câu sau
+      // Ngăn kéo đang mở: Space đọc từ (chế độ từ vựng), Enter tiếp tục sang câu sau
       if (g.pendingContinue) {
         if (e.key === " ") {
-          e.preventDefault();
-          if (g.currentFeedbackSpeakText) {
-            speech.speak(g.currentFeedbackSpeakText, { userInitiated: true });
+          if (g.mode !== "grammar-ninja" && g.mode !== "sentence-builder" && g.currentFeedbackSpeakText) {
+            e.preventDefault();
+            speech.speak(g.currentFeedbackSpeakText, {
+              audioUrl: g.currentFeedbackSpeakAudio || "",
+              userInitiated: true,
+              immediate: true
+            });
           }
           return;
         }
@@ -5223,7 +5355,20 @@
         }
       }
 
-      if (g.mode === "grammar-ninja" && !g.locked && !g.modeData?.stealOfferPending) {
+      if (g.mode === "picture-guess" && !g.locked && !g.modeData?.stealOfferPending && !g.modeData?.solvedCorrectly) {
+        const lower = e.key.toLowerCase();
+        if (lower === "h") {
+          e.preventDefault();
+          handlePictureGuessHint();
+          return;
+        }
+        const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+        const idx = keyMap[lower];
+        if (idx !== undefined) {
+          e.preventDefault();
+          handlePictureGuessAnswer(idx);
+        }
+      } else if (g.mode === "grammar-ninja" && !g.locked && !g.modeData?.stealOfferPending) {
         const lower = e.key.toLowerCase();
         if (lower === "h") {
           e.preventDefault();

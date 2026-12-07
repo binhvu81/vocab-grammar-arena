@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v5.0 — ÔN TẬP TRƯỚC GIỜ G (FLASHCARDS HÌNH ẢNH + TỰ ĐỘNG ĐỌC)
+ * VOCAB & GRAMMAR ARENA v5.1 — ÔN TẬP TRƯỚC GIỜ G (FLASHCARDS ẢNH THẬT + GIỌNG NEURAL MP3)
  * Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình
  * ============================================================================
  */
@@ -53,6 +53,7 @@
         exampleVi: matchedSentence ? matchedSentence.meaning : "",
         visual: v.visual || "📘",
         image: v.image || "",
+        audio: v.audio || "",
         visualDirect: Boolean(v.visualDirect)
       };
     });
@@ -61,10 +62,11 @@
   function speakCurrentWord({ immediate = true } = {}) {
     const card = cards[currentIndex];
     if (!card || !ctx?.speech) return;
-    if (typeof ctx.speech.unlock === "function") {
-      ctx.speech.unlock();
-    }
-    ctx.speech.speak(card.word, { userInitiated: true, immediate });
+    ctx.speech.speak(card.word, {
+      audioUrl: card.audio || "",
+      userInitiated: true,
+      immediate
+    });
   }
 
   function applyCardImage(imgEl, card) {
@@ -292,10 +294,6 @@
     if (list.length === 0) {
       if (ctx?.showToast) ctx.showToast("Unit này chưa có từ vựng để ôn tập Flashcard!");
       return;
-    }
-
-    if (ctx?.speech && typeof ctx.speech.unlock === "function") {
-      ctx.speech.unlock();
     }
 
     currentUnit = unit;

@@ -23,7 +23,8 @@ window.APP_DATA.grades["8"] = {
           "example": "What do you usually do in your leisure time?",
           "visual": "⏰",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/23f0.svg"
+          "image": "assets/img/leisure-time.webp",
+          "audio": "assets/audio/leisure-time.mp3"
         },
         {
           "id": "g8u1-v2",
@@ -33,7 +34,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Tom loves spending his free time with close friends.",
           "visual": "⏳",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/23f3.svg"
+          "image": "assets/img/free-time-01f6.webp",
+          "audio": "assets/audio/free-time.mp3"
         },
         {
           "id": "g8u1-v3",
@@ -43,7 +45,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Trang is keen on learning to do DIY at home.",
           "visual": "🛠️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6e0.svg"
+          "image": "assets/img/do-diy.webp",
+          "audio": "assets/audio/do-diy.mp3"
         },
         {
           "id": "g8u1-v4",
@@ -53,7 +56,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Mai loves to do puzzles online for thirty minutes daily.",
           "visual": "🧩",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e9.svg"
+          "image": "assets/img/do-puzzles.webp",
+          "audio": "assets/audio/do-puzzles.mp3"
         },
         {
           "id": "g8u1-v5",
@@ -63,7 +67,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My brother spends lots of time trying to surf the net.",
           "visual": "🌐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f310.svg"
+          "image": "assets/img/surf-the-net.webp",
+          "audio": "assets/audio/surf-the-net.mp3"
         },
         {
           "id": "g8u1-v6",
@@ -73,7 +78,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Teens often message friends every evening to keep in touch.",
           "visual": "💬",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4ac.svg"
+          "image": "assets/img/message-friends.webp",
+          "audio": "assets/audio/message-friends.mp3"
         },
         {
           "id": "g8u1-v7",
@@ -83,7 +89,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I usually hang out with my friends at the park.",
           "visual": "🧋",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9cb.svg"
+          "image": "assets/img/hang-out.webp",
+          "audio": "assets/audio/hang-out.mp3"
         },
         {
           "id": "g8u1-v8",
@@ -93,7 +100,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We often play sport together after school to stay healthy.",
           "visual": "⚽",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
+          "image": "assets/img/play-sport.webp",
+          "audio": "assets/audio/play-sport.mp3"
         },
         {
           "id": "g8u1-v9",
@@ -103,7 +111,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Trang is looking for a new knitting kit at shops.",
           "visual": "🧶",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f6.svg"
+          "image": "assets/img/knitting-kit.webp",
+          "audio": "assets/audio/knitting-kit.mp3"
         },
         {
           "id": "g8u1-v10",
@@ -113,7 +122,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My grandmother loves to knit warm wool gloves every winter.",
           "visual": "🧣",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e3.svg"
+          "image": "assets/img/knit.webp",
+          "audio": "assets/audio/knit.mp3"
         },
         {
           "id": "g8u1-v11",
@@ -123,7 +133,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Children can fold paper to create flowers, birds, or fans.",
           "visual": "📄",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4c4.svg"
+          "image": "assets/img/fold-paper.webp",
+          "audio": "assets/audio/fold-paper.mp3"
         },
         {
           "id": "g8u1-v12",
@@ -133,7 +144,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Doing origami on her own helps Sakura relax after school.",
           "visual": "🦢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9a2.svg"
+          "image": "assets/img/origami.webp",
+          "audio": "assets/audio/origami.mp3"
         },
         {
           "id": "g8u1-v13",
@@ -143,7 +155,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I can make a colourful bracelet for my best friend.",
           "visual": "📿",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4ff.svg"
+          "image": "assets/img/bracelet.webp",
+          "audio": "assets/audio/bracelet.mp3"
         },
         {
           "id": "g8u1-v14",
@@ -153,7 +166,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Would you like to make a paper flower with me?",
           "visual": "🌸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
+          "image": "assets/img/paper-flower.webp",
+          "audio": "assets/audio/paper-flower.mp3"
         },
         {
           "id": "g8u1-v15",
@@ -163,7 +177,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Trang builds a wooden dollhouse in her spare time weekly.",
           "visual": "🏠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e0.svg"
+          "image": "assets/img/dollhouse.webp",
+          "audio": "assets/audio/dollhouse.mp3"
         },
         {
           "id": "g8u1-v16",
@@ -173,7 +188,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Eric goes snowboarding with his parents at weekends in winter.",
           "visual": "🏂",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3c2.svg"
+          "image": "assets/img/snowboarding.webp",
+          "audio": "assets/audio/snowboarding.mp3"
         },
         {
           "id": "g8u1-v17",
@@ -182,8 +198,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khu trượt tuyết",
           "example": "My hometown has a famous ski resort in the mountains.",
           "visual": "😊",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f60a.svg"
+          "visualDirect": true,
+          "image": "assets/img/ski-resort.webp",
+          "audio": "assets/audio/ski-resort.mp3"
         },
         {
           "id": "g8u1-v18",
@@ -192,8 +209,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự cân bằng",
           "example": "Snowboarding at weekends helps improve my overall health and balance.",
           "visual": "😎",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f60e.svg"
+          "visualDirect": true,
+          "image": "assets/img/balance.webp",
+          "audio": "assets/audio/balance.mp3"
         },
         {
           "id": "g8u1-v19",
@@ -202,8 +220,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sức mạnh cơ bắp",
           "example": "Playing badminton every afternoon improves my muscle strength very well.",
           "visual": "🤗",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f917.svg"
+          "visualDirect": true,
+          "image": "assets/img/muscle-strength.webp",
+          "audio": "assets/audio/muscle-strength.mp3"
         },
         {
           "id": "g8u1-v20",
@@ -212,8 +231,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thích",
           "example": "I want to be fond of taking photos of nature.",
           "visual": "🥳",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f973.svg"
+          "visualDirect": true,
+          "image": "assets/img/be-fond-of.webp",
+          "audio": "assets/audio/be-fond-of.mp3"
         },
         {
           "id": "g8u1-v21",
@@ -222,8 +242,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "say mê",
           "example": "My sister seems to be keen on cooking nice meals.",
           "visual": "🤩",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f929.svg"
+          "visualDirect": true,
+          "image": "assets/img/be-keen-on.webp",
+          "audio": "assets/audio/be-keen-on.mp3"
         },
         {
           "id": "g8u1-v22",
@@ -232,8 +253,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "quan tâm đến",
           "example": "Students should be interested in learning about our local history.",
           "visual": "🧠",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e0.svg"
+          "visualDirect": true,
+          "image": "assets/img/be-interested-in.webp",
+          "audio": "assets/audio/be-interested-in.mp3"
         },
         {
           "id": "g8u1-v23",
@@ -242,8 +264,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mê mẩn",
           "example": "Many boys seem to be crazy about playing computer games.",
           "visual": "💡",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
+          "visualDirect": true,
+          "image": "assets/img/be-crazy-about.webp",
+          "audio": "assets/audio/be-crazy-about.mp3"
         },
         {
           "id": "g8u1-v24",
@@ -252,8 +275,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thích thú",
           "example": "You might be into snowboarding if you love cold winter.",
           "visual": "❤️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2764.svg"
+          "visualDirect": true,
+          "image": "assets/img/be-into.webp",
+          "audio": "assets/audio/be-into.mp3"
         },
         {
           "id": "g8u1-v25",
@@ -263,7 +287,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I detest hunting wild animals because it is very cruel.",
           "visual": "✏️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+          "image": "assets/img/detest.webp",
+          "audio": "assets/audio/detest.mp3"
         },
         {
           "id": "g8u1-v26",
@@ -272,8 +297,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "rất yêu thích",
           "example": "Ann and her friends adore riding horses at the club.",
           "visual": "💛",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f49b.svg"
+          "visualDirect": true,
+          "image": "assets/img/adore.webp",
+          "audio": "assets/audio/adore.mp3"
         },
         {
           "id": "g8u1-v27",
@@ -282,8 +308,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thích",
           "example": "Do you fancy going to the cinema this Sunday morning?",
           "visual": "🤝",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f91d.svg"
+          "visualDirect": true,
+          "image": "assets/img/fancy.webp",
+          "audio": "assets/audio/fancy.mp3"
         },
         {
           "id": "g8u1-v28",
@@ -292,8 +319,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giữ dáng",
           "example": "Mark plays volleyball with his friends to stay in shape.",
           "visual": "👋",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f44b.svg"
+          "visualDirect": true,
+          "image": "assets/img/stay-in-shape.webp",
+          "audio": "assets/audio/stay-in-shape.mp3"
         },
         {
           "id": "g8u1-v29",
@@ -302,8 +330,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gắn kết với",
           "example": "Spending time with family is a great way to connect with them.",
           "visual": "👍",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f44d.svg"
+          "visualDirect": true,
+          "image": "assets/img/connect-with.webp",
+          "audio": "assets/audio/connect-with.mp3"
         },
         {
           "id": "g8u1-v30",
@@ -313,7 +342,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My brother always looks for an easy recipe before cooking.",
           "visual": "🍽️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+          "image": "assets/img/recipe.webp",
+          "audio": "assets/audio/recipe.mp3"
         },
         {
           "id": "g8u1-v31",
@@ -322,8 +352,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nguyên liệu",
           "example": "First, we prepare every fresh ingredient and then start cooking.",
           "visual": "💪",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4aa.svg"
+          "visualDirect": true,
+          "image": "assets/img/ingredient.webp",
+          "audio": "assets/audio/ingredient.mp3"
         },
         {
           "id": "g8u1-v32",
@@ -332,8 +363,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "độc ác",
           "example": "Harming innocent animals in the forest is a cruel action.",
           "visual": "👀",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f440.svg"
+          "visualDirect": true,
+          "image": "assets/img/cruel.webp",
+          "audio": "assets/audio/cruel.mp3"
         },
         {
           "id": "g8u1-v33",
@@ -342,8 +374,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ngoài trời",
           "example": "I go to quiet villages to enjoy the fresh outdoors.",
           "visual": "🗣️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5e3.svg"
+          "visualDirect": true,
+          "image": "assets/img/outdoors.webp",
+          "audio": "assets/audio/outdoors.mp3"
         },
         {
           "id": "g8u1-v34",
@@ -353,7 +386,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Listening to soft music helps teenagers relax after long days.",
           "visual": "😌",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f60c.svg"
+          "image": "assets/img/relax.webp",
+          "audio": "assets/audio/relax.mp3"
         },
         {
           "id": "g8u1-v35",
@@ -363,7 +397,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Once Trang won first prize in a school costume contest.",
           "visual": "🎭",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ad.svg"
+          "image": "assets/img/costume-contest.webp",
+          "audio": "assets/audio/costume-contest.mp3"
         }
       ],
       "grammar": [
@@ -1083,7 +1118,8 @@ window.APP_DATA.grades["8"] = {
           "example": "People in the countryside seem to have a healthier life.",
           "visual": "🌾",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33e.svg"
+          "image": "assets/img/countryside.webp",
+          "audio": "assets/audio/countryside.mp3"
         },
         {
           "id": "g8u2-v2",
@@ -1093,7 +1129,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The village children took me to the wide paddy field.",
           "visual": "💧",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a7.svg"
+          "image": "assets/img/paddy-field.webp",
+          "audio": "assets/audio/paddy-field.mp3"
         },
         {
           "id": "g8u2-v3",
@@ -1103,7 +1140,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Farmers use a combine harvester to cut rice much faster.",
           "visual": "🚜",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f69c.svg"
+          "image": "assets/img/combine-harvester.webp",
+          "audio": "assets/audio/combine-harvester.mp3"
         },
         {
           "id": "g8u2-v4",
@@ -1113,7 +1151,8 @@ window.APP_DATA.grades["8"] = {
           "example": "At harvest time, villagers are very busy collecting their crops.",
           "visual": "🧺",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9fa.svg"
+          "image": "assets/img/harvest-time.webp",
+          "audio": "assets/audio/harvest-time.mp3"
         },
         {
           "id": "g8u2-v5",
@@ -1122,8 +1161,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chất hàng lên",
           "example": "It took the farmers an hour to load the truck.",
           "visual": "🏙️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d9.svg"
+          "visualDirect": true,
+          "image": "assets/img/load.webp",
+          "audio": "assets/audio/load.mp3"
         },
         {
           "id": "g8u2-v6",
@@ -1133,7 +1173,8 @@ window.APP_DATA.grades["8"] = {
           "example": "After arriving home, we helped unload rice from the truck.",
           "visual": "🥤",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f964.svg"
+          "image": "assets/img/unload.webp",
+          "audio": "assets/audio/unload.mp3"
         },
         {
           "id": "g8u2-v7",
@@ -1143,7 +1184,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Villagers spread grains in the sunny yard to dry rice.",
           "visual": "🍚",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f35a.svg"
+          "image": "assets/img/dry-rice.webp",
+          "audio": "assets/audio/dry-rice.mp3"
         },
         {
           "id": "g8u2-v8",
@@ -1153,7 +1195,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Farmers wake up early in the morning to plough fields.",
           "visual": "🐂",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f402.svg"
+          "image": "assets/img/plough-fields.webp",
+          "audio": "assets/audio/plough-fields.mp3"
         },
         {
           "id": "g8u2-v9",
@@ -1163,7 +1206,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Sometimes village children help their parents herd cattle on hills.",
           "visual": "🐄",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f404.svg"
+          "image": "assets/img/herd-cattle.webp",
+          "audio": "assets/audio/herd-cattle.mp3"
         },
         {
           "id": "g8u2-v10",
@@ -1173,7 +1217,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Workers on the dairy farm have to milk cows daily.",
           "visual": "🥛",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f95b.svg"
+          "image": "assets/img/milk-cows.webp",
+          "audio": "assets/audio/milk-cows.mp3"
         },
         {
           "id": "g8u2-v11",
@@ -1183,7 +1228,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My grandmother goes to the farmyard early to feed pigs.",
           "visual": "🐷",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f437.svg"
+          "image": "assets/img/feed-pigs.webp",
+          "audio": "assets/audio/feed-pigs.mp3"
         },
         {
           "id": "g8u2-v12",
@@ -1193,7 +1239,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Many families in southern villages live to catch fish daily.",
           "visual": "🎣",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a3.svg"
+          "image": "assets/img/catch-fish.webp",
+          "audio": "assets/audio/catch-fish.mp3"
         },
         {
           "id": "g8u2-v13",
@@ -1202,8 +1249,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trồng trọt",
           "example": "Villagers work very hard to grow vegetables and cultivate rice.",
           "visual": "🏘️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d8.svg"
+          "visualDirect": true,
+          "image": "assets/img/cultivate.webp",
+          "audio": "assets/audio/cultivate.mp3"
         },
         {
           "id": "g8u2-v14",
@@ -1213,7 +1261,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Children are helping their parents pick fruit in the orchard.",
           "visual": "🍊",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f34a.svg"
+          "image": "assets/img/orchard.webp",
+          "audio": "assets/audio/orchard.mp3"
         },
         {
           "id": "g8u2-v15",
@@ -1223,7 +1272,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Visitors love going to the garden to pick fruit together.",
           "visual": "🍓",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f353.svg"
+          "image": "assets/img/pick-fruit.webp",
+          "audio": "assets/audio/pick-fruit.mp3"
         },
         {
           "id": "g8u2-v16",
@@ -1233,7 +1283,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Boats travel easily along the small green canal in summer.",
           "visual": "🛶",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f6.svg"
+          "image": "assets/img/canal.webp",
+          "audio": "assets/audio/canal.mp3"
         },
         {
           "id": "g8u2-v17",
@@ -1243,7 +1294,8 @@ window.APP_DATA.grades["8"] = {
           "example": "There is a quiet fish pond behind my uncle's house.",
           "visual": "🪷",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fab7.svg"
+          "image": "assets/img/pond.webp",
+          "audio": "assets/audio/pond.mp3"
         },
         {
           "id": "g8u2-v18",
@@ -1252,8 +1304,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "rộng lớn",
           "example": "The Sahara is a vast desert covering eleven African countries.",
           "visual": "🏛️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3db.svg"
+          "visualDirect": true,
+          "image": "assets/img/vast.webp",
+          "audio": "assets/audio/vast.mp3"
         },
         {
           "id": "g8u2-v19",
@@ -1263,7 +1316,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Tourists always stop to take photos of the picturesque scenery.",
           "visual": "🖼️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5bc.svg"
+          "image": "assets/img/picturesque.webp",
+          "audio": "assets/audio/picturesque.mp3"
         },
         {
           "id": "g8u2-v20",
@@ -1273,7 +1327,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The local people in my village are kind and hospitable.",
           "visual": "🫖",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fad6.svg"
+          "image": "assets/img/hospitable.webp",
+          "audio": "assets/audio/hospitable.mp3"
         },
         {
           "id": "g8u2-v21",
@@ -1283,7 +1338,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Our big factory needs a lot of well-trained young workers.",
           "visual": "🚆",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f686.svg"
+          "image": "assets/img/well-trained.webp",
+          "audio": "assets/audio/well-trained.mp3"
         },
         {
           "id": "g8u2-v22",
@@ -1292,8 +1348,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "được bao quanh bởi",
           "example": "The peaceful lake is surrounded by many tall green trees.",
           "visual": "🗼",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fc.svg"
+          "visualDirect": true,
+          "image": "assets/img/surrounded-by.webp",
+          "audio": "assets/audio/surrounded-by.mp3"
         },
         {
           "id": "g8u2-v23",
@@ -1302,8 +1359,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trải dài",
           "example": "Golden rice fields stretch as far as the eye sees.",
           "visual": "🗽",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fd.svg"
+          "visualDirect": true,
+          "image": "assets/img/stretch.webp",
+          "audio": "assets/audio/stretch.mp3"
         },
         {
           "id": "g8u2-v24",
@@ -1313,7 +1371,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Farmers raise chickens, ducks, and other poultry for fresh eggs.",
           "visual": "🐓",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f413.svg"
+          "image": "assets/img/poultry.webp",
+          "audio": "assets/audio/poultry.mp3"
         },
         {
           "id": "g8u2-v25",
@@ -1322,8 +1381,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vụ mùa",
           "example": "Farmers started harvesting their rice crop earlier than last year.",
           "visual": "🌉",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f309.svg"
+          "visualDirect": true,
+          "image": "assets/img/crop.webp",
+          "audio": "assets/audio/crop.mp3"
         },
         {
           "id": "g8u2-v26",
@@ -1333,7 +1393,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Visitors can reach Hollum Village easily by plane or ferry.",
           "visual": "⛴️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f4.svg"
+          "image": "assets/img/ferry.webp",
+          "audio": "assets/audio/ferry.mp3"
         },
         {
           "id": "g8u2-v27",
@@ -1343,7 +1404,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Hollum Village has traditional houses, a museum, and a lighthouse.",
           "visual": "🚨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6a8.svg"
+          "image": "assets/img/lighthouse.webp",
+          "audio": "assets/audio/lighthouse.mp3"
         },
         {
           "id": "g8u2-v28",
@@ -1352,8 +1414,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đặc sản",
           "example": "Che lam is a famous local speciality of Duong Lam.",
           "visual": "🏰",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3f0.svg"
+          "visualDirect": true,
+          "image": "assets/img/speciality.webp",
+          "audio": "assets/audio/speciality.mp3"
         },
         {
           "id": "g8u2-v29",
@@ -1363,7 +1426,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Duong Lam is an ancient village situated outside Ha Noi.",
           "visual": "🏡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e1.svg"
+          "image": "assets/img/ancient-village.webp",
+          "audio": "assets/audio/ancient-village.mp3"
         },
         {
           "id": "g8u2-v30",
@@ -1373,7 +1437,8 @@ window.APP_DATA.grades["8"] = {
           "example": "In the evening, village children played traditional games like bamboo dancing.",
           "visual": "🎋",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38b.svg"
+          "image": "assets/img/bamboo-dancing.webp",
+          "audio": "assets/audio/bamboo-dancing.mp3"
         },
         {
           "id": "g8u2-v31",
@@ -1383,7 +1448,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Village children love running to open fields to fly kites.",
           "visual": "🪁",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa81.svg"
+          "image": "assets/img/fly-kites.webp",
+          "audio": "assets/audio/fly-kites.mp3"
         },
         {
           "id": "g8u2-v32",
@@ -1392,8 +1458,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tinh thần cộng đồng",
           "example": "There is a great sense of community in my village.",
           "visual": "🏨",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e8.svg"
+          "visualDirect": true,
+          "image": "assets/img/sense-of-community.webp",
+          "audio": "assets/audio/sense-of-community.mp3"
         },
         {
           "id": "g8u2-v33",
@@ -1403,7 +1470,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Neighbours in the countryside are very friendly, kind, and supportive.",
           "visual": "🤝",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f91d.svg"
+          "image": "assets/img/supportive.webp",
+          "audio": "assets/audio/supportive.mp3"
         },
         {
           "id": "g8u2-v34",
@@ -1412,8 +1480,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chi phí sinh hoạt",
           "example": "The cost of living in the countryside is rather low.",
           "visual": "🏬",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ec.svg"
+          "visualDirect": true,
+          "image": "assets/img/cost-of-living.webp",
+          "audio": "assets/audio/cost-of-living.mp3"
         },
         {
           "id": "g8u2-v35",
@@ -1423,7 +1492,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I feel lucky to live in a very peaceful village.",
           "visual": "🕊️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f54a.svg"
+          "image": "assets/img/peaceful.webp",
+          "audio": "assets/audio/peaceful.mp3"
         }
       ],
       "grammar": [
@@ -2144,8 +2214,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thanh thiếu niên",
           "example": "Every teenager needs supportive friends and tolerant teachers at school.",
           "visual": "💼",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bc.svg"
+          "visualDirect": true,
+          "image": "assets/img/teenager.webp",
+          "audio": "assets/audio/teenager.mp3"
         },
         {
           "id": "g8u3-v2",
@@ -2155,7 +2226,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Which school club do you want to join this year?",
           "visual": "🎭",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ad.svg"
+          "image": "assets/img/school-club.webp",
+          "audio": "assets/audio/school-club.mp3"
         },
         {
           "id": "g8u3-v3",
@@ -2165,7 +2237,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Mai wants to join the new arts and crafts club.",
           "visual": "🎨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a8.svg"
+          "image": "assets/img/arts-and-crafts.webp",
+          "audio": "assets/audio/arts-and-crafts.mp3"
         },
         {
           "id": "g8u3-v4",
@@ -2175,7 +2248,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Tom joined the chess club because it helps him focus.",
           "visual": "♟️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/265f.svg"
+          "image": "assets/img/chess-club.webp",
+          "audio": "assets/audio/chess-club.mp3"
         },
         {
           "id": "g8u3-v5",
@@ -2185,7 +2259,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We share our English stories inside our school language club.",
           "visual": "🗣️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5e3.svg"
+          "image": "assets/img/language-club.webp",
+          "audio": "assets/audio/language-club.mp3"
         },
         {
           "id": "g8u3-v6",
@@ -2195,7 +2270,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The coach of our sports club tells us to hydrate.",
           "visual": "⚽",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
+          "image": "assets/img/sports-club.webp",
+          "audio": "assets/audio/sports-club.mp3"
         },
         {
           "id": "g8u3-v7",
@@ -2204,8 +2280,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "diễn đàn",
           "example": "Our class uses Facebook for our online homework discussion forum.",
           "visual": "🎓",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f393.svg"
+          "visualDirect": true,
+          "image": "assets/img/forum.webp",
+          "audio": "assets/audio/forum.mp3"
         },
         {
           "id": "g8u3-v8",
@@ -2215,7 +2292,8 @@ window.APP_DATA.grades["8"] = {
           "example": "What types of social media do teenagers use most often?",
           "visual": "📱",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
+          "image": "assets/img/social-media.webp",
+          "audio": "assets/audio/social-media.mp3"
         },
         {
           "id": "g8u3-v9",
@@ -2225,7 +2303,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Students can upload pictures and videos about class club activities.",
           "visual": "⬆️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2b06.svg"
+          "image": "assets/img/upload.webp",
+          "audio": "assets/audio/upload.mp3"
         },
         {
           "id": "g8u3-v10",
@@ -2234,8 +2313,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "lướt trang web",
           "example": "I often browse a website to find pictures of school.",
           "visual": "📜",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4dc.svg"
+          "visualDirect": true,
+          "image": "assets/img/browse-a-website.webp",
+          "audio": "assets/audio/browse-a-website.mp3"
         },
         {
           "id": "g8u3-v11",
@@ -2245,7 +2325,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Trang loves Instagram and likes to check notifications very often.",
           "visual": "👕",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
+          "image": "assets/img/check-notifications.webp",
+          "audio": "assets/audio/check-notifications.mp3"
         },
         {
           "id": "g8u3-v12",
@@ -2255,7 +2336,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Ann likes to log on to YouTube every single day.",
           "visual": "🍽️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+          "image": "assets/img/log-on-to.webp",
+          "audio": "assets/audio/log-on-to.mp3"
         },
         {
           "id": "g8u3-v13",
@@ -2265,7 +2347,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Students chose Facebook for their forum because it is user-friendly.",
           "visual": "🧑‍🤝‍🧑",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f91d-200d-1f9d1.svg"
+          "image": "assets/img/user-friendly.webp",
+          "audio": "assets/audio/user-friendly.mp3"
         },
         {
           "id": "g8u3-v14",
@@ -2274,8 +2357,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "áp lực",
           "example": "She feels tired because of all the pressure from schoolwork.",
           "visual": "📋",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cb.svg"
+          "visualDirect": true,
+          "image": "assets/img/pressure.webp",
+          "audio": "assets/audio/pressure.mp3"
         },
         {
           "id": "g8u3-v15",
@@ -2284,8 +2368,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "áp lực đồng trang lứa",
           "example": "Peer pressure is one common cause of serious teen stress.",
           "visual": "📝",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4dd.svg"
+          "visualDirect": true,
+          "image": "assets/img/peer-pressure.webp",
+          "audio": "assets/audio/peer-pressure.mp3"
         },
         {
           "id": "g8u3-v16",
@@ -2295,7 +2380,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Minh has parental pressure because his parents expect high marks.",
           "visual": "👨‍👩‍👧",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f468-200d-1f469-200d-1f467.svg"
+          "image": "assets/img/parental-pressure.webp",
+          "audio": "assets/audio/parental-pressure.mp3"
         },
         {
           "id": "g8u3-v17",
@@ -2305,7 +2391,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Preparing for important midterm tests can be really stressful sometimes.",
           "visual": "😫",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f62b.svg"
+          "image": "assets/img/stressful.webp",
+          "audio": "assets/audio/stressful.mp3"
         },
         {
           "id": "g8u3-v18",
@@ -2314,8 +2401,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự kỳ vọng",
           "example": "It is hard to meet every high expectation of parents.",
           "visual": "💻",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bb.svg"
+          "visualDirect": true,
+          "image": "assets/img/expectation.webp",
+          "audio": "assets/audio/expectation.mp3"
         },
         {
           "id": "g8u3-v19",
@@ -2324,8 +2412,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tập trung vào",
           "example": "She was chatting, so she couldn't concentrate on the lesson.",
           "visual": "🛠️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6e0.svg"
+          "visualDirect": true,
+          "image": "assets/img/concentrate-on.webp",
+          "audio": "assets/audio/concentrate-on.mp3"
         },
         {
           "id": "g8u3-v20",
@@ -2334,8 +2423,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chú tâm vào",
           "example": "In my school, we can focus on study and play.",
           "visual": "🔧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f527.svg"
+          "visualDirect": true,
+          "image": "assets/img/focus-on.webp",
+          "audio": "assets/audio/focus-on.mp3"
         },
         {
           "id": "g8u3-v21",
@@ -2344,8 +2434,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "kẻ bắt nạt",
           "example": "A big bully uses strength to frighten weaker school classmates.",
           "visual": "⚙️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2699.svg"
+          "visualDirect": true,
+          "image": "assets/img/bully.webp",
+          "audio": "assets/audio/bully.mp3"
         },
         {
           "id": "g8u3-v22",
@@ -2354,8 +2445,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "huấn luyện viên",
           "example": "Mr Quang is a professional guitarist and our club coach.",
           "visual": "🩺",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa7a.svg"
+          "visualDirect": true,
+          "image": "assets/img/coach.webp",
+          "audio": "assets/audio/coach.mp3"
         },
         {
           "id": "g8u3-v23",
@@ -2364,8 +2456,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tham gia vào",
           "example": "Mike is active and likes to participate in many clubs.",
           "visual": "👨‍⚕️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f468-200d-2695-fe0f.svg"
+          "visualDirect": true,
+          "image": "assets/img/participate-in.webp",
+          "audio": "assets/audio/participate-in.mp3"
         },
         {
           "id": "g8u3-v24",
@@ -2375,7 +2468,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Joining club projects helps students improve every useful teamwork skill.",
           "visual": "🧠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e0.svg"
+          "image": "assets/img/teamwork-skill.webp",
+          "audio": "assets/audio/teamwork-skill.mp3"
         },
         {
           "id": "g8u3-v25",
@@ -2385,7 +2479,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Arts clubs help members develop creativity and every practical skill.",
           "visual": "🎯",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3af.svg"
+          "image": "assets/img/practical-skill.webp",
+          "audio": "assets/audio/practical-skill.mp3"
         },
         {
           "id": "g8u3-v26",
@@ -2395,7 +2490,8 @@ window.APP_DATA.grades["8"] = {
           "example": "He is not acting very mature and starts annoying people.",
           "visual": "🌳",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f333.svg"
+          "image": "assets/img/mature.webp",
+          "audio": "assets/audio/mature.mp3"
         },
         {
           "id": "g8u3-v27",
@@ -2405,7 +2501,8 @@ window.APP_DATA.grades["8"] = {
           "example": "She is very sensitive, so don't tease her new hairstyle.",
           "visual": "🥺",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f97a.svg"
+          "image": "assets/img/sensitive.webp",
+          "audio": "assets/audio/sensitive.mp3"
         },
         {
           "id": "g8u3-v28",
@@ -2415,7 +2512,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Teens need understanding friends and tolerant teachers at secondary school.",
           "visual": "🕊️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f54a.svg"
+          "image": "assets/img/tolerant.webp",
+          "audio": "assets/audio/tolerant.mp3"
         },
         {
           "id": "g8u3-v29",
@@ -2425,7 +2523,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My friend likes to show off her new expensive clothes.",
           "visual": "🌸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
+          "image": "assets/img/show-off.webp",
+          "audio": "assets/audio/show-off.mp3"
         },
         {
           "id": "g8u3-v30",
@@ -2435,7 +2534,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We never cheat on exams because it is completely wrong.",
           "visual": "💯",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4af.svg"
+          "image": "assets/img/cheat-on-exams.webp",
+          "audio": "assets/audio/cheat-on-exams.mp3"
         },
         {
           "id": "g8u3-v31",
@@ -2444,8 +2544,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đặt giới hạn",
           "example": "Parents should give teens freedom, but also set limits clearly.",
           "visual": "🧑‍🏫",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f3eb.svg"
+          "visualDirect": true,
+          "image": "assets/img/set-limits.webp",
+          "audio": "assets/audio/set-limits.mp3"
         },
         {
           "id": "g8u3-v32",
@@ -2454,8 +2555,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giữ bình tĩnh",
           "example": "Before difficult school exams, remember to stay calm and breathe.",
           "visual": "🧑‍🚒",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f692.svg"
+          "visualDirect": true,
+          "image": "assets/img/stay-calm.webp",
+          "audio": "assets/audio/stay-calm.mp3"
         },
         {
           "id": "g8u3-v33",
@@ -2464,8 +2566,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hòa thuận với",
           "example": "Mi feels sad because she doesn't get on with sister.",
           "visual": "👮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f46e.svg"
+          "visualDirect": true,
+          "image": "assets/img/get-on-with.webp",
+          "audio": "assets/audio/get-on-with.mp3"
         },
         {
           "id": "g8u3-v34",
@@ -2474,8 +2577,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đối phó, giải quyết",
           "example": "Students discuss how to deal with stress on their forum.",
           "visual": "🧑‍🌾",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f33e.svg"
+          "visualDirect": true,
+          "image": "assets/img/deal-with.webp",
+          "audio": "assets/audio/deal-with.mp3"
         },
         {
           "id": "g8u3-v35",
@@ -2484,8 +2588,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tắt đi",
           "example": "You should turn off smartphones when studying for upcoming exams.",
           "visual": "🧑‍🍳",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f373.svg"
+          "visualDirect": true,
+          "image": "assets/img/turn-off-4373.webp",
+          "audio": "assets/audio/turn-off.mp3"
         }
       ],
       "grammar": [
@@ -3203,8 +3308,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giữ liên lạc",
           "example": "Messaging online helps teenagers keep in touch with old friends.",
           "visual": "🏫",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+          "visualDirect": true,
+          "image": "assets/img/keep-in-touch.webp",
+          "audio": "assets/audio/keep-in-touch.mp3"
         },
         {
           "id": "g8r1-v2",
@@ -3213,8 +3319,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "cải thiện trí nhớ",
           "example": "Doing crossword puzzles is a great way to improve memory.",
           "visual": "🎒",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+          "visualDirect": true,
+          "image": "assets/img/improve-memory.webp",
+          "audio": "assets/audio/improve-memory.mp3"
         },
         {
           "id": "g8r1-v3",
@@ -3224,7 +3331,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Playing outdoor sports daily helps improve your overall physical health.",
           "visual": "💚",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f49a.svg"
+          "image": "assets/img/physical-health.webp",
+          "audio": "assets/audio/physical-health.mp3"
         },
         {
           "id": "g8r1-v4",
@@ -3234,7 +3342,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Spending time in green nature helps you reduce stress quickly.",
           "visual": "😫",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f62b.svg"
+          "image": "assets/img/reduce-stress.webp",
+          "audio": "assets/audio/reduce-stress.mp3"
         },
         {
           "id": "g8r1-v5",
@@ -3244,7 +3353,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Teenagers need eight to ten hours to get enough sleep.",
           "visual": "😴",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f634.svg"
+          "image": "assets/img/get-enough-sleep.webp",
+          "audio": "assets/audio/get-enough-sleep.mp3"
         },
         {
           "id": "g8r1-v6",
@@ -3253,8 +3363,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "người lớn",
           "example": "Talk about your school stress to a kind trusted adult.",
           "visual": "📚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+          "visualDirect": true,
+          "image": "assets/img/adult.webp",
+          "audio": "assets/audio/adult.mp3"
         },
         {
           "id": "g8r1-v7",
@@ -3263,8 +3374,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tin tưởng",
           "example": "You should talk to a parent or teacher you trust.",
           "visual": "📖",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+          "visualDirect": true,
+          "image": "assets/img/trust.webp",
+          "audio": "assets/audio/trust.mp3"
         },
         {
           "id": "g8r1-v8",
@@ -3274,7 +3386,8 @@ window.APP_DATA.grades["8"] = {
           "example": "You can reduce stress when you write down your problems.",
           "visual": "✍️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270d.svg"
+          "image": "assets/img/write-down.webp",
+          "audio": "assets/audio/write-down.mp3"
         },
         {
           "id": "g8r1-v9",
@@ -3283,8 +3396,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi ra ngoài",
           "example": "You will feel happier when you go outside into nature.",
           "visual": "✏️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+          "visualDirect": true,
+          "image": "assets/img/go-outside.webp",
+          "audio": "assets/audio/go-outside.mp3"
         },
         {
           "id": "g8r1-v10",
@@ -3294,7 +3408,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Big cities have many means of public transport for residents.",
           "visual": "⚽",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
+          "image": "assets/img/public-transport.webp",
+          "audio": "assets/audio/public-transport.mp3"
         },
         {
           "id": "g8r1-v11",
@@ -3303,8 +3418,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi lại",
           "example": "It is more convenient to get around a big city.",
           "visual": "🖊️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f58a.svg"
+          "visualDirect": true,
+          "image": "assets/img/get-around.webp",
+          "audio": "assets/audio/get-around.mp3"
         },
         {
           "id": "g8r1-v12",
@@ -3313,8 +3429,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "không hòa đồng",
           "example": "People in my village are supportive, not cold or unsociable.",
           "visual": "📏",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cf.svg"
+          "visualDirect": true,
+          "image": "assets/img/unsociable.webp",
+          "audio": "assets/audio/unsociable.mp3"
         },
         {
           "id": "g8r1-v13",
@@ -3324,7 +3441,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Police work hard every day to prevent crime in towns.",
           "visual": "🍽️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+          "image": "assets/img/prevent-crime.webp",
+          "audio": "assets/audio/prevent-crime.mp3"
         },
         {
           "id": "g8r1-v14",
@@ -3333,8 +3451,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giải trí",
           "example": "Cities offer many modern places for weekend fun and entertainment.",
           "visual": "📐",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d0.svg"
+          "visualDirect": true,
+          "image": "assets/img/entertainment.webp",
+          "audio": "assets/audio/entertainment.mp3"
         },
         {
           "id": "g8r1-v15",
@@ -3343,8 +3462,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chiến lược, cách thức",
           "example": "Getting enough sleep is a good strategy to manage stress.",
           "visual": "🧮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ee.svg"
+          "visualDirect": true,
+          "image": "assets/img/strategy.webp",
+          "audio": "assets/audio/strategy.mp3"
         }
       ],
       "grammar": [
@@ -3799,8 +3919,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dân tộc",
           "example": "The Tay is the second largest ethnic group in Viet Nam.",
           "visual": "🎉",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f389.svg"
+          "visualDirect": true,
+          "image": "assets/img/ethnic-group.webp",
+          "audio": "assets/audio/ethnic-group.mp3"
         },
         {
           "id": "g8u4-v2",
@@ -3809,8 +3930,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dân tộc thiểu số",
           "example": "There are fewer Nung than Kinh; they're a minority group.",
           "visual": "🎊",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38a.svg"
+          "visualDirect": true,
+          "image": "assets/img/minority-group.webp",
+          "audio": "assets/audio/minority-group.mp3"
         },
         {
           "id": "g8u4-v3",
@@ -3820,7 +3942,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A bamboo stilt house stands on high posts above ground.",
           "visual": "🛖",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6d6.svg"
+          "image": "assets/img/stilt-house.webp",
+          "audio": "assets/audio/stilt-house.mp3"
         },
         {
           "id": "g8u4-v4",
@@ -3830,7 +3953,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Our stilt house overlooks a green terraced field in mountains.",
           "visual": "🌾",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33e.svg"
+          "image": "assets/img/terraced-field.webp",
+          "audio": "assets/audio/terraced-field.mp3"
         },
         {
           "id": "g8u4-v5",
@@ -3840,7 +3964,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A communal house is used for village meetings and events.",
           "visual": "🏛️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3db.svg"
+          "image": "assets/img/communal-house.webp",
+          "audio": "assets/audio/communal-house.mp3"
         },
         {
           "id": "g8u4-v6",
@@ -3850,7 +3975,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The Rong house is the tallest building in Ede villages.",
           "visual": "⛰️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f0.svg"
+          "image": "assets/img/rong-house.webp",
+          "audio": "assets/audio/rong-house.mp3"
         },
         {
           "id": "g8u4-v7",
@@ -3860,7 +3986,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Playing the bamboo flute produces sweet traditional mountain music daily.",
           "visual": "🪈",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa88.svg"
+          "image": "assets/img/bamboo-flute.webp",
+          "audio": "assets/audio/bamboo-flute.mp3"
         },
         {
           "id": "g8u4-v8",
@@ -3870,7 +3997,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The gong is a famous traditional instrument in Central Highlands.",
           "visual": "🥁",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f941.svg"
+          "image": "assets/img/gong.webp",
+          "audio": "assets/audio/gong.mp3"
         },
         {
           "id": "g8u4-v9",
@@ -3880,7 +4008,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Dan tinh is a popular traditional musical instrument of Tay.",
           "visual": "🎵",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3b5.svg"
+          "image": "assets/img/musical-instrument.webp",
+          "audio": "assets/audio/musical-instrument.mp3"
         },
         {
           "id": "g8u4-v10",
@@ -3890,7 +4019,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Mua sap is a very popular folk dance of Thai.",
           "visual": "💃",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f483.svg"
+          "image": "assets/img/folk-dance-c5a5.webp",
+          "audio": "assets/audio/folk-dance.mp3"
         },
         {
           "id": "g8u4-v11",
@@ -3900,7 +4030,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Ethnic children love playing a traditional game during spring festivals.",
           "visual": "🏮",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ee.svg"
+          "image": "assets/img/traditional-game.webp",
+          "audio": "assets/audio/traditional-game.mp3"
         },
         {
           "id": "g8u4-v12",
@@ -3910,7 +4041,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Five-colour sticky rice is a special dish of Tay people.",
           "visual": "🍚",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f35a.svg"
+          "image": "assets/img/five-colour-sticky-rice.webp",
+          "audio": "assets/audio/five-colour-sticky-rice.mp3"
         },
         {
           "id": "g8u4-v13",
@@ -3919,8 +4051,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tượng gỗ",
           "example": "Artisans carve a wooden statue to decorate traditional village homes.",
           "visual": "🥳",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f973.svg"
+          "visualDirect": true,
+          "image": "assets/img/wooden-statue.webp",
+          "audio": "assets/audio/wooden-statue.mp3"
         },
         {
           "id": "g8u4-v14",
@@ -3930,7 +4063,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Most mountain girls learn how to weave clothing from mothers.",
           "visual": "👕",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
+          "image": "assets/img/weave-clothing.webp",
+          "audio": "assets/audio/weave-clothing.mp3"
         },
         {
           "id": "g8u4-v15",
@@ -3940,7 +4074,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Children in highlands help their parents raise livestock every day.",
           "visual": "🍽️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+          "image": "assets/img/raise-livestock.webp",
+          "audio": "assets/audio/raise-livestock.mp3"
         },
         {
           "id": "g8u4-v16",
@@ -3949,8 +4084,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhìn ra",
           "example": "The stilt houses of the Tay usually overlook a field.",
           "visual": "🎆",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f386.svg"
+          "visualDirect": true,
+          "image": "assets/img/overlook.webp",
+          "audio": "assets/audio/overlook.mp3"
         },
         {
           "id": "g8u4-v17",
@@ -3960,7 +4096,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Family gatherings take place by the warm open fire inside.",
           "visual": "🔥",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f525.svg"
+          "image": "assets/img/open-fire.webp",
+          "audio": "assets/audio/open-fire.mp3"
         },
         {
           "id": "g8u4-v18",
@@ -3970,7 +4107,8 @@ window.APP_DATA.grades["8"] = {
           "example": "People climb a wooden staircase to enter a stilt house.",
           "visual": "🪜",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa9c.svg"
+          "image": "assets/img/staircase.webp",
+          "audio": "assets/audio/staircase.mp3"
         },
         {
           "id": "g8u4-v19",
@@ -3979,8 +4117,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "cái cột",
           "example": "Every stilt house stands on strong wooden posts for safety.",
           "visual": "🎇",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f387.svg"
+          "visualDirect": true,
+          "image": "assets/img/post.webp",
+          "audio": "assets/audio/post.mp3"
         },
         {
           "id": "g8u4-v20",
@@ -3989,8 +4128,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vật liệu tự nhiên",
           "example": "Villagers build houses from wood and every other natural material.",
           "visual": "🧧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e7.svg"
+          "visualDirect": true,
+          "image": "assets/img/natural-material.webp",
+          "audio": "assets/audio/natural-material.mp3"
         },
         {
           "id": "g8u4-v21",
@@ -3999,8 +4139,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đất trồng",
           "example": "When the farming soil becomes poor, farmers move to new land.",
           "visual": "🎁",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f381.svg"
+          "visualDirect": true,
+          "image": "assets/img/soil.webp",
+          "audio": "assets/audio/soil.mp3"
         },
         {
           "id": "g8u4-v22",
@@ -4009,8 +4150,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tro",
           "example": "The wood ash they collect helps enrich the garden soil.",
           "visual": "🎈",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f388.svg"
+          "visualDirect": true,
+          "image": "assets/img/ash.webp",
+          "audio": "assets/audio/ash.mp3"
         },
         {
           "id": "g8u4-v23",
@@ -4020,7 +4162,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Natural fertilizers help enrich the soil for growing green rice.",
           "visual": "👍",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f44d.svg"
+          "image": "assets/img/enrich.webp",
+          "audio": "assets/audio/enrich.mp3"
         },
         {
           "id": "g8u4-v24",
@@ -4030,7 +4173,8 @@ window.APP_DATA.grades["8"] = {
           "example": "There are only a few wooden waterwheels left in villages.",
           "visual": "🎡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a1.svg"
+          "image": "assets/img/waterwheel.webp",
+          "audio": "assets/audio/waterwheel.mp3"
         },
         {
           "id": "g8u4-v25",
@@ -4040,7 +4184,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My uncle owns a large coffee plantation in Kon Tum.",
           "visual": "☕",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2615.svg"
+          "image": "assets/img/coffee-plantation.webp",
+          "audio": "assets/audio/coffee-plantation.mp3"
         },
         {
           "id": "g8u4-v26",
@@ -4049,8 +4194,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "kỹ thuật canh tác",
           "example": "Some mountain farmers still use a simple traditional farming technique.",
           "visual": "🎀",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f380.svg"
+          "visualDirect": true,
+          "image": "assets/img/farming-technique.webp",
+          "audio": "assets/audio/farming-technique.mp3"
         },
         {
           "id": "g8u4-v27",
@@ -4059,8 +4205,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vùng đồng bằng",
           "example": "Children in both the lowland and mountains help their families.",
           "visual": "🎄",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f384.svg"
+          "visualDirect": true,
+          "image": "assets/img/lowland.webp",
+          "audio": "assets/audio/lowland.mp3"
         },
         {
           "id": "g8u4-v28",
@@ -4069,8 +4216,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vùng cao nguyên",
           "example": "The Jrai is the largest group in the Central Highland.",
           "visual": "🎃",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f383.svg"
+          "visualDirect": true,
+          "image": "assets/img/highland.webp",
+          "audio": "assets/audio/highland.mp3"
         },
         {
           "id": "g8u4-v29",
@@ -4079,8 +4227,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vùng sâu vùng xa",
           "example": "Many children in a remote area walk far to school.",
           "visual": "🐰",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f430.svg"
+          "visualDirect": true,
+          "image": "assets/img/remote-area.webp",
+          "audio": "assets/audio/remote-area.mp3"
         },
         {
           "id": "g8u4-v30",
@@ -4090,7 +4239,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every ethnic group has a unique feature in its culture.",
           "visual": "🧥",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e5.svg"
+          "image": "assets/img/unique-feature.webp",
+          "audio": "assets/audio/unique-feature.mp3"
         },
         {
           "id": "g8u4-v31",
@@ -4100,7 +4250,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Stilt houses show the rich traditional culture of their owners.",
           "visual": "🎎",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38e.svg"
+          "image": "assets/img/traditional-culture.webp",
+          "audio": "assets/audio/traditional-culture.mp3"
         },
         {
           "id": "g8u4-v32",
@@ -4110,7 +4261,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Many minority students study and live at a boarding school.",
           "visual": "🏫",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+          "image": "assets/img/boarding-school.webp",
+          "audio": "assets/audio/boarding-school.mp3"
         },
         {
           "id": "g8u4-v33",
@@ -4119,8 +4271,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "kiếm sống",
           "example": "The Khmer mostly earn a living from farming and weaving.",
           "visual": "🥚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f95a.svg"
+          "visualDirect": true,
+          "image": "assets/img/earn-a-living.webp",
+          "audio": "assets/audio/earn-a-living.mp3"
         },
         {
           "id": "g8u4-v34",
@@ -4129,8 +4282,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vai trò chủ đạo",
           "example": "Women play a dominant role in every traditional Jrai family.",
           "visual": "🦃",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f983.svg"
+          "visualDirect": true,
+          "image": "assets/img/dominant-role.webp",
+          "audio": "assets/audio/dominant-role.mp3"
         },
         {
           "id": "g8u4-v35",
@@ -4140,7 +4294,8 @@ window.APP_DATA.grades["8"] = {
           "example": "High posts keep people safe from any dangerous wild animal.",
           "visual": "🐾",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f43e.svg"
+          "image": "assets/img/wild-animal.webp",
+          "audio": "assets/audio/wild-animal.mp3"
         }
       ],
       "grammar": [
@@ -4858,7 +5013,8 @@ window.APP_DATA.grades["8"] = {
           "example": "It is a custom to have Sunday breakfast at home.",
           "visual": "🙏",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f64f.svg"
+          "image": "assets/img/custom.webp",
+          "audio": "assets/audio/custom.mp3"
         },
         {
           "id": "g8u5-v2",
@@ -4868,7 +5024,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Giving lucky money is an important Vietnamese Tet holiday tradition.",
           "visual": "🏮",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ee.svg"
+          "image": "assets/img/tradition.webp",
+          "audio": "assets/audio/tradition.mp3"
         },
         {
           "id": "g8u5-v3",
@@ -4878,7 +5035,8 @@ window.APP_DATA.grades["8"] = {
           "example": "This year we will break with tradition and travel abroad.",
           "visual": "🎎",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38e.svg"
+          "image": "assets/img/break-with-tradition.webp",
+          "audio": "assets/audio/break-with-tradition.mp3"
         },
         {
           "id": "g8u5-v4",
@@ -4888,7 +5046,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Organising a folk club helps us maintain traditions alive daily.",
           "visual": "🏛️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3db.svg"
+          "image": "assets/img/maintain-traditions.webp",
+          "audio": "assets/audio/maintain-traditions.mp3"
         },
         {
           "id": "g8u5-v5",
@@ -4898,7 +5057,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We have a custom of holding a warm family reunion.",
           "visual": "👨‍👩‍👧‍👦",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f468-200d-1f469-200d-1f467-200d-1f466.svg"
+          "image": "assets/img/family-reunion-c9fa.webp",
+          "audio": "assets/audio/family-reunion.mp3"
         },
         {
           "id": "g8u5-v6",
@@ -4908,7 +5068,8 @@ window.APP_DATA.grades["8"] = {
           "example": "All relatives wear formal clothes at a traditional wedding ceremony.",
           "visual": "💍",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f48d.svg"
+          "image": "assets/img/wedding-ceremony.webp",
+          "audio": "assets/audio/wedding-ceremony.mp3"
         },
         {
           "id": "g8u5-v7",
@@ -4917,8 +5078,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "lễ khai trương",
           "example": "Lion dancers often perform at a new shop's business opening.",
           "visual": "🎉",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f389.svg"
+          "visualDirect": true,
+          "image": "assets/img/business-opening.webp",
+          "audio": "assets/audio/business-opening.mp3"
         },
         {
           "id": "g8u5-v8",
@@ -4928,7 +5090,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Vietnamese families prepare a food offering to honour their ancestors.",
           "visual": "🍽️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+          "image": "assets/img/food-offering.webp",
+          "audio": "assets/audio/food-offering.mp3"
         },
         {
           "id": "g8u5-v9",
@@ -4938,7 +5101,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Families worship ancestors during Tet and on annual death anniversaries.",
           "visual": "🚢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6a2.svg"
+          "image": "assets/img/worship-ancestors.webp",
+          "audio": "assets/audio/worship-ancestors.mp3"
         },
         {
           "id": "g8u5-v10",
@@ -4948,7 +5112,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Whale worship is very popular in every Vietnamese coastal village.",
           "visual": "🏡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e1.svg"
+          "image": "assets/img/coastal-village.webp",
+          "audio": "assets/audio/coastal-village.mp3"
         },
         {
           "id": "g8u5-v11",
@@ -4957,8 +5122,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "võ thuật",
           "example": "Unicorn dancers must practise martial arts and high jumps regularly.",
           "visual": "🎊",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38a.svg"
+          "visualDirect": true,
+          "image": "assets/img/martial-arts.webp",
+          "audio": "assets/audio/martial-arts.mp3"
         },
         {
           "id": "g8u5-v12",
@@ -4968,7 +5134,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Shishi-mai performers in Japan are excellent at difficult acrobatics daily.",
           "visual": "🏠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e0.svg"
+          "image": "assets/img/acrobatics.webp",
+          "audio": "assets/audio/acrobatics.mp3"
         },
         {
           "id": "g8u5-v13",
@@ -4978,7 +5145,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every festival goer cheered loudly along the crowded village riverside.",
           "visual": "🥁",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f941.svg"
+          "image": "assets/img/festival-goer.webp",
+          "audio": "assets/audio/festival-goer.mp3"
         },
         {
           "id": "g8u5-v14",
@@ -4988,7 +5156,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Tourists visit Sa Dec to photograph each bright blooming flower.",
           "visual": "🌺",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33a.svg"
+          "image": "assets/img/blooming-flower.webp",
+          "audio": "assets/audio/blooming-flower.mp3"
         },
         {
           "id": "g8u5-v15",
@@ -4998,7 +5167,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My dad bought a nice ornamental kumquat tree for Tet.",
           "visual": "🍊",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f34a.svg"
+          "image": "assets/img/kumquat-tree.webp",
+          "audio": "assets/audio/kumquat-tree.mp3"
         },
         {
           "id": "g8u5-v16",
@@ -5008,7 +5178,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Families in Ha Noi visit Nhat Tan for peach blossom.",
           "visual": "🌸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
+          "image": "assets/img/peach-blossom.webp",
+          "audio": "assets/audio/peach-blossom.mp3"
         },
         {
           "id": "g8u5-v17",
@@ -5018,7 +5189,8 @@ window.APP_DATA.grades["8"] = {
           "example": "At Tet, people display fresh flowers and an ornamental tree.",
           "visual": "🪴",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fab4.svg"
+          "image": "assets/img/ornamental-tree.webp",
+          "audio": "assets/audio/ornamental-tree.mp3"
         },
         {
           "id": "g8u5-v18",
@@ -5028,7 +5200,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Villagers place a tall bamboo pole in the yard yearly.",
           "visual": "🎋",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38b.svg"
+          "image": "assets/img/bamboo-pole.webp",
+          "audio": "assets/audio/bamboo-pole.mp3"
         },
         {
           "id": "g8u5-v19",
@@ -5037,8 +5210,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đồ trang trí",
           "example": "They hang bells and every small decorative item on poles.",
           "visual": "🥳",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f973.svg"
+          "visualDirect": true,
+          "image": "assets/img/decorative-item.webp",
+          "audio": "assets/audio/decorative-item.mp3"
         },
         {
           "id": "g8u5-v20",
@@ -5048,7 +5222,8 @@ window.APP_DATA.grades["8"] = {
           "example": "There are colourful lantern contests at the Ok Om Bok Festival.",
           "visual": "🕯️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f56f.svg"
+          "image": "assets/img/lantern.webp",
+          "audio": "assets/audio/lantern.mp3"
         },
         {
           "id": "g8u5-v21",
@@ -5057,8 +5232,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "xua đuổi",
           "example": "Knocking on wood is a way to chase away spirits.",
           "visual": "🎆",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f386.svg"
+          "visualDirect": true,
+          "image": "assets/img/chase-away.webp",
+          "audio": "assets/audio/chase-away.mp3"
         },
         {
           "id": "g8u5-v22",
@@ -5067,8 +5243,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tà ma, vận xui",
           "example": "Japanese people perform lion dances to chase away bad spirits.",
           "visual": "🎇",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f387.svg"
+          "visualDirect": true,
+          "image": "assets/img/bad-spirits.webp",
+          "audio": "assets/audio/bad-spirits.mp3"
         },
         {
           "id": "g8u5-v23",
@@ -5077,8 +5254,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "cầu nguyện cho",
           "example": "Many Asians go to temples to pray for good luck.",
           "visual": "🧧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e7.svg"
+          "visualDirect": true,
+          "image": "assets/img/pray-for.webp",
+          "audio": "assets/audio/pray-for.mp3"
         },
         {
           "id": "g8u5-v24",
@@ -5088,7 +5266,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We hold a party to wish our grandparents good longevity.",
           "visual": "🏫",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+          "image": "assets/img/longevity.webp",
+          "audio": "assets/audio/longevity.mp3"
         },
         {
           "id": "g8u5-v25",
@@ -5097,8 +5276,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ngắm nhìn, ngưỡng mộ",
           "example": "Tom likes to climb the hill and admire the view.",
           "visual": "🎁",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f381.svg"
+          "visualDirect": true,
+          "image": "assets/img/admire.webp",
+          "audio": "assets/audio/admire.mp3"
         },
         {
           "id": "g8u5-v26",
@@ -5108,7 +5288,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Could you tell me about Vietnamese table manners before dinner?",
           "visual": "🥗",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f957.svg"
+          "image": "assets/img/table-manners.webp",
+          "audio": "assets/audio/table-manners.mp3"
         },
         {
           "id": "g8u5-v27",
@@ -5118,7 +5299,8 @@ window.APP_DATA.grades["8"] = {
           "example": "At dinner, wait politely for the host to start eating.",
           "visual": "🛋️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cb.svg"
+          "image": "assets/img/host.webp",
+          "audio": "assets/audio/host.mp3"
         },
         {
           "id": "g8u5-v28",
@@ -5127,8 +5309,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trọng tài",
           "example": "The referee releases a duck into the river for races.",
           "visual": "🎈",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f388.svg"
+          "visualDirect": true,
+          "image": "assets/img/referee.webp",
+          "audio": "assets/audio/referee.mp3"
         },
         {
           "id": "g8u5-v29",
@@ -5137,8 +5320,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thả ra",
           "example": "Festival workers release ducks into the river for fun games.",
           "visual": "🎀",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f380.svg"
+          "visualDirect": true,
+          "image": "assets/img/release.webp",
+          "audio": "assets/audio/release.mp3"
         },
         {
           "id": "g8u5-v30",
@@ -5148,7 +5332,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every contestant jumped into the river to catch the duck.",
           "visual": "📄",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4c4.svg"
+          "image": "assets/img/contestant.webp",
+          "audio": "assets/audio/contestant.mp3"
         },
         {
           "id": "g8u5-v31",
@@ -5158,7 +5343,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Never refuse sweet young rice when village elders offer it.",
           "visual": "🌾",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33e.svg"
+          "image": "assets/img/young-rice.webp",
+          "audio": "assets/audio/young-rice.mp3"
         },
         {
           "id": "g8u5-v32",
@@ -5167,8 +5353,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhà sư",
           "example": "Keep quiet when a monk or village elder is talking.",
           "visual": "🎄",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f384.svg"
+          "visualDirect": true,
+          "image": "assets/img/monk.webp",
+          "audio": "assets/audio/monk.mp3"
         },
         {
           "id": "g8u5-v33",
@@ -5177,8 +5364,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "bô lão, người lớn tuổi",
           "example": "Always show respect to every elder in your home village.",
           "visual": "🎃",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f383.svg"
+          "visualDirect": true,
+          "image": "assets/img/elder.webp",
+          "audio": "assets/audio/elder.mp3"
         },
         {
           "id": "g8u5-v34",
@@ -5187,8 +5375,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thắt chặt gắn kết",
           "example": "Joining family traditions helps teens strengthen bonds with parents easily.",
           "visual": "🐰",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f430.svg"
+          "visualDirect": true,
+          "image": "assets/img/strengthen-bonds.webp",
+          "audio": "assets/audio/strengthen-bonds.mp3"
         },
         {
           "id": "g8u5-v35",
@@ -5197,8 +5386,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mong chờ",
           "example": "Villagers always look forward to the third day of Tet.",
           "visual": "🥚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f95a.svg"
+          "visualDirect": true,
+          "image": "assets/img/look-forward-to.webp",
+          "audio": "assets/audio/look-forward-to.mp3"
         }
       ],
       "grammar": [
@@ -5914,8 +6104,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "lối sống",
           "example": "The lifestyle in Viet Nam is different from Tom's country.",
           "visual": "🎉",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f389.svg"
+          "visualDirect": true,
+          "image": "assets/img/lifestyle.webp",
+          "audio": "assets/audio/lifestyle.mp3"
         },
         {
           "id": "g8u6-v2",
@@ -5924,8 +6115,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chào hỏi",
           "example": "Handshaking and bowing are common ways people greet each other.",
           "visual": "🎊",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38a.svg"
+          "visualDirect": true,
+          "image": "assets/img/greet.webp",
+          "audio": "assets/audio/greet.mp3"
         },
         {
           "id": "g8u6-v3",
@@ -5934,8 +6126,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "cúi chào",
           "example": "People in Japan normally bow slightly to greet their elders.",
           "visual": "🥳",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f973.svg"
+          "visualDirect": true,
+          "image": "assets/img/bow.webp",
+          "audio": "assets/audio/bow.mp3"
         },
         {
           "id": "g8u6-v4",
@@ -5944,8 +6137,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ôm",
           "example": "Close friends in Western countries often hug when meeting again.",
           "visual": "🏮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ee.svg"
+          "visualDirect": true,
+          "image": "assets/img/hug.webp",
+          "audio": "assets/audio/hug.mp3"
         },
         {
           "id": "g8u6-v5",
@@ -5954,8 +6148,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "bắt tay",
           "example": "Many business people shake hands when they meet for work.",
           "visual": "🎆",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f386.svg"
+          "visualDirect": true,
+          "image": "assets/img/shake-hands.webp",
+          "audio": "assets/audio/shake-hands.mp3"
         },
         {
           "id": "g8u6-v6",
@@ -5964,8 +6159,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "họ (tên)",
           "example": "Students in England call teachers by Mr plus their surname.",
           "visual": "🎇",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f387.svg"
+          "visualDirect": true,
+          "image": "assets/img/surname.webp",
+          "audio": "assets/audio/surname.mp3"
         },
         {
           "id": "g8u6-v7",
@@ -5975,7 +6171,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Buying tasty street food for breakfast is very common here.",
           "visual": "🍢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f362.svg"
+          "image": "assets/img/street-food.webp",
+          "audio": "assets/audio/street-food.mp3"
         },
         {
           "id": "g8u6-v8",
@@ -5984,8 +6181,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "có thói quen",
           "example": "Many adults are in the habit of eating breakfast outside.",
           "visual": "🧧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e7.svg"
+          "visualDirect": true,
+          "image": "assets/img/in-the-habit-of.webp",
+          "audio": "assets/audio/in-the-habit-of.mp3"
         },
         {
           "id": "g8u6-v9",
@@ -5994,8 +6192,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thông lệ phổ biến",
           "example": "Eating breakfast outside has become a common practice in cities.",
           "visual": "🎁",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f381.svg"
+          "visualDirect": true,
+          "image": "assets/img/common-practice.webp",
+          "audio": "assets/audio/common-practice.mp3"
         },
         {
           "id": "g8u6-v10",
@@ -6004,8 +6203,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thong thả",
           "example": "If they aren't hurried, they enjoy a leisurely morning coffee.",
           "visual": "🎈",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f388.svg"
+          "visualDirect": true,
+          "image": "assets/img/leisurely.webp",
+          "audio": "assets/audio/leisurely.mp3"
         },
         {
           "id": "g8u6-v11",
@@ -6014,8 +6214,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phục vụ",
           "example": "Waiters and waitresses serve hot food inside that busy restaurant.",
           "visual": "🎀",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f380.svg"
+          "visualDirect": true,
+          "image": "assets/img/serve.webp",
+          "audio": "assets/audio/serve.mp3"
         },
         {
           "id": "g8u6-v12",
@@ -6025,7 +6226,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The dogsled is still used for racing in snowy Alaska.",
           "visual": "🛷",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f7.svg"
+          "image": "assets/img/dogsled.webp",
+          "audio": "assets/audio/dogsled.mp3"
         },
         {
           "id": "g8u6-v13",
@@ -6035,7 +6237,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Various native Alaskan groups have their own styles of carving.",
           "visual": "💼",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bc.svg"
+          "image": "assets/img/carving.webp",
+          "audio": "assets/audio/carving.mp3"
         },
         {
           "id": "g8u6-v14",
@@ -6044,8 +6247,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đánh trống",
           "example": "Visitors enjoy watching tribal dances and listening to traditional drumming.",
           "visual": "🎄",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f384.svg"
+          "visualDirect": true,
+          "image": "assets/img/drumming.webp",
+          "audio": "assets/audio/drumming.mp3"
         },
         {
           "id": "g8u6-v15",
@@ -6055,7 +6259,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The city gallery displays an excellent collection of native art.",
           "visual": "🎨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a8.svg"
+          "image": "assets/img/native-art.webp",
+          "audio": "assets/audio/native-art.mp3"
         },
         {
           "id": "g8u6-v16",
@@ -6065,7 +6270,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We joined an exciting tribal dance at the mountain festival.",
           "visual": "💃",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f483.svg"
+          "image": "assets/img/tribal-dance.webp",
+          "audio": "assets/audio/tribal-dance.mp3"
         },
         {
           "id": "g8u6-v17",
@@ -6075,7 +6281,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Will they stay inside an ice igloo when visiting Alaska?",
           "visual": "🧊",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ca.svg"
+          "image": "assets/img/igloo.webp",
+          "audio": "assets/audio/igloo.mp3"
         },
         {
           "id": "g8u6-v18",
@@ -6085,7 +6292,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Will Dan wear a traditional kilt if he visits Scotland?",
           "visual": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3f4-e0067-e0062-e0073-e0063-e0074-e007f.svg"
+          "image": "assets/img/kilt.webp",
+          "audio": "assets/audio/kilt.mp3"
         },
         {
           "id": "g8u6-v19",
@@ -6095,7 +6303,8 @@ window.APP_DATA.grades["8"] = {
           "example": "White rice is the staple food eaten with most meals.",
           "visual": "🍽️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+          "image": "assets/img/staple-food.webp",
+          "audio": "assets/audio/staple-food.mp3"
         },
         {
           "id": "g8u6-v20",
@@ -6104,8 +6313,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ẩm thực",
           "example": "India is well-known for its vast range of spicy cuisine.",
           "visual": "🎃",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f383.svg"
+          "visualDirect": true,
+          "image": "assets/img/cuisine.webp",
+          "audio": "assets/audio/cuisine.mp3"
         },
         {
           "id": "g8u6-v21",
@@ -6115,7 +6325,8 @@ window.APP_DATA.grades["8"] = {
           "example": "People in some areas of India prefer healthy vegetarian food.",
           "visual": "🥗",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f957.svg"
+          "image": "assets/img/vegetarian.webp",
+          "audio": "assets/audio/vegetarian.mp3"
         },
         {
           "id": "g8u6-v22",
@@ -6125,7 +6336,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Spicy curry is a common dish served with Indian rice.",
           "visual": "🍛",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f35b.svg"
+          "image": "assets/img/curry.webp",
+          "audio": "assets/audio/curry.mp3"
         },
         {
           "id": "g8u6-v23",
@@ -6135,7 +6347,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My brother says online learning helps improve our IT skills.",
           "visual": "🧠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e0.svg"
+          "image": "assets/img/online-learning.webp",
+          "audio": "assets/audio/online-learning.mp3"
         },
         {
           "id": "g8u6-v24",
@@ -6145,7 +6358,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I think online lessons aren't as fun as an offline lesson.",
           "visual": "📚",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+          "image": "assets/img/offline-lesson.webp",
+          "audio": "assets/audio/offline-lesson.mp3"
         },
         {
           "id": "g8u6-v25",
@@ -6154,8 +6368,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tương tác với",
           "example": "Mai goes to school to interact with teachers and friends.",
           "visual": "🐰",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f430.svg"
+          "visualDirect": true,
+          "image": "assets/img/interact-with.webp",
+          "audio": "assets/audio/interact-with.mp3"
         },
         {
           "id": "g8u6-v26",
@@ -6164,8 +6379,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tác động lên",
           "example": "Modern technology has a huge impact on our daily lifestyles.",
           "visual": "🥚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f95a.svg"
+          "visualDirect": true,
+          "image": "assets/img/impact-on.webp",
+          "audio": "assets/audio/impact-on.mp3"
         },
         {
           "id": "g8u6-v27",
@@ -6175,7 +6391,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Chris likes studying online at home because it is convenient.",
           "visual": "👌",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f44c.svg"
+          "image": "assets/img/convenient.webp",
+          "audio": "assets/audio/convenient.mp3"
         },
         {
           "id": "g8u6-v28",
@@ -6184,8 +6401,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "độc lập",
           "example": "Online learning helps teenagers become much more independent in study.",
           "visual": "🦃",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f983.svg"
+          "visualDirect": true,
+          "image": "assets/img/independent.webp",
+          "audio": "assets/audio/independent.mp3"
         },
         {
           "id": "g8u6-v29",
@@ -6194,8 +6412,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hồi sinh",
           "example": "She works with tribal groups to help revive their culture.",
           "visual": "🥮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f96e.svg"
+          "visualDirect": true,
+          "image": "assets/img/revive.webp",
+          "audio": "assets/audio/revive.mp3"
         },
         {
           "id": "g8u6-v30",
@@ -6204,8 +6423,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trải nghiệm",
           "example": "Visitors to Alaska can experience native life in local villages.",
           "visual": "🎂",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f382.svg"
+          "visualDirect": true,
+          "image": "assets/img/experience.webp",
+          "audio": "assets/audio/experience.mp3"
         },
         {
           "id": "g8u6-v31",
@@ -6214,8 +6434,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "có hại cho",
           "example": "Staring at computer screens too long is harmful to eyes.",
           "visual": "🍰",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f370.svg"
+          "visualDirect": true,
+          "image": "assets/img/harmful-to.webp",
+          "audio": "assets/audio/harmful-to.mp3"
         },
         {
           "id": "g8u6-v32",
@@ -6225,7 +6446,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A balanced diet and exercise are key for healthy living.",
           "visual": "🥩",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f969.svg"
+          "image": "assets/img/balanced-diet.webp",
+          "audio": "assets/audio/balanced-diet.mp3"
         },
         {
           "id": "g8u6-v33",
@@ -6234,8 +6456,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "áp dụng, theo",
           "example": "Many young people try to adopt a healthy lifestyle today.",
           "visual": "🎵",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3b5.svg"
+          "visualDirect": true,
+          "image": "assets/img/adopt.webp",
+          "audio": "assets/audio/adopt.mp3"
         },
         {
           "id": "g8u6-v34",
@@ -6245,7 +6468,8 @@ window.APP_DATA.grades["8"] = {
           "example": "He spent much time preparing for his hard algebra test.",
           "visual": "📐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d0.svg"
+          "image": "assets/img/algebra.webp",
+          "audio": "assets/audio/algebra.mp3"
         },
         {
           "id": "g8u6-v35",
@@ -6255,7 +6479,8 @@ window.APP_DATA.grades["8"] = {
           "example": "If you do not hurry up, you will be late.",
           "visual": "⚡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+          "image": "assets/img/hurry-up.webp",
+          "audio": "assets/audio/hurry-up.mp3"
         }
       ],
       "grammar": [
@@ -6972,7 +7197,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Bat Trang is famous for its traditional craft of pottery.",
           "visual": "🏺",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3fa.svg"
+          "image": "assets/img/pottery.webp",
+          "audio": "assets/audio/pottery.mp3"
         },
         {
           "id": "g8r2-v2",
@@ -6982,7 +7208,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Local artisans from Bau Truc teach visitors how to shape clay.",
           "visual": "🛠️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6e0.svg"
+          "image": "assets/img/artisan.webp",
+          "audio": "assets/audio/artisan.mp3"
         },
         {
           "id": "g8r2-v3",
@@ -6991,8 +7218,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "kính trọng người lớn",
           "example": "Many Vietnamese families teach children respect for elders early.",
           "visual": "🏫",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+          "visualDirect": true,
+          "image": "assets/img/respect-for-elders.webp",
+          "audio": "assets/audio/respect-for-elders.mp3"
         },
         {
           "id": "g8r2-v4",
@@ -7002,7 +7230,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Polite children always listen carefully and never talk back loudly.",
           "visual": "💬",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4ac.svg"
+          "image": "assets/img/talk-back.webp",
+          "audio": "assets/audio/talk-back.mp3"
         },
         {
           "id": "g8r2-v5",
@@ -7011,8 +7240,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhường ghế",
           "example": "Students should give up a seat for old people on buses.",
           "visual": "🎒",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+          "visualDirect": true,
+          "image": "assets/img/give-up-a-seat.webp",
+          "audio": "assets/audio/give-up-a-seat.mp3"
         },
         {
           "id": "g8r2-v6",
@@ -7022,7 +7252,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Many villagers move to cities looking for a well-paid job.",
           "visual": "💼",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bc.svg"
+          "image": "assets/img/well-paid-job.webp",
+          "audio": "assets/audio/well-paid-job.mp3"
         },
         {
           "id": "g8r2-v7",
@@ -7031,8 +7262,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nông sản",
           "example": "Mai visits ethnic markets to learn about each local farm product.",
           "visual": "📚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+          "visualDirect": true,
+          "image": "assets/img/farm-product.webp",
+          "audio": "assets/audio/farm-product.mp3"
         },
         {
           "id": "g8r2-v8",
@@ -7041,8 +7273,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đồ thủ công",
           "example": "Children can make a traditional handicraft with help from artisans.",
           "visual": "📖",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+          "visualDirect": true,
+          "image": "assets/img/handicraft.webp",
+          "audio": "assets/audio/handicraft.mp3"
         },
         {
           "id": "g8r2-v9",
@@ -7051,8 +7284,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thuyết trình",
           "example": "If I am free, I will give a presentation today.",
           "visual": "✏️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+          "visualDirect": true,
+          "image": "assets/img/give-a-presentation.webp",
+          "audio": "assets/audio/give-a-presentation.mp3"
         },
         {
           "id": "g8r2-v10",
@@ -7061,8 +7295,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "quyên góp từ thiện",
           "example": "If I win money, I will donate to charity half.",
           "visual": "🖊️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f58a.svg"
+          "visualDirect": true,
+          "image": "assets/img/donate-to-charity.webp",
+          "audio": "assets/audio/donate-to-charity.mp3"
         },
         {
           "id": "g8r2-v11",
@@ -7071,8 +7306,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi bên trái",
           "example": "Drivers must keep to the left when driving in Singapore.",
           "visual": "📏",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cf.svg"
+          "visualDirect": true,
+          "image": "assets/img/keep-to-the-left.webp",
+          "audio": "assets/audio/keep-to-the-left.mp3"
         },
         {
           "id": "g8r2-v12",
@@ -7082,7 +7318,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Playing computer games too long will give you sore eyes.",
           "visual": "👁️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f441.svg"
+          "image": "assets/img/sore-eyes.webp",
+          "audio": "assets/audio/sore-eyes.mp3"
         },
         {
           "id": "g8r2-v13",
@@ -7091,8 +7328,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gặp rắc rối",
           "example": "Obey school rules and you will never get into trouble.",
           "visual": "📐",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d0.svg"
+          "visualDirect": true,
+          "image": "assets/img/get-into-trouble.webp",
+          "audio": "assets/audio/get-into-trouble.mp3"
         },
         {
           "id": "g8r2-v14",
@@ -7101,8 +7339,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tức giận",
           "example": "Our teacher will be furious if we skip our homework.",
           "visual": "🧮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ee.svg"
+          "visualDirect": true,
+          "image": "assets/img/furious.webp",
+          "audio": "assets/audio/furious.mp3"
         },
         {
           "id": "g8r2-v15",
@@ -7111,8 +7350,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "du mục",
           "example": "Our group is making a poster about nomadic Mongolian life.",
           "visual": "📓",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d3.svg"
+          "visualDirect": true,
+          "image": "assets/img/nomadic.webp",
+          "audio": "assets/audio/nomadic.mp3"
         }
       ],
       "grammar": [
@@ -7571,7 +7811,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Today our club is discussing practical environmental protection measures.",
           "visual": "🛡️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6e1.svg"
+          "image": "assets/img/environmental-protection.webp",
+          "audio": "assets/audio/environmental-protection.mp3"
         },
         {
           "id": "g8u7-v2",
@@ -7581,7 +7822,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Dumping factory waste into rivers causes serious water pollution.",
           "visual": "🏭",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ed.svg"
+          "image": "assets/img/water-pollution.webp",
+          "audio": "assets/audio/water-pollution.mp3"
         },
         {
           "id": "g8u7-v3",
@@ -7591,7 +7833,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Heavy city traffic creates air and noise pollution daily.",
           "visual": "📢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4e2.svg"
+          "image": "assets/img/noise-pollution.webp",
+          "audio": "assets/audio/noise-pollution.mp3"
         },
         {
           "id": "g8u7-v4",
@@ -7601,7 +7844,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Pollution and habitat loss are serious environmental problems today.",
           "visual": "🏫",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+          "image": "assets/img/habitat-loss.webp",
+          "audio": "assets/audio/habitat-loss.mp3"
         },
         {
           "id": "g8u7-v5",
@@ -7611,7 +7855,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Planting more trees helps slow down dangerous global warming.",
           "visual": "🌡️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f321.svg"
+          "image": "assets/img/global-warming.webp",
+          "audio": "assets/audio/global-warming.mp3"
         },
         {
           "id": "g8u7-v6",
@@ -7621,7 +7866,8 @@ window.APP_DATA.grades["8"] = {
           "example": "National parks play a key role saving endangered species.",
           "visual": "🌟",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f31f.svg"
+          "image": "assets/img/endangered-species.webp",
+          "audio": "assets/audio/endangered-species.mp3"
         },
         {
           "id": "g8u7-v7",
@@ -7631,7 +7877,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Walk or cycle whenever you can to lower carbon footprint.",
           "visual": "👣",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f463.svg"
+          "image": "assets/img/carbon-footprint.webp",
+          "audio": "assets/audio/carbon-footprint.mp3"
         },
         {
           "id": "g8u7-v8",
@@ -7641,7 +7888,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Green forests absorb harmful carbon dioxide from the air.",
           "visual": "💨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a8.svg"
+          "image": "assets/img/carbon-dioxide.webp",
+          "audio": "assets/audio/carbon-dioxide.mp3"
         },
         {
           "id": "g8u7-v9",
@@ -7650,8 +7898,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khí ô-xy",
           "example": "Plants and trees produce fresh oxygen for all living things.",
           "visual": "🌍",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30d.svg"
+          "visualDirect": true,
+          "image": "assets/img/oxygen.webp",
+          "audio": "assets/audio/oxygen.mp3"
         },
         {
           "id": "g8u7-v10",
@@ -7660,8 +7909,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hấp thụ",
           "example": "Trees help absorb dirty gases and cool our cities down.",
           "visual": "🌱",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f331.svg"
+          "visualDirect": true,
+          "image": "assets/img/absorb.webp",
+          "audio": "assets/audio/absorb.mp3"
         },
         {
           "id": "g8u7-v11",
@@ -7670,8 +7920,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thải ra, nhả ra",
           "example": "Old factories give off dark smoke into the blue sky.",
           "visual": "🌿",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33f.svg"
+          "visualDirect": true,
+          "image": "assets/img/give-off.webp",
+          "audio": "assets/audio/give-off.mp3"
         },
         {
           "id": "g8u7-v12",
@@ -7680,8 +7931,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sản phẩm dùng một lần",
           "example": "Avoid buying a single-use product like a plastic water bottle.",
           "visual": "🌳",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f333.svg"
+          "visualDirect": true,
+          "image": "assets/img/single-use-product.webp",
+          "audio": "assets/audio/single-use-product.mp3"
         },
         {
           "id": "g8u7-v13",
@@ -7691,7 +7943,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Volunteers pick up plastic rubbish along the sandy beach.",
           "visual": "🗑️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5d1.svg"
+          "image": "assets/img/plastic-rubbish.webp",
+          "audio": "assets/audio/plastic-rubbish.mp3"
         },
         {
           "id": "g8u7-v14",
@@ -7701,7 +7954,8 @@ window.APP_DATA.grades["8"] = {
           "example": "You must get a permit before you build a campfire.",
           "visual": "⛺",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26fa.svg"
+          "image": "assets/img/build-a-campfire.webp",
+          "audio": "assets/audio/build-a-campfire.mp3"
         },
         {
           "id": "g8u7-v15",
@@ -7711,7 +7965,8 @@ window.APP_DATA.grades["8"] = {
           "example": "People must stop trying to cut down trees in forests.",
           "visual": "🪓",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa93.svg"
+          "image": "assets/img/cut-down-trees.webp",
+          "audio": "assets/audio/cut-down-trees.mp3"
         },
         {
           "id": "g8u7-v16",
@@ -7721,7 +7976,8 @@ window.APP_DATA.grades["8"] = {
           "example": "On Earth Day, students pick up rubbish around their school.",
           "visual": "🧹",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f9.svg"
+          "image": "assets/img/pick-up-rubbish.webp",
+          "audio": "assets/audio/pick-up-rubbish.mp3"
         },
         {
           "id": "g8u7-v17",
@@ -7731,7 +7987,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Take shorter showers every evening to help save water well.",
           "visual": "💧",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a7.svg"
+          "image": "assets/img/save-water.webp",
+          "audio": "assets/audio/save-water.mp3"
         },
         {
           "id": "g8u7-v18",
@@ -7740,8 +7997,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hệ sinh thái",
           "example": "The marine ecosystem in Con Dao is extremely rich today.",
           "visual": "🌲",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f332.svg"
+          "visualDirect": true,
+          "image": "assets/img/ecosystem.webp",
+          "audio": "assets/audio/ecosystem.mp3"
         },
         {
           "id": "g8u7-v19",
@@ -7750,8 +8008,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đa dạng",
           "example": "Con Dao National Park has a very diverse natural ecosystem.",
           "visual": "🌴",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f334.svg"
+          "visualDirect": true,
+          "image": "assets/img/diverse.webp",
+          "audio": "assets/audio/diverse.mp3"
         },
         {
           "id": "g8u7-v20",
@@ -7761,7 +8020,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Coral reefs provide food and shelter for colourful marine life.",
           "visual": "🏖️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d6.svg"
+          "image": "assets/img/marine-life.webp",
+          "audio": "assets/audio/marine-life.mp3"
         },
         {
           "id": "g8u7-v21",
@@ -7771,7 +8031,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Many rare species of coral live in Con Dao waters.",
           "visual": "🪸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fab8.svg"
+          "image": "assets/img/coral.webp",
+          "audio": "assets/audio/coral.mp3"
         },
         {
           "id": "g8u7-v22",
@@ -7781,7 +8042,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Endangered sea turtles come to Con Dao beaches every year.",
           "visual": "🐢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f422.svg"
+          "image": "assets/img/sea-turtle.webp",
+          "audio": "assets/audio/sea-turtle.mp3"
         },
         {
           "id": "g8u7-v23",
@@ -7791,7 +8053,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The dugong is a rare animal living in Con Dao.",
           "visual": "🦭",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ad.svg"
+          "image": "assets/img/dugong.webp",
+          "audio": "assets/audio/dugong.mp3"
         },
         {
           "id": "g8u7-v24",
@@ -7801,7 +8064,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Vu Quang National Park has valuable woods and medicinal plants.",
           "visual": "🍵",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f375.svg"
+          "image": "assets/img/medicinal-plant.webp",
+          "audio": "assets/audio/medicinal-plant.mp3"
         },
         {
           "id": "g8u7-v25",
@@ -7811,7 +8075,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A national park is a special area protecting wild nature.",
           "visual": "🏞️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3de.svg"
+          "image": "assets/img/national-park.webp",
+          "audio": "assets/audio/national-park.mp3"
         },
         {
           "id": "g8u7-v26",
@@ -7821,7 +8086,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I learned a lot about wildlife at Cuc Phuong Park.",
           "visual": "🦌",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f98c.svg"
+          "image": "assets/img/wildlife.webp",
+          "audio": "assets/audio/wildlife.mp3"
         },
         {
           "id": "g8u7-v27",
@@ -7831,7 +8097,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Endangered animals face a very high risk of complete extinction.",
           "visual": "🤩",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f929.svg"
+          "image": "assets/img/extinction.webp",
+          "audio": "assets/audio/extinction.mp3"
         },
         {
           "id": "g8u7-v28",
@@ -7840,8 +8107,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trong tự nhiên",
           "example": "Wild animals should live freely in the wild, not zoos.",
           "visual": "🌸",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
+          "visualDirect": true,
+          "image": "assets/img/in-the-wild.webp",
+          "audio": "assets/audio/in-the-wild.mp3"
         },
         {
           "id": "g8u7-v29",
@@ -7850,8 +8118,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chất độc hại",
           "example": "Factories must not dump any toxic substance into local rivers.",
           "visual": "🌺",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33a.svg"
+          "visualDirect": true,
+          "image": "assets/img/toxic-substance.webp",
+          "audio": "assets/audio/toxic-substance.mp3"
         },
         {
           "id": "g8u7-v30",
@@ -7861,7 +8130,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We should avoid letting factories dump waste into clean lakes.",
           "visual": "♻️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/267b.svg"
+          "image": "assets/img/dump-waste.webp",
+          "audio": "assets/audio/dump-waste.mp3"
         },
         {
           "id": "g8u7-v31",
@@ -7870,8 +8140,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giấy phép",
           "example": "Visitors need an official permit to camp inside national parks.",
           "visual": "🌻",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33b.svg"
+          "visualDirect": true,
+          "image": "assets/img/permit.webp",
+          "audio": "assets/audio/permit.mp3"
         },
         {
           "id": "g8u7-v32",
@@ -7881,7 +8152,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We called the guards immediately when seeing a bush fire.",
           "visual": "🔥",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f525.svg"
+          "image": "assets/img/bush-fire.webp",
+          "audio": "assets/audio/bush-fire.mp3"
         },
         {
           "id": "g8u7-v33",
@@ -7890,8 +8162,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "cư dân địa phương",
           "example": "National parks raise awareness of every local resident about nature.",
           "visual": "⛰️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f0.svg"
+          "visualDirect": true,
+          "image": "assets/img/local-resident.webp",
+          "audio": "assets/audio/local-resident.mp3"
         },
         {
           "id": "g8u7-v34",
@@ -7900,8 +8173,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nâng cao nhận thức",
           "example": "Earth Day activities help raise awareness about saving our planet.",
           "visual": "🏔️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d4.svg"
+          "visualDirect": true,
+          "image": "assets/img/raise-awareness.webp",
+          "audio": "assets/audio/raise-awareness.mp3"
         },
         {
           "id": "g8u7-v35",
@@ -7911,7 +8185,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Cutting down forests is a very serious environmental concern today.",
           "visual": "🎒",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+          "image": "assets/img/environmental-concern.webp",
+          "audio": "assets/audio/environmental-concern.mp3"
         }
       ],
       "grammar": [
@@ -8628,7 +8903,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A big shopping centre attracts lots of customers at weekends.",
           "visual": "🏬",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ec.svg"
+          "image": "assets/img/shopping-centre.webp",
+          "audio": "assets/audio/shopping-centre.mp3"
         },
         {
           "id": "g8u8-v2",
@@ -8638,7 +8914,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Bac Ha Fair is a famous open-air market in Lao Cai.",
           "visual": "🧺",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9fa.svg"
+          "image": "assets/img/open-air-market.webp",
+          "audio": "assets/audio/open-air-market.mp3"
         },
         {
           "id": "g8u8-v3",
@@ -8648,7 +8925,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My mother loves buying fresh food at the farmers' market.",
           "visual": "🌽",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33d.svg"
+          "image": "assets/img/farmers-market.webp",
+          "audio": "assets/audio/farmers-market.mp3"
         },
         {
           "id": "g8u8-v4",
@@ -8658,7 +8936,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I prefer shopping at the supermarket because prices are fixed.",
           "visual": "🛒",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6d2.svg"
+          "image": "assets/img/supermarket.webp",
+          "audio": "assets/audio/supermarket.mp3"
         },
         {
           "id": "g8u8-v5",
@@ -8668,7 +8947,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A convenience store is small and usually open twenty-four seven.",
           "visual": "🏪",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ea.svg"
+          "image": "assets/img/convenience-store.webp",
+          "audio": "assets/audio/convenience-store.mp3"
         },
         {
           "id": "g8u8-v6",
@@ -8678,7 +8958,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A discount shop offers lower prices on all its goods.",
           "visual": "🏷️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3f7.svg"
+          "image": "assets/img/discount-shop.webp",
+          "audio": "assets/audio/discount-shop.mp3"
         },
         {
           "id": "g8u8-v7",
@@ -8688,7 +8969,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A speciality shop sells only one or two product types.",
           "visual": "🛍️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cd.svg"
+          "image": "assets/img/speciality-shop.webp",
+          "audio": "assets/audio/speciality-shop.mp3"
         },
         {
           "id": "g8u8-v8",
@@ -8698,7 +8980,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Online shopping saves you time and effort when buying things.",
           "visual": "📱",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
+          "image": "assets/img/online-shopping.webp",
+          "audio": "assets/audio/online-shopping.mp3"
         },
         {
           "id": "g8u8-v9",
@@ -8708,7 +8991,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My father never goes to the dollar store near home.",
           "visual": "💲",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4b2.svg"
+          "image": "assets/img/dollar-store.webp",
+          "audio": "assets/audio/dollar-store.mp3"
         },
         {
           "id": "g8u8-v10",
@@ -8718,7 +9002,8 @@ window.APP_DATA.grades["8"] = {
           "example": "How much is this shirt? I cannot see its price tag.",
           "visual": "💵",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4b5.svg"
+          "image": "assets/img/price-tag.webp",
+          "audio": "assets/audio/price-tag.mp3"
         },
         {
           "id": "g8u8-v11",
@@ -8728,7 +9013,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every item in a supermarket has a clear fixed price.",
           "visual": "🍚",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f35a.svg"
+          "image": "assets/img/fixed-price.webp",
+          "audio": "assets/audio/fixed-price.mp3"
         },
         {
           "id": "g8u8-v12",
@@ -8737,8 +9023,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mặc cả",
           "example": "Alice does not know how to bargain at local markets.",
           "visual": "💼",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bc.svg"
+          "visualDirect": true,
+          "image": "assets/img/bargain.webp",
+          "audio": "assets/audio/bargain.mp3"
         },
         {
           "id": "g8u8-v13",
@@ -8748,7 +9035,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Look! Those nice sports shoes are on sale thirty percent.",
           "visual": "🧾",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9fe.svg"
+          "image": "assets/img/on-sale.webp",
+          "audio": "assets/audio/on-sale.mp3"
         },
         {
           "id": "g8u8-v14",
@@ -8757,8 +9045,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trong đợt giảm giá",
           "example": "Shopping malls attract huge crowds of buyers during sales yearly.",
           "visual": "🎓",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f393.svg"
+          "visualDirect": true,
+          "image": "assets/img/during-sales.webp",
+          "audio": "assets/audio/during-sales.mp3"
         },
         {
           "id": "g8u8-v15",
@@ -8767,8 +9056,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đa dạng các loại",
           "example": "Both online and offline shops offer a wide range of goods.",
           "visual": "📜",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4dc.svg"
+          "visualDirect": true,
+          "image": "assets/img/wide-range-of.webp",
+          "audio": "assets/audio/wide-range-of.mp3"
         },
         {
           "id": "g8u8-v16",
@@ -8778,7 +9068,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Shoppers enjoy walking around looking at bright clothes on display.",
           "visual": "⚽",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
+          "image": "assets/img/on-display-4a9b.webp",
+          "audio": "assets/audio/on-display.mp3"
         },
         {
           "id": "g8u8-v17",
@@ -8788,7 +9079,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Buying online too easily can turn you into a shopaholic.",
           "visual": "💳",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4b3.svg"
+          "image": "assets/img/shopaholic.webp",
+          "audio": "assets/audio/shopaholic.mp3"
         },
         {
           "id": "g8u8-v18",
@@ -8798,7 +9090,8 @@ window.APP_DATA.grades["8"] = {
           "example": "You need good Internet access and smartphones for online shopping.",
           "visual": "🌐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f310.svg"
+          "image": "assets/img/internet-access.webp",
+          "audio": "assets/audio/internet-access.mp3"
         },
         {
           "id": "g8u8-v19",
@@ -8808,7 +9101,8 @@ window.APP_DATA.grades["8"] = {
           "example": "This fresh salad is made of healthy home-grown garden vegetables.",
           "visual": "🏡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e1.svg"
+          "image": "assets/img/home-grown.webp",
+          "audio": "assets/audio/home-grown.mp3"
         },
         {
           "id": "g8u8-v20",
@@ -8818,7 +9112,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Try our delicious home-made bread baked by my mother today.",
           "visual": "🏠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e0.svg"
+          "image": "assets/img/home-made.webp",
+          "audio": "assets/audio/home-made.mp3"
         },
         {
           "id": "g8u8-v21",
@@ -8828,7 +9123,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Customers can touch clothes and try them on inside malls.",
           "visual": "🙂",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f642.svg"
+          "image": "assets/img/customer.webp",
+          "audio": "assets/audio/customer.mp3"
         },
         {
           "id": "g8u8-v22",
@@ -8837,8 +9133,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chủ cửa hàng",
           "example": "The friendly shop owner treats every customer with great respect.",
           "visual": "📋",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cb.svg"
+          "visualDirect": true,
+          "image": "assets/img/shop-owner.webp",
+          "audio": "assets/audio/shop-owner.mp3"
         },
         {
           "id": "g8u8-v23",
@@ -8847,8 +9144,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhân viên bán hàng",
           "example": "The helpful assistant at her shop gives us special attention.",
           "visual": "📝",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4dd.svg"
+          "visualDirect": true,
+          "image": "assets/img/assistant.webp",
+          "audio": "assets/audio/assistant.mp3"
         },
         {
           "id": "g8u8-v24",
@@ -8857,8 +9155,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khiếu nại",
           "example": "Tom called the store to make a complaint about bags.",
           "visual": "💻",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bb.svg"
+          "visualDirect": true,
+          "image": "assets/img/make-a-complaint.webp",
+          "audio": "assets/audio/make-a-complaint.mp3"
         },
         {
           "id": "g8u8-v25",
@@ -8868,7 +9167,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Shops advertise big discounts online to attract more young buyers.",
           "visual": "👕",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
+          "image": "assets/img/advertise.webp",
+          "audio": "assets/audio/advertise.mp3"
         },
         {
           "id": "g8u8-v26",
@@ -8877,8 +9177,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mặc thử",
           "example": "Shopping centres allow customers to try on clothes and shoes.",
           "visual": "🛠️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6e0.svg"
+          "visualDirect": true,
+          "image": "assets/img/try-on.webp",
+          "audio": "assets/audio/try-on.mp3"
         },
         {
           "id": "g8u8-v27",
@@ -8887,8 +9188,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi dạo quanh",
           "example": "Friends love chatting while they wander through big shopping malls.",
           "visual": "🔧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f527.svg"
+          "visualDirect": true,
+          "image": "assets/img/wander.webp",
+          "audio": "assets/audio/wander.mp3"
         },
         {
           "id": "g8u8-v28",
@@ -8897,8 +9199,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đủ ánh sáng",
           "example": "Older people enjoy walking for exercise in clean well-lit areas.",
           "visual": "⚙️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2699.svg"
+          "visualDirect": true,
+          "image": "assets/img/well-lit.webp",
+          "audio": "assets/audio/well-lit.mp3"
         },
         {
           "id": "g8u8-v29",
@@ -8907,8 +9210,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "điều hòa không khí",
           "example": "Shopping centres offer free air conditioning on hot summer days.",
           "visual": "🩺",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa7a.svg"
+          "visualDirect": true,
+          "image": "assets/img/air-conditioning.webp",
+          "audio": "assets/audio/air-conditioning.mp3"
         },
         {
           "id": "g8u8-v30",
@@ -8917,8 +9221,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hệ thống sưởi",
           "example": "People visit malls in winter to enjoy free warm heating.",
           "visual": "👨‍⚕️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f468-200d-2695-fe0f.svg"
+          "visualDirect": true,
+          "image": "assets/img/heating.webp",
+          "audio": "assets/audio/heating.mp3"
         },
         {
           "id": "g8u8-v31",
@@ -8927,8 +9232,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "quanh năm",
           "example": "Malls often provide year-round free music shows for all ages.",
           "visual": "🧑‍🏫",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f3eb.svg"
+          "visualDirect": true,
+          "image": "assets/img/year-round.webp",
+          "audio": "assets/audio/year-round.mp3"
         },
         {
           "id": "g8u8-v32",
@@ -8937,8 +9243,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thẻ tín dụng",
           "example": "You can pay for online orders using a credit card.",
           "visual": "🧑‍🚒",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f692.svg"
+          "visualDirect": true,
+          "image": "assets/img/credit-card.webp",
+          "audio": "assets/audio/credit-card.mp3"
         },
         {
           "id": "g8u8-v33",
@@ -8947,8 +9254,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trả lại hàng",
           "example": "If you return a product, you still pay shipping fees.",
           "visual": "👮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f46e.svg"
+          "visualDirect": true,
+          "image": "assets/img/return-a-product.webp",
+          "audio": "assets/audio/return-a-product.mp3"
         },
         {
           "id": "g8u8-v34",
@@ -8958,7 +9266,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We can use this shopping voucher for our next visit.",
           "visual": "🎟️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f39f.svg"
+          "image": "assets/img/voucher.webp",
+          "audio": "assets/audio/voucher.mp3"
         },
         {
           "id": "g8u8-v35",
@@ -8968,7 +9277,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The free shuttle bus leaves every fifteen minutes for parking.",
           "visual": "🚐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f690.svg"
+          "image": "assets/img/shuttle-bus.webp",
+          "audio": "assets/audio/shuttle-bus.mp3"
         }
       ],
       "grammar": [
@@ -9689,7 +9999,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Are there any natural disasters in your hometown in America?",
           "visual": "🌪️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f32a.svg"
+          "image": "assets/img/natural-disaster.webp",
+          "audio": "assets/audio/natural-disaster.mp3"
         },
         {
           "id": "g8u9-v2",
@@ -9699,7 +10010,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Our quiet hometown has been affected by a serious flood.",
           "visual": "🌊",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30a.svg"
+          "image": "assets/img/flood.webp",
+          "audio": "assets/audio/flood.mp3"
         },
         {
           "id": "g8u9-v3",
@@ -9709,7 +10021,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every year more than ten big storms hit our country.",
           "visual": "⛈️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26c8.svg"
+          "image": "assets/img/storm.webp",
+          "audio": "assets/audio/storm.mp3"
         },
         {
           "id": "g8u9-v4",
@@ -9719,7 +10032,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A tornado is a violent storm moving in a circle.",
           "visual": "💨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a8.svg"
+          "image": "assets/img/tornado.webp",
+          "audio": "assets/audio/tornado.mp3"
         },
         {
           "id": "g8u9-v5",
@@ -9729,7 +10043,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Suddenly the house is shaking; we are having an earthquake!",
           "visual": "🫨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fae8.svg"
+          "image": "assets/img/earthquake.webp",
+          "audio": "assets/audio/earthquake.mp3"
         },
         {
           "id": "g8u9-v6",
@@ -9739,7 +10054,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A volcanic eruption sent ash and gas high into air.",
           "visual": "🌋",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30b.svg"
+          "image": "assets/img/volcanic-eruption.webp",
+          "audio": "assets/audio/volcanic-eruption.mp3"
         },
         {
           "id": "g8u9-v7",
@@ -9749,7 +10065,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Big rocks and mud came down mountains in the landslide.",
           "visual": "🪨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1faa8.svg"
+          "image": "assets/img/landslide.webp",
+          "audio": "assets/audio/landslide.mp3"
         },
         {
           "id": "g8u9-v8",
@@ -9759,7 +10076,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The underwater eruption caused a big tsunami flooding Tonga's capital.",
           "visual": "🏝️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3dd.svg"
+          "image": "assets/img/tsunami.webp",
+          "audio": "assets/audio/tsunami.mp3"
         },
         {
           "id": "g8u9-v9",
@@ -9769,7 +10087,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Most violent tornadoes form from a very strong summer thunderstorm.",
           "visual": "⚡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+          "image": "assets/img/thunderstorm.webp",
+          "audio": "assets/audio/thunderstorm.mp3"
         },
         {
           "id": "g8u9-v10",
@@ -9778,8 +10097,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dữ dội",
           "example": "A violent storm pulled up trees and damaged house roofs.",
           "visual": "🎉",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f389.svg"
+          "visualDirect": true,
+          "image": "assets/img/violent-de9d.webp",
+          "audio": "assets/audio/violent.mp3"
         },
         {
           "id": "g8u9-v11",
@@ -9788,8 +10108,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hình phễu",
           "example": "We saw a huge funnel of wind moving towards us.",
           "visual": "🎊",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38a.svg"
+          "visualDirect": true,
+          "image": "assets/img/funnel.webp",
+          "audio": "assets/audio/funnel.mp3"
         },
         {
           "id": "g8u9-v12",
@@ -9798,8 +10119,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhổ bật gốc",
           "example": "Strong tornado winds can pull up large trees in yards.",
           "visual": "🥳",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f973.svg"
+          "visualDirect": true,
+          "image": "assets/img/pull-up.webp",
+          "audio": "assets/audio/pull-up.mp3"
         },
         {
           "id": "g8u9-v13",
@@ -9808,8 +10130,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "rung lắc",
           "example": "Everything in our living room began to shake during earthquakes.",
           "visual": "🏮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ee.svg"
+          "visualDirect": true,
+          "image": "assets/img/shake.webp",
+          "audio": "assets/audio/shake.mp3"
         },
         {
           "id": "g8u9-v14",
@@ -9818,8 +10141,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "rung chuyển",
           "example": "Residents felt their tall building tremble for about thirty seconds.",
           "visual": "🎆",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f386.svg"
+          "visualDirect": true,
+          "image": "assets/img/tremble.webp",
+          "audio": "assets/audio/tremble.mp3"
         },
         {
           "id": "g8u9-v15",
@@ -9828,8 +10152,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tuôn trào ra",
           "example": "Hot gases and liquid rock pour out from a volcano.",
           "visual": "🎇",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f387.svg"
+          "visualDirect": true,
+          "image": "assets/img/pour-out.webp",
+          "audio": "assets/audio/pour-out.mp3"
         },
         {
           "id": "g8u9-v16",
@@ -9838,8 +10163,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nham thạch, đá lỏng",
           "example": "Dangerous hot liquid rock flows down sides of erupting mountains.",
           "visual": "🧧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e7.svg"
+          "visualDirect": true,
+          "image": "assets/img/liquid-rock.webp",
+          "audio": "assets/audio/liquid-rock.mp3"
         },
         {
           "id": "g8u9-v17",
@@ -9848,8 +10174,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tro bụi",
           "example": "A thick grey layer of ash covered the entire island.",
           "visual": "🎁",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f381.svg"
+          "visualDirect": true,
+          "image": "assets/img/ash-7f19.webp",
+          "audio": "assets/audio/ash.mp3"
         },
         {
           "id": "g8u9-v18",
@@ -9858,8 +10185,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "bùn đất",
           "example": "Heavy rain washed wet mud and stones onto mountain roads.",
           "visual": "🎈",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f388.svg"
+          "visualDirect": true,
+          "image": "assets/img/mud.webp",
+          "audio": "assets/audio/mud.mp3"
         },
         {
           "id": "g8u9-v19",
@@ -9868,8 +10196,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gây thiệt hại",
           "example": "Natural disasters can cause serious damage to human life yearly.",
           "visual": "🎀",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f380.svg"
+          "visualDirect": true,
+          "image": "assets/img/damage.webp",
+          "audio": "assets/audio/damage.mp3"
         },
         {
           "id": "g8u9-v20",
@@ -9878,8 +10207,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phá hủy",
           "example": "Strong earthquakes can easily destroy hundreds of old brick homes.",
           "visual": "🎄",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f384.svg"
+          "visualDirect": true,
+          "image": "assets/img/destroy.webp",
+          "audio": "assets/audio/destroy.mp3"
         },
         {
           "id": "g8u9-v21",
@@ -9889,7 +10219,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Local authorities gave a flood warning so residents moved safely.",
           "visual": "📸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f8.svg"
+          "image": "assets/img/warning.webp",
+          "audio": "assets/audio/warning.mp3"
         },
         {
           "id": "g8u9-v22",
@@ -9898,8 +10229,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dự đoán",
           "example": "Scientists still cannot accurately predict when an earthquake will happen.",
           "visual": "🎃",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f383.svg"
+          "visualDirect": true,
+          "image": "assets/img/predict.webp",
+          "audio": "assets/audio/predict.mp3"
         },
         {
           "id": "g8u9-v23",
@@ -9909,7 +10241,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Prepare a complete emergency kit before a big storm hits.",
           "visual": "🧰",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f0.svg"
+          "image": "assets/img/emergency-kit.webp",
+          "audio": "assets/audio/emergency-kit.mp3"
         },
         {
           "id": "g8u9-v24",
@@ -9919,7 +10252,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Brave rescue workers try hard to save people in floods.",
           "visual": "🧑‍🚒",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f692.svg"
+          "image": "assets/img/rescue-worker.webp",
+          "audio": "assets/audio/rescue-worker.mp3"
         },
         {
           "id": "g8u9-v25",
@@ -9929,7 +10263,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Keep a loud whistle in your kit to call rescuers.",
           "visual": "📢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4e2.svg"
+          "image": "assets/img/whistle.webp",
+          "audio": "assets/audio/whistle.mp3"
         },
         {
           "id": "g8u9-v26",
@@ -9938,8 +10273,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nạn nhân",
           "example": "Volunteers are donating food and clothes to help flood victims.",
           "visual": "🐰",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f430.svg"
+          "visualDirect": true,
+          "image": "assets/img/victim.webp",
+          "audio": "assets/audio/victim.mp3"
         },
         {
           "id": "g8u9-v27",
@@ -9948,8 +10284,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tài sản",
           "example": "Many families lost all of their property after the eruption.",
           "visual": "🥚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f95a.svg"
+          "visualDirect": true,
+          "image": "assets/img/property.webp",
+          "audio": "assets/audio/property.mp3"
         },
         {
           "id": "g8u9-v28",
@@ -9958,8 +10295,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mất tích",
           "example": "Rescue workers looked carefully for five missing villagers after floods.",
           "visual": "🦃",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f983.svg"
+          "visualDirect": true,
+          "image": "assets/img/missing.webp",
+          "audio": "assets/audio/missing.mp3"
         },
         {
           "id": "g8u9-v29",
@@ -9969,7 +10307,8 @@ window.APP_DATA.grades["8"] = {
           "example": "People living in tall buildings ran outside in sudden fear.",
           "visual": "😨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f628.svg"
+          "image": "assets/img/fear.webp",
+          "audio": "assets/audio/fear.mp3"
         },
         {
           "id": "g8u9-v30",
@@ -9978,8 +10317,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chính quyền",
           "example": "Listen carefully to every instruction given by your local authority.",
           "visual": "🥮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f96e.svg"
+          "visualDirect": true,
+          "image": "assets/img/authority.webp",
+          "audio": "assets/audio/authority.mp3"
         },
         {
           "id": "g8u9-v31",
@@ -9989,7 +10329,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every year a strong tropical storm hits central coastal areas.",
           "visual": "🌀",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f300.svg"
+          "image": "assets/img/tropical-storm.webp",
+          "audio": "assets/audio/tropical-storm.mp3"
         },
         {
           "id": "g8u9-v32",
@@ -9998,8 +10339,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gia cố, làm chắc",
           "example": "People should strengthen their roofs and windows before storms arrive.",
           "visual": "🎂",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f382.svg"
+          "visualDirect": true,
+          "image": "assets/img/strengthen.webp",
+          "audio": "assets/audio/strengthen.mp3"
         },
         {
           "id": "g8u9-v33",
@@ -10008,8 +10350,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tránh xa",
           "example": "During a flood, keep away from fast moving deep water.",
           "visual": "🍰",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f370.svg"
+          "visualDirect": true,
+          "image": "assets/img/keep-away-from.webp",
+          "audio": "assets/audio/keep-away-from.mp3"
         },
         {
           "id": "g8u9-v34",
@@ -10018,8 +10361,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trốn dưới",
           "example": "During an earthquake, quickly hide under a strong wooden table.",
           "visual": "🎵",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3b5.svg"
+          "visualDirect": true,
+          "image": "assets/img/hide-under.webp",
+          "audio": "assets/audio/hide-under.mp3"
         },
         {
           "id": "g8u9-v35",
@@ -10028,8 +10372,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nơi an toàn",
           "example": "Move your whole family to a safe place before floods.",
           "visual": "🎶",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3b6.svg"
+          "visualDirect": true,
+          "image": "assets/img/safe-place.webp",
+          "audio": "assets/audio/safe-place.mp3"
         }
       ],
       "grammar": [
@@ -10747,8 +11092,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khí thải xe cộ",
           "example": "Exhaust fumes from vehicles are the main cause of pollution.",
           "visual": "🏫",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+          "visualDirect": true,
+          "image": "assets/img/exhaust-fumes.webp",
+          "audio": "assets/audio/exhaust-fumes.mp3"
         },
         {
           "id": "g8r3-v2",
@@ -10757,8 +11103,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nơi trú ẩn công cộng",
           "example": "Go to a public shelter if home feels unsafe now.",
           "visual": "🎒",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+          "visualDirect": true,
+          "image": "assets/img/public-shelter.webp",
+          "audio": "assets/audio/public-shelter.mp3"
         },
         {
           "id": "g8r3-v3",
@@ -10768,7 +11115,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Remember to stay cautious until the violent storm is over.",
           "visual": "📸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f8.svg"
+          "image": "assets/img/stay-cautious.webp",
+          "audio": "assets/audio/stay-cautious.mp3"
         },
         {
           "id": "g8r3-v4",
@@ -10777,8 +11125,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "việc dọn dẹp",
           "example": "Do not start the clean-up until the heavy storm ends.",
           "visual": "📚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+          "visualDirect": true,
+          "image": "assets/img/clean-up.webp",
+          "audio": "assets/audio/clean-up.mp3"
         },
         {
           "id": "g8r3-v5",
@@ -10787,8 +11136,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gây nghiện",
           "example": "Addictive shopping makes buyers spend money on things not needed.",
           "visual": "📖",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+          "visualDirect": true,
+          "image": "assets/img/addictive.webp",
+          "audio": "assets/audio/addictive.mp3"
         },
         {
           "id": "g8r3-v6",
@@ -10797,8 +11147,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chỉ dẫn",
           "example": "During disasters, we must listen to every official safety instruction.",
           "visual": "✏️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+          "visualDirect": true,
+          "image": "assets/img/instruction-02ec.webp",
+          "audio": "assets/audio/instruction.mp3"
         },
         {
           "id": "g8r3-v7",
@@ -10807,8 +11158,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "cuốn trôi",
           "example": "Massive tsunami waves can sweep away coastal houses in minutes.",
           "visual": "🖊️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f58a.svg"
+          "visualDirect": true,
+          "image": "assets/img/sweep-away.webp",
+          "audio": "assets/audio/sweep-away.mp3"
         },
         {
           "id": "g8r3-v8",
@@ -10817,8 +11169,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhược điểm",
           "example": "One disadvantage of online shopping is not seeing real items.",
           "visual": "📏",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cf.svg"
+          "visualDirect": true,
+          "image": "assets/img/disadvantage.webp",
+          "audio": "assets/audio/disadvantage.mp3"
         },
         {
           "id": "g8r3-v9",
@@ -10827,8 +11180,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hết hạn",
           "example": "Always check dates so you don't buy food to expire.",
           "visual": "📐",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d0.svg"
+          "visualDirect": true,
+          "image": "assets/img/expire.webp",
+          "audio": "assets/audio/expire.mp3"
         },
         {
           "id": "g8r3-v10",
@@ -10838,7 +11192,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Online buyers sometimes pay an extra shipping fee for delivery.",
           "visual": "🚢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6a2.svg"
+          "image": "assets/img/shipping-fee.webp",
+          "audio": "assets/audio/shipping-fee.mp3"
         },
         {
           "id": "g8r3-v11",
@@ -10848,7 +11203,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Shopping at a nearby convenience store helps busy people save time.",
           "visual": "🛟",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6df.svg"
+          "image": "assets/img/save-time.webp",
+          "audio": "assets/audio/save-time.mp3"
         },
         {
           "id": "g8r3-v12",
@@ -10858,7 +11214,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Days of heavy rain can cause dangerous landslides in mountains.",
           "visual": "🌧️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f327.svg"
+          "image": "assets/img/heavy-rain.webp",
+          "audio": "assets/audio/heavy-rain.mp3"
         },
         {
           "id": "g8r3-v13",
@@ -10868,7 +11225,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Stay inside your house when you see bright sky lightning.",
           "visual": "⚡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+          "image": "assets/img/lightning.webp",
+          "audio": "assets/audio/lightning.mp3"
         },
         {
           "id": "g8r3-v14",
@@ -10877,8 +11235,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đo lường",
           "example": "Scientists use the Richter scale to measure strong earthquakes accurately.",
           "visual": "🧮",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ee.svg"
+          "visualDirect": true,
+          "image": "assets/img/measure.webp",
+          "audio": "assets/audio/measure.mp3"
         },
         {
           "id": "g8r3-v15",
@@ -10887,8 +11246,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thang độ Richter",
           "example": "The Richter scale shows how powerful an earthquake really was.",
           "visual": "📓",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d3.svg"
+          "visualDirect": true,
+          "image": "assets/img/richter-scale.webp",
+          "audio": "assets/audio/richter-scale.mp3"
         }
       ],
       "grammar": [
@@ -11345,7 +11705,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We are having a video conference with Japan next Thursday.",
           "visual": "💻",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bb.svg"
+          "image": "assets/img/video-conference.webp",
+          "audio": "assets/audio/video-conference.mp3"
         },
         {
           "id": "g8u10-v2",
@@ -11355,7 +11716,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Let's do a quick practice video call on tablets now.",
           "visual": "📹",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f9.svg"
+          "image": "assets/img/video-call.webp",
+          "audio": "assets/audio/video-call.mp3"
         },
         {
           "id": "g8u10-v3",
@@ -11365,7 +11727,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I send a voice message when I dislike typing texts.",
           "visual": "🎙️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f399.svg"
+          "image": "assets/img/voice-message.webp",
+          "audio": "assets/audio/voice-message.mp3"
         },
         {
           "id": "g8u10-v4",
@@ -11375,7 +11738,8 @@ window.APP_DATA.grades["8"] = {
           "example": "In a group call, people in different places can talk.",
           "visual": "👥",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f465.svg"
+          "image": "assets/img/group-call.webp",
+          "audio": "assets/audio/group-call.mp3"
         },
         {
           "id": "g8u10-v5",
@@ -11385,7 +11749,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Many teens prefer meeting on a social network every day.",
           "visual": "🌐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f310.svg"
+          "image": "assets/img/social-network.webp",
+          "audio": "assets/audio/social-network.mp3"
         },
         {
           "id": "g8u10-v6",
@@ -11395,7 +11760,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Mark connects with Trang using one of his new tablets.",
           "visual": "📱",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
+          "image": "assets/img/tablet.webp",
+          "audio": "assets/audio/tablet.mp3"
         },
         {
           "id": "g8u10-v7",
@@ -11405,7 +11771,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Use this small button to adjust your computer webcam clearly.",
           "visual": "📷",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f7.svg"
+          "image": "assets/img/webcam.webp",
+          "audio": "assets/audio/webcam.mp3"
         },
         {
           "id": "g8u10-v8",
@@ -11415,7 +11782,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every future smartphone will become much thinner and even smarter.",
           "visual": "💬",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4ac.svg"
+          "image": "assets/img/smartphone.webp",
+          "audio": "assets/audio/smartphone.mp3"
         },
         {
           "id": "g8u10-v9",
@@ -11425,7 +11793,8 @@ window.APP_DATA.grades["8"] = {
           "example": "She looked under the table and found her lost smartwatch.",
           "visual": "⌚",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/231a.svg"
+          "image": "assets/img/smartwatch.webp",
+          "audio": "assets/audio/smartwatch.mp3"
         },
         {
           "id": "g8u10-v10",
@@ -11435,7 +11804,8 @@ window.APP_DATA.grades["8"] = {
           "example": "We need a fast Internet connection to make video calls.",
           "visual": "📶",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f6.svg"
+          "image": "assets/img/internet-connection.webp",
+          "audio": "assets/audio/internet-connection.mp3"
         },
         {
           "id": "g8u10-v11",
@@ -11444,8 +11814,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tốc độ cao",
           "example": "Our technology club has a great high-speed network connection here.",
           "visual": "🖥️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a5.svg"
+          "visualDirect": true,
+          "image": "assets/img/high-speed.webp",
+          "audio": "assets/audio/high-speed.mp3"
         },
         {
           "id": "g8u10-v12",
@@ -11455,7 +11826,8 @@ window.APP_DATA.grades["8"] = {
           "example": "I cannot read this text; please zoom in on it.",
           "visual": "🔎",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50e.svg"
+          "image": "assets/img/zoom-in.webp",
+          "audio": "assets/audio/zoom-in.mp3"
         },
         {
           "id": "g8u10-v13",
@@ -11464,8 +11836,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "điều chỉnh",
           "example": "How can I adjust this webcam so it fits nicely?",
           "visual": "⌨️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2328.svg"
+          "visualDirect": true,
+          "image": "assets/img/adjust.webp",
+          "audio": "assets/audio/adjust.mp3"
         },
         {
           "id": "g8u10-v14",
@@ -11475,7 +11848,8 @@ window.APP_DATA.grades["8"] = {
           "example": "People add a smiley emoji to text messages expressing feelings.",
           "visual": "😄",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f604.svg"
+          "image": "assets/img/emoji.webp",
+          "audio": "assets/audio/emoji.mp3"
         },
         {
           "id": "g8u10-v15",
@@ -11485,7 +11859,8 @@ window.APP_DATA.grades["8"] = {
           "example": "By using holography, you attend meetings with a 3D image.",
           "visual": "📸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f8.svg"
+          "image": "assets/img/holography.webp",
+          "audio": "assets/audio/holography.mp3"
         },
         {
           "id": "g8u10-v16",
@@ -11494,8 +11869,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trực tiếp",
           "example": "You can attend meetings remotely instead of being there in person.",
           "visual": "🖱️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5b1.svg"
+          "visualDirect": true,
+          "image": "assets/img/in-person.webp",
+          "audio": "assets/audio/in-person.mp3"
         },
         {
           "id": "g8u10-v17",
@@ -11505,7 +11881,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Learning English helps you overcome the language barrier when abroad.",
           "visual": "🗣️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5e3.svg"
+          "image": "assets/img/language-barrier.webp",
+          "audio": "assets/audio/language-barrier.mp3"
         },
         {
           "id": "g8u10-v18",
@@ -11514,8 +11891,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vượt qua",
           "example": "New apps help travellers easily overcome difficulties in foreign countries.",
           "visual": "🎧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a7.svg"
+          "visualDirect": true,
+          "image": "assets/img/overcome.webp",
+          "audio": "assets/audio/overcome.mp3"
         },
         {
           "id": "g8u10-v19",
@@ -11525,7 +11903,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Modern telephones help people communicate together instantly in real time.",
           "visual": "⏰",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/23f0.svg"
+          "image": "assets/img/real-time.webp",
+          "audio": "assets/audio/real-time.mp3"
         },
         {
           "id": "g8u10-v20",
@@ -11534,8 +11913,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "máy dịch thuật",
           "example": "Will translators lose jobs when a translation machine gets popular?",
           "visual": "📺",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4fa.svg"
+          "visualDirect": true,
+          "image": "assets/img/translation-machine.webp",
+          "audio": "assets/audio/translation-machine.mp3"
         },
         {
           "id": "g8u10-v21",
@@ -11544,8 +11924,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ngay lập tức",
           "example": "Many young people reply to friends' text messages very instantly.",
           "visual": "🔋",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50b.svg"
+          "visualDirect": true,
+          "image": "assets/img/instantly.webp",
+          "audio": "assets/audio/instantly.mp3"
         },
         {
           "id": "g8u10-v22",
@@ -11554,8 +11935,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phản hồi",
           "example": "Some people answer fast while others take long to respond.",
           "visual": "🔌",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50c.svg"
+          "visualDirect": true,
+          "image": "assets/img/respond.webp",
+          "audio": "assets/audio/respond.mp3"
         },
         {
           "id": "g8u10-v23",
@@ -11564,8 +11946,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tin nhắn riêng tư",
           "example": "Do you often send a private message to close friends?",
           "visual": "⚡",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+          "visualDirect": true,
+          "image": "assets/img/private-message.webp",
+          "audio": "assets/audio/private-message.mp3"
         },
         {
           "id": "g8u10-v24",
@@ -11574,8 +11957,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thần giao cách cảm",
           "example": "In twenty years, people might communicate by telepathy without words.",
           "visual": "💡",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
+          "visualDirect": true,
+          "image": "assets/img/telepathy.webp",
+          "audio": "assets/audio/telepathy.mp3"
         },
         {
           "id": "g8u10-v25",
@@ -11584,8 +11968,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "truyền tải",
           "example": "Telepathy devices could transmit human thoughts directly to another brain.",
           "visual": "🤖",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f916.svg"
+          "visualDirect": true,
+          "image": "assets/img/transmit.webp",
+          "audio": "assets/audio/transmit.mp3"
         },
         {
           "id": "g8u10-v26",
@@ -11594,8 +11979,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sạc pin",
           "example": "Future smartphones will charge battery automatically when we stay home.",
           "visual": "🦾",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9be.svg"
+          "visualDirect": true,
+          "image": "assets/img/charge-battery.webp",
+          "audio": "assets/audio/charge-battery.mp3"
         },
         {
           "id": "g8u10-v27",
@@ -11604,8 +11990,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tự động",
           "example": "Smart lights turn on automatically when you enter dark rooms.",
           "visual": "🚀",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f680.svg"
+          "visualDirect": true,
+          "image": "assets/img/automatically.webp",
+          "audio": "assets/audio/automatically.mp3"
         },
         {
           "id": "g8u10-v28",
@@ -11615,7 +12002,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The first practical telephone appeared in the nineteenth century worldwide.",
           "visual": "☎️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/260e.svg"
+          "image": "assets/img/telephone.webp",
+          "audio": "assets/audio/telephone.mp3"
         },
         {
           "id": "g8u10-v29",
@@ -11625,7 +12013,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The first handheld mobile phone was made in year 1973.",
           "visual": "📞",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4de.svg"
+          "image": "assets/img/mobile-phone.webp",
+          "audio": "assets/audio/mobile-phone.mp3"
         },
         {
           "id": "g8u10-v30",
@@ -11635,7 +12024,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Our English exam was a piece of cake for me.",
           "visual": "🍰",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f370.svg"
+          "image": "assets/img/a-piece-of-cake.webp",
+          "audio": "assets/audio/a-piece-of-cake.mp3"
         },
         {
           "id": "g8u10-v31",
@@ -11644,8 +12034,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đợi chút",
           "example": "Hold on! Can you repeat those webcam steps again, please?",
           "visual": "🛸",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f8.svg"
+          "visualDirect": true,
+          "image": "assets/img/hold-on.webp",
+          "audio": "assets/audio/hold-on.mp3"
         },
         {
           "id": "g8u10-v32",
@@ -11654,8 +12045,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ngắt lời",
           "example": "Say \"Sorry\" politely whenever you need to interrupt a speaker.",
           "visual": "🛰️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f0.svg"
+          "visualDirect": true,
+          "image": "assets/img/interrupt.webp",
+          "audio": "assets/audio/interrupt.mp3"
         },
         {
           "id": "g8u10-v33",
@@ -11664,8 +12056,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "suy nghĩ",
           "example": "Scientists study how machines can read a simple human thought.",
           "visual": "🪐",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa90.svg"
+          "visualDirect": true,
+          "image": "assets/img/thought.webp",
+          "audio": "assets/audio/thought.mp3"
         },
         {
           "id": "g8u10-v34",
@@ -11674,8 +12067,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giao tiếp",
           "example": "Emojis help people communicate emotions regardless of their native language.",
           "visual": "🌍",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30d.svg"
+          "visualDirect": true,
+          "image": "assets/img/communicate.webp",
+          "audio": "assets/audio/communicate.mp3"
         },
         {
           "id": "g8u10-v35",
@@ -11684,8 +12078,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "suôn sẻ",
           "example": "I hope our international video conference goes very smoothly tomorrow.",
           "visual": "🌕",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f315.svg"
+          "visualDirect": true,
+          "image": "assets/img/smoothly.webp",
+          "audio": "assets/audio/smoothly.mp3"
         }
       ],
       "grammar": [
@@ -12406,7 +12801,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Modern science and technology make our daily life much easier.",
           "visual": "📚",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+          "image": "assets/img/science-and-technology.webp",
+          "audio": "assets/audio/science-and-technology.mp3"
         },
         {
           "id": "g8u11-v2",
@@ -12415,8 +12811,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phát minh",
           "example": "The Internet is one of the greatest human inventions ever.",
           "visual": "📱",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
+          "visualDirect": true,
+          "image": "assets/img/invention.webp",
+          "audio": "assets/audio/invention.mp3"
         },
         {
           "id": "g8u11-v3",
@@ -12425,8 +12822,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khám phá, phát hiện",
           "example": "Scientists work hard to discover new cures for serious diseases.",
           "visual": "💻",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bb.svg"
+          "visualDirect": true,
+          "image": "assets/img/discover-8e0a.webp",
+          "audio": "assets/audio/discover.mp3"
         },
         {
           "id": "g8u11-v4",
@@ -12435,8 +12833,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thí nghiệm",
           "example": "Students do an interesting science experiment in school labs weekly.",
           "visual": "🖥️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a5.svg"
+          "visualDirect": true,
+          "image": "assets/img/experiment.webp",
+          "audio": "assets/audio/experiment.mp3"
         },
         {
           "id": "g8u11-v5",
@@ -12446,7 +12845,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Our school built a modern science laboratory for grade eight.",
           "visual": "🔬",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f52c.svg"
+          "image": "assets/img/laboratory.webp",
+          "audio": "assets/audio/laboratory.mp3"
         },
         {
           "id": "g8u11-v6",
@@ -12456,7 +12856,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Will a smart robot teacher replace human teachers at school?",
           "visual": "🤖",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f916.svg"
+          "image": "assets/img/robot-teacher.webp",
+          "audio": "assets/audio/robot-teacher.mp3"
         },
         {
           "id": "g8u11-v7",
@@ -12466,7 +12867,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Modern schools have digital classrooms with interactive boards and tablets.",
           "visual": "🔢",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f522.svg"
+          "image": "assets/img/digital.webp",
+          "audio": "assets/audio/digital.mp3"
         },
         {
           "id": "g8u11-v8",
@@ -12475,8 +12877,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trực tiếp",
           "example": "Many students prefer face-to-face classes to studying alone online.",
           "visual": "⌨️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2328.svg"
+          "visualDirect": true,
+          "image": "assets/img/face-to-face.webp",
+          "audio": "assets/audio/face-to-face.mp3"
         },
         {
           "id": "g8u11-v9",
@@ -12486,7 +12889,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Teachers put students into a breakout room during online lessons.",
           "visual": "🚪",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6aa.svg"
+          "image": "assets/img/breakout-room.webp",
+          "audio": "assets/audio/breakout-room.mp3"
         },
         {
           "id": "g8u11-v10",
@@ -12495,8 +12899,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nền tảng",
           "example": "Zoom is a very popular online learning platform for schools.",
           "visual": "🖱️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5b1.svg"
+          "visualDirect": true,
+          "image": "assets/img/platform.webp",
+          "audio": "assets/audio/platform.mp3"
         },
         {
           "id": "g8u11-v11",
@@ -12505,8 +12910,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "kính áp tròng",
           "example": "Scientists created a smart contact lens that takes clear photos.",
           "visual": "🎧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a7.svg"
+          "visualDirect": true,
+          "image": "assets/img/contact-lens.webp",
+          "audio": "assets/audio/contact-lens.mp3"
         },
         {
           "id": "g8u11-v12",
@@ -12516,7 +12922,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every person has a unique fingerprint to unlock their smartphone.",
           "visual": "👆",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f446.svg"
+          "image": "assets/img/fingerprint.webp",
+          "audio": "assets/audio/fingerprint.mp3"
         },
         {
           "id": "g8u11-v13",
@@ -12526,7 +12933,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Put your thumb on the scanner to open the door.",
           "visual": "📠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4e0.svg"
+          "image": "assets/img/scanner.webp",
+          "audio": "assets/audio/scanner.mp3"
         },
         {
           "id": "g8u11-v14",
@@ -12536,7 +12944,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Biometric technology uses eyes or fingerprints to check school attendance.",
           "visual": "📝",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4dd.svg"
+          "image": "assets/img/biometric.webp",
+          "audio": "assets/audio/biometric.mp3"
         },
         {
           "id": "g8u11-v15",
@@ -12546,7 +12955,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Our school installed face recognition cameras at the main gate.",
           "visual": "👤",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f464.svg"
+          "image": "assets/img/face-recognition.webp",
+          "audio": "assets/audio/face-recognition.mp3"
         },
         {
           "id": "g8u11-v16",
@@ -12555,8 +12965,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "theo dõi mắt",
           "example": "Eye-tracking software helps teachers know if students focus on screens.",
           "visual": "📷",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f7.svg"
+          "visualDirect": true,
+          "image": "assets/img/eye-tracking.webp",
+          "audio": "assets/audio/eye-tracking.mp3"
         },
         {
           "id": "g8u11-v17",
@@ -12566,7 +12977,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Biometric systems check daily student attendance quickly and very accurately.",
           "visual": "💃",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f483.svg"
+          "image": "assets/img/attendance.webp",
+          "audio": "assets/audio/attendance.mp3"
         },
         {
           "id": "g8u11-v18",
@@ -12576,7 +12988,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Checking attendance automatically helps schools reduce student truancy very well.",
           "visual": "🎓",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f393.svg"
+          "image": "assets/img/truancy.webp",
+          "audio": "assets/audio/truancy.mp3"
         },
         {
           "id": "g8u11-v19",
@@ -12585,8 +12998,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự gian lận",
           "example": "New eye-tracking apps help stop student cheating during online exams.",
           "visual": "📹",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f9.svg"
+          "visualDirect": true,
+          "image": "assets/img/cheating.webp",
+          "audio": "assets/audio/cheating.mp3"
         },
         {
           "id": "g8u11-v20",
@@ -12595,8 +13009,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phản hồi",
           "example": "Smart computers can mark tests and give instant feedback immediately.",
           "visual": "📺",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4fa.svg"
+          "visualDirect": true,
+          "image": "assets/img/feedback.webp",
+          "audio": "assets/audio/feedback.mp3"
         },
         {
           "id": "g8u11-v21",
@@ -12606,7 +13021,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Looking at a bright computer screen too long hurts eyes.",
           "visual": "👁️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f441.svg"
+          "image": "assets/img/screen.webp",
+          "audio": "assets/audio/screen.mp3"
         },
         {
           "id": "g8u11-v22",
@@ -12616,7 +13032,8 @@ window.APP_DATA.grades["8"] = {
           "example": "During the epidemic, every student had to study at home.",
           "visual": "🤒",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f912.svg"
+          "image": "assets/img/epidemic.webp",
+          "audio": "assets/audio/epidemic.mp3"
         },
         {
           "id": "g8u11-v23",
@@ -12625,8 +13042,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giải pháp",
           "example": "Online learning was a helpful solution during the school lockdown.",
           "visual": "⌚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/231a.svg"
+          "visualDirect": true,
+          "image": "assets/img/solution.webp",
+          "audio": "assets/audio/solution.mp3"
         },
         {
           "id": "g8u11-v24",
@@ -12635,8 +13053,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phàn nàn",
           "example": "Some students complain that online lessons hurt their tired eyes.",
           "visual": "🔋",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50b.svg"
+          "visualDirect": true,
+          "image": "assets/img/complain.webp",
+          "audio": "assets/audio/complain.mp3"
         },
         {
           "id": "g8u11-v25",
@@ -12646,7 +13065,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A robot teacher can mark homework faster than human teachers.",
           "visual": "🏡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e1.svg"
+          "image": "assets/img/mark-homework.webp",
+          "audio": "assets/audio/mark-homework.mp3"
         },
         {
           "id": "g8u11-v26",
@@ -12655,8 +13075,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thay thế",
           "example": "Robots cannot completely replace kind human teachers in our schools.",
           "visual": "🔌",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50c.svg"
+          "visualDirect": true,
+          "image": "assets/img/replace.webp",
+          "audio": "assets/audio/replace.mp3"
         },
         {
           "id": "g8u11-v27",
@@ -12665,8 +13086,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hiệu quả",
           "example": "Video conferencing is an effective way to hold global meetings.",
           "visual": "⚡",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+          "visualDirect": true,
+          "image": "assets/img/effective.webp",
+          "audio": "assets/audio/effective.mp3"
         },
         {
           "id": "g8u11-v28",
@@ -12675,8 +13097,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chính xác",
           "example": "Biometric scanners give fast and accurate results for school attendance.",
           "visual": "💡",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
+          "visualDirect": true,
+          "image": "assets/img/accurate.webp",
+          "audio": "assets/audio/accurate.mp3"
         },
         {
           "id": "g8u11-v29",
@@ -12685,8 +13108,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "lỗi kỹ thuật",
           "example": "Online lessons sometimes stop because of a sudden technical problem.",
           "visual": "🦾",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9be.svg"
+          "visualDirect": true,
+          "image": "assets/img/technical-problem.webp",
+          "audio": "assets/audio/technical-problem.mp3"
         },
         {
           "id": "g8u11-v30",
@@ -12695,8 +13119,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ứng dụng",
           "example": "Students download a useful study application onto their mobile phones.",
           "visual": "🚀",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f680.svg"
+          "visualDirect": true,
+          "image": "assets/img/application.webp",
+          "audio": "assets/audio/application.mp3"
         },
         {
           "id": "g8u11-v31",
@@ -12705,8 +13130,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phần mềm",
           "example": "Remember to update your computer software regularly for better speed.",
           "visual": "🛸",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f8.svg"
+          "visualDirect": true,
+          "image": "assets/img/software.webp",
+          "audio": "assets/audio/software.mp3"
         },
         {
           "id": "g8u11-v32",
@@ -12715,8 +13141,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thiết bị",
           "example": "Every student uses an electronic device for online English classes.",
           "visual": "🛰️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f0.svg"
+          "visualDirect": true,
+          "image": "assets/img/device.webp",
+          "audio": "assets/audio/device.mp3"
         },
         {
           "id": "g8u11-v33",
@@ -12725,8 +13152,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phát triển",
           "example": "Tech companies develop smarter machines to help doctors and teachers.",
           "visual": "🪐",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa90.svg"
+          "visualDirect": true,
+          "image": "assets/img/develop.webp",
+          "audio": "assets/audio/develop.mp3"
         },
         {
           "id": "g8u11-v34",
@@ -12736,7 +13164,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Scientists use modern 3D printing to create new medical tools.",
           "visual": "🖨️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a8.svg"
+          "image": "assets/img/3d-printing.webp",
+          "audio": "assets/audio/3d-printing.mp3"
         },
         {
           "id": "g8u11-v35",
@@ -12746,7 +13175,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Nanolearning uses short lessons to help students remember facts quickly.",
           "visual": "🧠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e0.svg"
+          "image": "assets/img/nanolearning.webp",
+          "audio": "assets/audio/nanolearning.mp3"
         }
       ],
       "grammar": [
@@ -13463,7 +13893,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Astronauts travel far into outer space using powerful giant rockets.",
           "visual": "🚀",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f680.svg"
+          "image": "assets/img/outer-space.webp",
+          "audio": "assets/audio/outer-space.mp3"
         },
         {
           "id": "g8u12-v2",
@@ -13473,7 +13904,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Earth is the only planet we know supporting human life.",
           "visual": "🪐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa90.svg"
+          "image": "assets/img/planet.webp",
+          "audio": "assets/audio/planet.mp3"
         },
         {
           "id": "g8u12-v3",
@@ -13483,7 +13915,8 @@ window.APP_DATA.grades["8"] = {
           "example": "There are eight major planets orbiting in our solar system.",
           "visual": "☀️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2600.svg"
+          "image": "assets/img/solar-system.webp",
+          "audio": "assets/audio/solar-system.mp3"
         },
         {
           "id": "g8u12-v4",
@@ -13493,7 +13926,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Our solar system is a tiny part of our galaxy.",
           "visual": "🌌",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30c.svg"
+          "image": "assets/img/galaxy.webp",
+          "audio": "assets/audio/galaxy.mp3"
         },
         {
           "id": "g8u12-v5",
@@ -13503,7 +13937,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Mercury is the smallest planet and closest to the Sun.",
           "visual": "🪨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1faa8.svg"
+          "image": "assets/img/mercury.webp",
+          "audio": "assets/audio/mercury.mp3"
         },
         {
           "id": "g8u12-v6",
@@ -13513,7 +13948,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Venus is the hottest planet covered in thick gas clouds.",
           "visual": "🟡",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f7e1.svg"
+          "image": "assets/img/venus.webp",
+          "audio": "assets/audio/venus.mp3"
         },
         {
           "id": "g8u12-v7",
@@ -13523,7 +13959,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Mars is called the Red Planet because of red dust.",
           "visual": "🔴",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f534.svg"
+          "image": "assets/img/mars.webp",
+          "audio": "assets/audio/mars.mp3"
         },
         {
           "id": "g8u12-v8",
@@ -13533,7 +13970,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Jupiter is by far the largest planet in our system.",
           "visual": "🟠",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f7e0.svg"
+          "image": "assets/img/jupiter.webp",
+          "audio": "assets/audio/jupiter.mp3"
         },
         {
           "id": "g8u12-v9",
@@ -13543,7 +13981,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Saturn is well-known for the bright rings circling around it.",
           "visual": "💍",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f48d.svg"
+          "image": "assets/img/saturn.webp",
+          "audio": "assets/audio/saturn.mp3"
         },
         {
           "id": "g8u12-v10",
@@ -13553,7 +13992,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Uranus is a freezing blue-green ice giant planet in space.",
           "visual": "🔵",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f535.svg"
+          "image": "assets/img/uranus.webp",
+          "audio": "assets/audio/uranus.mp3"
         },
         {
           "id": "g8u12-v11",
@@ -13563,7 +14003,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Neptune is a very cold windy planet far from Sun.",
           "visual": "💨",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a8.svg"
+          "image": "assets/img/neptune.webp",
+          "audio": "assets/audio/neptune.mp3"
         },
         {
           "id": "g8u12-v12",
@@ -13573,7 +14014,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Do you believe an alien lives somewhere in our galaxy?",
           "visual": "👽",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f47d.svg"
+          "image": "assets/img/alien.webp",
+          "audio": "assets/audio/alien.mp3"
         },
         {
           "id": "g8u12-v13",
@@ -13582,8 +14024,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sinh vật",
           "example": "What might a strange creature on another planet look like?",
           "visual": "📱",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
+          "visualDirect": true,
+          "image": "assets/img/creature.webp",
+          "audio": "assets/audio/creature.mp3"
         },
         {
           "id": "g8u12-v14",
@@ -13593,7 +14036,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Some people say they saw a bright UFO last night.",
           "visual": "🛸",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f8.svg"
+          "image": "assets/img/ufo-bb01.webp",
+          "audio": "assets/audio/ufo.mp3"
         },
         {
           "id": "g8u12-v15",
@@ -13603,7 +14047,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A spaceship can carry astronauts safely to the space station.",
           "visual": "👨‍🚀",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f468-200d-1f680.svg"
+          "image": "assets/img/spaceship.webp",
+          "audio": "assets/audio/spaceship.mp3"
         },
         {
           "id": "g8u12-v16",
@@ -13613,7 +14058,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A giant rocket launched the crew into outer space yesterday.",
           "visual": "🔥",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f525.svg"
+          "image": "assets/img/rocket.webp",
+          "audio": "assets/audio/rocket.mp3"
         },
         {
           "id": "g8u12-v17",
@@ -13623,7 +14069,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Every astronaut wears a special protective suit outside the ship.",
           "visual": "🌕",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f315.svg"
+          "image": "assets/img/astronaut.webp",
+          "audio": "assets/audio/astronaut.mp3"
         },
         {
           "id": "g8u12-v18",
@@ -13632,8 +14079,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "người chỉ huy",
           "example": "The ship commander ordered the crew to land on Mars.",
           "visual": "💻",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bb.svg"
+          "visualDirect": true,
+          "image": "assets/img/commander.webp",
+          "audio": "assets/audio/commander.mp3"
         },
         {
           "id": "g8u12-v19",
@@ -13643,7 +14091,8 @@ window.APP_DATA.grades["8"] = {
           "example": "You can view distant stars clearly with a strong telescope.",
           "visual": "🔭",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f52d.svg"
+          "image": "assets/img/telescope.webp",
+          "audio": "assets/audio/telescope.mp3"
         },
         {
           "id": "g8u12-v20",
@@ -13653,7 +14102,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Through telescopes, we see many deep craters on the Moon.",
           "visual": "🌑",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f311.svg"
+          "image": "assets/img/crater.webp",
+          "audio": "assets/audio/crater.mp3"
         },
         {
           "id": "g8u12-v21",
@@ -13662,8 +14112,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trọng lực",
           "example": "Without gravity, astronauts float freely inside their orbiting space station.",
           "visual": "🖥️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a5.svg"
+          "visualDirect": true,
+          "image": "assets/img/gravity.webp",
+          "audio": "assets/audio/gravity.mp3"
         },
         {
           "id": "g8u12-v22",
@@ -13672,8 +14123,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "có thể ở được",
           "example": "Scientists search outer space for a habitable planet with water.",
           "visual": "⌨️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2328.svg"
+          "visualDirect": true,
+          "image": "assets/img/habitable.webp",
+          "audio": "assets/audio/habitable.mp3"
         },
         {
           "id": "g8u12-v23",
@@ -13682,8 +14134,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đầy hứa hẹn",
           "example": "Astronomers discovered a promising planet with oceans outside our system.",
           "visual": "🖱️",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5b1.svg"
+          "visualDirect": true,
+          "image": "assets/img/promising.webp",
+          "audio": "assets/audio/promising.mp3"
         },
         {
           "id": "g8u12-v24",
@@ -13692,8 +14145,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dấu vết",
           "example": "Rovers on Mars search for any trace of ancient water.",
           "visual": "🎧",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a7.svg"
+          "visualDirect": true,
+          "image": "assets/img/trace.webp",
+          "audio": "assets/audio/trace.mp3"
         },
         {
           "id": "g8u12-v25",
@@ -13703,7 +14157,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Students are discussing the possibility of life on distant planets.",
           "visual": "🍽️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+          "image": "assets/img/possibility.webp",
+          "audio": "assets/audio/possibility.mp3"
         },
         {
           "id": "g8u12-v26",
@@ -13712,8 +14167,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phản đối",
           "example": "Some scientists oppose the idea of sending humans to Mars.",
           "visual": "📷",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f7.svg"
+          "visualDirect": true,
+          "image": "assets/img/oppose.webp",
+          "audio": "assets/audio/oppose.mp3"
         },
         {
           "id": "g8u12-v27",
@@ -13722,8 +14178,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "duy trì sự sống",
           "example": "A planet needs air and liquid water to support human life.",
           "visual": "📹",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f9.svg"
+          "visualDirect": true,
+          "image": "assets/img/support-human-life.webp",
+          "audio": "assets/audio/support-human-life.mp3"
         },
         {
           "id": "g8u12-v28",
@@ -13732,8 +14189,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "bầu khí quyển",
           "example": "Mars has a very thin atmosphere without enough breathable air.",
           "visual": "📺",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4fa.svg"
+          "visualDirect": true,
+          "image": "assets/img/atmosphere.webp",
+          "audio": "assets/audio/atmosphere.mp3"
         },
         {
           "id": "g8u12-v29",
@@ -13743,7 +14201,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Planets must have liquid water for living things to survive.",
           "visual": "💧",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a7.svg"
+          "image": "assets/img/liquid-water.webp",
+          "audio": "assets/audio/liquid-water.mp3"
         },
         {
           "id": "g8u12-v30",
@@ -13752,8 +14211,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "bề mặt",
           "example": "The rocky surface of Mars is covered with red dust.",
           "visual": "⌚",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/231a.svg"
+          "visualDirect": true,
+          "image": "assets/img/surface.webp",
+          "audio": "assets/audio/surface.mp3"
         },
         {
           "id": "g8u12-v31",
@@ -13762,8 +14222,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhiệt độ",
           "example": "Venus has an extremely high surface temperature all year round.",
           "visual": "🔋",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50b.svg"
+          "visualDirect": true,
+          "image": "assets/img/temperature.webp",
+          "audio": "assets/audio/temperature.mp3"
         },
         {
           "id": "g8u12-v32",
@@ -13772,8 +14233,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vành đai",
           "example": "You can see Saturn's icy ring through a good telescope.",
           "visual": "🔌",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50c.svg"
+          "visualDirect": true,
+          "image": "assets/img/ring.webp",
+          "audio": "assets/audio/ring.mp3"
         },
         {
           "id": "g8u12-v33",
@@ -13782,8 +14244,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "quay quanh",
           "example": "Eight planets orbit smoothly around the bright Sun every year.",
           "visual": "⚡",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+          "visualDirect": true,
+          "image": "assets/img/orbit.webp",
+          "audio": "assets/audio/orbit.mp3"
         },
         {
           "id": "g8u12-v34",
@@ -13793,7 +14256,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Astronauts want to land on Mars in the coming decades.",
           "visual": "🥤",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f964.svg"
+          "image": "assets/img/land-on.webp",
+          "audio": "assets/audio/land-on.mp3"
         },
         {
           "id": "g8u12-v35",
@@ -13802,8 +14266,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trôi nổi",
           "example": "Pencils and water drops float in the air in space.",
           "visual": "💡",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
+          "visualDirect": true,
+          "image": "assets/img/float-03a2.webp",
+          "audio": "assets/audio/float.mp3"
         }
       ],
       "grammar": [
@@ -14519,8 +14984,9 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tín hiệu",
           "example": "Satellites send a strong signal for global mobile phone calls.",
           "visual": "🏫",
-          "visualDirect": false,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+          "visualDirect": true,
+          "image": "assets/img/signal.webp",
+          "audio": "assets/audio/signal.mp3"
         },
         {
           "id": "g8r4-v2",
@@ -14530,7 +14996,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A weather satellite orbits Earth to watch storms from space.",
           "visual": "🛰️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f0.svg"
+          "image": "assets/img/satellite.webp",
+          "audio": "assets/audio/satellite.mp3"
         },
         {
           "id": "g8r4-v3",
@@ -14540,7 +15007,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Teenagers often prefer to send text instead of making calls.",
           "visual": "💬",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4ac.svg"
+          "image": "assets/img/send-text.webp",
+          "audio": "assets/audio/send-text.mp3"
         },
         {
           "id": "g8r4-v4",
@@ -14550,7 +15018,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Smart speakers use voice recognition to play your favourite songs.",
           "visual": "🎙️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f399.svg"
+          "image": "assets/img/voice-recognition.webp",
+          "audio": "assets/audio/voice-recognition.mp3"
         },
         {
           "id": "g8r4-v5",
@@ -14560,7 +15029,8 @@ window.APP_DATA.grades["8"] = {
           "example": "My sister took an online course to learn web design.",
           "visual": "🌐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f310.svg"
+          "image": "assets/img/online-course.webp",
+          "audio": "assets/audio/online-course.mp3"
         },
         {
           "id": "g8r4-v6",
@@ -14570,7 +15040,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Virtual reality headsets let students explore Mars inside their classrooms.",
           "visual": "🥽",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f97d.svg"
+          "image": "assets/img/virtual-reality.webp",
+          "audio": "assets/audio/virtual-reality.mp3"
         },
         {
           "id": "g8r4-v7",
@@ -14580,7 +15051,8 @@ window.APP_DATA.grades["8"] = {
           "example": "This new tablet has a very long battery life today.",
           "visual": "🔋",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50b.svg"
+          "image": "assets/img/battery-life.webp",
+          "audio": "assets/audio/battery-life.mp3"
         },
         {
           "id": "g8r4-v8",
@@ -14590,7 +15062,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Astronauts live and do experiments inside the international space station.",
           "visual": "🚀",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f680.svg"
+          "image": "assets/img/space-station.webp",
+          "audio": "assets/audio/space-station.mp3"
         },
         {
           "id": "g8r4-v9",
@@ -14600,7 +15073,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Scientists build modern rockets to explore space and distant planets.",
           "visual": "🌌",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30c.svg"
+          "image": "assets/img/explore-space.webp",
+          "audio": "assets/audio/explore-space.mp3"
         },
         {
           "id": "g8r4-v10",
@@ -14610,7 +15084,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Many teenagers love reading exciting science fiction stories about aliens.",
           "visual": "🤖",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f916.svg"
+          "image": "assets/img/science-fiction.webp",
+          "audio": "assets/audio/science-fiction.mp3"
         },
         {
           "id": "g8r4-v11",
@@ -14620,7 +15095,8 @@ window.APP_DATA.grades["8"] = {
           "example": "There are billions of stars and galaxies across the universe.",
           "visual": "🪐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa90.svg"
+          "image": "assets/img/universe.webp",
+          "audio": "assets/audio/universe.mp3"
         },
         {
           "id": "g8r4-v12",
@@ -14630,7 +15106,8 @@ window.APP_DATA.grades["8"] = {
           "example": "The Sun is a bright star giving Earth warm light.",
           "visual": "⭐",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2b50.svg"
+          "image": "assets/img/star-88a6.webp",
+          "audio": "assets/audio/star.mp3"
         },
         {
           "id": "g8r4-v13",
@@ -14640,7 +15117,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Astronauts walked on the Moon for the first time in 1969.",
           "visual": "🌕",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f315.svg"
+          "image": "assets/img/the-moon.webp",
+          "audio": "assets/audio/the-moon.mp3"
         },
         {
           "id": "g8r4-v14",
@@ -14650,7 +15128,8 @@ window.APP_DATA.grades["8"] = {
           "example": "Earth is the third planet orbiting around our warm Sun.",
           "visual": "🌍",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30d.svg"
+          "image": "assets/img/earth.webp",
+          "audio": "assets/audio/earth.mp3"
         },
         {
           "id": "g8r4-v15",
@@ -14660,7 +15139,8 @@ window.APP_DATA.grades["8"] = {
           "example": "A huge falling meteorite created that deep crater on Mars.",
           "visual": "☄️",
           "visualDirect": true,
-          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2604.svg"
+          "image": "assets/img/meteorite.webp",
+          "audio": "assets/audio/meteorite.mp3"
         }
       ],
       "grammar": [

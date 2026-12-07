@@ -208,14 +208,14 @@
     .fc-card {
       position: relative;
       width: 100%;
-      min-height: 356px;
+      min-height: 396px;
       transform-style: preserve-3d;
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
     @media (min-width: 640px) {
       .fc-card {
-        min-height: 392px;
+        min-height: 436px;
       }
     }
     .fc-card.is-flipped {
@@ -565,9 +565,10 @@
     body.dark-mode .text-fuchsia-600 {
       color: #f5d0fe !important;
     }
-    body.dark-mode .vga-visual-frame {
-      background-color: rgba(255, 255, 255, 0.10) !important;
-      border-color: rgba(148, 163, 184, 0.35) !important;
+    body.dark-mode .vga-visual-frame,
+    body.dark-mode .vga-photo-frame {
+      background-color: #0f172a !important;
+      border-color: rgba(129, 140, 248, 0.45) !important;
     }
     body.dark-mode .pg-slot-box {
       background-color: #0f172a !important;
@@ -856,12 +857,12 @@
               <div>
                 <div class="font-black text-base sm:text-lg text-slate-900 text-balance leading-snug">1. Lật thẻ học từ (Flashcards)</div>
                 <div class="text-[15px] sm:text-base font-bold text-slate-600 mt-1 leading-relaxed">
-                  Xem hình minh họa, nghĩa &amp; tự động nghe phát âm chuẩn US Nam trước khi thi đấu.
+                  Xem ảnh chụp thật, nghĩa &amp; tự động nghe giọng đọc chuẩn US (Neural) trước khi thi đấu.
                 </div>
               </div>
             </button>
 
-            <!-- 2. Nhìn hình đoán từ (MỚI v5.0) -->
+            <!-- 2. Nhìn hình đoán từ (v5.1 Trắc nghiệm A-B-C-D) -->
             <button type="button" data-mode="picture-guess"
               class="mode-card btn-game text-left p-4 min-h-[84px] rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 shadow-sm">
               <div class="flex items-center justify-between gap-2 w-full">
@@ -869,13 +870,13 @@
                   <i data-lucide="image" class="w-5 h-5"></i>
                 </div>
                 <span class="mode-badge text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-700 whitespace-nowrap">
-                  Hình ảnh • Gợi ý
+                  Trắc nghiệm • 4 lựa chọn
                 </span>
               </div>
               <div>
                 <div class="font-black text-base sm:text-lg text-slate-900 text-balance leading-snug">2. Nhìn hình đoán từ</div>
                 <div class="text-[15px] sm:text-base font-bold text-slate-600 mt-1 leading-relaxed">
-                  Đoán 15 từ qua hình minh họa &amp; ô chữ cái, hỗ trợ Gợi ý 2 nấc dễ hiểu.
+                  Nhìn ảnh chụp thật và chọn đáp án A–B–C–D đúng nhất (15 câu/ván, gợi ý 50/50 &amp; nghĩa Việt).
                 </div>
               </div>
             </button>
@@ -1571,7 +1572,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 font-extrabold text-xs sm:text-sm whitespace-nowrap">
               <i data-lucide="infinity" class="w-4 h-4 text-sky-600 shrink-0"></i>
-              <span>Tự động đọc US Nam</span>
+              <span>Tự động đọc US Nam (Neural)</span>
             </div>
             <span id="fc-progress-text" class="text-sm sm:text-base font-black text-indigo-600 whitespace-nowrap tabular-nums">Thẻ 1 / 20</span>
           </div>
@@ -1589,8 +1590,8 @@
                 Mặt trước • Chạm thẻ để lật
               </span>
 
-              <div class="vga-visual-frame w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-white/95 border-2 border-indigo-100 shadow-sm p-3 flex items-center justify-center shrink-0">
-                <img id="fc-image" src="" alt="" class="w-full h-full object-contain select-none" />
+              <div class="vga-photo-frame w-52 sm:w-64 aspect-[4/3] rounded-2xl bg-slate-100 border-2 border-indigo-200/80 shadow-md overflow-hidden shrink-0">
+                <img id="fc-image" src="" alt="" class="w-full h-full object-cover select-none" />
               </div>
 
               <button id="btn-fc-speak-word" type="button" title="Chạm vào từ để nghe lại phát âm"

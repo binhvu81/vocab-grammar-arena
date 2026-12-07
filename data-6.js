@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * DỮ LIỆU TIẾNG ANH 6 — GLOBAL SUCCESS 6 (TRỌN BỘ 12 UNITS: 25/25/25)
+ * DỮ LIỆU TIẾNG ANH 6 — GLOBAL SUCCESS 6 (TRỌN BỘ 12 UNITS + 4 REVIEWS: 480 TỪ VỰNG / 320 NGỮ PHÁP / 480 CÂU)
  * ============================================================================
  */
 
@@ -20,193 +20,368 @@ window.APP_DATA.grades["6"] = {
           "word": "uniform",
           "phonetic": "/ˈjuːnɪfɔːm/",
           "meaning": "đồng phục",
-          "example": "Students at my school wear their uniforms every Monday."
+          "example": "Students at my school wear their new uniform every Monday.",
+          "visual": "👔",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f454.svg"
         },
         {
           "id": "g6u1-v2",
-          "word": "smart",
-          "phonetic": "/smɑːt/",
-          "meaning": "bảnh bao, gọn gàng",
-          "example": "Duy looks very smart in his new school uniform."
+          "word": "look smart",
+          "phonetic": "/lʊk smɑːt/",
+          "meaning": "trông bảnh bao",
+          "example": "You always look smart in your clean white school shirt.",
+          "visual": "😎",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f60e.svg"
         },
         {
           "id": "g6u1-v3",
-          "word": "classmate",
-          "phonetic": "/ˈklɑːsmeɪt/",
-          "meaning": "bạn cùng lớp",
-          "example": "I always walk to school with my friendly classmates."
-        },
-        {
-          "id": "g6u1-v4",
-          "word": "boarding school",
-          "phonetic": "/ˈbɔːdɪŋ skuːl/",
-          "meaning": "trường nội trú",
-          "example": "Students live and study together at a boarding school."
-        },
-        {
-          "id": "g6u1-v5",
-          "word": "international school",
-          "phonetic": "/ˌɪntəˈnæʃnəl skuːl/",
-          "meaning": "trường quốc tế",
-          "example": "Dream is an international school with English-speaking teachers today."
-        },
-        {
-          "id": "g6u1-v6",
-          "word": "compass",
-          "phonetic": "/ˈkʌmpəs/",
-          "meaning": "com-pa",
-          "example": "We often use a compass in our maths class."
-        },
-        {
-          "id": "g6u1-v7",
-          "word": "calculator",
-          "phonetic": "/ˈkælkjuleɪtə/",
-          "meaning": "máy tính bỏ túi",
-          "example": "Please bring your pocket calculator to the maths lesson."
-        },
-        {
-          "id": "g6u1-v8",
-          "word": "rubber",
-          "phonetic": "/ˈrʌbə/",
-          "meaning": "cục tẩy",
-          "example": "I keep a small rubber inside my red pencil case."
-        },
-        {
-          "id": "g6u1-v9",
-          "word": "pencil case",
-          "phonetic": "/ˈpensl keɪs/",
-          "meaning": "hộp bút",
-          "example": "My new pencil case is on the wooden desk."
-        },
-        {
-          "id": "g6u1-v10",
-          "word": "pencil sharpener",
-          "phonetic": "/ˈpensl ʃɑːpnə/",
-          "meaning": "gọt bút chì",
-          "example": "Can I borrow your blue pencil sharpener for a minute?"
-        },
-        {
-          "id": "g6u1-v11",
-          "word": "school bag",
-          "phonetic": "/ˈskuːl bæɡ/",
-          "meaning": "cặp sách",
-          "example": "Duy's new school bag looks very heavy this morning."
-        },
-        {
-          "id": "g6u1-v12",
-          "word": "do homework",
-          "phonetic": "/duː ˈhəʊmwɜːk/",
-          "meaning": "làm bài tập về nhà",
-          "example": "Vy and I often do homework right after school."
-        },
-        {
-          "id": "g6u1-v13",
-          "word": "do exercise",
-          "phonetic": "/ˈduː ˈeksəsaɪz/",
-          "meaning": "tập thể dục",
-          "example": "They are very healthy because they do exercise daily."
-        },
-        {
-          "id": "g6u1-v14",
-          "word": "have school lunch",
-          "phonetic": "/hæv skuːl lʌntʃ/",
-          "meaning": "ăn trưa ở trường",
-          "example": "We have school lunch together at eleven o'clock daily."
-        },
-        {
-          "id": "g6u1-v15",
-          "word": "play football",
-          "phonetic": "/pleɪ ˈfʊtbɔːl/",
-          "meaning": "chơi bóng đá",
-          "example": "Nick plays football for our school team every afternoon."
-        },
-        {
-          "id": "g6u1-v16",
-          "word": "play the piano",
-          "phonetic": "/pleɪ ðə piˈænəʊ/",
-          "meaning": "chơi đàn dương cầm",
-          "example": "My sister can play the piano very well now."
-        },
-        {
-          "id": "g6u1-v17",
-          "word": "study history",
-          "phonetic": "/ˈstʌdi ˈhɪstri/",
-          "meaning": "học môn Lịch sử",
-          "example": "I study maths, English, and history on Monday mornings."
-        },
-        {
-          "id": "g6u1-v18",
           "word": "subject",
           "phonetic": "/ˈsʌbdʒɪkt/",
           "meaning": "môn học",
-          "example": "We have many interesting new subjects this school year."
+          "example": "English is my best friend's favourite subject at school.",
+          "visual": "📚",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
         },
         {
-          "id": "g6u1-v19",
+          "id": "g6u1-v4",
           "word": "favourite",
           "phonetic": "/ˈfeɪvərɪt/",
-          "meaning": "được yêu thích",
-          "example": "English is my favourite subject at lower secondary school."
+          "meaning": "yêu thích",
+          "example": "Maths and science are my favourite subjects this school year.",
+          "visual": "❤️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2764.svg"
         },
         {
-          "id": "g6u1-v20",
-          "word": "share",
-          "phonetic": "/ʃeə/",
-          "meaning": "chia sẻ",
-          "example": "Good classmates often share books and things with others."
+          "id": "g6u1-v5",
+          "word": "classmate",
+          "phonetic": "/ˈklɑːsmeɪt/",
+          "meaning": "bạn cùng lớp",
+          "example": "Do you remember the name of every new classmate here?",
+          "visual": "🧑‍🤝‍🧑",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f91d-200d-1f9d1.svg"
         },
         {
-          "id": "g6u1-v21",
-          "word": "remember",
-          "phonetic": "/rɪˈmembə/",
-          "meaning": "nhớ, ghi nhớ",
-          "example": "I always remember to do my homework before class."
+          "id": "g6u1-v6",
+          "word": "school bag",
+          "phonetic": "/ˈskuːl bæɡ/",
+          "meaning": "cặp sách",
+          "example": "Phong puts his books and pens inside his school bag.",
+          "visual": "🎒",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
         },
         {
-          "id": "g6u1-v22",
-          "word": "knock",
-          "phonetic": "/nɒk/",
-          "meaning": "gõ cửa",
-          "example": "Someone is knocking loudly at the classroom door now."
+          "id": "g6u1-v7",
+          "word": "pencil case",
+          "phonetic": "/ˈpensl keɪs/",
+          "meaning": "hộp bút",
+          "example": "My sister has a pretty red pencil case on her desk.",
+          "visual": "✏️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
         },
         {
-          "id": "g6u1-v23",
+          "id": "g6u1-v8",
+          "word": "pencil sharpener",
+          "phonetic": "/ˈpensl ʃɑːpnə/",
+          "meaning": "gọt bút chì",
+          "example": "Can I borrow your blue pencil sharpener for a minute?",
+          "visual": "🔪",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f52a.svg"
+        },
+        {
+          "id": "g6u1-v9",
+          "word": "compass",
+          "phonetic": "/ˈkʌmpəs/",
+          "meaning": "com-pa",
+          "example": "We often use a compass in our maths class today.",
+          "visual": "🧭",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ed.svg"
+        },
+        {
+          "id": "g6u1-v10",
+          "word": "calculator",
+          "phonetic": "/ˈkælkjuleɪtə/",
+          "meaning": "máy tính bỏ túi",
+          "example": "Please bring a calculator to your maths lesson tomorrow morning.",
+          "visual": "🧮",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ee.svg"
+        },
+        {
+          "id": "g6u1-v11",
+          "word": "rubber",
+          "phonetic": "/ˈrʌbə/",
+          "meaning": "cục tẩy",
+          "example": "I always keep a small white rubber in my pocket.",
+          "visual": "🧽",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9fd.svg"
+        },
+        {
+          "id": "g6u1-v12",
+          "word": "notebook",
+          "phonetic": "/ˈnəʊtbʊk/",
+          "meaning": "quyển vở",
+          "example": "This is my new notebook for writing English words daily.",
+          "visual": "📓",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d3.svg"
+        },
+        {
+          "id": "g6u1-v13",
+          "word": "ruler",
+          "phonetic": "/ˈruːlə/",
+          "meaning": "cây thước",
+          "example": "My brother uses a long plastic ruler to draw lines.",
+          "visual": "📏",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cf.svg"
+        },
+        {
+          "id": "g6u1-v14",
+          "word": "boarding school",
+          "phonetic": "/ˈbɔːdɪŋ skuːl/",
+          "meaning": "trường nội trú",
+          "example": "Students live and study together at a large boarding school.",
+          "visual": "🏫",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+        },
+        {
+          "id": "g6u1-v15",
+          "word": "international school",
+          "phonetic": "/ˌɪntəˈnæʃnəl skuːl/",
+          "meaning": "trường quốc tế",
+          "example": "Dream is an international school with many interesting afternoon clubs.",
+          "visual": "🌐",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f310.svg"
+        },
+        {
+          "id": "g6u1-v16",
+          "word": "secondary school",
+          "phonetic": "/ˈsekəndri skuːl/",
+          "meaning": "trường cấp hai",
+          "example": "An Son is a nice secondary school in Bac Giang.",
+          "visual": "📘",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d8.svg"
+        },
+        {
+          "id": "g6u1-v17",
           "word": "playground",
           "phonetic": "/ˈpleɪɡraʊnd/",
           "meaning": "sân chơi",
-          "example": "Our new school has a very large green playground."
+          "example": "My new school has a large playground for all students.",
+          "visual": "🛝",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6dd.svg"
+        },
+        {
+          "id": "g6u1-v18",
+          "word": "library",
+          "phonetic": "/ˈlaɪbrəri/",
+          "meaning": "thư viện",
+          "example": "We sometimes study and read books in the school library.",
+          "visual": "🏛️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3db.svg"
+        },
+        {
+          "id": "g6u1-v19",
+          "word": "computer room",
+          "phonetic": "/kəmˈpjuːtə ruːm/",
+          "meaning": "phòng máy tính",
+          "example": "There is a new computer room next to our classroom.",
+          "visual": "🖥️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a5.svg"
+        },
+        {
+          "id": "g6u1-v20",
+          "word": "swimming pool",
+          "phonetic": "/ˈswɪmɪŋ puːl/",
+          "meaning": "bể bơi",
+          "example": "Does your dream school have a big swimming pool inside?",
+          "visual": "🏊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ca.svg"
+        },
+        {
+          "id": "g6u1-v21",
+          "word": "art",
+          "phonetic": "/ɑːt/",
+          "meaning": "mỹ thuật",
+          "example": "The art lesson starts at nine o'clock every Monday morning.",
+          "visual": "🎨",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a8.svg"
+        },
+        {
+          "id": "g6u1-v22",
+          "word": "history",
+          "phonetic": "/ˈhɪstri/",
+          "meaning": "lịch sử",
+          "example": "Mrs Nguyen teaches all my history lessons at this school.",
+          "visual": "🏺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3fa.svg"
+        },
+        {
+          "id": "g6u1-v23",
+          "word": "science",
+          "phonetic": "/ˈsaɪəns/",
+          "meaning": "khoa học",
+          "example": "I study maths, English, and science on Monday mornings now.",
+          "visual": "🔬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f52c.svg"
         },
         {
           "id": "g6u1-v24",
-          "word": "greenhouse",
-          "phonetic": "/ˈɡriːnhaʊs/",
-          "meaning": "nhà kính (trồng cây)",
-          "example": "My dream school has a greenhouse and a small farm."
+          "word": "put on",
+          "phonetic": "/pʊt ɒn/",
+          "meaning": "mặc vào",
+          "example": "Let me put on my uniform before we go out.",
+          "visual": "👕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
         },
         {
           "id": "g6u1-v25",
+          "word": "do homework",
+          "phonetic": "/duː ˈhəʊmwɜːk/",
+          "meaning": "làm bài tập",
+          "example": "Vy and I often do homework right after school hours.",
+          "visual": "📝",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4dd.svg"
+        },
+        {
+          "id": "g6u1-v26",
+          "word": "do exercise",
+          "phonetic": "/duː ˈeksəsaɪz/",
+          "meaning": "tập thể dục",
+          "example": "They are very healthy because they do exercise every day.",
+          "visual": "🏋️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3cb.svg"
+        },
+        {
+          "id": "g6u1-v27",
+          "word": "have school lunch",
+          "phonetic": "/hæv skuːl lʌntʃ/",
+          "meaning": "ăn trưa ở trường",
+          "example": "I do not like to have school lunch very much.",
+          "visual": "🍱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f371.svg"
+        },
+        {
+          "id": "g6u1-v28",
+          "word": "play football",
+          "phonetic": "/pleɪ ˈfʊtbɔːl/",
+          "meaning": "chơi bóng đá",
+          "example": "Do you often play football with your friends after school?",
+          "visual": "⚽",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
+        },
+        {
+          "id": "g6u1-v29",
+          "word": "play the piano",
+          "phonetic": "/pleɪ ðə piˈænəʊ/",
+          "meaning": "chơi đàn piano",
+          "example": "My younger sister can play the piano very well now.",
+          "visual": "🎹",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3b9.svg"
+        },
+        {
+          "id": "g6u1-v30",
+          "word": "study new words",
+          "phonetic": "/ˈstʌdi njuː wɜːdz/",
+          "meaning": "học từ mới",
+          "example": "We study new words in our English class every day.",
+          "visual": "🔤",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f524.svg"
+        },
+        {
+          "id": "g6u1-v31",
+          "word": "ride a bicycle",
+          "phonetic": "/raɪd ə ˈbaɪsɪkl/",
+          "meaning": "đi xe đạp",
+          "example": "Do you often ride a bicycle to school with friends?",
+          "visual": "🚲",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6b2.svg"
+        },
+        {
+          "id": "g6u1-v32",
+          "word": "walk to school",
+          "phonetic": "/wɔːk tə skuːl/",
+          "meaning": "đi bộ đến trường",
+          "example": "I live near here, so I walk to school daily.",
+          "visual": "🚶",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6b6.svg"
+        },
+        {
+          "id": "g6u1-v33",
           "word": "get good marks",
           "phonetic": "/ɡet ɡʊd mɑːks/",
           "meaning": "đạt điểm cao",
-          "example": "Nick usually gets good marks in his school exams."
+          "example": "Good students usually get good marks in their school exams.",
+          "visual": "💯",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4af.svg"
+        },
+        {
+          "id": "g6u1-v34",
+          "word": "break time",
+          "phonetic": "/ˈbreɪk taɪm/",
+          "meaning": "giờ ra chơi",
+          "example": "We often talk and play together during our break time.",
+          "visual": "🔔",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f514.svg"
+        },
+        {
+          "id": "g6u1-v35",
+          "word": "remember",
+          "phonetic": "/rɪˈmembə/",
+          "meaning": "nhớ",
+          "example": "I always remember to do my homework before going out.",
+          "visual": "🧠",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e0.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u1-g1",
-          "question": "We ________ new subjects for this new school year.",
+          "question": "We ________ new subjects to study in this school year.",
           "options": [
             "have",
             "has",
             "having",
-            "is have"
+            "are have"
           ],
           "answer": 0,
-          "explanation": "Chủ ngữ số nhiều \"We\" đi với động từ nguyên mẫu \"have\" ở thì hiện tại đơn."
+          "explanation": "Chủ ngữ số nhiều \"We\" đi với động từ nguyên mẫu \"have\" ở hiện tại đơn."
         },
         {
           "id": "g6u1-g2",
-          "question": "Duy ________ to school every day with his new friends.",
+          "question": "Duy ________ to school with his friends every day.",
           "options": [
             "cycles",
             "cycle",
@@ -214,7 +389,7 @@ window.APP_DATA.grades["6"] = {
             "is cycle"
           ],
           "answer": 0,
-          "explanation": "Chủ ngữ số ít \"Duy\" nên động từ chia ở thì hiện tại đơn thêm \"s\"."
+          "explanation": "Chủ ngữ số ít \"Duy\" nên động từ chia ở hiện tại đơn thêm \"s\"."
         },
         {
           "id": "g6u1-g3",
@@ -226,35 +401,35 @@ window.APP_DATA.grades["6"] = {
             "aren't"
           ],
           "answer": 0,
-          "explanation": "Câu phủ định với \"to be\" cho chủ ngữ số ít \"My new school\" dùng \"isn't\"."
+          "explanation": "Không có động từ thường nên dùng \"to be\"; chủ ngữ số ít dùng \"isn't\"."
         },
         {
           "id": "g6u1-g4",
           "question": "I live near here. Where ________ live?",
           "options": [
             "do you",
-            "you",
             "are you",
-            "does you"
+            "does you",
+            "you"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi thì hiện tại đơn với động từ thường \"live\" và chủ ngữ \"you\" mượn \"do\"."
+          "explanation": "Câu hỏi hiện tại đơn với động từ thường \"live\" và \"you\" mượn \"do\"."
         },
         {
           "id": "g6u1-g5",
           "question": "My friend has a sister, but she ________ a brother.",
           "options": [
             "doesn't have",
-            "not has",
             "don't have",
+            "not has",
             "isn't have"
           ],
           "answer": 0,
-          "explanation": "Phủ định của động từ thường \"have\" với chủ ngữ \"she\" dùng \"doesn't have\"."
+          "explanation": "Phủ định của \"have\" với chủ ngữ số ít \"she\" dùng \"doesn't have\"."
         },
         {
           "id": "g6u1-g6",
-          "question": "My school ________ a large playground for all students.",
+          "question": "My new school ________ a very large green playground.",
           "options": [
             "has",
             "have",
@@ -262,11 +437,11 @@ window.APP_DATA.grades["6"] = {
             "is have"
           ],
           "answer": 0,
-          "explanation": "Chủ ngữ số ít \"My school\" chia động từ \"have\" thành \"has\" ở thì hiện tại đơn."
+          "explanation": "Chủ ngữ số ít \"My new school\" chia \"have\" thành \"has\"."
         },
         {
           "id": "g6u1-g7",
-          "question": "________ you ________ any new friends at your school?",
+          "question": "________ you ________ any new friends in grade 6?",
           "options": [
             "Do / have",
             "Does / have",
@@ -274,22 +449,10 @@ window.APP_DATA.grades["6"] = {
             "Do / has"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi hiện tại đơn với chủ ngữ \"you\" dùng trợ động từ \"Do\" và động từ nguyên mẫu \"have\"."
+          "explanation": "Câu hỏi hiện tại đơn với \"you\" dùng \"Do + S + V nguyên mẫu\"."
         },
         {
           "id": "g6u1-g8",
-          "question": "I ________ my new friends, Vy and Phong, very much.",
-          "options": [
-            "like",
-            "likes",
-            "liking",
-            "am like"
-          ],
-          "answer": 0,
-          "explanation": "Chủ ngữ \"I\" đi với động từ nguyên mẫu \"like\" ở thì hiện tại đơn."
-        },
-        {
-          "id": "g6u1-g9",
           "question": "________ Vy ________ to school with you every morning?",
           "options": [
             "Does / walk",
@@ -298,11 +461,11 @@ window.APP_DATA.grades["6"] = {
             "Does / walks"
           ],
           "answer": 0,
-          "explanation": "Chủ ngữ số ít \"Vy\" trong câu hỏi hiện tại đơn mượn trợ động từ \"Does\" và động từ nguyên mẫu \"walk\"."
+          "explanation": "Chủ ngữ số ít \"Vy\" trong câu hỏi hiện tại đơn dùng \"Does + V\"."
         },
         {
-          "id": "g6u1-g10",
-          "question": "Well, we often ________ our bicycles to school together.",
+          "id": "g6u1-g9",
+          "question": "Vy and I often ________ our bicycles to school.",
           "options": [
             "ride",
             "rides",
@@ -310,22 +473,70 @@ window.APP_DATA.grades["6"] = {
             "are ride"
           ],
           "answer": 0,
-          "explanation": "Trạng từ chỉ tần suất \"often\" đứng trước động từ thường \"ride\" chia theo chủ ngữ \"we\"."
+          "explanation": "Chủ ngữ số nhiều \"Vy and I\" dùng động từ nguyên mẫu \"ride\"."
+        },
+        {
+          "id": "g6u1-g10",
+          "question": "Duy ________ home from school at 4 p.m. every day.",
+          "options": [
+            "goes",
+            "go",
+            "going",
+            "is go"
+          ],
+          "answer": 0,
+          "explanation": "Chủ ngữ số ít \"Duy\", động từ tận cùng bằng \"o\" thêm \"es\" (\"goes\")."
         },
         {
           "id": "g6u1-g11",
-          "question": "I ________ home at 4 p.m. every single day.",
+          "question": "Do you learn Russian at school? - No, I ________.",
           "options": [
-            "go",
-            "goes",
-            "going",
-            "am go"
+            "don't",
+            "doesn't",
+            "not do",
+            "am not"
           ],
           "answer": 0,
-          "explanation": "Hành động lặp lại hàng ngày với chủ ngữ \"I\" dùng động từ nguyên mẫu \"go\"."
+          "explanation": "Trả lời ngắn phủ định cho câu hỏi \"Do you...?\" là \"No, I don't.\"."
         },
         {
           "id": "g6u1-g12",
+          "question": "Mr Nam ________ history and geography at my school.",
+          "options": [
+            "teaches",
+            "teach",
+            "teaching",
+            "is teach"
+          ],
+          "answer": 0,
+          "explanation": "Chủ ngữ số ít \"Mr Nam\", động từ tận cùng bằng \"ch\" thêm \"es\" (\"teaches\")."
+        },
+        {
+          "id": "g6u1-g13",
+          "question": "Every day, Hoang ________ breakfast at six o'clock sharp.",
+          "options": [
+            "has",
+            "have",
+            "having",
+            "is have"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"Every day\" chia hiện tại đơn; chủ ngữ \"Hoang\" dùng \"has\"."
+        },
+        {
+          "id": "g6u1-g14",
+          "question": "Hoang and his friends ________ in grade 6 together.",
+          "options": [
+            "study",
+            "studies",
+            "studying",
+            "are study"
+          ],
+          "answer": 0,
+          "explanation": "Chủ ngữ số nhiều \"Hoang and his friends\" dùng động từ nguyên mẫu \"study\"."
+        },
+        {
+          "id": "g6u1-g15",
           "question": "I ________ late on Saturdays because there is no school.",
           "options": [
             "usually get up",
@@ -337,31 +548,31 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Trạng từ tần suất \"usually\" đứng trước động từ thường \"get up\"."
         },
         {
-          "id": "g6u1-g13",
+          "id": "g6u1-g16",
           "question": "My mum ________ to work late in the morning.",
           "options": [
             "rarely goes",
             "goes rarely",
             "rarely go",
-            "go rarely"
+            "is rarely go"
           ],
           "answer": 0,
-          "explanation": "Trạng từ tần suất \"rarely\" đứng trước động từ thường chia số ít \"goes\"."
+          "explanation": "Trạng từ \"rarely\" đứng trước động từ thường chia số ít \"goes\"."
         },
         {
-          "id": "g6u1-g14",
-          "question": "________ at weekends with your parents and younger brother?",
+          "id": "g6u1-g17",
+          "question": "________ at weekends with your parents and brother?",
           "options": [
             "Do you often travel",
-            "Often do you travel",
             "Do often you travel",
+            "Does you often travel",
             "Are you often travel"
           ],
           "answer": 0,
-          "explanation": "Trong câu hỏi hiện tại đơn, trạng từ \"often\" đứng sau chủ ngữ \"you\" và trước động từ chính."
+          "explanation": "Trong câu hỏi hiện tại đơn, \"often\" đứng sau chủ ngữ \"you\" và trước động từ."
         },
         {
-          "id": "g6u1-g15",
+          "id": "g6u1-g18",
           "question": "What kind of music ________ in her free time?",
           "options": [
             "does Susan usually listen to",
@@ -370,10 +581,10 @@ window.APP_DATA.grades["6"] = {
             "does usually Susan listen to"
           ],
           "answer": 0,
-          "explanation": "Trợ động từ \"does\" đứng trước chủ ngữ \"Susan\", trạng từ \"usually\" đứng trước động từ \"listen\"."
+          "explanation": "Đảo \"does\" trước \"Susan\" và đặt \"usually\" trước động từ chính \"listen\"."
         },
         {
-          "id": "g6u1-g16",
+          "id": "g6u1-g19",
           "question": "When ________ go on holiday each year?",
           "options": [
             "do you usually",
@@ -382,237 +593,116 @@ window.APP_DATA.grades["6"] = {
             "are you usually"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi Wh- ở hiện tại đơn đảo \"do\" trước chủ ngữ \"you\" và đặt \"usually\" trước động từ."
-        },
-        {
-          "id": "g6u1-g17",
-          "question": "He ________ from Da Nang in central Viet Nam.",
-          "options": [
-            "comes",
-            "come",
-            "coming",
-            "is come"
-          ],
-          "answer": 0,
-          "explanation": "Chủ ngữ ngôi thứ ba số ít \"He\" thêm \"s\" vào động từ \"come\"."
-        },
-        {
-          "id": "g6u1-g18",
-          "question": "Do you learn Russian at school? - No, I ________.",
-          "options": [
-            "don't",
-            "not do",
-            "doesn't",
-            "am not"
-          ],
-          "answer": 0,
-          "explanation": "Câu trả lời ngắn phủ định cho câu hỏi \"Do you...?\" là \"No, I don't.\"."
-        },
-        {
-          "id": "g6u1-g19",
-          "question": "She always ________ to school with her best friends.",
-          "options": [
-            "walks",
-            "walk",
-            "walking",
-            "is walk"
-          ],
-          "answer": 0,
-          "explanation": "Trạng từ \"always\" đứng trước động từ \"walk\" chia theo chủ ngữ số ít \"She\"."
+          "explanation": "Câu hỏi Wh- đảo \"do\" trước \"you\" và đặt \"usually\" trước động từ chính."
         },
         {
           "id": "g6u1-g20",
-          "question": "Mr Nam ________ history at my lower secondary school.",
-          "options": [
-            "teaches",
-            "teach",
-            "teaching",
-            "is teach"
-          ],
-          "answer": 0,
-          "explanation": "Động từ tận cùng bằng \"ch\" với chủ ngữ số ít \"Mr Nam\" thêm \"es\" thành \"teaches\"."
-        },
-        {
-          "id": "g6u1-g21",
-          "question": "His house ________ near his new lower secondary school.",
-          "options": [
-            "is",
-            "are",
-            "am",
-            "be"
-          ],
-          "answer": 0,
-          "explanation": "Chủ ngữ số ít \"His house\" đi với động từ to be \"is\" ở thì hiện tại đơn."
-        },
-        {
-          "id": "g6u1-g22",
-          "question": "Every day, Hoang ________ breakfast at six o'clock sharp.",
-          "options": [
-            "has",
-            "have",
-            "having",
-            "is having"
-          ],
-          "answer": 0,
-          "explanation": "Dấu hiệu \"Every day\" chia hiện tại đơn; chủ ngữ \"Hoang\" số ít dùng \"has\"."
-        },
-        {
-          "id": "g6u1-g23",
-          "question": "Hoang and his friends ________ in grade 6 together.",
-          "options": [
-            "study",
-            "studies",
-            "studying",
-            "is studying"
-          ],
-          "answer": 0,
-          "explanation": "Chủ ngữ số nhiều \"Hoang and his friends\" đi với động từ nguyên mẫu \"study\"."
-        },
-        {
-          "id": "g6u1-g24",
-          "question": "I ________ to do my homework before going to bed.",
-          "options": [
-            "always remember",
-            "remember always",
-            "always remembers",
-            "am always remember"
-          ],
-          "answer": 0,
-          "explanation": "Trạng từ tần suất \"always\" đứng trước động từ thường \"remember\"."
-        },
-        {
-          "id": "g6u1-g25",
-          "question": "We ________ a wild rabbit in this busy town.",
+          "question": "We ________ a rabbit in this busy town.",
           "options": [
             "do not often see",
-            "often do not see",
+            "does not often see",
             "do often not see",
-            "not often see"
+            "are not often see"
           ],
           "answer": 0,
-          "explanation": "Trong câu phủ định hiện tại đơn, trạng từ \"often\" đứng sau \"do not\" và trước động từ chính."
+          "explanation": "Câu phủ định với \"We\" dùng \"do not + trạng từ + V nguyên mẫu\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u1-s1",
-          "sentence": "Students at my school wear their uniforms every Monday.",
+          "sentence": "Students at my school wear their new uniform every Monday.",
           "chunks": [
             "Students at",
             "my school",
             "wear their",
-            "uniforms every",
-            "Monday."
+            "new uniform",
+            "every Monday."
           ],
-          "meaning": "Học sinh ở trường tôi mặc đồng phục vào mỗi thứ Hai.",
+          "meaning": "Học sinh ở trường tôi mặc đồng phục mới mỗi thứ Hai.",
           "note": "Ôn từ vựng: uniform (/ˈjuːnɪfɔːm/) = đồng phục"
         },
         {
           "id": "g6u1-s2",
-          "sentence": "Duy looks very smart in his new school uniform.",
+          "sentence": "You always look smart in your clean white school shirt.",
           "chunks": [
-            "Duy looks",
-            "very smart",
-            "in his",
-            "new school",
-            "uniform."
+            "You always",
+            "look smart",
+            "in your",
+            "clean white",
+            "school shirt."
           ],
-          "meaning": "Duy trông rất bảnh bao trong bộ đồng phục mới của mình.",
-          "note": "Ôn từ vựng: smart (/smɑːt/) = bảnh bao, gọn gàng"
+          "meaning": "Bạn luôn trông bảnh bao trong chiếc áo sơ mi trắng sạch.",
+          "note": "Ôn từ vựng: look smart (/lʊk smɑːt/) = trông bảnh bao"
         },
         {
           "id": "g6u1-s3",
-          "sentence": "I always walk to school with my friendly classmates.",
+          "sentence": "English is my best friend's favourite subject at school.",
           "chunks": [
-            "I always",
-            "walk to",
-            "school with",
-            "my friendly",
-            "classmates."
+            "English is",
+            "my best",
+            "friend's favourite",
+            "subject at",
+            "school."
           ],
-          "meaning": "Tôi luôn đi bộ đến trường cùng các bạn cùng lớp.",
-          "note": "Ôn từ vựng: classmate (/ˈklɑːsmeɪt/) = bạn cùng lớp"
+          "meaning": "Tiếng Anh là môn học yêu thích của bạn thân tôi.",
+          "note": "Ôn từ vựng: subject (/ˈsʌbdʒɪkt/) = môn học"
         },
         {
           "id": "g6u1-s4",
-          "sentence": "Students live and study together at a boarding school.",
+          "sentence": "Maths and science are my favourite subjects this school year.",
           "chunks": [
-            "Students live",
-            "and study",
-            "together at",
-            "a boarding",
-            "school."
+            "Maths and",
+            "science are",
+            "my favourite",
+            "subjects this",
+            "school year."
           ],
-          "meaning": "Học sinh sống và học tập cùng nhau tại một trường nội trú.",
-          "note": "Ôn từ vựng: boarding school (/ˈbɔːdɪŋ skuːl/) = trường nội trú"
+          "meaning": "Toán và khoa học là những môn học yêu thích của tôi.",
+          "note": "Ôn từ vựng: favourite (/ˈfeɪvərɪt/) = yêu thích"
         },
         {
           "id": "g6u1-s5",
-          "sentence": "Dream is an international school with English-speaking teachers today.",
+          "sentence": "Do you remember the name of every new classmate here?",
           "chunks": [
-            "Dream is",
-            "an international",
-            "school with",
-            "English-speaking teachers",
-            "today."
+            "Do you",
+            "remember the",
+            "name of",
+            "every new",
+            "classmate here?"
           ],
-          "meaning": "Dream là một trường quốc tế có các giáo viên nói tiếng Anh.",
-          "note": "Ôn từ vựng: international school (/ˌɪntəˈnæʃnəl skuːl/) = trường quốc tế"
+          "meaning": "Bạn có nhớ tên của từng người bạn cùng lớp mới không?",
+          "note": "Ôn từ vựng: classmate (/ˈklɑːsmeɪt/) = bạn cùng lớp"
         },
         {
           "id": "g6u1-s6",
-          "sentence": "We often use a compass in our maths class.",
+          "sentence": "Phong puts his books and pens inside his school bag.",
           "chunks": [
-            "We often",
-            "use a",
-            "compass in",
-            "our maths",
-            "class."
+            "Phong puts",
+            "his books",
+            "and pens",
+            "inside his",
+            "school bag."
           ],
-          "meaning": "Chúng tôi thường dùng com-pa trong giờ học toán của mình.",
-          "note": "Ôn từ vựng: compass (/ˈkʌmpəs/) = com-pa"
+          "meaning": "Phong cất sách và bút vào trong chiếc cặp sách của mình.",
+          "note": "Ôn từ vựng: school bag (/ˈskuːl bæɡ/) = cặp sách"
         },
         {
           "id": "g6u1-s7",
-          "sentence": "Please bring your pocket calculator to the maths lesson.",
+          "sentence": "My sister has a pretty red pencil case on her desk.",
           "chunks": [
-            "Please bring",
-            "your pocket",
-            "calculator to",
-            "the maths",
-            "lesson."
-          ],
-          "meaning": "Làm ơn mang máy tính bỏ túi của bạn đến tiết toán.",
-          "note": "Ôn từ vựng: calculator (/ˈkælkjuleɪtə/) = máy tính bỏ túi"
-        },
-        {
-          "id": "g6u1-s8",
-          "sentence": "I keep a small rubber inside my red pencil case.",
-          "chunks": [
-            "I keep",
-            "a small",
-            "rubber inside",
-            "my red",
-            "pencil case."
-          ],
-          "meaning": "Tôi giữ một cục tẩy nhỏ bên trong hộp bút màu đỏ.",
-          "note": "Ôn từ vựng: rubber (/ˈrʌbə/) = cục tẩy"
-        },
-        {
-          "id": "g6u1-s9",
-          "sentence": "My new pencil case is on the wooden desk.",
-          "chunks": [
-            "My new",
+            "My sister",
+            "has a",
+            "pretty red",
             "pencil case",
-            "is on",
-            "the wooden",
+            "on her",
             "desk."
           ],
-          "meaning": "Hộp bút mới của tôi đang nằm ở trên bàn gỗ.",
+          "meaning": "Chị gái tôi có một chiếc hộp bút màu đỏ đẹp.",
           "note": "Ôn từ vựng: pencil case (/ˈpensl keɪs/) = hộp bút"
         },
         {
-          "id": "g6u1-s10",
+          "id": "g6u1-s8",
           "sentence": "Can I borrow your blue pencil sharpener for a minute?",
           "chunks": [
             "Can I",
@@ -621,204 +711,360 @@ window.APP_DATA.grades["6"] = {
             "sharpener for",
             "a minute?"
           ],
-          "meaning": "Tôi có thể mượn gọt bút chì màu xanh của bạn một lát không?",
+          "meaning": "Tôi có thể mượn chiếc gọt bút chì màu xanh một lát không?",
           "note": "Ôn từ vựng: pencil sharpener (/ˈpensl ʃɑːpnə/) = gọt bút chì"
         },
         {
-          "id": "g6u1-s11",
-          "sentence": "Duy's new school bag looks very heavy this morning.",
+          "id": "g6u1-s9",
+          "sentence": "We often use a compass in our maths class today.",
           "chunks": [
-            "Duy's new",
-            "school bag",
-            "looks very",
-            "heavy this",
-            "morning."
+            "We often",
+            "use a",
+            "compass in",
+            "our maths",
+            "class today."
           ],
-          "meaning": "Cặp sách mới của Duy trông rất nặng vào sáng nay.",
-          "note": "Ôn từ vựng: school bag (/ˈskuːl bæɡ/) = cặp sách"
+          "meaning": "Chúng tôi thường sử dụng com-pa trong giờ học toán.",
+          "note": "Ôn từ vựng: compass (/ˈkʌmpəs/) = com-pa"
+        },
+        {
+          "id": "g6u1-s10",
+          "sentence": "Please bring a calculator to your maths lesson tomorrow morning.",
+          "chunks": [
+            "Please bring",
+            "a calculator",
+            "to your",
+            "maths lesson",
+            "tomorrow morning."
+          ],
+          "meaning": "Làm ơn mang theo máy tính bỏ túi đến tiết toán sáng mai.",
+          "note": "Ôn từ vựng: calculator (/ˈkælkjuleɪtə/) = máy tính bỏ túi"
+        },
+        {
+          "id": "g6u1-s11",
+          "sentence": "I always keep a small white rubber in my pocket.",
+          "chunks": [
+            "I always",
+            "keep a",
+            "small white",
+            "rubber in",
+            "my pocket."
+          ],
+          "meaning": "Tôi luôn giữ một cục tẩy nhỏ màu trắng trong túi.",
+          "note": "Ôn từ vựng: rubber (/ˈrʌbə/) = cục tẩy"
         },
         {
           "id": "g6u1-s12",
-          "sentence": "Vy and I often do homework right after school.",
+          "sentence": "This is my new notebook for writing English words daily.",
+          "chunks": [
+            "This is",
+            "my new",
+            "notebook for",
+            "writing English",
+            "words daily."
+          ],
+          "meaning": "Đây là quyển vở mới của tôi để viết từ tiếng Anh.",
+          "note": "Ôn từ vựng: notebook (/ˈnəʊtbʊk/) = quyển vở"
+        },
+        {
+          "id": "g6u1-s13",
+          "sentence": "My brother uses a long plastic ruler to draw lines.",
+          "chunks": [
+            "My brother",
+            "uses a",
+            "long plastic",
+            "ruler to",
+            "draw lines."
+          ],
+          "meaning": "Anh trai tôi dùng một cây thước nhựa dài để kẻ dòng.",
+          "note": "Ôn từ vựng: ruler (/ˈruːlə/) = cây thước"
+        },
+        {
+          "id": "g6u1-s14",
+          "sentence": "Students live and study together at a large boarding school.",
+          "chunks": [
+            "Students live",
+            "and study",
+            "together at",
+            "a large",
+            "boarding school."
+          ],
+          "meaning": "Học sinh sống và học tập cùng nhau tại một trường nội trú.",
+          "note": "Ôn từ vựng: boarding school (/ˈbɔːdɪŋ skuːl/) = trường nội trú"
+        },
+        {
+          "id": "g6u1-s15",
+          "sentence": "Dream is an international school with many interesting afternoon clubs.",
+          "chunks": [
+            "Dream is",
+            "an international",
+            "school with",
+            "many interesting",
+            "afternoon clubs."
+          ],
+          "meaning": "Dream là một trường quốc tế có nhiều câu lạc bộ thú vị.",
+          "note": "Ôn từ vựng: international school (/ˌɪntəˈnæʃnəl skuːl/) = trường quốc tế"
+        },
+        {
+          "id": "g6u1-s16",
+          "sentence": "An Son is a nice secondary school in Bac Giang.",
+          "chunks": [
+            "An Son",
+            "is a",
+            "nice secondary",
+            "school in",
+            "Bac Giang."
+          ],
+          "meaning": "An Sơn là một trường cấp hai đẹp ở Bắc Giang.",
+          "note": "Ôn từ vựng: secondary school (/ˈsekəndri skuːl/) = trường cấp hai"
+        },
+        {
+          "id": "g6u1-s17",
+          "sentence": "My new school has a large playground for all students.",
+          "chunks": [
+            "My new",
+            "school has",
+            "a large",
+            "playground for",
+            "all students."
+          ],
+          "meaning": "Ngôi trường mới của tôi có một sân chơi rộng cho học sinh.",
+          "note": "Ôn từ vựng: playground (/ˈpleɪɡraʊnd/) = sân chơi"
+        },
+        {
+          "id": "g6u1-s18",
+          "sentence": "We sometimes study and read books in the school library.",
+          "chunks": [
+            "We sometimes",
+            "study and",
+            "read books",
+            "in the",
+            "school library."
+          ],
+          "meaning": "Chúng tôi thỉnh thoảng học bài và đọc sách ở thư viện.",
+          "note": "Ôn từ vựng: library (/ˈlaɪbrəri/) = thư viện"
+        },
+        {
+          "id": "g6u1-s19",
+          "sentence": "There is a new computer room next to our classroom.",
+          "chunks": [
+            "There is",
+            "a new",
+            "computer room",
+            "next to",
+            "our classroom."
+          ],
+          "meaning": "Có một phòng máy tính mới nằm ngay cạnh lớp học.",
+          "note": "Ôn từ vựng: computer room (/kəmˈpjuːtə ruːm/) = phòng máy tính"
+        },
+        {
+          "id": "g6u1-s20",
+          "sentence": "Does your dream school have a big swimming pool inside?",
+          "chunks": [
+            "Does your",
+            "dream school",
+            "have a",
+            "big swimming",
+            "pool inside?"
+          ],
+          "meaning": "Ngôi trường mơ ước của bạn có một bể bơi lớn không?",
+          "note": "Ôn từ vựng: swimming pool (/ˈswɪmɪŋ puːl/) = bể bơi"
+        },
+        {
+          "id": "g6u1-s21",
+          "sentence": "The art lesson starts at nine o'clock every Monday morning.",
+          "chunks": [
+            "The art",
+            "lesson starts",
+            "at nine",
+            "o'clock every",
+            "Monday morning."
+          ],
+          "meaning": "Tiết học mỹ thuật bắt đầu lúc chín giờ sáng thứ Hai.",
+          "note": "Ôn từ vựng: art (/ɑːt/) = mỹ thuật"
+        },
+        {
+          "id": "g6u1-s22",
+          "sentence": "Mrs Nguyen teaches all my history lessons at this school.",
+          "chunks": [
+            "Mrs Nguyen",
+            "teaches all",
+            "my history",
+            "lessons at",
+            "this school."
+          ],
+          "meaning": "Cô Nguyễn dạy tất cả các tiết lịch sử của tôi ở trường.",
+          "note": "Ôn từ vựng: history (/ˈhɪstri/) = lịch sử"
+        },
+        {
+          "id": "g6u1-s23",
+          "sentence": "I study maths, English, and science on Monday mornings now.",
+          "chunks": [
+            "I study",
+            "maths,",
+            "English,",
+            "and science",
+            "on Monday",
+            "mornings now."
+          ],
+          "meaning": "Tôi học toán, tiếng Anh và khoa học vào sáng thứ Hai.",
+          "note": "Ôn từ vựng: science (/ˈsaɪəns/) = khoa học"
+        },
+        {
+          "id": "g6u1-s24",
+          "sentence": "Let me put on my uniform before we go out.",
+          "chunks": [
+            "Let me",
+            "put on",
+            "my uniform",
+            "before we",
+            "go out."
+          ],
+          "meaning": "Để tôi mặc đồng phục vào trước khi chúng ta ra ngoài.",
+          "note": "Ôn từ vựng: put on (/pʊt ɒn/) = mặc vào"
+        },
+        {
+          "id": "g6u1-s25",
+          "sentence": "Vy and I often do homework right after school hours.",
           "chunks": [
             "Vy and",
             "I often",
             "do homework",
             "right after",
-            "school."
+            "school hours."
           ],
-          "meaning": "Vy và tôi thường làm bài tập về nhà ngay sau giờ học.",
-          "note": "Ôn từ vựng: do homework (/duː ˈhəʊmwɜːk/) = làm bài tập về nhà"
+          "meaning": "Vy và tôi thường làm bài tập ngay sau giờ học.",
+          "note": "Ôn từ vựng: do homework (/duː ˈhəʊmwɜːk/) = làm bài tập"
         },
         {
-          "id": "g6u1-s13",
-          "sentence": "They are very healthy because they do exercise daily.",
+          "id": "g6u1-s26",
+          "sentence": "They are very healthy because they do exercise every day.",
           "chunks": [
             "They are",
             "very healthy",
             "because they",
             "do exercise",
-            "daily."
+            "every day."
           ],
-          "meaning": "Họ rất khỏe mạnh vì họ tập thể dục hàng ngày.",
-          "note": "Ôn từ vựng: do exercise (/ˈduː ˈeksəsaɪz/) = tập thể dục"
+          "meaning": "Họ rất khỏe mạnh vì họ tập thể dục mỗi ngày.",
+          "note": "Ôn từ vựng: do exercise (/duː ˈeksəsaɪz/) = tập thể dục"
         },
         {
-          "id": "g6u1-s14",
-          "sentence": "We have school lunch together at eleven o'clock daily.",
+          "id": "g6u1-s27",
+          "sentence": "I do not like to have school lunch very much.",
           "chunks": [
-            "We have",
+            "I do",
+            "not like",
+            "to have",
             "school lunch",
-            "together at",
-            "eleven o'clock",
-            "daily."
+            "very much."
           ],
-          "meaning": "Chúng tôi ăn trưa ở trường cùng nhau lúc mười một giờ hàng ngày.",
+          "meaning": "Tôi không thích ăn trưa ở trường cho lắm.",
           "note": "Ôn từ vựng: have school lunch (/hæv skuːl lʌntʃ/) = ăn trưa ở trường"
         },
         {
-          "id": "g6u1-s15",
-          "sentence": "Nick plays football for our school team every afternoon.",
+          "id": "g6u1-s28",
+          "sentence": "Do you often play football with your friends after school?",
           "chunks": [
-            "Nick plays",
-            "football for",
-            "our school",
-            "team every",
-            "afternoon."
+            "Do you",
+            "often play",
+            "football with",
+            "your friends",
+            "after school?"
           ],
-          "meaning": "Nick chơi bóng đá cho đội tuyển trường chúng tôi mỗi buổi chiều.",
+          "meaning": "Bạn có thường chơi bóng đá với các bạn sau giờ học không?",
           "note": "Ôn từ vựng: play football (/pleɪ ˈfʊtbɔːl/) = chơi bóng đá"
         },
         {
-          "id": "g6u1-s16",
-          "sentence": "My sister can play the piano very well now.",
+          "id": "g6u1-s29",
+          "sentence": "My younger sister can play the piano very well now.",
           "chunks": [
-            "My sister",
-            "can play",
-            "the piano",
-            "very well",
-            "now."
+            "My younger",
+            "sister can",
+            "play the",
+            "piano very",
+            "well now."
           ],
-          "meaning": "Chị gái tôi bây giờ có thể chơi đàn dương cầm rất hay.",
-          "note": "Ôn từ vựng: play the piano (/pleɪ ðə piˈænəʊ/) = chơi đàn dương cầm"
+          "meaning": "Em gái tôi bây giờ có thể chơi đàn piano rất hay.",
+          "note": "Ôn từ vựng: play the piano (/pleɪ ðə piˈænəʊ/) = chơi đàn piano"
         },
         {
-          "id": "g6u1-s17",
-          "sentence": "I study maths, English, and history on Monday mornings.",
+          "id": "g6u1-s30",
+          "sentence": "We study new words in our English class every day.",
           "chunks": [
-            "I study",
-            "maths,",
-            "English,",
-            "and history",
-            "on Monday",
-            "mornings."
+            "We study",
+            "new words",
+            "in our",
+            "English class",
+            "every day."
           ],
-          "meaning": "Tôi học toán, tiếng Anh và lịch sử vào các sáng thứ Hai.",
-          "note": "Ôn từ vựng: study history (/ˈstʌdi ˈhɪstri/) = học môn Lịch sử"
+          "meaning": "Chúng tôi học từ mới trong giờ tiếng Anh mỗi ngày.",
+          "note": "Ôn từ vựng: study new words (/ˈstʌdi njuː wɜːdz/) = học từ mới"
         },
         {
-          "id": "g6u1-s18",
-          "sentence": "We have many interesting new subjects this school year.",
+          "id": "g6u1-s31",
+          "sentence": "Do you often ride a bicycle to school with friends?",
           "chunks": [
-            "We have",
-            "many interesting",
-            "new subjects",
-            "this school",
-            "year."
+            "Do you",
+            "often ride",
+            "a bicycle",
+            "to school",
+            "with friends?"
           ],
-          "meaning": "Năm học này chúng tôi có nhiều môn học mới thú vị.",
-          "note": "Ôn từ vựng: subject (/ˈsʌbdʒɪkt/) = môn học"
+          "meaning": "Bạn có thường đi xe đạp đến trường cùng bạn bè không?",
+          "note": "Ôn từ vựng: ride a bicycle (/raɪd ə ˈbaɪsɪkl/) = đi xe đạp"
         },
         {
-          "id": "g6u1-s19",
-          "sentence": "English is my favourite subject at lower secondary school.",
+          "id": "g6u1-s32",
+          "sentence": "I live near here, so I walk to school daily.",
           "chunks": [
-            "English is",
-            "my favourite",
-            "subject at",
-            "lower secondary",
-            "school."
+            "I live",
+            "near here,",
+            "so I",
+            "walk to",
+            "school daily."
           ],
-          "meaning": "Tiếng Anh là môn học yêu thích của tôi ở trường trung học cơ sở.",
-          "note": "Ôn từ vựng: favourite (/ˈfeɪvərɪt/) = được yêu thích"
+          "meaning": "Tôi sống gần đây nên tôi đi bộ đến trường hàng ngày.",
+          "note": "Ôn từ vựng: walk to school (/wɔːk tə skuːl/) = đi bộ đến trường"
         },
         {
-          "id": "g6u1-s20",
-          "sentence": "Good classmates often share books and things with others.",
+          "id": "g6u1-s33",
+          "sentence": "Good students usually get good marks in their school exams.",
           "chunks": [
-            "Good classmates",
-            "often share",
-            "books and",
-            "things with",
-            "others."
+            "Good students",
+            "usually get",
+            "good marks",
+            "in their",
+            "school exams."
           ],
-          "meaning": "Những bạn cùng lớp tốt thường chia sẻ sách vở và đồ dùng với nhau.",
-          "note": "Ôn từ vựng: share (/ʃeə/) = chia sẻ"
+          "meaning": "Những học sinh ngoan thường đạt điểm cao trong các kỳ thi.",
+          "note": "Ôn từ vựng: get good marks (/ɡet ɡʊd mɑːks/) = đạt điểm cao"
         },
         {
-          "id": "g6u1-s21",
-          "sentence": "I always remember to do my homework before class.",
+          "id": "g6u1-s34",
+          "sentence": "We often talk and play together during our break time.",
+          "chunks": [
+            "We often",
+            "talk and",
+            "play together",
+            "during our",
+            "break time."
+          ],
+          "meaning": "Chúng tôi thường trò chuyện và chơi cùng nhau vào giờ ra chơi.",
+          "note": "Ôn từ vựng: break time (/ˈbreɪk taɪm/) = giờ ra chơi"
+        },
+        {
+          "id": "g6u1-s35",
+          "sentence": "I always remember to do my homework before going out.",
           "chunks": [
             "I always",
             "remember to",
             "do my",
             "homework before",
-            "class."
+            "going out."
           ],
-          "meaning": "Tôi luôn nhớ làm bài tập về nhà trước khi đến lớp.",
-          "note": "Ôn từ vựng: remember (/rɪˈmembə/) = nhớ, ghi nhớ"
-        },
-        {
-          "id": "g6u1-s22",
-          "sentence": "Someone is knocking loudly at the classroom door now.",
-          "chunks": [
-            "Someone is",
-            "knocking loudly",
-            "at the",
-            "classroom door",
-            "now."
-          ],
-          "meaning": "Có ai đó đang gõ mạnh vào cửa lớp học ngay bây giờ.",
-          "note": "Ôn từ vựng: knock (/nɒk/) = gõ cửa"
-        },
-        {
-          "id": "g6u1-s23",
-          "sentence": "Our new school has a very large green playground.",
-          "chunks": [
-            "Our new",
-            "school has",
-            "a very",
-            "large green",
-            "playground."
-          ],
-          "meaning": "Ngôi trường mới của chúng tôi có một sân chơi xanh rất rộng.",
-          "note": "Ôn từ vựng: playground (/ˈpleɪɡraʊnd/) = sân chơi"
-        },
-        {
-          "id": "g6u1-s24",
-          "sentence": "My dream school has a greenhouse and a small farm.",
-          "chunks": [
-            "My dream",
-            "school has",
-            "a greenhouse",
-            "and a",
-            "small farm."
-          ],
-          "meaning": "Ngôi trường mơ ước của tôi có một nhà kính và một nông trại nhỏ.",
-          "note": "Ôn từ vựng: greenhouse (/ˈɡriːnhaʊs/) = nhà kính (trồng cây)"
-        },
-        {
-          "id": "g6u1-s25",
-          "sentence": "Nick usually gets good marks in his school exams.",
-          "chunks": [
-            "Nick usually",
-            "gets good",
-            "marks in",
-            "his school",
-            "exams."
-          ],
-          "meaning": "Nick thường đạt điểm cao trong các kỳ thi ở trường.",
-          "note": "Ôn từ vựng: get good marks (/ɡet ɡʊd mɑːks/) = đạt điểm cao"
+          "meaning": "Tôi luôn nhớ làm bài tập trước khi đi ra ngoài.",
+          "note": "Ôn từ vựng: remember (/rɪˈmembə/) = nhớ"
         }
       ]
     },
@@ -832,181 +1078,356 @@ window.APP_DATA.grades["6"] = {
           "word": "town house",
           "phonetic": "/ˈtaʊn haʊs/",
           "meaning": "nhà phố",
-          "example": "Mi lives with her parents and brother in a town house."
+          "example": "Mi lives with her parents in a lovely town house.",
+          "visual": "🏘️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d8.svg"
         },
         {
           "id": "g6u2-v2",
           "word": "country house",
           "phonetic": "/ˈkʌntri haʊs/",
-          "meaning": "nhà ở vùng quê",
-          "example": "Nick lives in a peaceful country house in the countryside."
+          "meaning": "nhà ở quê",
+          "example": "My grandparents live in a country house in Nam Dinh.",
+          "visual": "🏡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e1.svg"
         },
         {
           "id": "g6u2-v3",
           "word": "flat",
           "phonetic": "/flæt/",
           "meaning": "căn hộ",
-          "example": "We are moving to a modern flat next month."
+          "example": "My family is moving to a new flat next month.",
+          "visual": "🏢",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e2.svg"
         },
         {
           "id": "g6u2-v4",
           "word": "hall",
           "phonetic": "/hɔːl/",
           "meaning": "sảnh",
-          "example": "You can see the front hall right when entering."
+          "example": "Please leave your wet shoes in the front hall now.",
+          "visual": "🚪",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6aa.svg"
         },
         {
           "id": "g6u2-v5",
           "word": "living room",
           "phonetic": "/ˈlɪvɪŋ ruːm/",
           "meaning": "phòng khách",
-          "example": "There is a big sofa and TV in the living room."
+          "example": "There is a big window in our bright living room.",
+          "visual": "🛋️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cb.svg"
         },
         {
           "id": "g6u2-v6",
           "word": "bedroom",
           "phonetic": "/ˈbedruːm/",
           "meaning": "phòng ngủ",
-          "example": "My new flat has three bedrooms and two bathrooms."
+          "example": "Mi's new flat has three bedrooms and a large kitchen.",
+          "visual": "🛏️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cf.svg"
         },
         {
           "id": "g6u2-v7",
           "word": "bathroom",
           "phonetic": "/ˈbɑːθruːm/",
           "meaning": "phòng tắm",
-          "example": "There is a shower and a sink in the bathroom."
+          "example": "There is a clean mirror and sink in the bathroom.",
+          "visual": "🛁",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6c1.svg"
         },
         {
           "id": "g6u2-v8",
           "word": "kitchen",
           "phonetic": "/ˈkɪtʃɪn/",
           "meaning": "nhà bếp",
-          "example": "Mum is in the kitchen cooking dinner for us now."
+          "example": "My mother is cooking dinner in the kitchen right now.",
+          "visual": "🍳",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f373.svg"
         },
         {
           "id": "g6u2-v9",
           "word": "furniture",
           "phonetic": "/ˈfɜːnɪtʃə/",
-          "meaning": "đồ đạc trong nhà",
-          "example": "They buy new furniture for their house at the store."
+          "meaning": "đồ nội thất",
+          "example": "They sell a lot of nice furniture for modern homes.",
+          "visual": "🪑",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa91.svg"
         },
         {
           "id": "g6u2-v10",
-          "word": "cupboard",
-          "phonetic": "/ˈkʌbəd/",
-          "meaning": "tủ đựng bát đĩa/quần áo",
-          "example": "Please put the clean bowls inside the kitchen cupboard."
+          "word": "sofa",
+          "phonetic": "/ˈsəʊfə/",
+          "meaning": "ghế sô-pha",
+          "example": "There is a big brown sofa in the living room.",
+          "visual": "🏠",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e0.svg"
         },
         {
           "id": "g6u2-v11",
-          "word": "sink",
-          "phonetic": "/sɪŋk/",
-          "meaning": "bồn rửa bát",
-          "example": "My brother is washing the dishes in the sink."
+          "word": "armchair",
+          "phonetic": "/ˈɑːmtʃeə/",
+          "meaning": "ghế bành",
+          "example": "The little dog is sitting next to the blue armchair.",
+          "visual": "📖",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
         },
         {
           "id": "g6u2-v12",
-          "word": "dishwasher",
-          "phonetic": "/ˈdɪʃwɒʃə/",
-          "meaning": "máy rửa bát",
-          "example": "Our modern kitchen has a new dishwasher and a fridge."
+          "word": "cupboard",
+          "phonetic": "/ˈkʌbəd/",
+          "meaning": "tủ chén",
+          "example": "Please put the clean bowls inside the wooden kitchen cupboard.",
+          "visual": "🗄️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5c4.svg"
         },
         {
           "id": "g6u2-v13",
-          "word": "chest of drawers",
-          "phonetic": "/ˌtʃest əv ˈdrɔːz/",
-          "meaning": "tủ có ngăn kéo",
-          "example": "There is a small chest of drawers next to bed."
+          "word": "sink",
+          "phonetic": "/sɪŋk/",
+          "meaning": "bồn rửa",
+          "example": "My sister is washing fresh vegetables in the kitchen sink.",
+          "visual": "🚰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6b0.svg"
         },
         {
           "id": "g6u2-v14",
-          "word": "wardrobe",
-          "phonetic": "/ˈwɔːdrəʊb/",
-          "meaning": "tủ đựng quần áo",
-          "example": "I keep all my clothes inside the big wooden wardrobe."
+          "word": "dishwasher",
+          "phonetic": "/ˈdɪʃwɒʃə/",
+          "meaning": "máy rửa bát",
+          "example": "There is a modern dishwasher next to the big sink.",
+          "visual": "🍽️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
         },
         {
           "id": "g6u2-v15",
-          "word": "shelf",
-          "phonetic": "/ʃelf/",
-          "meaning": "kệ, giá",
-          "example": "There are many comic books on the shelf above desk."
+          "word": "fridge",
+          "phonetic": "/frɪdʒ/",
+          "meaning": "tủ lạnh",
+          "example": "Keep cold milk and fresh fruit inside the kitchen fridge.",
+          "visual": "🧊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ca.svg"
         },
         {
           "id": "g6u2-v16",
-          "word": "cooker",
-          "phonetic": "/ˈkʊkə/",
-          "meaning": "bếp",
-          "example": "Mum cooks meals on the gas cooker every day."
+          "word": "chest of drawers",
+          "phonetic": "/ˌtʃest əv ˈdrɔːz/",
+          "meaning": "tủ ngăn kéo",
+          "example": "My brother keeps his shirts in a chest of drawers.",
+          "visual": "👕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
         },
         {
           "id": "g6u2-v17",
-          "word": "lamp",
-          "phonetic": "/læmp/",
-          "meaning": "đèn bàn/đèn ngủ",
-          "example": "Mi needs two new lamps for her bedroom study desk."
+          "word": "wardrobe",
+          "phonetic": "/ˈwɔːdrəʊb/",
+          "meaning": "tủ quần áo",
+          "example": "There is a lamp, a desk, and a tall wardrobe.",
+          "visual": "👗",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f457.svg"
         },
         {
           "id": "g6u2-v18",
-          "word": "department store",
-          "phonetic": "/dɪˈpɑːtmənt stɔː/",
-          "meaning": "cửa hàng bách hoá",
-          "example": "We bought bowls and chopsticks at the big department store."
+          "word": "bookshelf",
+          "phonetic": "/ˈbʊkʃelf/",
+          "meaning": "giá sách",
+          "example": "Elena has a big bookshelf in her own small bedroom.",
+          "visual": "📚",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
         },
         {
           "id": "g6u2-v19",
-          "word": "strange",
-          "phonetic": "/streɪndʒ/",
-          "meaning": "kì lạ",
-          "example": "The window in the Tiger Room has a strange shape."
+          "word": "lamp",
+          "phonetic": "/læmp/",
+          "meaning": "đèn bàn",
+          "example": "Don't forget we need two new lamps for my room.",
+          "visual": "💡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
         },
         {
           "id": "g6u2-v20",
-          "word": "crazy",
-          "phonetic": "/ˈkreɪzi/",
-          "meaning": "kì lạ, lạ thường",
-          "example": "Nick is staying at the Crazy House Hotel in Da Lat."
+          "word": "toilet",
+          "phonetic": "/ˈtɔɪlət/",
+          "meaning": "nhà vệ sinh",
+          "example": "The toilet is clean and next to the white shower.",
+          "visual": "🚽",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6bd.svg"
         },
         {
           "id": "g6u2-v21",
-          "word": "between",
-          "phonetic": "/bɪˈtwiːn/",
-          "meaning": "ở giữa",
-          "example": "The big tiger is between the door and the window."
+          "word": "shower",
+          "phonetic": "/ˈʃaʊə/",
+          "meaning": "vòi hoa sen",
+          "example": "My dad always takes a quick shower every single morning.",
+          "visual": "🚿",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6bf.svg"
         },
         {
           "id": "g6u2-v22",
-          "word": "in front of",
-          "phonetic": "/ɪn ˈfrʌnt əv/",
-          "meaning": "ở đằng trước",
-          "example": "The small cat is sitting in front of the TV."
+          "word": "pillow",
+          "phonetic": "/ˈpɪləʊ/",
+          "meaning": "cái gối",
+          "example": "Look! Your red cap is on the purple soft pillow.",
+          "visual": "😴",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f634.svg"
         },
         {
           "id": "g6u2-v23",
-          "word": "next to",
-          "phonetic": "/ˈnekst tə/",
-          "meaning": "bên cạnh",
-          "example": "My bedroom is next to the living room on floor."
+          "word": "ceiling fan",
+          "phonetic": "/ˈsiːlɪŋ fæn/",
+          "meaning": "quạt trần",
+          "example": "There is a green ceiling fan above our dining table.",
+          "visual": "🌀",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f300.svg"
         },
         {
           "id": "g6u2-v24",
-          "word": "behind",
-          "phonetic": "/bɪˈhaɪnd/",
-          "meaning": "ở đằng sau",
-          "example": "The little dog is hiding behind the green bed now."
+          "word": "department store",
+          "phonetic": "/dɪˈpɑːtmənt stɔː/",
+          "meaning": "cửa hàng bách hóa",
+          "example": "Let's go to the department store to buy a picture.",
+          "visual": "🏬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ec.svg"
         },
         {
           "id": "g6u2-v25",
+          "word": "strange",
+          "phonetic": "/streɪndʒ/",
+          "meaning": "kì lạ",
+          "example": "The bedroom window has a very strange shape in Da Lat.",
+          "visual": "🪞",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa9e.svg"
+        },
+        {
+          "id": "g6u2-v26",
+          "word": "crazy",
+          "phonetic": "/ˈkreɪzi/",
+          "meaning": "lạ thường",
+          "example": "Nick is staying at the Crazy House Hotel this week.",
+          "visual": "🪟",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa9f.svg"
+        },
+        {
+          "id": "g6u2-v27",
+          "word": "move to",
+          "phonetic": "/muːv tuː/",
+          "meaning": "chuyển đến",
+          "example": "Our family plans to move to a bigger town house.",
+          "visual": "🪴",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fab4.svg"
+        },
+        {
+          "id": "g6u2-v28",
+          "word": "in front of",
+          "phonetic": "/ɪn ˈfrʌnt əv/",
+          "meaning": "phía trước",
+          "example": "The small cat is sitting in front of the computer.",
+          "visual": "⬆️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2b06.svg"
+        },
+        {
+          "id": "g6u2-v29",
+          "word": "behind",
+          "phonetic": "/bɪˈhaɪnd/",
+          "meaning": "đằng sau",
+          "example": "The playful brown dog is hiding behind the green bed.",
+          "visual": "⬇️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2b07.svg"
+        },
+        {
+          "id": "g6u2-v30",
+          "word": "between",
+          "phonetic": "/bɪˈtwiːn/",
+          "meaning": "ở giữa",
+          "example": "The tiger is between the bathroom door and the window.",
+          "visual": "↔️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2194.svg"
+        },
+        {
+          "id": "g6u2-v31",
+          "word": "next to",
+          "phonetic": "/ˈnekst tə/",
+          "meaning": "bên cạnh",
+          "example": "My brother's bedroom is right next to the living room.",
+          "visual": "➡️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/27a1.svg"
+        },
+        {
+          "id": "g6u2-v32",
           "word": "under",
           "phonetic": "/ˈʌndə/",
           "meaning": "ở dưới",
-          "example": "Nick put his school bag under the bed in room."
+          "example": "Nick always puts his blue school bag under the bed.",
+          "visual": "⏬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/23ec.svg"
+        },
+        {
+          "id": "g6u2-v33",
+          "word": "on the wall",
+          "phonetic": "/ɒn ðə wɔːl/",
+          "meaning": "trên tường",
+          "example": "How about putting a nice family picture on the wall?",
+          "visual": "🖼️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5bc.svg"
+        },
+        {
+          "id": "g6u2-v34",
+          "word": "in the middle of",
+          "phonetic": "/ɪn ðə ˈmɪdl əv/",
+          "meaning": "ở giữa",
+          "example": "There is a wooden table in the middle of room.",
+          "visual": "🎯",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3af.svg"
+        },
+        {
+          "id": "g6u2-v35",
+          "word": "tidy up",
+          "phonetic": "/ˈtaɪdi ʌp/",
+          "meaning": "dọn dẹp",
+          "example": "Remember to tidy up your messy bedroom every Sunday morning.",
+          "visual": "🧹",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f9.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u2-g1",
-          "question": "My ________ house is in Ha Noi, near the old lake.",
+          "question": "My ________ house is in Ha Noi, near the lake.",
           "options": [
             "grandmother's",
             "grandmothers",
@@ -1018,7 +1439,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u2-g2",
-          "question": "This is my ________ desk, so please don't move it.",
+          "question": "This is my ________ desk, so please don't touch it.",
           "options": [
             "sister's",
             "sister",
@@ -1030,7 +1451,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u2-g3",
-          "question": "My ________ dad is my uncle, and he is very kind.",
+          "question": "My ________ dad is my uncle, and he is kind.",
           "options": [
             "cousin's",
             "cousin",
@@ -1042,7 +1463,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u2-g4",
-          "question": "________ house is small, but it has a nice garden.",
+          "question": "________ house is small, but it has a nice yard.",
           "options": [
             "Nam's",
             "Nam",
@@ -1050,7 +1471,7 @@ window.APP_DATA.grades["6"] = {
             "Nam'"
           ],
           "answer": 0,
-          "explanation": "Tên riêng \"Nam\" dùng \"'s\" để biểu thị sở hữu cách."
+          "explanation": "Tên riêng \"Nam\" thêm \"'s\" để biểu thị sở hữu cách."
         },
         {
           "id": "g6u2-g5",
@@ -1062,11 +1483,11 @@ window.APP_DATA.grades["6"] = {
             "An'"
           ],
           "answer": 0,
-          "explanation": "Tên riêng \"An\" dùng \"'s\" trong cấu trúc sở hữu cách."
+          "explanation": "Tên riêng \"An\" thêm \"'s\" để chỉ căn hộ của An."
         },
         {
           "id": "g6u2-g6",
-          "question": "Thuc Anh is ________ cousin, and they often play together.",
+          "question": "Thuc Anh is ________ cousin, and they study together.",
           "options": [
             "Mi's",
             "Mi",
@@ -1074,11 +1495,11 @@ window.APP_DATA.grades["6"] = {
             "Mi'"
           ],
           "answer": 0,
-          "explanation": "Tên riêng \"Mi\" dùng \"'s\" để chỉ mối quan hệ sở hữu."
+          "explanation": "Tên riêng \"Mi\" thêm \"'s\" để chỉ mối quan hệ sở hữu."
         },
         {
           "id": "g6u2-g7",
-          "question": "This is their ________ chair next to the big blackboard.",
+          "question": "This is their ________ chair next to the big board.",
           "options": [
             "teacher's",
             "teacher",
@@ -1086,11 +1507,11 @@ window.APP_DATA.grades["6"] = {
             "teacher'"
           ],
           "answer": 0,
-          "explanation": "Danh từ số ít \"teacher\" chỉ sự sở hữu dùng \"'s\"."
+          "explanation": "Danh từ số ít \"teacher\" dùng \"'s\" chỉ chiếc ghế của thầy/cô."
         },
         {
           "id": "g6u2-g8",
-          "question": "Where is ________ computer? I want to play a game.",
+          "question": "Where is ________ computer? I need to check my email.",
           "options": [
             "Nick's",
             "Nick",
@@ -1098,11 +1519,11 @@ window.APP_DATA.grades["6"] = {
             "Nick'"
           ],
           "answer": 0,
-          "explanation": "Tên riêng \"Nick\" thêm \"'s\" để biểu thị sở hữu."
+          "explanation": "Tên riêng \"Nick\" thêm \"'s\" để chỉ chiếc máy tính của Nick."
         },
         {
           "id": "g6u2-g9",
-          "question": "My ________ motorbike is in the garden behind the house.",
+          "question": "My ________ motorbike is parked in the front garden.",
           "options": [
             "father's",
             "father",
@@ -1110,23 +1531,47 @@ window.APP_DATA.grades["6"] = {
             "father'"
           ],
           "answer": 0,
-          "explanation": "Danh từ số ít \"father\" dùng \"'s\" để chỉ sở hữu."
+          "explanation": "Danh từ số ít \"father\" dùng \"'s\" chỉ chiếc xe máy của bố."
         },
         {
           "id": "g6u2-g10",
-          "question": "My ________ bedroom is next to the large living room.",
+          "question": "Our house is next to my ________ house on street.",
           "options": [
-            "brother's",
-            "brother",
-            "brothers",
-            "brother'"
+            "teacher's",
+            "teachers",
+            "teacher",
+            "teacher'"
           ],
           "answer": 0,
-          "explanation": "Danh từ số ít \"brother\" dùng \"'s\" để chỉ sở hữu."
+          "explanation": "Sở hữu cách của danh từ số ít \"teacher\" là \"teacher's\"."
         },
         {
           "id": "g6u2-g11",
-          "question": "There is a big clock and a picture ________ the wall.",
+          "question": "There is a big bookshelf in ________ bedroom now.",
+          "options": [
+            "Elena's",
+            "Elena",
+            "Elenas",
+            "Elena'"
+          ],
+          "answer": 0,
+          "explanation": "Tên riêng \"Elena\" dùng \"'s\" chỉ phòng ngủ của Elena."
+        },
+        {
+          "id": "g6u2-g12",
+          "question": "The kitchen is my ________ favourite room in the house.",
+          "options": [
+            "grandfather's",
+            "grandfather",
+            "grandfathers",
+            "grandfather'"
+          ],
+          "answer": 0,
+          "explanation": "Danh từ số ít \"grandfather\" dùng \"'s\" trong sở hữu cách."
+        },
+        {
+          "id": "g6u2-g13",
+          "question": "There is a blackboard and a clock ________ the wall.",
           "options": [
             "on",
             "in",
@@ -1134,11 +1579,11 @@ window.APP_DATA.grades["6"] = {
             "between"
           ],
           "answer": 0,
-          "explanation": "Vật gắn/treo trên bề mặt bức tường dùng giới từ \"on\"."
+          "explanation": "Vật treo trên bề mặt bức tường dùng giới từ \"on\"."
         },
         {
-          "id": "g6u2-g12",
-          "question": "A nice vase of flowers is ________ the teacher's desk.",
+          "id": "g6u2-g14",
+          "question": "A nice vase of flowers is ________ the desk.",
           "options": [
             "on",
             "in",
@@ -1146,10 +1591,10 @@ window.APP_DATA.grades["6"] = {
             "between"
           ],
           "answer": 0,
-          "explanation": "Vật nằm trên mặt bàn dùng giới từ \"on\"."
+          "explanation": "Vật đặt trên bề mặt chiếc bàn dùng giới từ \"on\"."
         },
         {
-          "id": "g6u2-g13",
+          "id": "g6u2-g15",
           "question": "A boy and three girls are ________ the classroom now.",
           "options": [
             "in",
@@ -1161,67 +1606,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Ở bên trong không gian kín như lớp học dùng giới từ \"in\"."
         },
         {
-          "id": "g6u2-g14",
-          "question": "The window is ________ the big door in our classroom.",
-          "options": [
-            "next to",
-            "under",
-            "in",
-            "between"
-          ],
-          "answer": 0,
-          "explanation": "Vị trí cạnh nhau dùng cụm giới từ \"next to\"."
-        },
-        {
-          "id": "g6u2-g15",
-          "question": "The dog is sitting ________ the blue armchair in the room.",
-          "options": [
-            "next to",
-            "between",
-            "in",
-            "under"
-          ],
-          "answer": 0,
-          "explanation": "Vị trí bên cạnh ghế bành dùng \"next to\"."
-        },
-        {
           "id": "g6u2-g16",
-          "question": "The cat is hiding ________ the TV in the living room.",
-          "options": [
-            "behind",
-            "between",
-            "on",
-            "in"
-          ],
-          "answer": 0,
-          "explanation": "Vị trí ở phía sau chiếc ti vi dùng giới từ \"behind\"."
-        },
-        {
-          "id": "g6u2-g17",
-          "question": "The cat is sitting ________ the wardrobe with folded clothes.",
-          "options": [
-            "in",
-            "on",
-            "under",
-            "between"
-          ],
-          "answer": 0,
-          "explanation": "Vị trí ở bên trong tủ quần áo dùng giới từ \"in\"."
-        },
-        {
-          "id": "g6u2-g18",
-          "question": "The dog is lying ________ its small blue doghouse outside.",
-          "options": [
-            "in front of",
-            "between",
-            "on",
-            "under"
-          ],
-          "answer": 0,
-          "explanation": "Vị trí ở phía trước ngôi nhà dùng \"in front of\"."
-        },
-        {
-          "id": "g6u2-g19",
           "question": "The armchair is ________ the two tall lamps in room.",
           "options": [
             "between",
@@ -1230,11 +1615,11 @@ window.APP_DATA.grades["6"] = {
             "under"
           ],
           "answer": 0,
-          "explanation": "Vị trí ở giữa hai vật dùng giới từ \"between\"."
+          "explanation": "Vị trí ở giữa hai vật (\"two tall lamps\") dùng \"between\"."
         },
         {
-          "id": "g6u2-g20",
-          "question": "I put my school bag ________ the table in my room.",
+          "id": "g6u2-g17",
+          "question": "I put my heavy bag ________ the study table.",
           "options": [
             "under",
             "between",
@@ -1245,394 +1630,499 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Vị trí ở dưới gầm bàn dùng giới từ \"under\"."
         },
         {
-          "id": "g6u2-g21",
-          "question": "Our house is next to my ________ house in the street.",
+          "id": "g6u2-g18",
+          "question": "The dog is hiding ________ the bed so nobody sees.",
           "options": [
-            "teacher's",
-            "teachers",
-            "teacher",
-            "teacher'"
+            "behind",
+            "between",
+            "on",
+            "in"
           ],
           "answer": 0,
-          "explanation": "Sở hữu cách của danh từ số ít \"teacher\" là \"teacher's\"."
+          "explanation": "Trốn khuất phía sau giường dùng giới từ \"behind\"."
         },
         {
-          "id": "g6u2-g22",
-          "question": "This is my ________ TV, and he watches cartoons daily.",
+          "id": "g6u2-g19",
+          "question": "The cat is sitting ________ the TV screen watching us.",
           "options": [
-            "brother's",
-            "brother",
-            "brothers",
-            "brother'"
+            "in front of",
+            "between",
+            "on",
+            "under"
           ],
           "answer": 0,
-          "explanation": "Sở hữu cách của danh từ số ít \"brother\" là \"brother's\"."
+          "explanation": "Ngồi ở phía trước màn hình ti vi dùng \"in front of\"."
         },
         {
-          "id": "g6u2-g23",
-          "question": "There's a big bookshelf in ________ bedroom near the window.",
+          "id": "g6u2-g20",
+          "question": "My bedroom is ________ the bathroom, sharing one wall.",
           "options": [
-            "Elena's",
-            "Elena",
-            "Elenas",
-            "Elena'"
+            "next to",
+            "under",
+            "in",
+            "between"
           ],
           "answer": 0,
-          "explanation": "Tên riêng \"Elena\" dùng \"'s\" để chỉ sở hữu."
-        },
-        {
-          "id": "g6u2-g24",
-          "question": "The kitchen is my ________ favourite room in the house.",
-          "options": [
-            "grandfather's",
-            "grandfather",
-            "grandfathers",
-            "grandfather'"
-          ],
-          "answer": 0,
-          "explanation": "Danh từ số ít \"grandfather\" dùng \"'s\" để chỉ sở hữu."
-        },
-        {
-          "id": "g6u2-g25",
-          "question": "I'm ________ cousin because my aunt has a daughter.",
-          "options": [
-            "Vy's",
-            "Vy",
-            "Vys",
-            "Vy'"
-          ],
-          "answer": 0,
-          "explanation": "Tên riêng \"Vy\" dùng \"'s\" trong cấu trúc sở hữu cách."
+          "explanation": "Hai phòng sát vách bên cạnh nhau dùng \"next to\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u2-s1",
-          "sentence": "Mi lives with her parents and brother in a town house.",
+          "sentence": "Mi lives with her parents in a lovely town house.",
           "chunks": [
             "Mi lives",
             "with her",
-            "parents and",
-            "brother in",
-            "a town",
-            "house."
+            "parents in",
+            "a lovely",
+            "town house."
           ],
-          "meaning": "Mi sống cùng bố mẹ và em trai trong một ngôi nhà phố.",
+          "meaning": "Mi sống cùng bố mẹ trong một ngôi nhà phố xinh xắn.",
           "note": "Ôn từ vựng: town house (/ˈtaʊn haʊs/) = nhà phố"
         },
         {
           "id": "g6u2-s2",
-          "sentence": "Nick lives in a peaceful country house in the countryside.",
+          "sentence": "My grandparents live in a country house in Nam Dinh.",
           "chunks": [
-            "Nick lives",
-            "in a",
-            "peaceful country",
+            "My grandparents",
+            "live in",
+            "a country",
             "house in",
-            "the countryside."
+            "Nam Dinh."
           ],
-          "meaning": "Nick sống trong một ngôi nhà ở vùng quê yên bình.",
-          "note": "Ôn từ vựng: country house (/ˈkʌntri haʊs/) = nhà ở vùng quê"
+          "meaning": "Ông bà tôi sống trong một ngôi nhà ở quê Nam Định.",
+          "note": "Ôn từ vựng: country house (/ˈkʌntri haʊs/) = nhà ở quê"
         },
         {
           "id": "g6u2-s3",
-          "sentence": "We are moving to a modern flat next month.",
+          "sentence": "My family is moving to a new flat next month.",
           "chunks": [
-            "We are",
-            "moving to",
-            "a modern",
-            "flat next",
-            "month."
+            "My family",
+            "is moving",
+            "to a",
+            "new flat",
+            "next month."
           ],
-          "meaning": "Chúng tôi sẽ chuyển đến một căn hộ hiện đại vào tháng tới.",
+          "meaning": "Gia đình tôi sẽ chuyển đến một căn hộ mới tháng tới.",
           "note": "Ôn từ vựng: flat (/flæt/) = căn hộ"
         },
         {
           "id": "g6u2-s4",
-          "sentence": "You can see the front hall right when entering.",
+          "sentence": "Please leave your wet shoes in the front hall now.",
           "chunks": [
-            "You can",
-            "see the",
-            "front hall",
-            "right when",
-            "entering."
+            "Please leave",
+            "your wet",
+            "shoes in",
+            "the front",
+            "hall now."
           ],
-          "meaning": "Bạn có thể thấy sảnh trước ngay khi bước vào.",
+          "meaning": "Làm ơn để đôi giày ướt của bạn ở sảnh trước nhé.",
           "note": "Ôn từ vựng: hall (/hɔːl/) = sảnh"
         },
         {
           "id": "g6u2-s5",
-          "sentence": "There is a big sofa and TV in the living room.",
+          "sentence": "There is a big window in our bright living room.",
           "chunks": [
             "There is",
             "a big",
-            "sofa and",
-            "TV in",
-            "the living",
-            "room."
+            "window in",
+            "our bright",
+            "living room."
           ],
-          "meaning": "Có một chiếc ghế sô-pha lớn và ti vi trong phòng khách.",
+          "meaning": "Có một khung cửa sổ lớn trong phòng khách sáng sủa.",
           "note": "Ôn từ vựng: living room (/ˈlɪvɪŋ ruːm/) = phòng khách"
         },
         {
           "id": "g6u2-s6",
-          "sentence": "My new flat has three bedrooms and two bathrooms.",
+          "sentence": "Mi's new flat has three bedrooms and a large kitchen.",
           "chunks": [
-            "My new",
+            "Mi's new",
             "flat has",
             "three bedrooms",
-            "and two",
-            "bathrooms."
+            "and a",
+            "large kitchen."
           ],
-          "meaning": "Căn hộ mới của tôi có ba phòng ngủ và hai phòng tắm.",
+          "meaning": "Căn hộ mới của Mi có ba phòng ngủ và bếp lớn.",
           "note": "Ôn từ vựng: bedroom (/ˈbedruːm/) = phòng ngủ"
         },
         {
           "id": "g6u2-s7",
-          "sentence": "There is a shower and a sink in the bathroom.",
+          "sentence": "There is a clean mirror and sink in the bathroom.",
           "chunks": [
             "There is",
-            "a shower",
-            "and a",
+            "a clean",
+            "mirror and",
             "sink in",
             "the bathroom."
           ],
-          "meaning": "Có vòi hoa sen và bồn rửa ở trong phòng tắm.",
+          "meaning": "Có một chiếc gương sạch và bồn rửa trong phòng tắm.",
           "note": "Ôn từ vựng: bathroom (/ˈbɑːθruːm/) = phòng tắm"
         },
         {
           "id": "g6u2-s8",
-          "sentence": "Mum is in the kitchen cooking dinner for us now.",
+          "sentence": "My mother is cooking dinner in the kitchen right now.",
           "chunks": [
-            "Mum is",
-            "in the",
-            "kitchen cooking",
-            "dinner for",
-            "us now."
+            "My mother",
+            "is cooking",
+            "dinner in",
+            "the kitchen",
+            "right now."
           ],
-          "meaning": "Mẹ đang ở trong nhà bếp nấu bữa tối cho chúng tôi ngay bây giờ.",
+          "meaning": "Mẹ tôi đang nấu bữa tối ở trong nhà bếp ngay bây giờ.",
           "note": "Ôn từ vựng: kitchen (/ˈkɪtʃɪn/) = nhà bếp"
         },
         {
           "id": "g6u2-s9",
-          "sentence": "They buy new furniture for their house at the store.",
+          "sentence": "They sell a lot of nice furniture for modern homes.",
           "chunks": [
-            "They buy",
-            "new furniture",
-            "for their",
-            "house at",
-            "the store."
+            "They sell",
+            "a lot",
+            "of nice",
+            "furniture for",
+            "modern homes."
           ],
-          "meaning": "Họ mua đồ đạc mới cho ngôi nhà tại cửa hàng.",
-          "note": "Ôn từ vựng: furniture (/ˈfɜːnɪtʃə/) = đồ đạc trong nhà"
+          "meaning": "Họ bán rất nhiều đồ nội thất đẹp cho ngôi nhà hiện đại.",
+          "note": "Ôn từ vựng: furniture (/ˈfɜːnɪtʃə/) = đồ nội thất"
         },
         {
           "id": "g6u2-s10",
-          "sentence": "Please put the clean bowls inside the kitchen cupboard.",
+          "sentence": "There is a big brown sofa in the living room.",
+          "chunks": [
+            "There is",
+            "a big",
+            "brown sofa",
+            "in the",
+            "living room."
+          ],
+          "meaning": "Có một chiếc ghế sô-pha lớn màu nâu ở phòng khách.",
+          "note": "Ôn từ vựng: sofa (/ˈsəʊfə/) = ghế sô-pha"
+        },
+        {
+          "id": "g6u2-s11",
+          "sentence": "The little dog is sitting next to the blue armchair.",
+          "chunks": [
+            "The little",
+            "dog is",
+            "sitting next",
+            "to the",
+            "blue armchair."
+          ],
+          "meaning": "Chú chó nhỏ đang ngồi cạnh chiếc ghế bành màu xanh.",
+          "note": "Ôn từ vựng: armchair (/ˈɑːmtʃeə/) = ghế bành"
+        },
+        {
+          "id": "g6u2-s12",
+          "sentence": "Please put the clean bowls inside the wooden kitchen cupboard.",
           "chunks": [
             "Please put",
             "the clean",
             "bowls inside",
-            "the kitchen",
-            "cupboard."
+            "the wooden",
+            "kitchen cupboard."
           ],
-          "meaning": "Làm ơn cất những chiếc bát sạch vào trong tủ bếp.",
-          "note": "Ôn từ vựng: cupboard (/ˈkʌbəd/) = tủ đựng bát đĩa/quần áo"
-        },
-        {
-          "id": "g6u2-s11",
-          "sentence": "My brother is washing the dishes in the sink.",
-          "chunks": [
-            "My brother",
-            "is washing",
-            "the dishes",
-            "in the",
-            "sink."
-          ],
-          "meaning": "Anh trai tôi đang rửa bát đĩa trong bồn rửa.",
-          "note": "Ôn từ vựng: sink (/sɪŋk/) = bồn rửa bát"
-        },
-        {
-          "id": "g6u2-s12",
-          "sentence": "Our modern kitchen has a new dishwasher and a fridge.",
-          "chunks": [
-            "Our modern",
-            "kitchen has",
-            "a new",
-            "dishwasher and",
-            "a fridge."
-          ],
-          "meaning": "Nhà bếp hiện đại của chúng tôi có máy rửa bát và tủ lạnh mới.",
-          "note": "Ôn từ vựng: dishwasher (/ˈdɪʃwɒʃə/) = máy rửa bát"
+          "meaning": "Làm ơn cất những chiếc bát sạch vào trong tủ chén gỗ.",
+          "note": "Ôn từ vựng: cupboard (/ˈkʌbəd/) = tủ chén"
         },
         {
           "id": "g6u2-s13",
-          "sentence": "There is a small chest of drawers next to bed.",
+          "sentence": "My sister is washing fresh vegetables in the kitchen sink.",
           "chunks": [
-            "There is",
-            "a small",
-            "chest of",
-            "drawers next",
-            "to bed."
+            "My sister",
+            "is washing",
+            "fresh vegetables",
+            "in the",
+            "kitchen sink."
           ],
-          "meaning": "Có một chiếc tủ có ngăn kéo nhỏ bên cạnh giường.",
-          "note": "Ôn từ vựng: chest of drawers (/ˌtʃest əv ˈdrɔːz/) = tủ có ngăn kéo"
+          "meaning": "Chị gái tôi đang rửa rau tươi ở trong bồn rửa bếp.",
+          "note": "Ôn từ vựng: sink (/sɪŋk/) = bồn rửa"
         },
         {
           "id": "g6u2-s14",
-          "sentence": "I keep all my clothes inside the big wooden wardrobe.",
+          "sentence": "There is a modern dishwasher next to the big sink.",
           "chunks": [
-            "I keep",
-            "all my",
-            "clothes inside",
-            "the big",
-            "wooden wardrobe."
+            "There is",
+            "a modern",
+            "dishwasher next",
+            "to the",
+            "big sink."
           ],
-          "meaning": "Tôi cất toàn bộ quần áo vào trong tủ quần áo gỗ lớn.",
-          "note": "Ôn từ vựng: wardrobe (/ˈwɔːdrəʊb/) = tủ đựng quần áo"
+          "meaning": "Có một chiếc máy rửa bát hiện đại bên cạnh bồn rửa.",
+          "note": "Ôn từ vựng: dishwasher (/ˈdɪʃwɒʃə/) = máy rửa bát"
         },
         {
           "id": "g6u2-s15",
-          "sentence": "There are many comic books on the shelf above desk.",
+          "sentence": "Keep cold milk and fresh fruit inside the kitchen fridge.",
           "chunks": [
-            "There are",
-            "many comic",
-            "books on",
-            "the shelf",
-            "above desk."
+            "Keep cold",
+            "milk and",
+            "fresh fruit",
+            "inside the",
+            "kitchen fridge."
           ],
-          "meaning": "Có nhiều truyện tranh trên kệ phía trên bàn học.",
-          "note": "Ôn từ vựng: shelf (/ʃelf/) = kệ, giá"
+          "meaning": "Hãy giữ sữa lạnh và trái cây tươi bên trong tủ lạnh.",
+          "note": "Ôn từ vựng: fridge (/frɪdʒ/) = tủ lạnh"
         },
         {
           "id": "g6u2-s16",
-          "sentence": "Mum cooks meals on the gas cooker every day.",
+          "sentence": "My brother keeps his shirts in a chest of drawers.",
           "chunks": [
-            "Mum cooks",
-            "meals on",
-            "the gas",
-            "cooker every",
-            "day."
+            "My brother",
+            "keeps his",
+            "shirts in",
+            "a chest",
+            "of drawers."
           ],
-          "meaning": "Mẹ nấu các bữa ăn trên bếp ga mỗi ngày.",
-          "note": "Ôn từ vựng: cooker (/ˈkʊkə/) = bếp"
+          "meaning": "Anh trai tôi cất áo sơ mi trong chiếc tủ ngăn kéo.",
+          "note": "Ôn từ vựng: chest of drawers (/ˌtʃest əv ˈdrɔːz/) = tủ ngăn kéo"
         },
         {
           "id": "g6u2-s17",
-          "sentence": "Mi needs two new lamps for her bedroom study desk.",
+          "sentence": "There is a lamp, a desk, and a tall wardrobe.",
           "chunks": [
-            "Mi needs",
-            "two new",
-            "lamps for",
-            "her bedroom",
-            "study desk."
+            "There is",
+            "a lamp,",
+            "a desk,",
+            "and a",
+            "tall wardrobe."
           ],
-          "meaning": "Mi cần hai chiếc đèn mới cho bàn học ở phòng ngủ.",
-          "note": "Ôn từ vựng: lamp (/læmp/) = đèn bàn/đèn ngủ"
+          "meaning": "Có một chiếc đèn, cái bàn và một tủ quần áo cao.",
+          "note": "Ôn từ vựng: wardrobe (/ˈwɔːdrəʊb/) = tủ quần áo"
         },
         {
           "id": "g6u2-s18",
-          "sentence": "We bought bowls and chopsticks at the big department store.",
+          "sentence": "Elena has a big bookshelf in her own small bedroom.",
           "chunks": [
-            "We bought",
-            "bowls and",
-            "chopsticks at",
-            "the big",
-            "department store."
+            "Elena has",
+            "a big",
+            "bookshelf in",
+            "her own",
+            "small bedroom."
           ],
-          "meaning": "Chúng tôi đã mua bát và đũa ở cửa hàng bách hóa lớn.",
-          "note": "Ôn từ vựng: department store (/dɪˈpɑːtmənt stɔː/) = cửa hàng bách hoá"
+          "meaning": "Elena có một giá sách lớn trong phòng ngủ nhỏ của mình.",
+          "note": "Ôn từ vựng: bookshelf (/ˈbʊkʃelf/) = giá sách"
         },
         {
           "id": "g6u2-s19",
-          "sentence": "The window in the Tiger Room has a strange shape.",
+          "sentence": "Don't forget we need two new lamps for my room.",
           "chunks": [
-            "The window",
-            "in the",
-            "Tiger Room",
-            "has a",
-            "strange shape."
+            "Don't forget",
+            "we need",
+            "two new",
+            "lamps for",
+            "my room."
           ],
-          "meaning": "Cửa sổ ở Phòng Hổ có một hình dạng rất kì lạ.",
-          "note": "Ôn từ vựng: strange (/streɪndʒ/) = kì lạ"
+          "meaning": "Đừng quên chúng ta cần hai chiếc đèn mới cho phòng tôi.",
+          "note": "Ôn từ vựng: lamp (/læmp/) = đèn bàn"
         },
         {
           "id": "g6u2-s20",
-          "sentence": "Nick is staying at the Crazy House Hotel in Da Lat.",
+          "sentence": "The toilet is clean and next to the white shower.",
+          "chunks": [
+            "The toilet",
+            "is clean",
+            "and next",
+            "to the",
+            "white shower."
+          ],
+          "meaning": "Nhà vệ sinh sạch sẽ và nằm cạnh vòi hoa sen trắng.",
+          "note": "Ôn từ vựng: toilet (/ˈtɔɪlət/) = nhà vệ sinh"
+        },
+        {
+          "id": "g6u2-s21",
+          "sentence": "My dad always takes a quick shower every single morning.",
+          "chunks": [
+            "My dad",
+            "always takes",
+            "a quick",
+            "shower every",
+            "single morning."
+          ],
+          "meaning": "Bố tôi luôn tắm nhanh dưới vòi hoa sen mỗi buổi sáng.",
+          "note": "Ôn từ vựng: shower (/ˈʃaʊə/) = vòi hoa sen"
+        },
+        {
+          "id": "g6u2-s22",
+          "sentence": "Look! Your red cap is on the purple soft pillow.",
+          "chunks": [
+            "Look!",
+            "Your red",
+            "cap is",
+            "on the",
+            "purple soft",
+            "pillow."
+          ],
+          "meaning": "Nhìn kìa! Chiếc mũ lưỡi trai đỏ ở trên cái gối tím.",
+          "note": "Ôn từ vựng: pillow (/ˈpɪləʊ/) = cái gối"
+        },
+        {
+          "id": "g6u2-s23",
+          "sentence": "There is a green ceiling fan above our dining table.",
+          "chunks": [
+            "There is",
+            "a green",
+            "ceiling fan",
+            "above our",
+            "dining table."
+          ],
+          "meaning": "Có một chiếc quạt trần màu xanh phía trên bàn ăn.",
+          "note": "Ôn từ vựng: ceiling fan (/ˈsiːlɪŋ fæn/) = quạt trần"
+        },
+        {
+          "id": "g6u2-s24",
+          "sentence": "Let's go to the department store to buy a picture.",
+          "chunks": [
+            "Let's go",
+            "to the",
+            "department store",
+            "to buy",
+            "a picture."
+          ],
+          "meaning": "Hãy đến cửa hàng bách hóa để mua một bức tranh nhé.",
+          "note": "Ôn từ vựng: department store (/dɪˈpɑːtmənt stɔː/) = cửa hàng bách hóa"
+        },
+        {
+          "id": "g6u2-s25",
+          "sentence": "The bedroom window has a very strange shape in Da Lat.",
+          "chunks": [
+            "The bedroom",
+            "window has",
+            "a very",
+            "strange shape",
+            "in Da",
+            "Lat."
+          ],
+          "meaning": "Cửa sổ phòng ngủ ở Đà Lạt có hình dạng rất kì lạ.",
+          "note": "Ôn từ vựng: strange (/streɪndʒ/) = kì lạ"
+        },
+        {
+          "id": "g6u2-s26",
+          "sentence": "Nick is staying at the Crazy House Hotel this week.",
           "chunks": [
             "Nick is",
             "staying at",
             "the Crazy",
             "House Hotel",
-            "in Da",
-            "Lat."
+            "this week."
           ],
-          "meaning": "Nick đang ở tại Khách sạn Ngôi nhà Kì lạ ở Đà Lạt.",
-          "note": "Ôn từ vựng: crazy (/ˈkreɪzi/) = kì lạ, lạ thường"
+          "meaning": "Nick đang ở tại Khách sạn Ngôi nhà Kì lạ tuần này.",
+          "note": "Ôn từ vựng: crazy (/ˈkreɪzi/) = lạ thường"
         },
         {
-          "id": "g6u2-s21",
-          "sentence": "The big tiger is between the door and the window.",
+          "id": "g6u2-s27",
+          "sentence": "Our family plans to move to a bigger town house.",
           "chunks": [
-            "The big",
-            "tiger is",
-            "between the",
-            "door and",
-            "the window."
+            "Our family",
+            "plans to",
+            "move to",
+            "a bigger",
+            "town house."
           ],
-          "meaning": "Con hổ lớn ở giữa cánh cửa và khung cửa sổ.",
-          "note": "Ôn từ vựng: between (/bɪˈtwiːn/) = ở giữa"
+          "meaning": "Gia đình chúng tôi dự định chuyển đến một căn nhà phố lớn hơn.",
+          "note": "Ôn từ vựng: move to (/muːv tuː/) = chuyển đến"
         },
         {
-          "id": "g6u2-s22",
-          "sentence": "The small cat is sitting in front of the TV.",
+          "id": "g6u2-s28",
+          "sentence": "The small cat is sitting in front of the computer.",
           "chunks": [
             "The small",
             "cat is",
             "sitting in",
             "front of",
-            "the TV."
+            "the computer."
           ],
-          "meaning": "Con mèo nhỏ đang ngồi ở phía trước chiếc ti vi.",
-          "note": "Ôn từ vựng: in front of (/ɪn ˈfrʌnt əv/) = ở đằng trước"
+          "meaning": "Con mèo nhỏ đang ngồi ở phía trước chiếc máy tính.",
+          "note": "Ôn từ vựng: in front of (/ɪn ˈfrʌnt əv/) = phía trước"
         },
         {
-          "id": "g6u2-s23",
-          "sentence": "My bedroom is next to the living room on floor.",
+          "id": "g6u2-s29",
+          "sentence": "The playful brown dog is hiding behind the green bed.",
           "chunks": [
-            "My bedroom",
-            "is next",
-            "to the",
-            "living room",
-            "on floor."
+            "The playful",
+            "brown dog",
+            "is hiding",
+            "behind the",
+            "green bed."
           ],
-          "meaning": "Phòng ngủ của tôi ở cạnh phòng khách trên tầng.",
+          "meaning": "Chú chó nâu nghịch ngợm đang trốn đằng sau chiếc giường xanh.",
+          "note": "Ôn từ vựng: behind (/bɪˈhaɪnd/) = đằng sau"
+        },
+        {
+          "id": "g6u2-s30",
+          "sentence": "The tiger is between the bathroom door and the window.",
+          "chunks": [
+            "The tiger",
+            "is between",
+            "the bathroom",
+            "door and",
+            "the window."
+          ],
+          "meaning": "Con hổ ở giữa cửa phòng tắm và khung cửa sổ.",
+          "note": "Ôn từ vựng: between (/bɪˈtwiːn/) = ở giữa"
+        },
+        {
+          "id": "g6u2-s31",
+          "sentence": "My brother's bedroom is right next to the living room.",
+          "chunks": [
+            "My brother's",
+            "bedroom is",
+            "right next",
+            "to the",
+            "living room."
+          ],
+          "meaning": "Phòng ngủ của anh trai tôi ở ngay bên cạnh phòng khách.",
           "note": "Ôn từ vựng: next to (/ˈnekst tə/) = bên cạnh"
         },
         {
-          "id": "g6u2-s24",
-          "sentence": "The little dog is hiding behind the green bed now.",
+          "id": "g6u2-s32",
+          "sentence": "Nick always puts his blue school bag under the bed.",
           "chunks": [
-            "The little",
-            "dog is",
-            "hiding behind",
-            "the green",
-            "bed now."
+            "Nick always",
+            "puts his",
+            "blue school",
+            "bag under",
+            "the bed."
           ],
-          "meaning": "Chú chó nhỏ đang nấp ở đằng sau chiếc giường xanh.",
-          "note": "Ôn từ vựng: behind (/bɪˈhaɪnd/) = ở đằng sau"
+          "meaning": "Nick luôn đặt chiếc cặp sách màu xanh ở dưới gầm giường.",
+          "note": "Ôn từ vựng: under (/ˈʌndə/) = ở dưới"
         },
         {
-          "id": "g6u2-s25",
-          "sentence": "Nick put his school bag under the bed in room.",
+          "id": "g6u2-s33",
+          "sentence": "How about putting a nice family picture on the wall?",
           "chunks": [
-            "Nick put",
-            "his school",
-            "bag under",
-            "the bed",
-            "in room."
+            "How about",
+            "putting a",
+            "nice family",
+            "picture on",
+            "the wall?"
           ],
-          "meaning": "Nick đặt cặp sách ở dưới gầm giường trong phòng.",
-          "note": "Ôn từ vựng: under (/ˈʌndə/) = ở dưới"
+          "meaning": "Hay là chúng ta treo một bức ảnh gia đình lên tường?",
+          "note": "Ôn từ vựng: on the wall (/ɒn ðə wɔːl/) = trên tường"
+        },
+        {
+          "id": "g6u2-s34",
+          "sentence": "There is a wooden table in the middle of room.",
+          "chunks": [
+            "There is",
+            "a wooden",
+            "table in",
+            "the middle",
+            "of room."
+          ],
+          "meaning": "Có một chiếc bàn gỗ ở giữa căn phòng.",
+          "note": "Ôn từ vựng: in the middle of (/ɪn ðə ˈmɪdl əv/) = ở giữa"
+        },
+        {
+          "id": "g6u2-s35",
+          "sentence": "Remember to tidy up your messy bedroom every Sunday morning.",
+          "chunks": [
+            "Remember to",
+            "tidy up",
+            "your messy",
+            "bedroom every",
+            "Sunday morning."
+          ],
+          "meaning": "Hãy nhớ dọn dẹp phòng ngủ bừa bộn của bạn mỗi sáng Chủ nhật.",
+          "note": "Ôn từ vựng: tidy up (/ˈtaɪdi ʌp/) = dọn dẹp"
         }
       ]
     },
@@ -1645,182 +2135,357 @@ window.APP_DATA.grades["6"] = {
           "id": "g6u3-v1",
           "word": "appearance",
           "phonetic": "/əˈpɪərəns/",
-          "meaning": "bề ngoài, ngoại hình",
-          "example": "Can you describe the appearance of your new classmate?"
+          "meaning": "ngoại hình",
+          "example": "Can you describe the appearance of your best friend now?",
+          "visual": "🪞",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa9e.svg"
         },
         {
           "id": "g6u3-v2",
           "word": "personality",
           "phonetic": "/ˌpɜːsəˈnæləti/",
           "meaning": "tính cách",
-          "example": "Good friends often have similar hobbies and nice personality."
+          "example": "Good friends often have similar hobbies and a nice personality.",
+          "visual": "💖",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f496.svg"
         },
         {
           "id": "g6u3-v3",
           "word": "cheek",
           "phonetic": "/tʃiːk/",
           "meaning": "má",
-          "example": "The little baby has two cute round cheeks now."
+          "example": "The happy baby has two cute rosy cheeks and eyes.",
+          "visual": "😊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f60a.svg"
         },
         {
           "id": "g6u3-v4",
           "word": "shoulder",
           "phonetic": "/ˈʃəʊldə/",
           "meaning": "vai",
-          "example": "He carries his heavy school bag on his shoulder."
+          "example": "He carries his backpack on his right shoulder every morning.",
+          "visual": "💪",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4aa.svg"
         },
         {
           "id": "g6u3-v5",
-          "word": "active",
-          "phonetic": "/ˈæktɪv/",
-          "meaning": "hăng hái, năng động",
-          "example": "My best friend is very active in class activities."
+          "word": "nose",
+          "phonetic": "/nəʊz/",
+          "meaning": "mũi",
+          "example": "Chi has long black hair and a very small nose.",
+          "visual": "👃",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f443.svg"
         },
         {
           "id": "g6u3-v6",
-          "word": "careful",
-          "phonetic": "/ˈkeəfl/",
-          "meaning": "cẩn thận",
-          "example": "Kim is very careful with everything she does daily."
+          "word": "mouth",
+          "phonetic": "/maʊθ/",
+          "meaning": "miệng",
+          "example": "Don't speak loudly with food inside your mouth at meals.",
+          "visual": "👄",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f444.svg"
         },
         {
           "id": "g6u3-v7",
-          "word": "caring",
-          "phonetic": "/ˈkeərɪŋ/",
-          "meaning": "chu đáo, biết quan tâm",
-          "example": "He is a caring boy who helps everyone around."
+          "word": "eye",
+          "phonetic": "/aɪ/",
+          "meaning": "mắt",
+          "example": "Jimmy is a clever boy with bright blue eyes today.",
+          "visual": "👁️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f441.svg"
         },
         {
           "id": "g6u3-v8",
-          "word": "clever",
-          "phonetic": "/ˈklevə/",
-          "meaning": "lanh lợi, thông minh",
-          "example": "Mai is very clever and learns new lessons fast."
+          "word": "arm",
+          "phonetic": "/ɑːm/",
+          "meaning": "cánh tay",
+          "example": "My brother has long strong arms for playing school basketball.",
+          "visual": "🦾",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9be.svg"
         },
         {
           "id": "g6u3-v9",
-          "word": "confident",
-          "phonetic": "/ˈkɒnfɪdənt/",
-          "meaning": "tự tin",
-          "example": "She feels confident when speaking English in front of class."
+          "word": "leg",
+          "phonetic": "/leɡ/",
+          "meaning": "chân",
+          "example": "Football players need very strong legs to run really fast.",
+          "visual": "🦵",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9b5.svg"
         },
         {
           "id": "g6u3-v10",
-          "word": "creative",
-          "phonetic": "/kriˈeɪtɪv/",
-          "meaning": "sáng tạo",
-          "example": "Mina is creative and always has many new ideas."
+          "word": "foot",
+          "phonetic": "/fʊt/",
+          "meaning": "bàn chân",
+          "example": "He hurt his left foot while running in the park.",
+          "visual": "🦶",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9b6.svg"
         },
         {
           "id": "g6u3-v11",
-          "word": "friendly",
-          "phonetic": "/ˈfrendli/",
-          "meaning": "thân thiện",
-          "example": "Minh Duc is friendly and likes meeting new people."
-        },
-        {
-          "id": "g6u3-v12",
-          "word": "funny",
-          "phonetic": "/ˈfʌni/",
-          "meaning": "ngộ nghĩnh, khôi hài",
-          "example": "Nick is funny and always makes everyone laugh loudly."
-        },
-        {
-          "id": "g6u3-v13",
-          "word": "hard-working",
-          "phonetic": "/ˌhɑːd ˈwɜːkɪŋ/",
-          "meaning": "chăm chỉ",
-          "example": "My sister is hard-working and finishes homework early."
-        },
-        {
-          "id": "g6u3-v14",
-          "word": "kind",
-          "phonetic": "/kaɪnd/",
-          "meaning": "tốt bụng",
-          "example": "Nhung is kind and shared her lunch with me."
-        },
-        {
-          "id": "g6u3-v15",
-          "word": "loving",
-          "phonetic": "/ˈlʌvɪŋ/",
-          "meaning": "giàu tình yêu thương",
-          "example": "She is a loving mother who cares for kids."
-        },
-        {
-          "id": "g6u3-v16",
-          "word": "shy",
-          "phonetic": "/ʃaɪ/",
-          "meaning": "xấu hổ",
-          "example": "My little sister is a bit shy with strangers."
-        },
-        {
-          "id": "g6u3-v17",
-          "word": "slim",
-          "phonetic": "/slɪm/",
-          "meaning": "mảnh khảnh, thanh mảnh",
-          "example": "The new girl in our class is tall and slim."
-        },
-        {
-          "id": "g6u3-v18",
           "word": "curly",
           "phonetic": "/ˈkɜːli/",
           "meaning": "xoăn",
-          "example": "Nhung has curly black hair and a bright smile."
+          "example": "Nhung has curly black hair and a very warm smile.",
+          "visual": "➰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/27b0.svg"
         },
         {
-          "id": "g6u3-v19",
+          "id": "g6u3-v12",
           "word": "blonde",
           "phonetic": "/blɒnd/",
           "meaning": "vàng hoe",
-          "example": "Jimmy is a clever boy with short blonde hair."
+          "example": "The foreign girl in my class has short blonde hair.",
+          "visual": "👱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f471.svg"
+        },
+        {
+          "id": "g6u3-v13",
+          "word": "long",
+          "phonetic": "/lɒŋ/",
+          "meaning": "dài",
+          "example": "My best friend Mai has long black hair and glasses.",
+          "visual": "📏",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cf.svg"
+        },
+        {
+          "id": "g6u3-v14",
+          "word": "short",
+          "phonetic": "/ʃɔːt/",
+          "meaning": "ngắn, thấp",
+          "example": "Lan has short hair and wears a red jacket today.",
+          "visual": "📐",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d0.svg"
+        },
+        {
+          "id": "g6u3-v15",
+          "word": "round face",
+          "phonetic": "/raʊnd feɪs/",
+          "meaning": "mặt tròn",
+          "example": "Who has a cute round face in your class today?",
+          "visual": "🌕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f315.svg"
+        },
+        {
+          "id": "g6u3-v16",
+          "word": "wear glasses",
+          "phonetic": "/weə ˈɡlɑːsɪz/",
+          "meaning": "đeo kính",
+          "example": "My cousin Chau has long hair and must wear glasses.",
+          "visual": "👓",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f453.svg"
+        },
+        {
+          "id": "g6u3-v17",
+          "word": "tall",
+          "phonetic": "/tɔːl/",
+          "meaning": "cao",
+          "example": "Phong is a tall boy who plays basketball very well.",
+          "visual": "🦒",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f992.svg"
+        },
+        {
+          "id": "g6u3-v18",
+          "word": "slim",
+          "phonetic": "/slɪm/",
+          "meaning": "mảnh khảnh",
+          "example": "The new classmate next to me is tall and slim.",
+          "visual": "🪶",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fab6.svg"
+        },
+        {
+          "id": "g6u3-v19",
+          "word": "active",
+          "phonetic": "/ˈæktɪv/",
+          "meaning": "năng động",
+          "example": "My best friend is active and loves playing outdoor sports.",
+          "visual": "⚡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
         },
         {
           "id": "g6u3-v20",
-          "word": "glasses",
-          "phonetic": "/ˈɡlɑːsɪz/",
-          "meaning": "kính mắt",
-          "example": "Chau wears glasses and has long black hair today."
+          "word": "careful",
+          "phonetic": "/ˈkeəfl/",
+          "meaning": "cẩn thận",
+          "example": "Kim is careful and always pays attention to her work.",
+          "visual": "🧐",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d0.svg"
         },
         {
           "id": "g6u3-v21",
-          "word": "magazine",
-          "phonetic": "/ˌmæɡəˈziːn/",
-          "meaning": "tạp chí",
-          "example": "4Teen is Phong's favourite magazine for school teenagers."
+          "word": "caring",
+          "phonetic": "/ˈkeərɪŋ/",
+          "meaning": "chu đáo",
+          "example": "He is a caring boy who cares about everybody around.",
+          "visual": "🤗",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f917.svg"
         },
         {
           "id": "g6u3-v22",
-          "word": "picnic",
-          "phonetic": "/ˈpɪknɪk/",
-          "meaning": "chuyến dã ngoại",
-          "example": "Phong and Nam are having a fun picnic outside."
+          "word": "clever",
+          "phonetic": "/ˈklevə/",
+          "meaning": "thông minh",
+          "example": "Mai is clever and learns new lessons quickly and easily.",
+          "visual": "🦊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f98a.svg"
         },
         {
           "id": "g6u3-v23",
-          "word": "summer camp",
-          "phonetic": "/ˈsʌmə kæmp/",
-          "meaning": "trại hè",
-          "example": "Nam is at the Superb Summer Camp in June."
+          "word": "confident",
+          "phonetic": "/ˈkɒnfɪdənt/",
+          "meaning": "tự tin",
+          "example": "She feels confident when speaking English in front of class.",
+          "visual": "😎",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f60e.svg"
         },
         {
           "id": "g6u3-v24",
-          "word": "share",
-          "phonetic": "/ʃeə/",
-          "meaning": "chia sẻ",
-          "example": "I always share my snacks and toys with classmates."
+          "word": "creative",
+          "phonetic": "/kriˈeɪtɪv/",
+          "meaning": "sáng tạo",
+          "example": "Mina is creative and always has lots of new ideas.",
+          "visual": "🎨",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a8.svg"
         },
         {
           "id": "g6u3-v25",
-          "word": "secret",
-          "phonetic": "/ˈsiːkrət/",
-          "meaning": "bí mật",
-          "example": "A good friend always keeps your secret at school."
+          "word": "friendly",
+          "phonetic": "/ˈfrendli/",
+          "meaning": "thân thiện",
+          "example": "Minh Duc is friendly and likes meeting new people daily.",
+          "visual": "🤝",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f91d.svg"
+        },
+        {
+          "id": "g6u3-v26",
+          "word": "funny",
+          "phonetic": "/ˈfʌni/",
+          "meaning": "hài hước",
+          "example": "Nick is very funny because he makes everyone laugh loudly.",
+          "visual": "😂",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f602.svg"
+        },
+        {
+          "id": "g6u3-v27",
+          "word": "hard-working",
+          "phonetic": "/ˌhɑːd ˈwɜːkɪŋ/",
+          "meaning": "chăm chỉ",
+          "example": "My sister is hard-working and always finishes her homework early.",
+          "visual": "🐝",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f41d.svg"
+        },
+        {
+          "id": "g6u3-v28",
+          "word": "kind",
+          "phonetic": "/kaɪnd/",
+          "meaning": "tốt bụng",
+          "example": "Nhung is very kind and shared her lunch with me.",
+          "visual": "💛",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f49b.svg"
+        },
+        {
+          "id": "g6u3-v29",
+          "word": "loving",
+          "phonetic": "/ˈlʌvɪŋ/",
+          "meaning": "yêu thương",
+          "example": "She is a loving mother who takes care of everyone.",
+          "visual": "🥰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f970.svg"
+        },
+        {
+          "id": "g6u3-v30",
+          "word": "shy",
+          "phonetic": "/ʃaɪ/",
+          "meaning": "nhút nhát",
+          "example": "My younger sister is a bit shy around new people.",
+          "visual": "😳",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f633.svg"
+        },
+        {
+          "id": "g6u3-v31",
+          "word": "magazine",
+          "phonetic": "/ˌmæɡəˈziːn/",
+          "meaning": "tạp chí",
+          "example": "4Teen is Phong's favourite magazine for reading after school hours.",
+          "visual": "📰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f0.svg"
+        },
+        {
+          "id": "g6u3-v32",
+          "word": "bookshop",
+          "phonetic": "/ˈbʊkʃɒp/",
+          "meaning": "hiệu sách",
+          "example": "Mai and Chau are going to the bookshop right now.",
+          "visual": "📚",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+        },
+        {
+          "id": "g6u3-v33",
+          "word": "summer camp",
+          "phonetic": "/ˈsʌmə kæmp/",
+          "meaning": "trại hè",
+          "example": "Nam meets many new friends at the Superb Summer Camp.",
+          "visual": "⛺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26fa.svg"
+        },
+        {
+          "id": "g6u3-v34",
+          "word": "take photos",
+          "phonetic": "/teɪk ˈfəʊtəʊz/",
+          "meaning": "chụp ảnh",
+          "example": "Jimmy likes to take photos of his friends at camp.",
+          "visual": "📸",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f8.svg"
+        },
+        {
+          "id": "g6u3-v35",
+          "word": "have a picnic",
+          "phonetic": "/hæv ə ˈpɪknɪk/",
+          "meaning": "đi dã ngoại",
+          "example": "Phong and Nam often have a picnic in the park.",
+          "visual": "🧺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9fa.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u3-g1",
-          "question": "Nam ________ a comic book in his room now.",
+          "question": "Nam ________ an interesting book in his room now.",
           "options": [
             "is reading",
             "reads",
@@ -1828,7 +2493,7 @@ window.APP_DATA.grades["6"] = {
             "are reading"
           ],
           "answer": 0,
-          "explanation": "Dấu hiệu \"now\" dùng hiện tại tiếp diễn; chủ ngữ số ít \"Nam\" dùng \"is reading\"."
+          "explanation": "Dấu hiệu \"now\" chia hiện tại tiếp diễn; chủ ngữ số ít dùng \"is reading\"."
         },
         {
           "id": "g6u3-g2",
@@ -1840,7 +2505,7 @@ window.APP_DATA.grades["6"] = {
             "plays"
           ],
           "answer": 0,
-          "explanation": "Dấu hiệu \"at the moment\" dùng hiện tại tiếp diễn; chủ ngữ \"They\" dùng \"are playing\"."
+          "explanation": "Dấu hiệu \"at the moment\" dùng hiện tại tiếp diễn; \"They\" đi với \"are playing\"."
         },
         {
           "id": "g6u3-g3",
@@ -1856,7 +2521,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u3-g4",
-          "question": "I ________ to the supermarket with my mum at the moment.",
+          "question": "I ________ to the supermarket with my mum right now.",
           "options": [
             "am going",
             "go",
@@ -1864,7 +2529,7 @@ window.APP_DATA.grades["6"] = {
             "going"
           ],
           "answer": 0,
-          "explanation": "Chủ ngữ \"I\" với \"at the moment\" dùng hiện tại tiếp diễn \"am going\"."
+          "explanation": "Dấu hiệu \"right now\" với chủ ngữ \"I\" dùng \"am going\"."
         },
         {
           "id": "g6u3-g5",
@@ -1880,7 +2545,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u3-g6",
-          "question": "Look! She ________ to Mai near the school gate.",
+          "question": "Look! The teacher ________ to Mai near the gate.",
           "options": [
             "is talking",
             "talks",
@@ -1888,11 +2553,11 @@ window.APP_DATA.grades["6"] = {
             "are talking"
           ],
           "answer": 0,
-          "explanation": "Từ \"Look!\" báo hiệu hành động đang diễn ra, dùng \"is talking\"."
+          "explanation": "Từ \"Look!\" báo hiệu hành động đang xảy ra, dùng \"is talking\"."
         },
         {
           "id": "g6u3-g7",
-          "question": "Nam and Ba ________ sweet ice cream in the park now.",
+          "question": "Nam and Ba ________ sweet ice cream at the moment.",
           "options": [
             "are eating",
             "eat",
@@ -1900,23 +2565,11 @@ window.APP_DATA.grades["6"] = {
             "eats"
           ],
           "answer": 0,
-          "explanation": "Chủ ngữ số nhiều \"Nam and Ba\" với \"now\" dùng \"are eating\"."
+          "explanation": "Chủ ngữ số nhiều \"Nam and Ba\" với \"at the moment\" dùng \"are eating\"."
         },
         {
           "id": "g6u3-g8",
-          "question": "Lan and Trang ________ nice photos of flowers right now.",
-          "options": [
-            "are taking",
-            "take",
-            "is taking",
-            "takes"
-          ],
-          "answer": 0,
-          "explanation": "Chủ ngữ số nhiều \"Lan and Trang\" với \"right now\" dùng \"are taking\"."
-        },
-        {
-          "id": "g6u3-g9",
-          "question": "Ha ________ a short letter to her friend at the moment.",
+          "question": "Ha ________ a letter to her penfriend right now.",
           "options": [
             "is writing",
             "writes",
@@ -1924,35 +2577,11 @@ window.APP_DATA.grades["6"] = {
             "are writing"
           ],
           "answer": 0,
-          "explanation": "Chủ ngữ số ít \"Ha\" với \"at the moment\" dùng \"is writing\"."
+          "explanation": "Chủ ngữ số ít \"Ha\" với \"right now\" dùng \"is writing\"."
         },
         {
-          "id": "g6u3-g10",
-          "question": "Duong and Hung ________ badminton in the schoolyard now.",
-          "options": [
-            "are playing",
-            "play",
-            "is playing",
-            "plays"
-          ],
-          "answer": 0,
-          "explanation": "Chủ ngữ số nhiều \"Duong and Hung\" với \"now\" dùng \"are playing\"."
-        },
-        {
-          "id": "g6u3-g11",
-          "question": "Phong ________ a colourful picture in his notebook now.",
-          "options": [
-            "is drawing",
-            "draws",
-            "draw",
-            "are drawing"
-          ],
-          "answer": 0,
-          "explanation": "Chủ ngữ số ít \"Phong\" với \"now\" dùng \"is drawing\"."
-        },
-        {
-          "id": "g6u3-g12",
-          "question": "________ your sister ________ a delicious cake in the kitchen?",
+          "id": "g6u3-g9",
+          "question": "________ your sister ________ a cake in the kitchen now?",
           "options": [
             "Is / making",
             "Does / make",
@@ -1960,35 +2589,11 @@ window.APP_DATA.grades["6"] = {
             "Is / make"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi hiện tại tiếp diễn với chủ ngữ số ít \"your sister\" dùng \"Is ... making\"."
+          "explanation": "Câu hỏi hiện tại tiếp diễn với chủ ngữ số ít dùng \"Is ... making\"."
         },
         {
-          "id": "g6u3-g13",
-          "question": "________ your friend ________ in the swimming pool right now?",
-          "options": [
-            "Is / swimming",
-            "Does / swim",
-            "Are / swimming",
-            "Is / swim"
-          ],
-          "answer": 0,
-          "explanation": "Câu hỏi hiện tại tiếp diễn với chủ ngữ số ít \"your friend\" dùng \"Is ... swimming\"."
-        },
-        {
-          "id": "g6u3-g14",
-          "question": "________ Mi ________ the piano in the music room now?",
-          "options": [
-            "Is / playing",
-            "Does / play",
-            "Are / playing",
-            "Is / play"
-          ],
-          "answer": 0,
-          "explanation": "Câu hỏi hiện tại tiếp diễn với chủ ngữ số ít \"Mi\" dùng \"Is ... playing\"."
-        },
-        {
-          "id": "g6u3-g15",
-          "question": "________ they ________ to music on their phones at the moment?",
+          "id": "g6u3-g10",
+          "question": "________ they ________ to music on their phones right now?",
           "options": [
             "Are / listening",
             "Do / listen",
@@ -1996,22 +2601,10 @@ window.APP_DATA.grades["6"] = {
             "Are / listen"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi hiện tại tiếp diễn với chủ ngữ số nhiều \"they\" dùng \"Are ... listening\"."
+          "explanation": "Câu hỏi hiện tại tiếp diễn với \"they\" dùng \"Are ... listening\"."
         },
         {
-          "id": "g6u3-g16",
-          "question": "________ your friends ________ to school by bike right now?",
-          "options": [
-            "Are / cycling",
-            "Do / cycle",
-            "Is / cycling",
-            "Are / cycle"
-          ],
-          "answer": 0,
-          "explanation": "Câu hỏi hiện tại tiếp diễn với chủ ngữ số nhiều \"your friends\" dùng \"Are ... cycling\"."
-        },
-        {
-          "id": "g6u3-g17",
+          "id": "g6u3-g11",
           "question": "My best friend ________ to school every single day.",
           "options": [
             "doesn't walk",
@@ -2020,10 +2613,10 @@ window.APP_DATA.grades["6"] = {
             "walks not"
           ],
           "answer": 0,
-          "explanation": "Dấu hiệu \"every single day\" chỉ thói quen hiện tại đơn; phủ định với \"My best friend\" là \"doesn't walk\"."
+          "explanation": "Dấu hiệu \"every single day\" chỉ thói quen hiện tại đơn; phủ định là \"doesn't walk\"."
         },
         {
-          "id": "g6u3-g18",
+          "id": "g6u3-g12",
           "question": "Look! What ________ he ________ in the garden now?",
           "options": [
             "is / doing",
@@ -2035,7 +2628,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Từ \"Look!\" và \"now\" dùng hiện tại tiếp diễn \"is he doing\"."
         },
         {
-          "id": "g6u3-g19",
+          "id": "g6u3-g13",
           "question": "________ your friends ________ in the library every afternoon?",
           "options": [
             "Do / study",
@@ -2044,22 +2637,10 @@ window.APP_DATA.grades["6"] = {
             "Are / study"
           ],
           "answer": 0,
-          "explanation": "Dấu hiệu \"every afternoon\" dùng hiện tại đơn; chủ ngữ số nhiều dùng \"Do\"."
+          "explanation": "Dấu hiệu \"every afternoon\" chỉ thói quen hiện tại đơn; số nhiều dùng \"Do\"."
         },
         {
-          "id": "g6u3-g20",
-          "question": "I ________ an email to my penfriend right now.",
-          "options": [
-            "am writing",
-            "write",
-            "writes",
-            "am write"
-          ],
-          "answer": 0,
-          "explanation": "Dấu hiệu \"right now\" với chủ ngữ \"I\" dùng \"am writing\"."
-        },
-        {
-          "id": "g6u3-g21",
+          "id": "g6u3-g14",
           "question": "He ________ his homework now; he is reading books.",
           "options": [
             "isn't doing",
@@ -2068,164 +2649,370 @@ window.APP_DATA.grades["6"] = {
             "not doing"
           ],
           "answer": 0,
-          "explanation": "Dấu hiệu \"now\" chỉ hành động không diễn ra lúc nói, dùng \"isn't doing\"."
+          "explanation": "Dấu hiệu \"now\" chỉ hành động không xảy ra lúc nói dùng \"isn't doing\"."
         },
         {
-          "id": "g6u3-g22",
-          "question": "Some boys ________ around the classroom during break time.",
+          "id": "g6u3-g15",
+          "question": "We can't go out now because it ________ hard.",
           "options": [
-            "are running",
-            "run",
-            "runs",
-            "is running"
+            "is raining",
+            "rains",
+            "rain",
+            "are raining"
           ],
           "answer": 0,
-          "explanation": "Hành động đang diễn ra trong tranh dùng hiện tại tiếp diễn \"are running\"."
+          "explanation": "Dấu hiệu \"now\" diễn tả thời tiết đang diễn ra dùng \"is raining\"."
         },
         {
-          "id": "g6u3-g23",
-          "question": "Nam and Phong ________ now; they are drawing pictures.",
+          "id": "g6u3-g16",
+          "question": "What time ________ you ________ breakfast every morning?",
           "options": [
-            "are not talking",
-            "do not talk",
-            "is not talking",
-            "not talking"
+            "do / have",
+            "are / having",
+            "does / have",
+            "are / have"
           ],
           "answer": 0,
-          "explanation": "Dấu hiệu \"now\" với chủ ngữ số nhiều dùng hiện tại tiếp diễn phủ định \"are not talking\"."
+          "explanation": "Dấu hiệu \"every morning\" hỏi thói quen hàng ngày dùng hiện tại đơn \"do you have\"."
         },
         {
-          "id": "g6u3-g24",
-          "question": "My teacher ________ now; she is reading a book.",
+          "id": "g6u3-g17",
+          "question": "________ she ________ English now? - No, she isn't.",
           "options": [
-            "is not teaching",
-            "does not teach",
-            "are not teaching",
-            "not teaching"
+            "Is / studying",
+            "Does / study",
+            "Are / studying",
+            "Is / study"
           ],
           "answer": 0,
-          "explanation": "Dấu hiệu \"now\" với chủ ngữ số ít \"My teacher\" dùng \"is not teaching\"."
+          "explanation": "Câu trả lời \"No, she isn't\" xác định câu hỏi hiện tại tiếp diễn \"Is ... studying\"."
         },
         {
-          "id": "g6u3-g25",
-          "question": "What ________ you ________ right now? - I'm doing homework.",
+          "id": "g6u3-g18",
+          "question": "My dog ________ my warm bed very much every day.",
           "options": [
-            "are / doing",
-            "do / do",
-            "is / doing",
-            "are / do"
+            "likes",
+            "is liking",
+            "like",
+            "liking"
           ],
           "answer": 0,
-          "explanation": "Hỏi hành động đang diễn ra ngay lúc nói (\"right now\") dùng \"are you doing\"."
+          "explanation": "Động từ chỉ sở thích \"like\" chia hiện tại đơn với chủ ngữ số ít \"likes\"."
+        },
+        {
+          "id": "g6u3-g19",
+          "question": "My mother ________ dinner now; she is reading a book.",
+          "options": [
+            "isn't cooking",
+            "doesn't cook",
+            "aren't cooking",
+            "not cooking"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"now\" phủ định ở hiện tại tiếp diễn với \"My mother\" là \"isn't cooking\"."
+        },
+        {
+          "id": "g6u3-g20",
+          "question": "Where is Phong? - ________ he ________ his homework?",
+          "options": [
+            "Is / doing",
+            "Does / do",
+            "Are / doing",
+            "Is / do"
+          ],
+          "answer": 0,
+          "explanation": "Hỏi hành động đang làm lúc nói (\"Where is Phong?\") dùng \"Is he doing\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u3-s1",
-          "sentence": "Can you describe the appearance of your new classmate?",
+          "sentence": "Can you describe the appearance of your best friend now?",
           "chunks": [
             "Can you",
             "describe the",
             "appearance of",
-            "your new",
-            "classmate?"
+            "your best",
+            "friend now?"
           ],
-          "meaning": "Bạn có thể miêu tả ngoại hình của người bạn cùng lớp mới không?",
-          "note": "Ôn từ vựng: appearance (/əˈpɪərəns/) = bề ngoài, ngoại hình"
+          "meaning": "Bạn có thể miêu tả ngoại hình của bạn thân ngay bây giờ không?",
+          "note": "Ôn từ vựng: appearance (/əˈpɪərəns/) = ngoại hình"
         },
         {
           "id": "g6u3-s2",
-          "sentence": "Good friends often have similar hobbies and nice personality.",
+          "sentence": "Good friends often have similar hobbies and a nice personality.",
           "chunks": [
             "Good friends",
             "often have",
             "similar hobbies",
-            "and nice",
-            "personality."
+            "and a",
+            "nice personality."
           ],
-          "meaning": "Những người bạn tốt thường có sở thích giống nhau và tính cách đẹp.",
+          "meaning": "Bạn tốt thường có sở thích giống nhau và tính cách dễ mến.",
           "note": "Ôn từ vựng: personality (/ˌpɜːsəˈnæləti/) = tính cách"
         },
         {
           "id": "g6u3-s3",
-          "sentence": "The little baby has two cute round cheeks now.",
+          "sentence": "The happy baby has two cute rosy cheeks and eyes.",
           "chunks": [
-            "The little",
+            "The happy",
             "baby has",
             "two cute",
-            "round cheeks",
-            "now."
+            "rosy cheeks",
+            "and eyes."
           ],
-          "meaning": "Em bé có hai cái má tròn dễ thương ngay bây giờ.",
+          "meaning": "Em bé vui vẻ có hai chiếc má hồng dễ thương.",
           "note": "Ôn từ vựng: cheek (/tʃiːk/) = má"
         },
         {
           "id": "g6u3-s4",
-          "sentence": "He carries his heavy school bag on his shoulder.",
+          "sentence": "He carries his backpack on his right shoulder every morning.",
           "chunks": [
             "He carries",
-            "his heavy",
-            "school bag",
+            "his backpack",
             "on his",
-            "shoulder."
+            "right shoulder",
+            "every morning."
           ],
-          "meaning": "Cậu ấy mang chiếc cặp sách nặng trên vai của mình.",
+          "meaning": "Cậu ấy đeo ba-lô trên vai phải vào mỗi buổi sáng.",
           "note": "Ôn từ vựng: shoulder (/ˈʃəʊldə/) = vai"
         },
         {
           "id": "g6u3-s5",
-          "sentence": "My best friend is very active in class activities.",
+          "sentence": "Chi has long black hair and a very small nose.",
           "chunks": [
-            "My best",
-            "friend is",
-            "very active",
-            "in class",
-            "activities."
+            "Chi has",
+            "long black",
+            "hair and",
+            "a very",
+            "small nose."
           ],
-          "meaning": "Bạn thân nhất của tôi rất năng động trong các hoạt động lớp.",
-          "note": "Ôn từ vựng: active (/ˈæktɪv/) = hăng hái, năng động"
+          "meaning": "Chi có mái tóc đen dài và chiếc mũi rất nhỏ.",
+          "note": "Ôn từ vựng: nose (/nəʊz/) = mũi"
         },
         {
           "id": "g6u3-s6",
-          "sentence": "Kim is very careful with everything she does daily.",
+          "sentence": "Don't speak loudly with food inside your mouth at meals.",
           "chunks": [
-            "Kim is",
-            "very careful",
-            "with everything",
-            "she does",
-            "daily."
+            "Don't speak",
+            "loudly with",
+            "food inside",
+            "your mouth",
+            "at meals."
           ],
-          "meaning": "Kim rất cẩn thận với mọi việc cô ấy làm hàng ngày.",
-          "note": "Ôn từ vựng: careful (/ˈkeəfl/) = cẩn thận"
+          "meaning": "Đừng nói lớn khi có thức ăn trong miệng lúc ăn.",
+          "note": "Ôn từ vựng: mouth (/maʊθ/) = miệng"
         },
         {
           "id": "g6u3-s7",
-          "sentence": "He is a caring boy who helps everyone around.",
+          "sentence": "Jimmy is a clever boy with bright blue eyes today.",
+          "chunks": [
+            "Jimmy is",
+            "a clever",
+            "boy with",
+            "bright blue",
+            "eyes today."
+          ],
+          "meaning": "Jimmy là một cậu bé thông minh với đôi mắt xanh sáng.",
+          "note": "Ôn từ vựng: eye (/aɪ/) = mắt"
+        },
+        {
+          "id": "g6u3-s8",
+          "sentence": "My brother has long strong arms for playing school basketball.",
+          "chunks": [
+            "My brother",
+            "has long",
+            "strong arms",
+            "for playing",
+            "school basketball."
+          ],
+          "meaning": "Anh trai tôi có đôi cánh tay dài khỏe để chơi bóng rổ.",
+          "note": "Ôn từ vựng: arm (/ɑːm/) = cánh tay"
+        },
+        {
+          "id": "g6u3-s9",
+          "sentence": "Football players need very strong legs to run really fast.",
+          "chunks": [
+            "Football players",
+            "need very",
+            "strong legs",
+            "to run",
+            "really fast."
+          ],
+          "meaning": "Cầu thủ bóng đá cần đôi chân rất khỏe để chạy nhanh.",
+          "note": "Ôn từ vựng: leg (/leɡ/) = chân"
+        },
+        {
+          "id": "g6u3-s10",
+          "sentence": "He hurt his left foot while running in the park.",
+          "chunks": [
+            "He hurt",
+            "his left",
+            "foot while",
+            "running in",
+            "the park."
+          ],
+          "meaning": "Cậu ấy bị đau bàn chân trái khi chạy ở công viên.",
+          "note": "Ôn từ vựng: foot (/fʊt/) = bàn chân"
+        },
+        {
+          "id": "g6u3-s11",
+          "sentence": "Nhung has curly black hair and a very warm smile.",
+          "chunks": [
+            "Nhung has",
+            "curly black",
+            "hair and",
+            "a very",
+            "warm smile."
+          ],
+          "meaning": "Nhung có mái tóc đen xoăn và một nụ cười ấm áp.",
+          "note": "Ôn từ vựng: curly (/ˈkɜːli/) = xoăn"
+        },
+        {
+          "id": "g6u3-s12",
+          "sentence": "The foreign girl in my class has short blonde hair.",
+          "chunks": [
+            "The foreign",
+            "girl in",
+            "my class",
+            "has short",
+            "blonde hair."
+          ],
+          "meaning": "Bạn nữ nước ngoài trong lớp tôi có tóc vàng hoe ngắn.",
+          "note": "Ôn từ vựng: blonde (/blɒnd/) = vàng hoe"
+        },
+        {
+          "id": "g6u3-s13",
+          "sentence": "My best friend Mai has long black hair and glasses.",
+          "chunks": [
+            "My best",
+            "friend Mai",
+            "has long",
+            "black hair",
+            "and glasses."
+          ],
+          "meaning": "Bạn thân Mai của tôi có mái tóc đen dài và đeo kính.",
+          "note": "Ôn từ vựng: long (/lɒŋ/) = dài"
+        },
+        {
+          "id": "g6u3-s14",
+          "sentence": "Lan has short hair and wears a red jacket today.",
+          "chunks": [
+            "Lan has",
+            "short hair",
+            "and wears",
+            "a red",
+            "jacket today."
+          ],
+          "meaning": "Lan có mái tóc ngắn và mặc áo khoác đỏ hôm nay.",
+          "note": "Ôn từ vựng: short (/ʃɔːt/) = ngắn, thấp"
+        },
+        {
+          "id": "g6u3-s15",
+          "sentence": "Who has a cute round face in your class today?",
+          "chunks": [
+            "Who has",
+            "a cute",
+            "round face",
+            "in your",
+            "class today?"
+          ],
+          "meaning": "Ai có khuôn mặt tròn dễ thương trong lớp bạn hôm nay?",
+          "note": "Ôn từ vựng: round face (/raʊnd feɪs/) = mặt tròn"
+        },
+        {
+          "id": "g6u3-s16",
+          "sentence": "My cousin Chau has long hair and must wear glasses.",
+          "chunks": [
+            "My cousin",
+            "Chau has",
+            "long hair",
+            "and must",
+            "wear glasses."
+          ],
+          "meaning": "Em họ Châu của tôi có tóc dài và phải đeo kính.",
+          "note": "Ôn từ vựng: wear glasses (/weə ˈɡlɑːsɪz/) = đeo kính"
+        },
+        {
+          "id": "g6u3-s17",
+          "sentence": "Phong is a tall boy who plays basketball very well.",
+          "chunks": [
+            "Phong is",
+            "a tall",
+            "boy who",
+            "plays basketball",
+            "very well."
+          ],
+          "meaning": "Phong là một cậu bé cao chơi bóng rổ rất giỏi.",
+          "note": "Ôn từ vựng: tall (/tɔːl/) = cao"
+        },
+        {
+          "id": "g6u3-s18",
+          "sentence": "The new classmate next to me is tall and slim.",
+          "chunks": [
+            "The new",
+            "classmate next",
+            "to me",
+            "is tall",
+            "and slim."
+          ],
+          "meaning": "Bạn cùng lớp mới ngồi cạnh tôi cao và mảnh khảnh.",
+          "note": "Ôn từ vựng: slim (/slɪm/) = mảnh khảnh"
+        },
+        {
+          "id": "g6u3-s19",
+          "sentence": "My best friend is active and loves playing outdoor sports.",
+          "chunks": [
+            "My best",
+            "friend is",
+            "active and",
+            "loves playing",
+            "outdoor sports."
+          ],
+          "meaning": "Bạn thân nhất của tôi năng động và thích chơi thể thao.",
+          "note": "Ôn từ vựng: active (/ˈæktɪv/) = năng động"
+        },
+        {
+          "id": "g6u3-s20",
+          "sentence": "Kim is careful and always pays attention to her work.",
+          "chunks": [
+            "Kim is",
+            "careful and",
+            "always pays",
+            "attention to",
+            "her work."
+          ],
+          "meaning": "Kim cẩn thận và luôn chú ý vào việc mình đang làm.",
+          "note": "Ôn từ vựng: careful (/ˈkeəfl/) = cẩn thận"
+        },
+        {
+          "id": "g6u3-s21",
+          "sentence": "He is a caring boy who cares about everybody around.",
           "chunks": [
             "He is",
             "a caring",
             "boy who",
-            "helps everyone",
-            "around."
+            "cares about",
+            "everybody around."
           ],
-          "meaning": "Cậu ấy là một cậu bé chu đáo, luôn giúp đỡ mọi người xung quanh.",
-          "note": "Ôn từ vựng: caring (/ˈkeərɪŋ/) = chu đáo, biết quan tâm"
+          "meaning": "Cậu ấy là cậu bé chu đáo luôn quan tâm mọi người.",
+          "note": "Ôn từ vựng: caring (/ˈkeərɪŋ/) = chu đáo"
         },
         {
-          "id": "g6u3-s8",
-          "sentence": "Mai is very clever and learns new lessons fast.",
+          "id": "g6u3-s22",
+          "sentence": "Mai is clever and learns new lessons quickly and easily.",
           "chunks": [
             "Mai is",
-            "very clever",
-            "and learns",
-            "new lessons",
-            "fast."
+            "clever and",
+            "learns new",
+            "lessons quickly",
+            "and easily."
           ],
-          "meaning": "Mai rất thông minh và học các bài mới rất nhanh.",
-          "note": "Ôn từ vựng: clever (/ˈklevə/) = lanh lợi, thông minh"
+          "meaning": "Mai thông minh và học các bài mới nhanh và dễ dàng.",
+          "note": "Ôn từ vựng: clever (/ˈklevə/) = thông minh"
         },
         {
-          "id": "g6u3-s9",
+          "id": "g6u3-s23",
           "sentence": "She feels confident when speaking English in front of class.",
           "chunks": [
             "She feels",
@@ -2238,210 +3025,757 @@ window.APP_DATA.grades["6"] = {
           "note": "Ôn từ vựng: confident (/ˈkɒnfɪdənt/) = tự tin"
         },
         {
-          "id": "g6u3-s10",
-          "sentence": "Mina is creative and always has many new ideas.",
+          "id": "g6u3-s24",
+          "sentence": "Mina is creative and always has lots of new ideas.",
           "chunks": [
             "Mina is",
             "creative and",
             "always has",
-            "many new",
-            "ideas."
+            "lots of",
+            "new ideas."
           ],
-          "meaning": "Mina sáng tạo và luôn có nhiều ý tưởng mới.",
+          "meaning": "Mina sáng tạo và luôn có rất nhiều ý tưởng mới mẻ.",
           "note": "Ôn từ vựng: creative (/kriˈeɪtɪv/) = sáng tạo"
         },
         {
-          "id": "g6u3-s11",
-          "sentence": "Minh Duc is friendly and likes meeting new people.",
+          "id": "g6u3-s25",
+          "sentence": "Minh Duc is friendly and likes meeting new people daily.",
           "chunks": [
             "Minh Duc",
             "is friendly",
             "and likes",
             "meeting new",
-            "people."
+            "people daily."
           ],
           "meaning": "Minh Đức thân thiện và thích gặp gỡ những người mới.",
           "note": "Ôn từ vựng: friendly (/ˈfrendli/) = thân thiện"
         },
         {
-          "id": "g6u3-s12",
-          "sentence": "Nick is funny and always makes everyone laugh loudly.",
+          "id": "g6u3-s26",
+          "sentence": "Nick is very funny because he makes everyone laugh loudly.",
           "chunks": [
             "Nick is",
-            "funny and",
-            "always makes",
-            "everyone laugh",
-            "loudly."
+            "very funny",
+            "because he",
+            "makes everyone",
+            "laugh loudly."
           ],
-          "meaning": "Nick khôi hài và luôn làm mọi người cười lớn.",
-          "note": "Ôn từ vựng: funny (/ˈfʌni/) = ngộ nghĩnh, khôi hài"
+          "meaning": "Nick rất hài hước vì cậu ấy làm mọi người cười lớn.",
+          "note": "Ôn từ vựng: funny (/ˈfʌni/) = hài hước"
         },
         {
-          "id": "g6u3-s13",
-          "sentence": "My sister is hard-working and finishes homework early.",
+          "id": "g6u3-s27",
+          "sentence": "My sister is hard-working and always finishes her homework early.",
           "chunks": [
             "My sister",
             "is hard-working",
-            "and finishes",
+            "and always",
+            "finishes her",
             "homework early."
           ],
-          "meaning": "Chị gái tôi chăm chỉ và hoàn thành bài tập sớm.",
+          "meaning": "Chị gái tôi chăm chỉ và luôn làm xong bài tập sớm.",
           "note": "Ôn từ vựng: hard-working (/ˌhɑːd ˈwɜːkɪŋ/) = chăm chỉ"
         },
         {
-          "id": "g6u3-s14",
-          "sentence": "Nhung is kind and shared her lunch with me.",
+          "id": "g6u3-s28",
+          "sentence": "Nhung is very kind and shared her lunch with me.",
           "chunks": [
             "Nhung is",
-            "kind and",
-            "shared her",
-            "lunch with",
-            "me."
+            "very kind",
+            "and shared",
+            "her lunch",
+            "with me."
           ],
-          "meaning": "Nhung tốt bụng và đã chia sẻ bữa trưa với tôi.",
+          "meaning": "Nhung rất tốt bụng và đã chia sẻ bữa trưa với tôi.",
           "note": "Ôn từ vựng: kind (/kaɪnd/) = tốt bụng"
         },
         {
-          "id": "g6u3-s15",
-          "sentence": "She is a loving mother who cares for kids.",
+          "id": "g6u3-s29",
+          "sentence": "She is a loving mother who takes care of everyone.",
           "chunks": [
             "She is",
             "a loving",
             "mother who",
-            "cares for",
-            "kids."
+            "takes care",
+            "of everyone."
           ],
-          "meaning": "Cô ấy là người mẹ giàu tình yêu thương, chăm sóc các con.",
-          "note": "Ôn từ vựng: loving (/ˈlʌvɪŋ/) = giàu tình yêu thương"
+          "meaning": "Cô ấy là một người mẹ yêu thương chăm sóc mọi người.",
+          "note": "Ôn từ vựng: loving (/ˈlʌvɪŋ/) = yêu thương"
         },
         {
-          "id": "g6u3-s16",
-          "sentence": "My little sister is a bit shy with strangers.",
+          "id": "g6u3-s30",
+          "sentence": "My younger sister is a bit shy around new people.",
           "chunks": [
-            "My little",
+            "My younger",
             "sister is",
             "a bit",
-            "shy with",
-            "strangers."
+            "shy around",
+            "new people."
           ],
-          "meaning": "Em gái tôi hơi xấu hổ khi gặp người lạ.",
-          "note": "Ôn từ vựng: shy (/ʃaɪ/) = xấu hổ"
+          "meaning": "Em gái tôi hơi nhút nhát khi ở gần người mới quen.",
+          "note": "Ôn từ vựng: shy (/ʃaɪ/) = nhút nhát"
         },
         {
-          "id": "g6u3-s17",
-          "sentence": "The new girl in our class is tall and slim.",
-          "chunks": [
-            "The new",
-            "girl in",
-            "our class",
-            "is tall",
-            "and slim."
-          ],
-          "meaning": "Bạn nữ mới trong lớp chúng tôi cao và thanh mảnh.",
-          "note": "Ôn từ vựng: slim (/slɪm/) = mảnh khảnh, thanh mảnh"
-        },
-        {
-          "id": "g6u3-s18",
-          "sentence": "Nhung has curly black hair and a bright smile.",
-          "chunks": [
-            "Nhung has",
-            "curly black",
-            "hair and",
-            "a bright",
-            "smile."
-          ],
-          "meaning": "Nhung có mái tóc đen xoăn và nụ cười tươi.",
-          "note": "Ôn từ vựng: curly (/ˈkɜːli/) = xoăn"
-        },
-        {
-          "id": "g6u3-s19",
-          "sentence": "Jimmy is a clever boy with short blonde hair.",
-          "chunks": [
-            "Jimmy is",
-            "a clever",
-            "boy with",
-            "short blonde",
-            "hair."
-          ],
-          "meaning": "Jimmy là một cậu bé thông minh với mái tóc vàng hoe ngắn.",
-          "note": "Ôn từ vựng: blonde (/blɒnd/) = vàng hoe"
-        },
-        {
-          "id": "g6u3-s20",
-          "sentence": "Chau wears glasses and has long black hair today.",
-          "chunks": [
-            "Chau wears",
-            "glasses and",
-            "has long",
-            "black hair",
-            "today."
-          ],
-          "meaning": "Châu đeo kính mắt và có mái tóc đen dài hôm nay.",
-          "note": "Ôn từ vựng: glasses (/ˈɡlɑːsɪz/) = kính mắt"
-        },
-        {
-          "id": "g6u3-s21",
-          "sentence": "4Teen is Phong's favourite magazine for school teenagers.",
+          "id": "g6u3-s31",
+          "sentence": "4Teen is Phong's favourite magazine for reading after school hours.",
           "chunks": [
             "4Teen is",
             "Phong's favourite",
             "magazine for",
-            "school teenagers."
+            "reading after",
+            "school hours."
           ],
-          "meaning": "4Teen là tạp chí yêu thích của Phong dành cho tuổi teen.",
+          "meaning": "4Teen là tạp chí yêu thích của Phong để đọc sau giờ học.",
           "note": "Ôn từ vựng: magazine (/ˌmæɡəˈziːn/) = tạp chí"
         },
         {
-          "id": "g6u3-s22",
-          "sentence": "Phong and Nam are having a fun picnic outside.",
+          "id": "g6u3-s32",
+          "sentence": "Mai and Chau are going to the bookshop right now.",
           "chunks": [
-            "Phong and",
-            "Nam are",
-            "having a",
-            "fun picnic",
-            "outside."
+            "Mai and",
+            "Chau are",
+            "going to",
+            "the bookshop",
+            "right now."
           ],
-          "meaning": "Phong và Nam đang có một buổi dã ngoại vui vẻ ở ngoài.",
-          "note": "Ôn từ vựng: picnic (/ˈpɪknɪk/) = chuyến dã ngoại"
+          "meaning": "Mai và Châu đang đi đến hiệu sách ngay lúc này.",
+          "note": "Ôn từ vựng: bookshop (/ˈbʊkʃɒp/) = hiệu sách"
         },
         {
-          "id": "g6u3-s23",
-          "sentence": "Nam is at the Superb Summer Camp in June.",
+          "id": "g6u3-s33",
+          "sentence": "Nam meets many new friends at the Superb Summer Camp.",
           "chunks": [
-            "Nam is",
-            "at the",
-            "Superb Summer",
-            "Camp in",
-            "June."
+            "Nam meets",
+            "many new",
+            "friends at",
+            "the Superb",
+            "Summer Camp."
           ],
-          "meaning": "Nam đang ở Trại hè Tuyệt vời vào tháng Sáu.",
+          "meaning": "Nam gặp nhiều bạn mới tại Trại hè Tuyệt vời.",
           "note": "Ôn từ vựng: summer camp (/ˈsʌmə kæmp/) = trại hè"
         },
         {
-          "id": "g6u3-s24",
-          "sentence": "I always share my snacks and toys with classmates.",
+          "id": "g6u3-s34",
+          "sentence": "Jimmy likes to take photos of his friends at camp.",
           "chunks": [
-            "I always",
-            "share my",
-            "snacks and",
-            "toys with",
-            "classmates."
+            "Jimmy likes",
+            "to take",
+            "photos of",
+            "his friends",
+            "at camp."
           ],
-          "meaning": "Tôi luôn chia sẻ đồ ăn vặt và đồ chơi với bạn cùng lớp.",
+          "meaning": "Jimmy thích chụp ảnh các bạn của cậu ấy ở trại hè.",
+          "note": "Ôn từ vựng: take photos (/teɪk ˈfəʊtəʊz/) = chụp ảnh"
+        },
+        {
+          "id": "g6u3-s35",
+          "sentence": "Phong and Nam often have a picnic in the park.",
+          "chunks": [
+            "Phong and",
+            "Nam often",
+            "have a",
+            "picnic in",
+            "the park."
+          ],
+          "meaning": "Phong và Nam thường đi dã ngoại ở trong công viên.",
+          "note": "Ôn từ vựng: have a picnic (/hæv ə ˈpɪknɪk/) = đi dã ngoại"
+        }
+      ]
+    },
+    {
+      "id": "g6-r1",
+      "title": "Review 1 (Units 1–2–3)",
+      "topic": "Ôn tập Units 1–2–3 • Hiện tại đơn, Hiện tại tiếp diễn, Sở hữu cách & Giới từ vị trí",
+      "vocab": [
+        {
+          "id": "g6r1-v1",
+          "word": "share",
+          "phonetic": "/ʃeə/",
+          "meaning": "chia sẻ",
+          "example": "Good classmates always share books and school things with others.",
+          "visual": "🤝",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f91d.svg"
+        },
+        {
+          "id": "g6r1-v2",
+          "word": "knock",
+          "phonetic": "/nɒk/",
+          "meaning": "gõ cửa",
+          "example": "Please knock softly on the door before entering the room.",
+          "visual": "🏫",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+        },
+        {
+          "id": "g6r1-v3",
+          "word": "lend",
+          "phonetic": "/lend/",
+          "meaning": "cho mượn",
+          "example": "Can you lend me your ruler for a few minutes?",
+          "visual": "🎒",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+        },
+        {
+          "id": "g6r1-v4",
+          "word": "keep a secret",
+          "phonetic": "/kiːp ə ˈsiːkrət/",
+          "meaning": "giữ bí mật",
+          "example": "A true friend will always keep a secret for you.",
+          "visual": "📚",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+        },
+        {
+          "id": "g6r1-v5",
+          "word": "listen to",
+          "phonetic": "/ˈlɪsn tuː/",
+          "meaning": "lắng nghe",
+          "example": "My grandma always listens to me when I feel sad.",
+          "visual": "👂",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f442.svg"
+        },
+        {
+          "id": "g6r1-v6",
+          "word": "be good at",
+          "phonetic": "/bi ɡʊd æt/",
+          "meaning": "giỏi về",
+          "example": "He can draw nicely; he is very good at art.",
+          "visual": "📖",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+        },
+        {
+          "id": "g6r1-v7",
+          "word": "help with",
+          "phonetic": "/help wɪð/",
+          "meaning": "giúp đỡ",
+          "example": "Grandma usually helps me with my difficult maths homework daily.",
+          "visual": "🫶",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1faf6.svg"
+        },
+        {
+          "id": "g6r1-v8",
+          "word": "get up early",
+          "phonetic": "/ɡet ʌp ˈɜːli/",
+          "meaning": "dậy sớm",
+          "example": "She likes to get up early and water garden flowers.",
+          "visual": "✏️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+        },
+        {
+          "id": "g6r1-v9",
+          "word": "not far from",
+          "phonetic": "/nɒt fɑː frɒm/",
+          "meaning": "không xa",
+          "example": "My new school is in a quiet place not far from town.",
+          "visual": "🖊️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f58a.svg"
+        },
+        {
+          "id": "g6r1-v10",
+          "word": "pen friend",
+          "phonetic": "/ˈpen frend/",
+          "meaning": "bạn qua thư",
+          "example": "Mira is my pen friend living in another foreign country.",
+          "visual": "✉️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2709.svg"
+        },
+        {
+          "id": "g6r1-v11",
+          "word": "vase of flowers",
+          "phonetic": "/vɑːz əv ˈflaʊəz/",
+          "meaning": "bình hoa",
+          "example": "There is a pretty vase of flowers on the table.",
+          "visual": "🌸",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
+        },
+        {
+          "id": "g6r1-v12",
+          "word": "blackboard",
+          "phonetic": "/ˈblækbɔːd/",
+          "meaning": "bảng đen",
+          "example": "Our teacher writes new English words on the big blackboard.",
+          "visual": "🧑‍🏫",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f3eb.svg"
+        },
+        {
+          "id": "g6r1-v13",
+          "word": "biscuit",
+          "phonetic": "/ˈbɪskɪt/",
+          "meaning": "bánh quy",
+          "example": "Please pass me the box of sweet biscuits right now.",
+          "visual": "🍪",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f36a.svg"
+        },
+        {
+          "id": "g6r1-v14",
+          "word": "comic book",
+          "phonetic": "/ˈkɒmɪk bʊk/",
+          "meaning": "truyện tranh",
+          "example": "Phong is sitting on the mat reading a comic book.",
+          "visual": "💬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4ac.svg"
+        },
+        {
+          "id": "g6r1-v15",
+          "word": "diary",
+          "phonetic": "/ˈdaɪəri/",
+          "meaning": "nhật ký",
+          "example": "I write a short note in my diary every night.",
+          "visual": "📔",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d4.svg"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "g6r1-g1",
+          "question": "My grandma ________ with our big family in Ha Noi.",
+          "options": [
+            "lives",
+            "live",
+            "living",
+            "is live"
+          ],
+          "answer": 0,
+          "explanation": "Sự thật ổn định ở hiện tại đơn với chủ ngữ số ít \"My grandma\" dùng \"lives\"."
+        },
+        {
+          "id": "g6r1-g2",
+          "question": "There is a big clock ________ the classroom wall.",
+          "options": [
+            "on",
+            "in",
+            "under",
+            "between"
+          ],
+          "answer": 0,
+          "explanation": "Vật treo trên bề mặt bức tường dùng giới từ \"on\"."
+        },
+        {
+          "id": "g6r1-g3",
+          "question": "A vase of flowers is on the ________ desk.",
+          "options": [
+            "teacher's",
+            "teachers",
+            "teacher",
+            "teacher'"
+          ],
+          "answer": 0,
+          "explanation": "Sở hữu cách của danh từ số ít \"teacher\" là \"teacher's\"."
+        },
+        {
+          "id": "g6r1-g4",
+          "question": "A girl ________ her book in the classroom now.",
+          "options": [
+            "is reading",
+            "reads",
+            "reading",
+            "read"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"now\" chia hiện tại tiếp diễn; chủ ngữ số ít dùng \"is reading\"."
+        },
+        {
+          "id": "g6r1-g5",
+          "question": "The glass window is ________ the big green door.",
+          "options": [
+            "next to",
+            "under",
+            "in",
+            "between"
+          ],
+          "answer": 0,
+          "explanation": "Vị trí cửa sổ cạnh cửa ra vào dùng \"next to\"."
+        },
+        {
+          "id": "g6r1-g6",
+          "question": "A boy and three girls are ________ the room.",
+          "options": [
+            "in",
+            "on",
+            "under",
+            "between"
+          ],
+          "answer": 0,
+          "explanation": "Vị trí bên trong phòng dùng giới từ \"in\"."
+        },
+        {
+          "id": "g6r1-g7",
+          "question": "My sister ________ to school by bicycle every morning.",
+          "options": [
+            "usually goes",
+            "goes usually",
+            "usually go",
+            "is usually go"
+          ],
+          "answer": 0,
+          "explanation": "Trạng từ tần suất \"usually\" đứng trước động từ chia số ít \"goes\"."
+        },
+        {
+          "id": "g6r1-g8",
+          "question": "________ Phong ________ basketball with his friends right now?",
+          "options": [
+            "Is / playing",
+            "Does / play",
+            "Are / playing",
+            "Is / play"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"right now\" chia hiện tại tiếp diễn; \"Phong\" dùng \"Is ... playing\"."
+        },
+        {
+          "id": "g6r1-g9",
+          "question": "My school ________ twenty-six classes and many friendly teachers.",
+          "options": [
+            "has",
+            "have",
+            "having",
+            "is have"
+          ],
+          "answer": 0,
+          "explanation": "Chủ ngữ số ít \"My school\" chia động từ \"have\" thành \"has\"."
+        },
+        {
+          "id": "g6r1-g10",
+          "question": "________ you often ________ your friends with their homework?",
+          "options": [
+            "Do / help",
+            "Does / help",
+            "Are / helping",
+            "Do / helps"
+          ],
+          "answer": 0,
+          "explanation": "Câu hỏi thói quen (\"often\") ở hiện tại đơn với \"you\" dùng \"Do ... help\"."
+        },
+        {
+          "id": "g6r1-g11",
+          "question": "This is ________ new flat; it has three rooms.",
+          "options": [
+            "Mi's",
+            "Mi",
+            "Mis",
+            "Mi'"
+          ],
+          "answer": 0,
+          "explanation": "Tên riêng \"Mi\" thêm \"'s\" trong cấu trúc sở hữu cách."
+        },
+        {
+          "id": "g6r1-g12",
+          "question": "Listen! My little brother ________ in his bedroom now.",
+          "options": [
+            "is singing",
+            "sings",
+            "sing",
+            "are singing"
+          ],
+          "answer": 0,
+          "explanation": "Từ \"Listen!\" và \"now\" chia hiện tại tiếp diễn \"is singing\"."
+        },
+        {
+          "id": "g6r1-g13",
+          "question": "I ________ late for school because I get up early.",
+          "options": [
+            "am never",
+            "never am",
+            "do never",
+            "never do"
+          ],
+          "answer": 0,
+          "explanation": "Trạng từ tần suất \"never\" đứng sau động từ \"to be\" (\"am never\")."
+        },
+        {
+          "id": "g6r1-g14",
+          "question": "They ________ English at the moment; they are playing.",
+          "options": [
+            "aren't studying",
+            "don't study",
+            "isn't studying",
+            "not study"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"at the moment\" phủ định với \"They\" dùng \"aren't studying\"."
+        },
+        {
+          "id": "g6r1-g15",
+          "question": "The big dog is sleeping ________ the wooden table.",
+          "options": [
+            "under",
+            "between",
+            "in",
+            "on"
+          ],
+          "answer": 0,
+          "explanation": "Nằm ngủ dưới gầm bàn dùng giới từ \"under\"."
+        },
+        {
+          "id": "g6r1-g16",
+          "question": "Where ________ your grandparents ________? - In Nam Dinh.",
+          "options": [
+            "do / live",
+            "does / live",
+            "are / living",
+            "do / lives"
+          ],
+          "answer": 0,
+          "explanation": "Câu hỏi hiện tại đơn về nơi ở với chủ ngữ số nhiều dùng \"do ... live\"."
+        },
+        {
+          "id": "g6r1-g17",
+          "question": "This is my ________ room; he keeps his guitar there.",
+          "options": [
+            "brother's",
+            "brother",
+            "brothers",
+            "brother'"
+          ],
+          "answer": 0,
+          "explanation": "Danh từ số ít \"brother\" thêm \"'s\" chỉ sự sở hữu."
+        },
+        {
+          "id": "g6r1-g18",
+          "question": "The table is ________ the sofa and the TV.",
+          "options": [
+            "between",
+            "in",
+            "on",
+            "under"
+          ],
+          "answer": 0,
+          "explanation": "Nằm ở giữa hai vật (\"the sofa and the TV\") dùng \"between\"."
+        },
+        {
+          "id": "g6r1-g19",
+          "question": "He ________ TV every evening after finishing his homework.",
+          "options": [
+            "watches",
+            "watch",
+            "watching",
+            "is watch"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"every evening\" chia hiện tại đơn; \"watch\" thêm \"es\" (\"watches\")."
+        },
+        {
+          "id": "g6r1-g20",
+          "question": "At the moment, my mum ________ flowers in the garden.",
+          "options": [
+            "is watering",
+            "waters",
+            "water",
+            "are watering"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"At the moment\" chia hiện tại tiếp diễn \"is watering\"."
+        }
+      ],
+      "sentences": [
+        {
+          "id": "g6r1-s1",
+          "sentence": "Good classmates always share books and school things with others.",
+          "chunks": [
+            "Good classmates",
+            "always share",
+            "books and",
+            "school things",
+            "with others."
+          ],
+          "meaning": "Những bạn cùng lớp tốt luôn chia sẻ sách vở với nhau.",
           "note": "Ôn từ vựng: share (/ʃeə/) = chia sẻ"
         },
         {
-          "id": "g6u3-s25",
-          "sentence": "A good friend always keeps your secret at school.",
+          "id": "g6r1-s2",
+          "sentence": "Please knock softly on the door before entering the room.",
           "chunks": [
-            "A good",
-            "friend always",
-            "keeps your",
-            "secret at",
-            "school."
+            "Please knock",
+            "softly on",
+            "the door",
+            "before entering",
+            "the room."
           ],
-          "meaning": "Một người bạn tốt luôn giữ bí mật cho bạn ở trường.",
-          "note": "Ôn từ vựng: secret (/ˈsiːkrət/) = bí mật"
+          "meaning": "Làm ơn gõ nhẹ vào cửa trước khi bước vào phòng.",
+          "note": "Ôn từ vựng: knock (/nɒk/) = gõ cửa"
+        },
+        {
+          "id": "g6r1-s3",
+          "sentence": "Can you lend me your ruler for a few minutes?",
+          "chunks": [
+            "Can you",
+            "lend me",
+            "your ruler",
+            "for a",
+            "few minutes?"
+          ],
+          "meaning": "Bạn có thể cho tôi mượn cây thước vài phút không?",
+          "note": "Ôn từ vựng: lend (/lend/) = cho mượn"
+        },
+        {
+          "id": "g6r1-s4",
+          "sentence": "A true friend will always keep a secret for you.",
+          "chunks": [
+            "A true",
+            "friend will",
+            "always keep",
+            "a secret",
+            "for you."
+          ],
+          "meaning": "Một người bạn thực sự sẽ luôn giữ bí mật cho bạn.",
+          "note": "Ôn từ vựng: keep a secret (/kiːp ə ˈsiːkrət/) = giữ bí mật"
+        },
+        {
+          "id": "g6r1-s5",
+          "sentence": "My grandma always listens to me when I feel sad.",
+          "chunks": [
+            "My grandma",
+            "always listens",
+            "to me",
+            "when I",
+            "feel sad."
+          ],
+          "meaning": "Bà tôi luôn lắng nghe tôi khi tôi cảm thấy buồn.",
+          "note": "Ôn từ vựng: listen to (/ˈlɪsn tuː/) = lắng nghe"
+        },
+        {
+          "id": "g6r1-s6",
+          "sentence": "He can draw nicely; he is very good at art.",
+          "chunks": [
+            "He can",
+            "draw nicely;",
+            "he is",
+            "very good",
+            "at art."
+          ],
+          "meaning": "Cậu ấy vẽ đẹp; cậu ấy rất giỏi môn mỹ thuật.",
+          "note": "Ôn từ vựng: be good at (/bi ɡʊd æt/) = giỏi về"
+        },
+        {
+          "id": "g6r1-s7",
+          "sentence": "Grandma usually helps me with my difficult maths homework daily.",
+          "chunks": [
+            "Grandma usually",
+            "helps me",
+            "with my",
+            "difficult maths",
+            "homework daily."
+          ],
+          "meaning": "Bà thường giúp tôi làm bài tập toán khó hàng ngày.",
+          "note": "Ôn từ vựng: help with (/help wɪð/) = giúp đỡ"
+        },
+        {
+          "id": "g6r1-s8",
+          "sentence": "She likes to get up early and water garden flowers.",
+          "chunks": [
+            "She likes",
+            "to get",
+            "up early",
+            "and water",
+            "garden flowers."
+          ],
+          "meaning": "Bà ấy thích dậy sớm và tưới hoa trong khu vườn.",
+          "note": "Ôn từ vựng: get up early (/ɡet ʌp ˈɜːli/) = dậy sớm"
+        },
+        {
+          "id": "g6r1-s9",
+          "sentence": "My new school is in a quiet place not far from town.",
+          "chunks": [
+            "My new",
+            "school is",
+            "in a",
+            "quiet place",
+            "not far",
+            "from town."
+          ],
+          "meaning": "Trường mới của tôi ở nơi yên tĩnh không xa thị trấn.",
+          "note": "Ôn từ vựng: not far from (/nɒt fɑː frɒm/) = không xa"
+        },
+        {
+          "id": "g6r1-s10",
+          "sentence": "Mira is my pen friend living in another foreign country.",
+          "chunks": [
+            "Mira is",
+            "my pen",
+            "friend living",
+            "in another",
+            "foreign country."
+          ],
+          "meaning": "Mira là bạn qua thư của tôi sống ở nước ngoài.",
+          "note": "Ôn từ vựng: pen friend (/ˈpen frend/) = bạn qua thư"
+        },
+        {
+          "id": "g6r1-s11",
+          "sentence": "There is a pretty vase of flowers on the table.",
+          "chunks": [
+            "There is",
+            "a pretty",
+            "vase of",
+            "flowers on",
+            "the table."
+          ],
+          "meaning": "Có một bình hoa xinh xắn ở trên chiếc bàn.",
+          "note": "Ôn từ vựng: vase of flowers (/vɑːz əv ˈflaʊəz/) = bình hoa"
+        },
+        {
+          "id": "g6r1-s12",
+          "sentence": "Our teacher writes new English words on the big blackboard.",
+          "chunks": [
+            "Our teacher",
+            "writes new",
+            "English words",
+            "on the",
+            "big blackboard."
+          ],
+          "meaning": "Giáo viên viết từ tiếng Anh mới lên chiếc bảng đen lớn.",
+          "note": "Ôn từ vựng: blackboard (/ˈblækbɔːd/) = bảng đen"
+        },
+        {
+          "id": "g6r1-s13",
+          "sentence": "Please pass me the box of sweet biscuits right now.",
+          "chunks": [
+            "Please pass",
+            "me the",
+            "box of",
+            "sweet biscuits",
+            "right now."
+          ],
+          "meaning": "Làm ơn chuyền cho tôi hộp bánh quy ngọt ngay bây giờ.",
+          "note": "Ôn từ vựng: biscuit (/ˈbɪskɪt/) = bánh quy"
+        },
+        {
+          "id": "g6r1-s14",
+          "sentence": "Phong is sitting on the mat reading a comic book.",
+          "chunks": [
+            "Phong is",
+            "sitting on",
+            "the mat",
+            "reading a",
+            "comic book."
+          ],
+          "meaning": "Phong đang ngồi trên chiếu đọc một cuốn truyện tranh.",
+          "note": "Ôn từ vựng: comic book (/ˈkɒmɪk bʊk/) = truyện tranh"
+        },
+        {
+          "id": "g6r1-s15",
+          "sentence": "I write a short note in my diary every night.",
+          "chunks": [
+            "I write",
+            "a short",
+            "note in",
+            "my diary",
+            "every night."
+          ],
+          "meaning": "Tôi viết một ghi chú ngắn vào nhật ký mỗi tối.",
+          "note": "Ôn từ vựng: diary (/ˈdaɪəri/) = nhật ký"
         }
       ]
     },
@@ -2452,184 +3786,359 @@ window.APP_DATA.grades["6"] = {
       "vocab": [
         {
           "id": "g6u4-v1",
-          "word": "art gallery",
-          "phonetic": "/ˈɑːt ɡæləri/",
-          "meaning": "phòng trưng bày nghệ thuật",
-          "example": "There is a nice art gallery near our town square."
+          "word": "neighbourhood",
+          "phonetic": "/ˈneɪbəhʊd/",
+          "meaning": "khu phố",
+          "example": "There are many things I like about my neighbourhood.",
+          "visual": "🏘️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d8.svg"
         },
         {
           "id": "g6u4-v2",
-          "word": "busy",
-          "phonetic": "/ˈbɪzi/",
-          "meaning": "nhộn nhịp, náo nhiệt",
-          "example": "The streets in my city are very busy daily."
+          "word": "suburb",
+          "phonetic": "/ˈsʌbɜːb/",
+          "meaning": "ngoại ô",
+          "example": "Khang lives with his family in the suburb of Da Nang.",
+          "visual": "🏡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e1.svg"
         },
         {
           "id": "g6u4-v3",
-          "word": "cathedral",
-          "phonetic": "/kəˈθiːdrəl/",
-          "meaning": "nhà thờ lớn, thánh đường",
-          "example": "Tourists often take photos in front of the cathedral."
-        },
-        {
-          "id": "g6u4-v4",
-          "word": "cross",
-          "phonetic": "/krɒs/",
-          "meaning": "đi ngang qua, băng qua",
-          "example": "First, cross the road, and then turn left here."
-        },
-        {
-          "id": "g6u4-v5",
-          "word": "dislike",
-          "phonetic": "/dɪsˈlaɪk/",
-          "meaning": "không thích, ghét",
-          "example": "I dislike noisy streets with too many cars around."
-        },
-        {
-          "id": "g6u4-v6",
-          "word": "famous",
-          "phonetic": "/ˈfeɪməs/",
-          "meaning": "nổi tiếng",
-          "example": "Hoi An is famous for its old houses and lanterns."
-        },
-        {
-          "id": "g6u4-v7",
-          "word": "faraway",
-          "phonetic": "/ˈfɑːrəweɪ/",
-          "meaning": "xa xôi, xa",
-          "example": "The big supermarkets are not faraway from my house."
-        },
-        {
-          "id": "g6u4-v8",
-          "word": "finally",
-          "phonetic": "/ˈfaɪnəli/",
-          "meaning": "cuối cùng",
-          "example": "Finally, turn right and the cinema is on left."
-        },
-        {
-          "id": "g6u4-v9",
-          "word": "narrow",
-          "phonetic": "/ˈnærəʊ/",
-          "meaning": "hẹp, chật hẹp",
-          "example": "The streets in the old town are quite narrow."
-        },
-        {
-          "id": "g6u4-v10",
-          "word": "outdoor",
-          "phonetic": "/ˈaʊtdɔː/",
-          "meaning": "ngoài trời",
-          "example": "This neighbourhood is great for outdoor sports and games."
-        },
-        {
-          "id": "g6u4-v11",
-          "word": "railway station",
-          "phonetic": "/ˈreɪlweɪ steɪʃn/",
-          "meaning": "ga tàu hoả",
-          "example": "Go out of the railway station and turn right."
-        },
-        {
-          "id": "g6u4-v12",
-          "word": "sandy",
-          "phonetic": "/ˈsændi/",
-          "meaning": "có cát, phủ cát",
-          "example": "Da Nang has long sandy beaches and sunny weather."
-        },
-        {
-          "id": "g6u4-v13",
           "word": "square",
           "phonetic": "/skweə/",
           "meaning": "quảng trường",
-          "example": "The square in Ha Noi is bigger than Hoi An's."
+          "example": "Is there a big square in your neighbourhood today?",
+          "visual": "🏛️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3db.svg"
         },
         {
-          "id": "g6u4-v14",
-          "word": "suburb",
-          "phonetic": "/ˈsʌbɜːb/",
-          "meaning": "khu vực ngoại ô",
-          "example": "Khang lives in the suburbs of Da Nang City."
+          "id": "g6u4-v4",
+          "word": "art gallery",
+          "phonetic": "/ˈɑːt ɡæləri/",
+          "meaning": "phòng tranh",
+          "example": "We want to visit the famous art gallery this weekend.",
+          "visual": "🖼️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5bc.svg"
         },
         {
-          "id": "g6u4-v15",
-          "word": "turning",
-          "phonetic": "/ˈtɜːnɪŋ/",
-          "meaning": "chỗ ngoặt, chỗ rẽ",
-          "example": "Take the second turning on the left, then stop."
+          "id": "g6u4-v5",
+          "word": "cathedral",
+          "phonetic": "/kəˈθiːdrəl/",
+          "meaning": "nhà thờ lớn",
+          "example": "Tourists love taking photos in front of the old cathedral.",
+          "visual": "⛪",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26ea.svg"
         },
         {
-          "id": "g6u4-v16",
-          "word": "workshop",
-          "phonetic": "/ˈwɜːkʃɒp/",
-          "meaning": "phân xưởng",
-          "example": "We buy handmade presents at the local craft workshop."
-        },
-        {
-          "id": "g6u4-v17",
+          "id": "g6u4-v6",
           "word": "temple",
           "phonetic": "/ˈtempl/",
           "meaning": "ngôi đền",
-          "example": "There is an old temple next to our park."
+          "example": "There is a quiet old temple next to our park.",
+          "visual": "🛕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6d5.svg"
+        },
+        {
+          "id": "g6u4-v7",
+          "word": "pagoda",
+          "phonetic": "/pəˈɡəʊdə/",
+          "meaning": "ngôi chùa",
+          "example": "First, go straight along this street to reach Ong Pagoda.",
+          "visual": "🏯",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ef.svg"
+        },
+        {
+          "id": "g6u4-v8",
+          "word": "railway station",
+          "phonetic": "/ˈreɪlweɪ steɪʃn/",
+          "meaning": "ga tàu hỏa",
+          "example": "Go out of the railway station and turn right there.",
+          "visual": "🚉",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f689.svg"
+        },
+        {
+          "id": "g6u4-v9",
+          "word": "bus stop",
+          "phonetic": "/ˈbʌs stɒp/",
+          "meaning": "trạm xe buýt",
+          "example": "The nearest bus stop is on Le Loi Street today.",
+          "visual": "🚏",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f68f.svg"
+        },
+        {
+          "id": "g6u4-v10",
+          "word": "post office",
+          "phonetic": "/ˈpəʊst ɒfɪs/",
+          "meaning": "bưu điện",
+          "example": "Excuse me, where is the nearest post office around here?",
+          "visual": "🏤",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e4.svg"
+        },
+        {
+          "id": "g6u4-v11",
+          "word": "bank",
+          "phonetic": "/bæŋk/",
+          "meaning": "ngân hàng",
+          "example": "There is a large bank next to the sports gym.",
+          "visual": "🏦",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e6.svg"
+        },
+        {
+          "id": "g6u4-v12",
+          "word": "cinema",
+          "phonetic": "/ˈsɪnəmə/",
+          "meaning": "rạp chiếu phim",
+          "example": "Could you tell me the way to the cinema, please?",
+          "visual": "🎬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ac.svg"
+        },
+        {
+          "id": "g6u4-v13",
+          "word": "workshop",
+          "phonetic": "/ˈwɜːkʃɒp/",
+          "meaning": "xưởng thủ công",
+          "example": "Visitors can buy lovely presents at Hoa Nhap Workshop daily.",
+          "visual": "🛠️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6e0.svg"
+        },
+        {
+          "id": "g6u4-v14",
+          "word": "cross the road",
+          "phonetic": "/krɒs ðə rəʊd/",
+          "meaning": "băng qua đường",
+          "example": "First, cross the road carefully, and then turn left immediately.",
+          "visual": "🚶",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6b6.svg"
+        },
+        {
+          "id": "g6u4-v15",
+          "word": "go straight",
+          "phonetic": "/ɡəʊ streɪt/",
+          "meaning": "đi thẳng",
+          "example": "Go straight ahead for five minutes until you see it.",
+          "visual": "⬆️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2b06.svg"
+        },
+        {
+          "id": "g6u4-v16",
+          "word": "turn left",
+          "phonetic": "/tɜːn left/",
+          "meaning": "rẽ trái",
+          "example": "Cross the street and turn left at the first corner.",
+          "visual": "⬅️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2b05.svg"
+        },
+        {
+          "id": "g6u4-v17",
+          "word": "turn right",
+          "phonetic": "/tɜːn raɪt/",
+          "meaning": "rẽ phải",
+          "example": "Take the second turning and then turn right at bank.",
+          "visual": "➡️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/27a1.svg"
         },
         {
           "id": "g6u4-v18",
-          "word": "peaceful",
-          "phonetic": "/ˈpiːsfl/",
-          "meaning": "yên bình",
-          "example": "Life in the countryside is peaceful and very quiet."
+          "word": "second turning",
+          "phonetic": "/ˈsekənd ˈtɜːnɪŋ/",
+          "meaning": "ngã rẽ thứ hai",
+          "example": "Take the second turning on your left to reach it.",
+          "visual": "🔀",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f500.svg"
         },
         {
           "id": "g6u4-v19",
-          "word": "crowded",
-          "phonetic": "/ˈkraʊdɪd/",
-          "meaning": "đông đúc",
-          "example": "The city streets are very busy and crowded now."
+          "word": "get lost",
+          "phonetic": "/ɡet lɒst/",
+          "meaning": "bị lạc",
+          "example": "Wait a minute, I think we are about to get lost!",
+          "visual": "🗺️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fa.svg"
         },
         {
           "id": "g6u4-v20",
-          "word": "modern",
-          "phonetic": "/ˈmɒdn/",
-          "meaning": "hiện đại",
-          "example": "There are many modern buildings in my new neighbourhood."
+          "word": "ask the way",
+          "phonetic": "/ɑːsk ðə weɪ/",
+          "meaning": "hỏi đường",
+          "example": "Look, there is a local girl; let's ask the way.",
+          "visual": "🙋",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f64b.svg"
         },
         {
           "id": "g6u4-v21",
-          "word": "quiet",
-          "phonetic": "/ˈkwaɪət/",
-          "meaning": "yên tĩnh",
-          "example": "Long Son is a quiet neighbourhood with less traffic."
+          "word": "busy",
+          "phonetic": "/ˈbɪzi/",
+          "meaning": "nhộn nhịp",
+          "example": "The streets in my city are always busy and loud.",
+          "visual": "🐝",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f41d.svg"
         },
         {
           "id": "g6u4-v22",
-          "word": "convenient",
-          "phonetic": "/kənˈviːniənt/",
-          "meaning": "thuận tiện, tiện lợi",
-          "example": "Living near shops and markets is very convenient for us."
+          "word": "crowded",
+          "phonetic": "/ˈkraʊdɪd/",
+          "meaning": "đông đúc",
+          "example": "I dislike the streets here because they are very crowded.",
+          "visual": "👥",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f465.svg"
         },
         {
           "id": "g6u4-v23",
-          "word": "expensive",
-          "phonetic": "/ɪkˈspensɪv/",
-          "meaning": "đắt đỏ",
-          "example": "Houses in the city are more expensive than villages."
+          "word": "noisy",
+          "phonetic": "/ˈnɔɪzi/",
+          "meaning": "ồn ào",
+          "example": "My city is very noisy with lots of cars outside.",
+          "visual": "📢",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4e2.svg"
         },
         {
           "id": "g6u4-v24",
-          "word": "cheap",
-          "phonetic": "/tʃiːp/",
-          "meaning": "rẻ",
-          "example": "Food at the village market is cheap and fresh."
+          "word": "quiet",
+          "phonetic": "/ˈkwaɪət/",
+          "meaning": "yên tĩnh",
+          "example": "Long Son is a very quiet place to live in.",
+          "visual": "🤫",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f92b.svg"
         },
         {
           "id": "g6u4-v25",
-          "word": "lively",
-          "phonetic": "/ˈlaɪvli/",
-          "meaning": "sôi nổi, náo nhiệt",
-          "example": "My city is a lively place to live in."
+          "word": "peaceful",
+          "phonetic": "/ˈpiːsfl/",
+          "meaning": "yên bình",
+          "example": "Living in the countryside is peaceful with green fields around.",
+          "visual": "🕊️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f54a.svg"
+        },
+        {
+          "id": "g6u4-v26",
+          "word": "modern",
+          "phonetic": "/ˈmɒdn/",
+          "meaning": "hiện đại",
+          "example": "There are many modern buildings and tall offices near here.",
+          "visual": "🏙️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d9.svg"
+        },
+        {
+          "id": "g6u4-v27",
+          "word": "narrow",
+          "phonetic": "/ˈnærəʊ/",
+          "meaning": "chật hẹp",
+          "example": "The streets in the old town are quite narrow today.",
+          "visual": "↕️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2195.svg"
+        },
+        {
+          "id": "g6u4-v28",
+          "word": "wide",
+          "phonetic": "/waɪd/",
+          "meaning": "rộng rãi",
+          "example": "The streets in my hometown are wide with less traffic.",
+          "visual": "↔️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2194.svg"
+        },
+        {
+          "id": "g6u4-v29",
+          "word": "boring",
+          "phonetic": "/ˈbɔɪrɪŋ/",
+          "meaning": "nhàm chán",
+          "example": "Some teenagers think village life is a little bit boring.",
+          "visual": "🥱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f971.svg"
+        },
+        {
+          "id": "g6u4-v30",
+          "word": "exciting",
+          "phonetic": "/ɪkˈsaɪtɪŋ/",
+          "meaning": "thú vị",
+          "example": "Living in a big city is exciting with many shops.",
+          "visual": "🤩",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f929.svg"
+        },
+        {
+          "id": "g6u4-v31",
+          "word": "expensive",
+          "phonetic": "/ɪkˈspensɪv/",
+          "meaning": "đắt đỏ",
+          "example": "A house in a big city is usually very expensive.",
+          "visual": "💎",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f48e.svg"
+        },
+        {
+          "id": "g6u4-v32",
+          "word": "cheap",
+          "phonetic": "/tʃiːp/",
+          "meaning": "rẻ",
+          "example": "Vegetables and fresh fish at our village market are cheap.",
+          "visual": "🪙",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa99.svg"
+        },
+        {
+          "id": "g6u4-v33",
+          "word": "convenient",
+          "phonetic": "/kənˈviːniənt/",
+          "meaning": "thuận tiện",
+          "example": "Living near markets and schools is very convenient for families.",
+          "visual": "👌",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f44c.svg"
+        },
+        {
+          "id": "g6u4-v34",
+          "word": "sandy",
+          "phonetic": "/ˈsændi/",
+          "meaning": "phủ cát",
+          "example": "Da Nang has long sandy beaches and very fine weather.",
+          "visual": "🗼",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fc.svg"
+        },
+        {
+          "id": "g6u4-v35",
+          "word": "dislike",
+          "phonetic": "/dɪsˈlaɪk/",
+          "meaning": "không thích",
+          "example": "There are two things I really dislike about my neighbourhood.",
+          "visual": "🗽",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fd.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u4-g1",
-          "question": "This building is ________ than that building over there.",
+          "question": "This new building is ________ than that old building.",
           "options": [
             "taller",
             "more tall",
@@ -2641,7 +4150,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g2",
-          "question": "My neighbourhood is ________ than your neighbourhood today.",
+          "question": "My neighbourhood is ________ than your quiet neighbourhood.",
           "options": [
             "noisier",
             "more noisy",
@@ -2649,7 +4158,7 @@ window.APP_DATA.grades["6"] = {
             "noisiest"
           ],
           "answer": 0,
-          "explanation": "Tính từ tận cùng bằng \"-y\" (\"noisy\") đổi \"y\" thành \"i\" rồi thêm \"-er\"."
+          "explanation": "Tính từ tận cùng \"-y\" (\"noisy\") đổi thành \"-ier\" (\"noisier\")."
         },
         {
           "id": "g6u4-g3",
@@ -2661,11 +4170,11 @@ window.APP_DATA.grades["6"] = {
             "biggest"
           ],
           "answer": 0,
-          "explanation": "Tính từ ngắn \"big\" gấp đôi phụ âm \"g\" rồi thêm \"-er\"."
+          "explanation": "Tính từ ngắn \"big\" gấp đôi \"g\" rồi thêm \"-er\" (\"bigger\")."
         },
         {
           "id": "g6u4-g4",
-          "question": "Living in the countryside is ________ than living in cities.",
+          "question": "Living in the countryside is ________ than in cities.",
           "options": [
             "more peaceful",
             "peacefuller",
@@ -2677,7 +4186,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g5",
-          "question": "Is living in a city ________ than in the countryside?",
+          "question": "Is living in a city ________ than in villages?",
           "options": [
             "more exciting",
             "excitinger",
@@ -2689,7 +4198,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g6",
-          "question": "The weather at Cua Lo Beach is ________ than Ha Noi's.",
+          "question": "The weather at Cua Lo is ________ than Ha Noi's.",
           "options": [
             "hotter",
             "more hot",
@@ -2697,7 +4206,7 @@ window.APP_DATA.grades["6"] = {
             "hottest"
           ],
           "answer": 0,
-          "explanation": "Tính từ ngắn \"hot\" gấp đôi \"t\" rồi thêm \"-er\" thành \"hotter\"."
+          "explanation": "Tính từ ngắn \"hot\" gấp đôi \"t\" rồi thêm \"-er\" (\"hotter\")."
         },
         {
           "id": "g6u4-g7",
@@ -2709,11 +4218,11 @@ window.APP_DATA.grades["6"] = {
             "small"
           ],
           "answer": 0,
-          "explanation": "Tính từ ngắn \"small\" thêm \"-er\" trong so sánh hơn."
+          "explanation": "Tính từ ngắn \"small\" thêm \"-er\" thành \"smaller\" trước \"than\"."
         },
         {
           "id": "g6u4-g8",
-          "question": "The streets here are ________ with much less traffic jam.",
+          "question": "The streets here are ________ with much less traffic.",
           "options": [
             "wider",
             "more wide",
@@ -2721,11 +4230,11 @@ window.APP_DATA.grades["6"] = {
             "widest"
           ],
           "answer": 0,
-          "explanation": "Tính từ ngắn \"wide\" tận cùng bằng \"-e\" chỉ thêm \"-r\"."
+          "explanation": "Tính từ \"wide\" tận cùng bằng \"-e\" chỉ thêm \"-r\" (\"wider\")."
         },
         {
           "id": "g6u4-g9",
-          "question": "The seafood here is ________ than the seafood in Ha Noi.",
+          "question": "The seafood here is ________ than in Ha Noi.",
           "options": [
             "more delicious",
             "deliciouser",
@@ -2737,7 +4246,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g10",
-          "question": "The food here is ________ than the food in the city.",
+          "question": "Food here is ________ than food in big cities.",
           "options": [
             "cheaper",
             "more cheap",
@@ -2749,7 +4258,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g11",
-          "question": "A city house is usually ________ than a country house.",
+          "question": "A city house is ________ than a country house.",
           "options": [
             "more modern",
             "moderner",
@@ -2757,11 +4266,11 @@ window.APP_DATA.grades["6"] = {
             "most modern"
           ],
           "answer": 0,
-          "explanation": "Tính từ dài \"modern\" dùng \"more modern\" khi so sánh hơn."
+          "explanation": "Tính từ dài \"modern\" dùng \"more modern\" trong so sánh hơn."
         },
         {
           "id": "g6u4-g12",
-          "question": "Things at a corner shop are ________ than at a market.",
+          "question": "Things at a corner shop are ________ than at markets.",
           "options": [
             "more expensive",
             "expensiver",
@@ -2773,7 +4282,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g13",
-          "question": "Life in the countryside is ________ than in the city.",
+          "question": "Life in the countryside is ________ than in cities.",
           "options": [
             "quieter",
             "more quiet",
@@ -2785,7 +4294,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g14",
-          "question": "This busy street is ________ than that quiet street near park.",
+          "question": "This street is ________ than that street near park.",
           "options": [
             "busier",
             "more busy",
@@ -2793,11 +4302,11 @@ window.APP_DATA.grades["6"] = {
             "busiest"
           ],
           "answer": 0,
-          "explanation": "Tính từ \"busy\" tận cùng bằng \"-y\" đổi thành \"-ier\" (\"busier\")."
+          "explanation": "Tính từ \"busy\" đổi \"-y\" thành \"-ier\" (\"busier\")."
         },
         {
           "id": "g6u4-g15",
-          "question": "The people in my neighbourhood are ________ than in others.",
+          "question": "The people here are ________ than in other places.",
           "options": [
             "friendlier",
             "more friendly",
@@ -2809,7 +4318,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g16",
-          "question": "The local food in Da Nang is ________ than in other cities.",
+          "question": "The food in Da Nang is ________ than elsewhere.",
           "options": [
             "better",
             "gooder",
@@ -2817,11 +4326,11 @@ window.APP_DATA.grades["6"] = {
             "best"
           ],
           "answer": 0,
-          "explanation": "So sánh hơn của tính từ bất quy tắc \"good\" là \"better\"."
+          "explanation": "So sánh hơn bất quy tắc của \"good\" là \"better\"."
         },
         {
           "id": "g6u4-g17",
-          "question": "A car is much ________ than a bicycle on long roads.",
+          "question": "A car is much ________ than a normal bicycle.",
           "options": [
             "faster",
             "more fast",
@@ -2833,7 +4342,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u4-g18",
-          "question": "My heavy school bag is ________ than your small one.",
+          "question": "My big school bag is ________ than your small bag.",
           "options": [
             "heavier",
             "more heavy",
@@ -2841,11 +4350,11 @@ window.APP_DATA.grades["6"] = {
             "heaviest"
           ],
           "answer": 0,
-          "explanation": "Tính từ \"heavy\" đổi \"-y\" thành \"-ier\" thành \"heavier\"."
+          "explanation": "Tính từ \"heavy\" đổi \"-y\" thành \"-ier\" (\"heavier\")."
         },
         {
           "id": "g6u4-g19",
-          "question": "The new park in our area is ________ than the old one.",
+          "question": "Our new park is ________ than the old playground.",
           "options": [
             "larger",
             "more large",
@@ -2853,59 +4362,11 @@ window.APP_DATA.grades["6"] = {
             "largest"
           ],
           "answer": 0,
-          "explanation": "Tính từ \"large\" tận cùng bằng \"-e\" thêm \"-r\" thành \"larger\"."
+          "explanation": "Tính từ \"large\" tận cùng bằng \"-e\" thêm \"-r\" (\"larger\")."
         },
         {
           "id": "g6u4-g20",
-          "question": "Is Long Son neighbourhood ________ than Binh Minh now?",
-          "options": [
-            "more boring",
-            "boringer",
-            "bored",
-            "most boring"
-          ],
-          "answer": 0,
-          "explanation": "Tính từ dài \"boring\" dùng \"more boring\" trong so sánh hơn."
-        },
-        {
-          "id": "g6u4-g21",
-          "question": "The air in the suburbs is ________ than the air downtown.",
-          "options": [
-            "cleaner",
-            "more clean",
-            "cleanest",
-            "clean"
-          ],
-          "answer": 0,
-          "explanation": "Tính từ ngắn \"clean\" thêm \"-er\" thành \"cleaner\"."
-        },
-        {
-          "id": "g6u4-g22",
-          "question": "Binh Minh neighbourhood is ________ than Long Son area.",
-          "options": [
-            "noisier",
-            "more noisy",
-            "noisyer",
-            "noisiest"
-          ],
-          "answer": 0,
-          "explanation": "Tính từ \"noisy\" đổi \"-y\" thành \"-ier\" thành \"noisier\"."
-        },
-        {
-          "id": "g6u4-g23",
-          "question": "This new shopping mall is ________ than the old market.",
-          "options": [
-            "more modern",
-            "moderner",
-            "modern",
-            "most modern"
-          ],
-          "answer": 0,
-          "explanation": "Tính từ dài \"modern\" dùng \"more modern\" trong so sánh hơn."
-        },
-        {
-          "id": "g6u4-g24",
-          "question": "The village road is ________ than the busy city highway.",
+          "question": "The village lane is ________ than the city road.",
           "options": [
             "narrower",
             "more narrow",
@@ -2913,347 +4374,470 @@ window.APP_DATA.grades["6"] = {
             "narrowest"
           ],
           "answer": 0,
-          "explanation": "Dạng so sánh hơn của tính từ ngắn \"narrow\" là \"narrower\"."
-        },
-        {
-          "id": "g6u4-g25",
-          "question": "Our new classroom is ________ than our old classroom last year.",
-          "options": [
-            "brighter",
-            "more bright",
-            "brightest",
-            "bright"
-          ],
-          "answer": 0,
-          "explanation": "Tính từ ngắn \"bright\" thêm \"-er\" thành \"brighter\" trước \"than\"."
+          "explanation": "Tính từ \"narrow\" dùng dạng so sánh hơn \"narrower\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u4-s1",
-          "sentence": "There is a nice art gallery near our town square.",
+          "sentence": "There are many things I like about my neighbourhood.",
           "chunks": [
-            "There is",
-            "a nice",
-            "art gallery",
-            "near our",
-            "town square."
+            "There are",
+            "many things",
+            "I like",
+            "about my",
+            "neighbourhood."
           ],
-          "meaning": "Có một phòng trưng bày nghệ thuật đẹp gần quảng trường thị trấn.",
-          "note": "Ôn từ vựng: art gallery (/ˈɑːt ɡæləri/) = phòng trưng bày nghệ thuật"
+          "meaning": "Có nhiều điều tôi thích về khu phố của mình.",
+          "note": "Ôn từ vựng: neighbourhood (/ˈneɪbəhʊd/) = khu phố"
         },
         {
           "id": "g6u4-s2",
-          "sentence": "The streets in my city are very busy daily.",
+          "sentence": "Khang lives with his family in the suburb of Da Nang.",
           "chunks": [
-            "The streets",
-            "in my",
-            "city are",
-            "very busy",
-            "daily."
+            "Khang lives",
+            "with his",
+            "family in",
+            "the suburb",
+            "of Da",
+            "Nang."
           ],
-          "meaning": "Đường phố ở thành phố của tôi rất nhộn nhịp hàng ngày.",
-          "note": "Ôn từ vựng: busy (/ˈbɪzi/) = nhộn nhịp, náo nhiệt"
+          "meaning": "Khang sống cùng gia đình ở khu ngoại ô Đà Nẵng.",
+          "note": "Ôn từ vựng: suburb (/ˈsʌbɜːb/) = ngoại ô"
         },
         {
           "id": "g6u4-s3",
-          "sentence": "Tourists often take photos in front of the cathedral.",
+          "sentence": "Is there a big square in your neighbourhood today?",
           "chunks": [
-            "Tourists often",
-            "take photos",
-            "in front",
-            "of the",
-            "cathedral."
+            "Is there",
+            "a big",
+            "square in",
+            "your neighbourhood",
+            "today?"
           ],
-          "meaning": "Khách du lịch thường chụp ảnh ở phía trước nhà thờ lớn.",
-          "note": "Ôn từ vựng: cathedral (/kəˈθiːdrəl/) = nhà thờ lớn, thánh đường"
+          "meaning": "Có một quảng trường lớn ở khu phố của bạn không?",
+          "note": "Ôn từ vựng: square (/skweə/) = quảng trường"
         },
         {
           "id": "g6u4-s4",
-          "sentence": "First, cross the road, and then turn left here.",
+          "sentence": "We want to visit the famous art gallery this weekend.",
           "chunks": [
-            "First,",
-            "cross the",
-            "road,",
-            "and then",
-            "turn left",
-            "here."
+            "We want",
+            "to visit",
+            "the famous",
+            "art gallery",
+            "this weekend."
           ],
-          "meaning": "Đầu tiên, hãy băng qua đường, rồi sau đó rẽ trái ở đây.",
-          "note": "Ôn từ vựng: cross (/krɒs/) = đi ngang qua, băng qua"
+          "meaning": "Chúng tôi muốn đến thăm phòng tranh nổi tiếng cuối tuần này.",
+          "note": "Ôn từ vựng: art gallery (/ˈɑːt ɡæləri/) = phòng tranh"
         },
         {
           "id": "g6u4-s5",
-          "sentence": "I dislike noisy streets with too many cars around.",
+          "sentence": "Tourists love taking photos in front of the old cathedral.",
           "chunks": [
-            "I dislike",
-            "noisy streets",
-            "with too",
-            "many cars",
-            "around."
+            "Tourists love",
+            "taking photos",
+            "in front",
+            "of the",
+            "old cathedral."
           ],
-          "meaning": "Tôi không thích những con phố ồn ào có quá nhiều ô tô quanh đây.",
-          "note": "Ôn từ vựng: dislike (/dɪsˈlaɪk/) = không thích, ghét"
+          "meaning": "Khách du lịch thích chụp ảnh trước nhà thờ lớn cổ kính.",
+          "note": "Ôn từ vựng: cathedral (/kəˈθiːdrəl/) = nhà thờ lớn"
         },
         {
           "id": "g6u4-s6",
-          "sentence": "Hoi An is famous for its old houses and lanterns.",
+          "sentence": "There is a quiet old temple next to our park.",
           "chunks": [
-            "Hoi An",
-            "is famous",
-            "for its",
-            "old houses",
-            "and lanterns."
+            "There is",
+            "a quiet",
+            "old temple",
+            "next to",
+            "our park."
           ],
-          "meaning": "Hội An nổi tiếng với những ngôi nhà cổ và đèn lồng.",
-          "note": "Ôn từ vựng: famous (/ˈfeɪməs/) = nổi tiếng"
+          "meaning": "Có một ngôi đền cổ yên tĩnh bên cạnh công viên.",
+          "note": "Ôn từ vựng: temple (/ˈtempl/) = ngôi đền"
         },
         {
           "id": "g6u4-s7",
-          "sentence": "The big supermarkets are not faraway from my house.",
+          "sentence": "First, go straight along this street to reach Ong Pagoda.",
           "chunks": [
-            "The big",
-            "supermarkets are",
-            "not faraway",
-            "from my",
-            "house."
+            "First,",
+            "go straight",
+            "along this",
+            "street to",
+            "reach Ong",
+            "Pagoda."
           ],
-          "meaning": "Các siêu thị lớn không ở quá xa nhà của tôi.",
-          "note": "Ôn từ vựng: faraway (/ˈfɑːrəweɪ/) = xa xôi, xa"
+          "meaning": "Đầu tiên, đi thẳng dọc phố này để đến Chùa Ông.",
+          "note": "Ôn từ vựng: pagoda (/pəˈɡəʊdə/) = ngôi chùa"
         },
         {
           "id": "g6u4-s8",
-          "sentence": "Finally, turn right and the cinema is on left.",
-          "chunks": [
-            "Finally,",
-            "turn right",
-            "and the",
-            "cinema is",
-            "on left."
-          ],
-          "meaning": "Cuối cùng, hãy rẽ phải và rạp chiếu phim ở bên trái.",
-          "note": "Ôn từ vựng: finally (/ˈfaɪnəli/) = cuối cùng"
-        },
-        {
-          "id": "g6u4-s9",
-          "sentence": "The streets in the old town are quite narrow.",
-          "chunks": [
-            "The streets",
-            "in the",
-            "old town",
-            "are quite",
-            "narrow."
-          ],
-          "meaning": "Đường phố trong khu phố cổ thì khá chật hẹp.",
-          "note": "Ôn từ vựng: narrow (/ˈnærəʊ/) = hẹp, chật hẹp"
-        },
-        {
-          "id": "g6u4-s10",
-          "sentence": "This neighbourhood is great for outdoor sports and games.",
-          "chunks": [
-            "This neighbourhood",
-            "is great",
-            "for outdoor",
-            "sports and",
-            "games."
-          ],
-          "meaning": "Khu phố này rất tuyệt cho các môn thể thao và trò chơi ngoài trời.",
-          "note": "Ôn từ vựng: outdoor (/ˈaʊtdɔː/) = ngoài trời"
-        },
-        {
-          "id": "g6u4-s11",
-          "sentence": "Go out of the railway station and turn right.",
+          "sentence": "Go out of the railway station and turn right there.",
           "chunks": [
             "Go out",
             "of the",
             "railway station",
             "and turn",
-            "right."
+            "right there."
           ],
-          "meaning": "Đi ra khỏi ga tàu hỏa và sau đó rẽ sang phải.",
-          "note": "Ôn từ vựng: railway station (/ˈreɪlweɪ steɪʃn/) = ga tàu hoả"
+          "meaning": "Đi ra khỏi ga tàu hỏa rồi rẽ phải ở đó.",
+          "note": "Ôn từ vựng: railway station (/ˈreɪlweɪ steɪʃn/) = ga tàu hỏa"
+        },
+        {
+          "id": "g6u4-s9",
+          "sentence": "The nearest bus stop is on Le Loi Street today.",
+          "chunks": [
+            "The nearest",
+            "bus stop",
+            "is on",
+            "Le Loi",
+            "Street today."
+          ],
+          "meaning": "Trạm xe buýt gần nhất nằm trên đường Lê Lợi.",
+          "note": "Ôn từ vựng: bus stop (/ˈbʌs stɒp/) = trạm xe buýt"
+        },
+        {
+          "id": "g6u4-s10",
+          "sentence": "Excuse me, where is the nearest post office around here?",
+          "chunks": [
+            "Excuse me,",
+            "where is",
+            "the nearest",
+            "post office",
+            "around here?"
+          ],
+          "meaning": "Xin lỗi, bưu điện gần nhất ở quanh đây tại đâu vậy?",
+          "note": "Ôn từ vựng: post office (/ˈpəʊst ɒfɪs/) = bưu điện"
+        },
+        {
+          "id": "g6u4-s11",
+          "sentence": "There is a large bank next to the sports gym.",
+          "chunks": [
+            "There is",
+            "a large",
+            "bank next",
+            "to the",
+            "sports gym."
+          ],
+          "meaning": "Có một ngân hàng lớn nằm cạnh phòng tập thể thao.",
+          "note": "Ôn từ vựng: bank (/bæŋk/) = ngân hàng"
         },
         {
           "id": "g6u4-s12",
-          "sentence": "Da Nang has long sandy beaches and sunny weather.",
+          "sentence": "Could you tell me the way to the cinema, please?",
+          "chunks": [
+            "Could you",
+            "tell me",
+            "the way",
+            "to the",
+            "cinema,",
+            "please?"
+          ],
+          "meaning": "Bạn có thể chỉ cho tôi đường tới rạp chiếu phim không?",
+          "note": "Ôn từ vựng: cinema (/ˈsɪnəmə/) = rạp chiếu phim"
+        },
+        {
+          "id": "g6u4-s13",
+          "sentence": "Visitors can buy lovely presents at Hoa Nhap Workshop daily.",
+          "chunks": [
+            "Visitors can",
+            "buy lovely",
+            "presents at",
+            "Hoa Nhap",
+            "Workshop daily."
+          ],
+          "meaning": "Du khách có thể mua quà đẹp tại xưởng Hòa Nhập.",
+          "note": "Ôn từ vựng: workshop (/ˈwɜːkʃɒp/) = xưởng thủ công"
+        },
+        {
+          "id": "g6u4-s14",
+          "sentence": "First, cross the road carefully, and then turn left immediately.",
+          "chunks": [
+            "First,",
+            "cross the",
+            "road carefully,",
+            "and then",
+            "turn left",
+            "immediately."
+          ],
+          "meaning": "Đầu tiên, hãy băng qua đường cẩn thận, rồi rẽ trái ngay.",
+          "note": "Ôn từ vựng: cross the road (/krɒs ðə rəʊd/) = băng qua đường"
+        },
+        {
+          "id": "g6u4-s15",
+          "sentence": "Go straight ahead for five minutes until you see it.",
+          "chunks": [
+            "Go straight",
+            "ahead for",
+            "five minutes",
+            "until you",
+            "see it."
+          ],
+          "meaning": "Đi thẳng phía trước năm phút cho đến khi bạn thấy nó.",
+          "note": "Ôn từ vựng: go straight (/ɡəʊ streɪt/) = đi thẳng"
+        },
+        {
+          "id": "g6u4-s16",
+          "sentence": "Cross the street and turn left at the first corner.",
+          "chunks": [
+            "Cross the",
+            "street and",
+            "turn left",
+            "at the",
+            "first corner."
+          ],
+          "meaning": "Băng qua đường và rẽ trái ở góc phố đầu tiên.",
+          "note": "Ôn từ vựng: turn left (/tɜːn left/) = rẽ trái"
+        },
+        {
+          "id": "g6u4-s17",
+          "sentence": "Take the second turning and then turn right at bank.",
+          "chunks": [
+            "Take the",
+            "second turning",
+            "and then",
+            "turn right",
+            "at bank."
+          ],
+          "meaning": "Đi vào ngã rẽ thứ hai rồi rẽ phải ở ngân hàng.",
+          "note": "Ôn từ vựng: turn right (/tɜːn raɪt/) = rẽ phải"
+        },
+        {
+          "id": "g6u4-s18",
+          "sentence": "Take the second turning on your left to reach it.",
+          "chunks": [
+            "Take the",
+            "second turning",
+            "on your",
+            "left to",
+            "reach it."
+          ],
+          "meaning": "Hãy rẽ vào ngã rẽ thứ hai bên trái bạn.",
+          "note": "Ôn từ vựng: second turning (/ˈsekənd ˈtɜːnɪŋ/) = ngã rẽ thứ hai"
+        },
+        {
+          "id": "g6u4-s19",
+          "sentence": "Wait a minute, I think we are about to get lost!",
+          "chunks": [
+            "Wait a",
+            "minute,",
+            "I think",
+            "we are",
+            "about to",
+            "get lost!"
+          ],
+          "meaning": "Đợi một chút, tôi nghĩ chúng ta sắp bị lạc rồi!",
+          "note": "Ôn từ vựng: get lost (/ɡet lɒst/) = bị lạc"
+        },
+        {
+          "id": "g6u4-s20",
+          "sentence": "Look, there is a local girl; let's ask the way.",
+          "chunks": [
+            "Look,",
+            "there is",
+            "a local",
+            "girl;",
+            "let's ask",
+            "the way."
+          ],
+          "meaning": "Nhìn kìa, có cô gái địa phương; hãy hỏi đường nhé.",
+          "note": "Ôn từ vựng: ask the way (/ɑːsk ðə weɪ/) = hỏi đường"
+        },
+        {
+          "id": "g6u4-s21",
+          "sentence": "The streets in my city are always busy and loud.",
+          "chunks": [
+            "The streets",
+            "in my",
+            "city are",
+            "always busy",
+            "and loud."
+          ],
+          "meaning": "Đường phố ở thành phố tôi luôn nhộn nhịp và ồn.",
+          "note": "Ôn từ vựng: busy (/ˈbɪzi/) = nhộn nhịp"
+        },
+        {
+          "id": "g6u4-s22",
+          "sentence": "I dislike the streets here because they are very crowded.",
+          "chunks": [
+            "I dislike",
+            "the streets",
+            "here because",
+            "they are",
+            "very crowded."
+          ],
+          "meaning": "Tôi không thích đường phố ở đây vì chúng rất đông đúc.",
+          "note": "Ôn từ vựng: crowded (/ˈkraʊdɪd/) = đông đúc"
+        },
+        {
+          "id": "g6u4-s23",
+          "sentence": "My city is very noisy with lots of cars outside.",
+          "chunks": [
+            "My city",
+            "is very",
+            "noisy with",
+            "lots of",
+            "cars outside."
+          ],
+          "meaning": "Thành phố của tôi rất ồn ào với nhiều ô tô.",
+          "note": "Ôn từ vựng: noisy (/ˈnɔɪzi/) = ồn ào"
+        },
+        {
+          "id": "g6u4-s24",
+          "sentence": "Long Son is a very quiet place to live in.",
+          "chunks": [
+            "Long Son",
+            "is a",
+            "very quiet",
+            "place to",
+            "live in."
+          ],
+          "meaning": "Long Sơn là một nơi rất yên tĩnh để sinh sống.",
+          "note": "Ôn từ vựng: quiet (/ˈkwaɪət/) = yên tĩnh"
+        },
+        {
+          "id": "g6u4-s25",
+          "sentence": "Living in the countryside is peaceful with green fields around.",
+          "chunks": [
+            "Living in",
+            "the countryside",
+            "is peaceful",
+            "with green",
+            "fields around."
+          ],
+          "meaning": "Sống ở nông thôn thật yên bình với đồng xanh quanh nhà.",
+          "note": "Ôn từ vựng: peaceful (/ˈpiːsfl/) = yên bình"
+        },
+        {
+          "id": "g6u4-s26",
+          "sentence": "There are many modern buildings and tall offices near here.",
+          "chunks": [
+            "There are",
+            "many modern",
+            "buildings and",
+            "tall offices",
+            "near here."
+          ],
+          "meaning": "Có rất nhiều tòa nhà hiện đại và văn phòng gần đây.",
+          "note": "Ôn từ vựng: modern (/ˈmɒdn/) = hiện đại"
+        },
+        {
+          "id": "g6u4-s27",
+          "sentence": "The streets in the old town are quite narrow today.",
+          "chunks": [
+            "The streets",
+            "in the",
+            "old town",
+            "are quite",
+            "narrow today."
+          ],
+          "meaning": "Đường phố trong khu phố cổ thì khá chật hẹp.",
+          "note": "Ôn từ vựng: narrow (/ˈnærəʊ/) = chật hẹp"
+        },
+        {
+          "id": "g6u4-s28",
+          "sentence": "The streets in my hometown are wide with less traffic.",
+          "chunks": [
+            "The streets",
+            "in my",
+            "hometown are",
+            "wide with",
+            "less traffic."
+          ],
+          "meaning": "Đường phố ở quê tôi rộng rãi với ít xe cộ.",
+          "note": "Ôn từ vựng: wide (/waɪd/) = rộng rãi"
+        },
+        {
+          "id": "g6u4-s29",
+          "sentence": "Some teenagers think village life is a little bit boring.",
+          "chunks": [
+            "Some teenagers",
+            "think village",
+            "life is",
+            "a little",
+            "bit boring."
+          ],
+          "meaning": "Một số thanh thiếu niên nghĩ cuộc sống ở làng hơi nhàm chán.",
+          "note": "Ôn từ vựng: boring (/ˈbɔɪrɪŋ/) = nhàm chán"
+        },
+        {
+          "id": "g6u4-s30",
+          "sentence": "Living in a big city is exciting with many shops.",
+          "chunks": [
+            "Living in",
+            "a big",
+            "city is",
+            "exciting with",
+            "many shops."
+          ],
+          "meaning": "Sống ở thành phố lớn thật thú vị với nhiều cửa hàng.",
+          "note": "Ôn từ vựng: exciting (/ɪkˈsaɪtɪŋ/) = thú vị"
+        },
+        {
+          "id": "g6u4-s31",
+          "sentence": "A house in a big city is usually very expensive.",
+          "chunks": [
+            "A house",
+            "in a",
+            "big city",
+            "is usually",
+            "very expensive."
+          ],
+          "meaning": "Một ngôi nhà ở thành phố lớn thường rất đắt đỏ.",
+          "note": "Ôn từ vựng: expensive (/ɪkˈspensɪv/) = đắt đỏ"
+        },
+        {
+          "id": "g6u4-s32",
+          "sentence": "Vegetables and fresh fish at our village market are cheap.",
+          "chunks": [
+            "Vegetables and",
+            "fresh fish",
+            "at our",
+            "village market",
+            "are cheap."
+          ],
+          "meaning": "Rau củ và cá tươi ở chợ quê chúng tôi rất rẻ.",
+          "note": "Ôn từ vựng: cheap (/tʃiːp/) = rẻ"
+        },
+        {
+          "id": "g6u4-s33",
+          "sentence": "Living near markets and schools is very convenient for families.",
+          "chunks": [
+            "Living near",
+            "markets and",
+            "schools is",
+            "very convenient",
+            "for families."
+          ],
+          "meaning": "Sống gần chợ và trường học rất thuận tiện cho gia đình.",
+          "note": "Ôn từ vựng: convenient (/kənˈviːniənt/) = thuận tiện"
+        },
+        {
+          "id": "g6u4-s34",
+          "sentence": "Da Nang has long sandy beaches and very fine weather.",
           "chunks": [
             "Da Nang",
             "has long",
             "sandy beaches",
-            "and sunny",
-            "weather."
-          ],
-          "meaning": "Đà Nẵng có những bãi biển phủ cát dài và thời tiết nắng ấm.",
-          "note": "Ôn từ vựng: sandy (/ˈsændi/) = có cát, phủ cát"
-        },
-        {
-          "id": "g6u4-s13",
-          "sentence": "The square in Ha Noi is bigger than Hoi An's.",
-          "chunks": [
-            "The square",
-            "in Ha",
-            "Noi is",
-            "bigger than",
-            "Hoi An's."
-          ],
-          "meaning": "Quảng trường ở Hà Nội lớn hơn quảng trường ở Hội An.",
-          "note": "Ôn từ vựng: square (/skweə/) = quảng trường"
-        },
-        {
-          "id": "g6u4-s14",
-          "sentence": "Khang lives in the suburbs of Da Nang City.",
-          "chunks": [
-            "Khang lives",
-            "in the",
-            "suburbs of",
-            "Da Nang",
-            "City."
-          ],
-          "meaning": "Khang sống ở khu vực ngoại ô thành phố Đà Nẵng.",
-          "note": "Ôn từ vựng: suburb (/ˈsʌbɜːb/) = khu vực ngoại ô"
-        },
-        {
-          "id": "g6u4-s15",
-          "sentence": "Take the second turning on the left, then stop.",
-          "chunks": [
-            "Take the",
-            "second turning",
-            "on the",
-            "left,",
-            "then stop."
-          ],
-          "meaning": "Hãy rẽ ở ngã rẽ thứ hai bên trái, rồi dừng lại.",
-          "note": "Ôn từ vựng: turning (/ˈtɜːnɪŋ/) = chỗ ngoặt, chỗ rẽ"
-        },
-        {
-          "id": "g6u4-s16",
-          "sentence": "We buy handmade presents at the local craft workshop.",
-          "chunks": [
-            "We buy",
-            "handmade presents",
-            "at the",
-            "local craft",
-            "workshop."
-          ],
-          "meaning": "Chúng tôi mua quà làm thủ công ở xưởng nghề địa phương.",
-          "note": "Ôn từ vựng: workshop (/ˈwɜːkʃɒp/) = phân xưởng"
-        },
-        {
-          "id": "g6u4-s17",
-          "sentence": "There is an old temple next to our park.",
-          "chunks": [
-            "There is",
-            "an old",
-            "temple next",
-            "to our",
-            "park."
-          ],
-          "meaning": "Có một ngôi đền cổ nằm cạnh công viên của chúng tôi.",
-          "note": "Ôn từ vựng: temple (/ˈtempl/) = ngôi đền"
-        },
-        {
-          "id": "g6u4-s18",
-          "sentence": "Life in the countryside is peaceful and very quiet.",
-          "chunks": [
-            "Life in",
-            "the countryside",
-            "is peaceful",
             "and very",
-            "quiet."
+            "fine weather."
           ],
-          "meaning": "Cuộc sống ở nông thôn yên bình và rất yên tĩnh.",
-          "note": "Ôn từ vựng: peaceful (/ˈpiːsfl/) = yên bình"
+          "meaning": "Đà Nẵng có những bãi biển phủ cát dài và trời đẹp.",
+          "note": "Ôn từ vựng: sandy (/ˈsændi/) = phủ cát"
         },
         {
-          "id": "g6u4-s19",
-          "sentence": "The city streets are very busy and crowded now.",
-          "chunks": [
-            "The city",
-            "streets are",
-            "very busy",
-            "and crowded",
-            "now."
-          ],
-          "meaning": "Đường phố thành phố hiện giờ rất nhộn nhịp và đông đúc.",
-          "note": "Ôn từ vựng: crowded (/ˈkraʊdɪd/) = đông đúc"
-        },
-        {
-          "id": "g6u4-s20",
-          "sentence": "There are many modern buildings in my new neighbourhood.",
+          "id": "g6u4-s35",
+          "sentence": "There are two things I really dislike about my neighbourhood.",
           "chunks": [
             "There are",
-            "many modern",
-            "buildings in",
-            "my new",
-            "neighbourhood."
+            "two things",
+            "I really",
+            "dislike about",
+            "my neighbourhood."
           ],
-          "meaning": "Có nhiều tòa nhà hiện đại ở khu phố mới của tôi.",
-          "note": "Ôn từ vựng: modern (/ˈmɒdn/) = hiện đại"
-        },
-        {
-          "id": "g6u4-s21",
-          "sentence": "Long Son is a quiet neighbourhood with less traffic.",
-          "chunks": [
-            "Long Son",
-            "is a",
-            "quiet neighbourhood",
-            "with less",
-            "traffic."
-          ],
-          "meaning": "Long Sơn là một khu phố yên tĩnh với ít xe cộ hơn.",
-          "note": "Ôn từ vựng: quiet (/ˈkwaɪət/) = yên tĩnh"
-        },
-        {
-          "id": "g6u4-s22",
-          "sentence": "Living near shops and markets is very convenient for us.",
-          "chunks": [
-            "Living near",
-            "shops and",
-            "markets is",
-            "very convenient",
-            "for us."
-          ],
-          "meaning": "Sống gần các cửa hàng và chợ rất thuận tiện cho chúng tôi.",
-          "note": "Ôn từ vựng: convenient (/kənˈviːniənt/) = thuận tiện, tiện lợi"
-        },
-        {
-          "id": "g6u4-s23",
-          "sentence": "Houses in the city are more expensive than villages.",
-          "chunks": [
-            "Houses in",
-            "the city",
-            "are more",
-            "expensive than",
-            "villages."
-          ],
-          "meaning": "Nhà ở thành phố đắt đỏ hơn so với ở các ngôi làng.",
-          "note": "Ôn từ vựng: expensive (/ɪkˈspensɪv/) = đắt đỏ"
-        },
-        {
-          "id": "g6u4-s24",
-          "sentence": "Food at the village market is cheap and fresh.",
-          "chunks": [
-            "Food at",
-            "the village",
-            "market is",
-            "cheap and",
-            "fresh."
-          ],
-          "meaning": "Đồ ăn ở chợ quê thì rẻ và tươi ngon.",
-          "note": "Ôn từ vựng: cheap (/tʃiːp/) = rẻ"
-        },
-        {
-          "id": "g6u4-s25",
-          "sentence": "My city is a lively place to live in.",
-          "chunks": [
-            "My city",
-            "is a",
-            "lively place",
-            "to live",
-            "in."
-          ],
-          "meaning": "Thành phố của tôi là một nơi sôi nổi để sinh sống.",
-          "note": "Ôn từ vựng: lively (/ˈlaɪvli/) = sôi nổi, náo nhiệt"
+          "meaning": "Có hai điều tôi thực sự không thích về khu phố mình.",
+          "note": "Ôn từ vựng: dislike (/dɪsˈlaɪk/) = không thích"
         }
       ]
     },
@@ -3267,181 +4851,356 @@ window.APP_DATA.grades["6"] = {
           "word": "natural wonder",
           "phonetic": "/ˈnætʃrəl ˈwʌndə/",
           "meaning": "kì quan thiên nhiên",
-          "example": "Ha Long Bay is Viet Nam's number one natural wonder."
+          "example": "Ha Long Bay is Viet Nam's most famous natural wonder.",
+          "visual": "🏞️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3de.svg"
         },
         {
           "id": "g6u5-v2",
           "word": "mountain",
           "phonetic": "/ˈmaʊntən/",
-          "meaning": "núi",
-          "example": "Mount Fansipan is a very high mountain in Lao Cai."
+          "meaning": "ngọn núi",
+          "example": "Mount Fansipan is a very high mountain in Lao Cai.",
+          "visual": "⛰️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f0.svg"
         },
         {
           "id": "g6u5-v3",
           "word": "river",
           "phonetic": "/ˈrɪvə/",
-          "meaning": "sông",
-          "example": "We saw a boat sailing slowly along the wide river."
+          "meaning": "dòng sông",
+          "example": "A small wooden boat is sailing along the blue river.",
+          "visual": "🌊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30a.svg"
         },
         {
           "id": "g6u5-v4",
           "word": "waterfall",
           "phonetic": "/ˈwɔːtəfɔːl/",
           "meaning": "thác nước",
-          "example": "Ban Gioc Waterfall is a famous waterfall in Cao Bang."
+          "example": "Ban Gioc is a magnificent waterfall in Cao Bang Province.",
+          "visual": "💦",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a6.svg"
         },
         {
           "id": "g6u5-v5",
           "word": "forest",
           "phonetic": "/ˈfɒrɪst/",
-          "meaning": "rừng",
-          "example": "Cuc Phuong is a famous national forest in Viet Nam."
+          "meaning": "khu rừng",
+          "example": "Cuc Phuong is a famous green forest in Viet Nam.",
+          "visual": "🌲",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f332.svg"
         },
         {
           "id": "g6u5-v6",
           "word": "cave",
           "phonetic": "/keɪv/",
           "meaning": "hang động",
-          "example": "Son Doong is a very large and famous natural cave."
+          "example": "Son Doong is a very large and famous natural cave.",
+          "visual": "🪨",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1faa8.svg"
         },
         {
           "id": "g6u5-v7",
           "word": "desert",
           "phonetic": "/ˈdezət/",
           "meaning": "sa mạc",
-          "example": "A desert is a large land area with little water."
+          "example": "A desert is a huge area of land with little water.",
+          "visual": "🏜️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3dc.svg"
         },
         {
           "id": "g6u5-v8",
           "word": "beach",
           "phonetic": "/biːtʃ/",
           "meaning": "bãi biển",
-          "example": "Tuan Chau has beautiful beaches for tourists to enjoy."
+          "example": "Tuan Chau has clean sandy beaches for tourists to enjoy.",
+          "visual": "🏖️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d6.svg"
         },
         {
           "id": "g6u5-v9",
           "word": "island",
           "phonetic": "/ˈaɪlənd/",
-          "meaning": "đảo, hòn đảo",
-          "example": "Ha Long Bay has many big and small green islands."
+          "meaning": "hòn đảo",
+          "example": "Ha Long Bay has thousands of big and small islands.",
+          "visual": "🏝️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3dd.svg"
         },
         {
           "id": "g6u5-v10",
-          "word": "mountain range",
-          "phonetic": "/ˈmaʊntən reɪndʒ/",
-          "meaning": "dãy núi",
-          "example": "The Himalayas is a famous mountain range in Asia."
+          "word": "bay",
+          "phonetic": "/beɪ/",
+          "meaning": "vịnh",
+          "example": "Many tourists visit Ha Long Bay every summer for seafood.",
+          "visual": "⛵",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f5.svg"
         },
         {
           "id": "g6u5-v11",
-          "word": "landscape",
-          "phonetic": "/ˈlændskeɪp/",
-          "meaning": "phong cảnh",
-          "example": "Mui Ne is popular for its amazing natural landscapes."
+          "word": "national park",
+          "phonetic": "/ˌnæʃnəl ˈpɑːk/",
+          "meaning": "vườn quốc gia",
+          "example": "Cat Tien is a famous national park in southern Viet Nam.",
+          "visual": "🦌",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f98c.svg"
         },
         {
           "id": "g6u5-v12",
-          "word": "scenery",
-          "phonetic": "/ˈsiːnəri/",
-          "meaning": "phong cảnh (nói chung)",
-          "example": "Ha Long Bay is charming and the scenery is wonderful."
+          "word": "landscape",
+          "phonetic": "/ˈlændskeɪp/",
+          "meaning": "phong cảnh",
+          "example": "Mui Ne is popular for its amazing red sand landscape.",
+          "visual": "🌅",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f305.svg"
         },
         {
           "id": "g6u5-v13",
-          "word": "rock",
-          "phonetic": "/rɒk/",
-          "meaning": "tảng đá, phiến đá",
-          "example": "Ganh Da Dia has natural rocks of different shapes."
+          "word": "scenery",
+          "phonetic": "/ˈsiːnəri/",
+          "meaning": "cảnh đẹp",
+          "example": "Ha Long Bay is charming and the scenery is wonderful.",
+          "visual": "🌄",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f304.svg"
         },
         {
           "id": "g6u5-v14",
-          "word": "mount",
-          "phonetic": "/maʊnt/",
-          "meaning": "núi, đỉnh núi",
-          "example": "Mount Fansipan is in Lao Cai in northern Viet Nam."
+          "word": "rock",
+          "phonetic": "/rɒk/",
+          "meaning": "tảng đá",
+          "example": "Ganh Da Dia has natural rocks of many different shapes.",
+          "visual": "🌍",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30d.svg"
         },
         {
           "id": "g6u5-v15",
-          "word": "plaster",
-          "phonetic": "/ˈplɑːstə/",
-          "meaning": "băng, gạc y tế",
-          "example": "My foot hurts, so I need a plaster now."
+          "word": "sand dune",
+          "phonetic": "/ˈsænd djuːn/",
+          "meaning": "đồi cát",
+          "example": "The best time to visit Mui Ne sand dunes is morning.",
+          "visual": "🐪",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f42a.svg"
         },
         {
           "id": "g6u5-v16",
-          "word": "sleeping bag",
-          "phonetic": "/ˈsliːpɪŋ bæɡ/",
-          "meaning": "túi ngủ",
-          "example": "A sleeping bag is useful when camping overnight outside."
+          "word": "slope",
+          "phonetic": "/sləʊp/",
+          "meaning": "con dốc",
+          "example": "Tourists can ride a bike down the sandy slopes there.",
+          "visual": "⛷️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f7.svg"
         },
         {
           "id": "g6u5-v17",
-          "word": "backpack",
-          "phonetic": "/ˈbækpæk/",
-          "meaning": "ba-lô",
-          "example": "All my travel items are packed in my backpack."
+          "word": "seafood",
+          "phonetic": "/ˈsiːfuːd/",
+          "meaning": "hải sản",
+          "example": "Visitors can enjoy fresh and tasty seafood at Tuan Chau.",
+          "visual": "🦞",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f99e.svg"
         },
         {
           "id": "g6u5-v18",
-          "word": "compass",
-          "phonetic": "/ˈkʌmpəs/",
-          "meaning": "la bàn",
-          "example": "We're lost in the woods; give me the compass."
+          "word": "plaster",
+          "phonetic": "/ˈplɑːstə/",
+          "meaning": "băng dán cá nhân",
+          "example": "My foot hurts, so I need to put a plaster on.",
+          "visual": "🩹",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa79.svg"
         },
         {
           "id": "g6u5-v19",
-          "word": "suncream",
-          "phonetic": "/ˈsʌnkriːm/",
-          "meaning": "kem chống nắng",
-          "example": "Remember to wear suncream when you visit the beach."
+          "word": "sleeping bag",
+          "phonetic": "/ˈsliːpɪŋ bæɡ/",
+          "meaning": "túi ngủ",
+          "example": "A warm sleeping bag is useful when you camp overnight.",
+          "visual": "🛌",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cc.svg"
         },
         {
           "id": "g6u5-v20",
-          "word": "scissors",
-          "phonetic": "/ˈsɪzəz/",
-          "meaning": "cái kéo",
-          "example": "Please pass me those small scissors on the table."
+          "word": "backpack",
+          "phonetic": "/ˈbækpæk/",
+          "meaning": "ba-lô",
+          "example": "I finished packing and put all things in my backpack.",
+          "visual": "🎒",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
         },
         {
           "id": "g6u5-v21",
-          "word": "boat",
-          "phonetic": "/bəʊt/",
-          "meaning": "con thuyền",
-          "example": "We can visit the islands and caves by small boat."
+          "word": "suncream",
+          "phonetic": "/ˈsʌnkriːm/",
+          "meaning": "kem chống nắng",
+          "example": "It is sunny today, so put on some suncream first.",
+          "visual": "🧴",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f4.svg"
         },
         {
           "id": "g6u5-v22",
-          "word": "litter",
-          "phonetic": "/ˈlɪtə/",
-          "meaning": "rác thải, vứt rác",
-          "example": "You mustn't litter when visiting any natural wonders today."
+          "word": "scissors",
+          "phonetic": "/ˈsɪzəz/",
+          "meaning": "cái kéo",
+          "example": "Please bring a pair of small scissors for our trip.",
+          "visual": "✂️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2702.svg"
         },
         {
           "id": "g6u5-v23",
-          "word": "amazing",
-          "phonetic": "/əˈmeɪzɪŋ/",
-          "meaning": "tuyệt vời",
-          "example": "Ganh Da Dia in Phu Yen looks really amazing today."
+          "word": "waterproof coat",
+          "phonetic": "/ˈwɔːtəpruːf kəʊt/",
+          "meaning": "áo khoác chống nước",
+          "example": "You must bring a waterproof coat to the rainy mountains.",
+          "visual": "🧥",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e5.svg"
         },
         {
           "id": "g6u5-v24",
-          "word": "man-made",
-          "phonetic": "/ˌmæn ˈmeɪd/",
-          "meaning": "nhân tạo",
-          "example": "Viet Nam has both natural and man-made wonders."
+          "word": "umbrella",
+          "phonetic": "/ʌmˈbrelə/",
+          "meaning": "cái ô",
+          "example": "Remember to bring an umbrella because it often rains there.",
+          "visual": "☂️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2602.svg"
         },
         {
           "id": "g6u5-v25",
+          "word": "luggage",
+          "phonetic": "/ˈlʌɡɪdʒ/",
+          "meaning": "hành lý",
+          "example": "Don't take too much heavy luggage on your short trip.",
+          "visual": "🧳",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f3.svg"
+        },
+        {
+          "id": "g6u5-v26",
+          "word": "go camping",
+          "phonetic": "/ɡəʊ ˈkæmpɪŋ/",
+          "meaning": "đi cắm trại",
+          "example": "We often go camping in the forest on summer weekends.",
+          "visual": "⛺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26fa.svg"
+        },
+        {
+          "id": "g6u5-v27",
+          "word": "amazing",
+          "phonetic": "/əˈmeɪzɪŋ/",
+          "meaning": "tuyệt vời",
+          "example": "Ganh Da Dia in Phu Yen looks really amazing in photos.",
+          "visual": "🌟",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f31f.svg"
+        },
+        {
+          "id": "g6u5-v28",
+          "word": "charming",
+          "phonetic": "/ˈtʃɑːmɪŋ/",
+          "meaning": "quyến rũ",
+          "example": "The islands in Ha Long Bay look green and charming.",
+          "visual": "🌱",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f331.svg"
+        },
+        {
+          "id": "g6u5-v29",
+          "word": "necessary",
+          "phonetic": "/ˈnesəsəri/",
+          "meaning": "cần thiết",
+          "example": "You must bring only the necessary travel items with you.",
+          "visual": "🌿",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33f.svg"
+        },
+        {
+          "id": "g6u5-v30",
+          "word": "man-made",
+          "phonetic": "/ˌmæn ˈmeɪd/",
+          "meaning": "nhân tạo",
+          "example": "There are many natural and man-made wonders in Viet Nam.",
+          "visual": "🌳",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f333.svg"
+        },
+        {
+          "id": "g6u5-v31",
+          "word": "litter",
+          "phonetic": "/ˈlɪtə/",
+          "meaning": "vứt rác",
+          "example": "Visitors must follow the rules and must not litter here.",
+          "visual": "🗑️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5d1.svg"
+        },
+        {
+          "id": "g6u5-v32",
           "word": "join in",
           "phonetic": "/dʒɔɪn ɪn/",
           "meaning": "tham gia",
-          "example": "Tourists can join in exciting activities at the beach."
+          "example": "You can join in many exciting activities at the beach.",
+          "visual": "🌴",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f334.svg"
+        },
+        {
+          "id": "g6u5-v33",
+          "word": "explore",
+          "phonetic": "/ɪkˈsplɔː/",
+          "meaning": "khám phá",
+          "example": "I want to explore the green island by wooden boat.",
+          "visual": "🌸",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
+        },
+        {
+          "id": "g6u5-v34",
+          "word": "go hiking",
+          "phonetic": "/ɡəʊ ˈhaɪkɪŋ/",
+          "meaning": "đi bộ đường dài",
+          "example": "It is dangerous to go hiking alone in the mountains.",
+          "visual": "🥾",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f97e.svg"
+        },
+        {
+          "id": "g6u5-v35",
+          "word": "on time",
+          "phonetic": "/ɒn taɪm/",
+          "meaning": "đúng giờ",
+          "example": "Remember that all club members must always arrive on time.",
+          "visual": "⏰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/23f0.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u5-g1",
-          "question": "I have ________ interesting questions to ask you about Ha Long.",
+          "question": "I have ________ questions to ask you about Ha Long.",
           "options": [
             "a few",
             "a little",
@@ -3453,7 +5212,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u5-g2",
-          "question": "Australia is a nice country with ________ natural wonders.",
+          "question": "Australia is nice; it has ________ natural wonders.",
           "options": [
             "many",
             "much",
@@ -3461,11 +5220,11 @@ window.APP_DATA.grades["6"] = {
             "any"
           ],
           "answer": 0,
-          "explanation": "\"Natural wonders\" là danh từ đếm được số nhiều nên dùng \"many\"."
+          "explanation": "\"Natural wonders\" là danh từ đếm được số nhiều dùng \"many\"."
         },
         {
           "id": "g6u5-g3",
-          "question": "Only ________ students can understand this difficult lesson today.",
+          "question": "Only ________ students can understand this difficult lesson.",
           "options": [
             "a few",
             "many",
@@ -3473,11 +5232,11 @@ window.APP_DATA.grades["6"] = {
             "much"
           ],
           "answer": 0,
-          "explanation": "\"Students\" là danh từ đếm được số nhiều, nghĩa \"chỉ một vài\" dùng \"a few\"."
+          "explanation": "Nghĩa \"chỉ một vài\" với danh từ đếm được số nhiều dùng \"a few\"."
         },
         {
           "id": "g6u5-g4",
-          "question": "It is a dry area, so there isn't ________ rain.",
+          "question": "It is a dry area; there isn't ________ rain.",
           "options": [
             "much",
             "many",
@@ -3489,7 +5248,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u5-g5",
-          "question": "We've got very ________ time before our train leaves now.",
+          "question": "We've got very ________ time left. Hurry up!",
           "options": [
             "little",
             "few",
@@ -3497,11 +5256,11 @@ window.APP_DATA.grades["6"] = {
             "a few"
           ],
           "answer": 0,
-          "explanation": "\"Time\" là danh từ không đếm được, nghĩa \"rất ít\" dùng \"little\"."
+          "explanation": "\"Time\" không đếm được, nghĩa \"rất ít\" dùng \"little\"."
         },
         {
           "id": "g6u5-g6",
-          "question": "How ________ books are there in your school bag now?",
+          "question": "How ________ books are there in your school bag?",
           "options": [
             "many",
             "much",
@@ -3509,11 +5268,11 @@ window.APP_DATA.grades["6"] = {
             "some"
           ],
           "answer": 0,
-          "explanation": "\"Books\" là danh từ đếm được số nhiều nên dùng \"How many\"."
+          "explanation": "\"Books\" đếm được số nhiều nên dùng \"How many\"."
         },
         {
           "id": "g6u5-g7",
-          "question": "There isn't ________ milk left in the fridge at all.",
+          "question": "There isn't ________ milk left in the fridge.",
           "options": [
             "any",
             "some",
@@ -3521,11 +5280,11 @@ window.APP_DATA.grades["6"] = {
             "a"
           ],
           "answer": 0,
-          "explanation": "\"Milk\" không đếm được và câu phủ định dùng \"any\"."
+          "explanation": "\"Milk\" không đếm được trong câu phủ định dùng \"any\"."
         },
         {
           "id": "g6u5-g8",
-          "question": "How ________ sugar do you need for your tea, Mum?",
+          "question": "How ________ sugar do you need for your tea?",
           "options": [
             "much",
             "many",
@@ -3533,11 +5292,11 @@ window.APP_DATA.grades["6"] = {
             "any"
           ],
           "answer": 0,
-          "explanation": "\"Sugar\" là danh từ không đếm được nên dùng \"How much\"."
+          "explanation": "\"Sugar\" không đếm được nên dùng \"How much\"."
         },
         {
           "id": "g6u5-g9",
-          "question": "We need to buy ________ new furniture for our house.",
+          "question": "We need to buy ________ new furniture today.",
           "options": [
             "some",
             "many",
@@ -3545,11 +5304,11 @@ window.APP_DATA.grades["6"] = {
             "a"
           ],
           "answer": 0,
-          "explanation": "\"Furniture\" không đếm được, câu khẳng định dùng \"some\"."
+          "explanation": "\"Furniture\" không đếm được trong câu khẳng định dùng \"some\"."
         },
         {
           "id": "g6u5-g10",
-          "question": "There is ________ big cave in this area of Viet Nam.",
+          "question": "There is ________ big cave in Quang Binh Province.",
           "options": [
             "a",
             "some",
@@ -3557,143 +5316,23 @@ window.APP_DATA.grades["6"] = {
             "any"
           ],
           "answer": 0,
-          "explanation": "\"Big cave\" là danh từ đếm được số ít bắt đầu bằng phụ âm dùng \"a\"."
+          "explanation": "\"Big cave\" đếm được số ít, bắt đầu phụ âm dùng \"a\"."
         },
         {
           "id": "g6u5-g11",
-          "question": "You ________ leave the hotel room before 12 o'clock noon.",
+          "question": "How many candles ________ on that birthday cake?",
           "options": [
-            "must",
-            "mustn't",
-            "shouldn't",
-            "aren't"
+            "are",
+            "is",
+            "am",
+            "be"
           ],
           "answer": 0,
-          "explanation": "Dùng \"must\" để diễn tả quy định bắt buộc cần thực hiện."
+          "explanation": "\"Candles\" là danh từ số nhiều nên dùng động từ \"are\"."
         },
         {
           "id": "g6u5-g12",
-          "question": "You ________ make lots of noise inside the quiet museum.",
-          "options": [
-            "mustn't",
-            "must",
-            "should",
-            "are"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"mustn't\" để diễn tả điều cấm không được phép làm."
-        },
-        {
-          "id": "g6u5-g13",
-          "question": "My mum says you ________ always tell the truth honestly.",
-          "options": [
-            "must",
-            "mustn't",
-            "can't",
-            "shouldn't"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"must\" để nhấn mạnh điều rất cần thiết phải làm."
-        },
-        {
-          "id": "g6u5-g14",
-          "question": "You know you ________ go to bed with shoes on.",
-          "options": [
-            "mustn't",
-            "must",
-            "should",
-            "can"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"mustn't\" để chỉ hành động không được phép làm."
-        },
-        {
-          "id": "g6u5-g15",
-          "question": "I want to speak English better, so I ________ practise.",
-          "options": [
-            "must",
-            "mustn't",
-            "shouldn't",
-            "won't"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"must\" chỉ sự cần thiết phải luyện tập thêm."
-        },
-        {
-          "id": "g6u5-g16",
-          "question": "The children ________ very tired after a day of fun.",
-          "options": [
-            "are",
-            "is",
-            "am",
-            "be"
-          ],
-          "answer": 0,
-          "explanation": "\"The children\" là danh từ số nhiều nên dùng động từ \"are\"."
-        },
-        {
-          "id": "g6u5-g17",
-          "question": "Be careful! The water in that river ________ very deep.",
-          "options": [
-            "is",
-            "are",
-            "am",
-            "be"
-          ],
-          "answer": 0,
-          "explanation": "\"The water\" là danh từ không đếm được nên dùng \"is\"."
-        },
-        {
-          "id": "g6u5-g18",
-          "question": "My mother uses real ________ in the cakes she bakes.",
-          "options": [
-            "butter",
-            "butters",
-            "cake",
-            "cakes"
-          ],
-          "answer": 0,
-          "explanation": "\"Butter\" là danh từ không đếm được, không chia số nhiều."
-        },
-        {
-          "id": "g6u5-g19",
-          "question": "Remember to bring the necessary travel ________ on trips.",
-          "options": [
-            "items",
-            "item",
-            "luggage",
-            "luggages"
-          ],
-          "answer": 0,
-          "explanation": "Sau tính từ số nhiều/cụm chỉ đồ đạc dùng số nhiều \"items\"."
-        },
-        {
-          "id": "g6u5-g20",
-          "question": "How about meeting in the canteen for some ________?",
-          "options": [
-            "tea",
-            "teas",
-            "apple",
-            "apples"
-          ],
-          "answer": 0,
-          "explanation": "\"Tea\" là danh từ không đếm được dùng sau \"some\"."
-        },
-        {
-          "id": "g6u5-g21",
-          "question": "How many candles ________ on that birthday cake today?",
-          "options": [
-            "are",
-            "is",
-            "am",
-            "be"
-          ],
-          "answer": 0,
-          "explanation": "\"Candles\" là danh từ số nhiều nên động từ to be là \"are\"."
-        },
-        {
-          "id": "g6u5-g22",
-          "question": "There ________ so much snow on the mountain road.",
+          "question": "There ________ so much white snow on the road.",
           "options": [
             "is",
             "are",
@@ -3701,35 +5340,47 @@ window.APP_DATA.grades["6"] = {
             "be"
           ],
           "answer": 0,
-          "explanation": "\"Snow\" là danh từ không đếm được nên đi với động từ số ít \"is\"."
+          "explanation": "\"Snow\" là danh từ không đếm được nên đi với \"is\"."
         },
         {
-          "id": "g6u5-g23",
-          "question": "Don't take too much ________ on your short holiday trip.",
+          "id": "g6u5-g13",
+          "question": "Don't take too much ________ on your short trip.",
           "options": [
             "luggage",
             "luggages",
             "bags",
-            "bottles"
+            "suitcases"
           ],
           "answer": 0,
-          "explanation": "\"Luggage\" là danh từ không đếm được, không thêm \"-s\"."
+          "explanation": "\"Luggage\" (hành lý) là danh từ không đếm được, không thêm \"s\"."
         },
         {
-          "id": "g6u5-g24",
-          "question": "It's dangerous to go hiking there; you ________ tell someone.",
+          "id": "g6u5-g14",
+          "question": "There is not ________ milk left in the bottle.",
+          "options": [
+            "much",
+            "many",
+            "a few",
+            "a"
+          ],
+          "answer": 0,
+          "explanation": "\"Milk\" không đếm được trong câu phủ định dùng \"much\"."
+        },
+        {
+          "id": "g6u5-g15",
+          "question": "You ________ leave the hotel room before 12 o'clock.",
           "options": [
             "must",
             "mustn't",
             "shouldn't",
-            "can't"
+            "aren't"
           ],
           "answer": 0,
-          "explanation": "Dùng \"must\" để nhấn mạnh điều bắt buộc giữ an toàn."
+          "explanation": "Quy định bắt buộc của khách sạn dùng động từ khuyết thiếu \"must\"."
         },
         {
-          "id": "g6u5-g25",
-          "question": "You ________ bring any heavy or unnecessary things with you.",
+          "id": "g6u5-g16",
+          "question": "You ________ make lots of noise in the museum.",
           "options": [
             "mustn't",
             "must",
@@ -3737,21 +5388,69 @@ window.APP_DATA.grades["6"] = {
             "are"
           ],
           "answer": 0,
-          "explanation": "Dùng \"mustn't\" để chỉ điều không nên/không được mang theo."
+          "explanation": "Hành động bị cấm trong bảo tàng dùng \"mustn't\"."
+        },
+        {
+          "id": "g6u5-g17",
+          "question": "My mum says you ________ always tell the truth.",
+          "options": [
+            "must",
+            "mustn't",
+            "can't",
+            "shouldn't"
+          ],
+          "answer": 0,
+          "explanation": "Nhấn mạnh điều rất quan trọng cần làm dùng \"must\"."
+        },
+        {
+          "id": "g6u5-g18",
+          "question": "You know you ________ go to bed with shoes.",
+          "options": [
+            "mustn't",
+            "must",
+            "should",
+            "can"
+          ],
+          "answer": 0,
+          "explanation": "Điều không được phép làm dùng \"mustn't\"."
+        },
+        {
+          "id": "g6u5-g19",
+          "question": "It's dangerous there; you ________ tell someone first.",
+          "options": [
+            "must",
+            "mustn't",
+            "shouldn't",
+            "can't"
+          ],
+          "answer": 0,
+          "explanation": "Điều cần thiết để đảm bảo an toàn khi đi núi dùng \"must\"."
+        },
+        {
+          "id": "g6u5-g20",
+          "question": "You ________ forget to bring a map when hiking.",
+          "options": [
+            "mustn't",
+            "must",
+            "should",
+            "are"
+          ],
+          "answer": 0,
+          "explanation": "Lời nhắc nhở quan trọng không được quên dùng \"mustn't\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u5-s1",
-          "sentence": "Ha Long Bay is Viet Nam's number one natural wonder.",
+          "sentence": "Ha Long Bay is Viet Nam's most famous natural wonder.",
           "chunks": [
             "Ha Long",
             "Bay is",
             "Viet Nam's",
-            "number one",
+            "most famous",
             "natural wonder."
           ],
-          "meaning": "Vịnh Hạ Long là kì quan thiên nhiên số một của Việt Nam.",
+          "meaning": "Vịnh Hạ Long là kì quan thiên nhiên nổi tiếng nhất.",
           "note": "Ôn từ vựng: natural wonder (/ˈnætʃrəl ˈwʌndə/) = kì quan thiên nhiên"
         },
         {
@@ -3765,46 +5464,46 @@ window.APP_DATA.grades["6"] = {
             "Lao Cai."
           ],
           "meaning": "Núi Fansipan là một ngọn núi rất cao ở Lào Cai.",
-          "note": "Ôn từ vựng: mountain (/ˈmaʊntən/) = núi"
+          "note": "Ôn từ vựng: mountain (/ˈmaʊntən/) = ngọn núi"
         },
         {
           "id": "g6u5-s3",
-          "sentence": "We saw a boat sailing slowly along the wide river.",
+          "sentence": "A small wooden boat is sailing along the blue river.",
           "chunks": [
-            "We saw",
-            "a boat",
-            "sailing slowly",
+            "A small",
+            "wooden boat",
+            "is sailing",
             "along the",
-            "wide river."
+            "blue river."
           ],
-          "meaning": "Chúng tôi thấy một chiếc thuyền trôi chậm rãi dọc con sông rộng.",
-          "note": "Ôn từ vựng: river (/ˈrɪvə/) = sông"
+          "meaning": "Một chiếc thuyền gỗ nhỏ đang đi dọc dòng sông xanh.",
+          "note": "Ôn từ vựng: river (/ˈrɪvə/) = dòng sông"
         },
         {
           "id": "g6u5-s4",
-          "sentence": "Ban Gioc Waterfall is a famous waterfall in Cao Bang.",
+          "sentence": "Ban Gioc is a magnificent waterfall in Cao Bang Province.",
           "chunks": [
             "Ban Gioc",
-            "Waterfall is",
-            "a famous",
-            "waterfall in",
-            "Cao Bang."
+            "is a",
+            "magnificent waterfall",
+            "in Cao",
+            "Bang Province."
           ],
-          "meaning": "Thác Bản Giốc là một thác nước nổi tiếng ở Cao Bằng.",
+          "meaning": "Bản Giốc là một thác nước hùng vĩ ở tỉnh Cao Bằng.",
           "note": "Ôn từ vựng: waterfall (/ˈwɔːtəfɔːl/) = thác nước"
         },
         {
           "id": "g6u5-s5",
-          "sentence": "Cuc Phuong is a famous national forest in Viet Nam.",
+          "sentence": "Cuc Phuong is a famous green forest in Viet Nam.",
           "chunks": [
             "Cuc Phuong",
             "is a",
-            "famous national",
+            "famous green",
             "forest in",
             "Viet Nam."
           ],
-          "meaning": "Cúc Phương là một khu rừng quốc gia nổi tiếng ở Việt Nam.",
-          "note": "Ôn từ vựng: forest (/ˈfɒrɪst/) = rừng"
+          "meaning": "Cúc Phương là một khu rừng xanh nổi tiếng ở Việt Nam.",
+          "note": "Ôn từ vựng: forest (/ˈfɒrɪst/) = khu rừng"
         },
         {
           "id": "g6u5-s6",
@@ -3821,71 +5520,86 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u5-s7",
-          "sentence": "A desert is a large land area with little water.",
+          "sentence": "A desert is a huge area of land with little water.",
           "chunks": [
             "A desert",
             "is a",
-            "large land",
-            "area with",
-            "little water."
+            "huge area",
+            "of land",
+            "with little",
+            "water."
           ],
-          "meaning": "Sa mạc là vùng đất rộng lớn có rất ít nước.",
+          "meaning": "Sa mạc là một vùng đất khổng lồ có rất ít nước.",
           "note": "Ôn từ vựng: desert (/ˈdezət/) = sa mạc"
         },
         {
           "id": "g6u5-s8",
-          "sentence": "Tuan Chau has beautiful beaches for tourists to enjoy.",
+          "sentence": "Tuan Chau has clean sandy beaches for tourists to enjoy.",
           "chunks": [
             "Tuan Chau",
-            "has beautiful",
-            "beaches for",
-            "tourists to",
-            "enjoy."
+            "has clean",
+            "sandy beaches",
+            "for tourists",
+            "to enjoy."
           ],
-          "meaning": "Tuần Châu có những bãi biển đẹp cho du khách tận hưởng.",
+          "meaning": "Tuần Châu có những bãi biển cát sạch cho du khách.",
           "note": "Ôn từ vựng: beach (/biːtʃ/) = bãi biển"
         },
         {
           "id": "g6u5-s9",
-          "sentence": "Ha Long Bay has many big and small green islands.",
+          "sentence": "Ha Long Bay has thousands of big and small islands.",
           "chunks": [
             "Ha Long",
             "Bay has",
-            "many big",
-            "and small",
-            "green islands."
+            "thousands of",
+            "big and",
+            "small islands."
           ],
-          "meaning": "Vịnh Hạ Long có nhiều hòn đảo xanh lớn và nhỏ.",
-          "note": "Ôn từ vựng: island (/ˈaɪlənd/) = đảo, hòn đảo"
+          "meaning": "Vịnh Hạ Long có hàng nghìn hòn đảo lớn và nhỏ.",
+          "note": "Ôn từ vựng: island (/ˈaɪlənd/) = hòn đảo"
         },
         {
           "id": "g6u5-s10",
-          "sentence": "The Himalayas is a famous mountain range in Asia.",
+          "sentence": "Many tourists visit Ha Long Bay every summer for seafood.",
           "chunks": [
-            "The Himalayas",
-            "is a",
-            "famous mountain",
-            "range in",
-            "Asia."
+            "Many tourists",
+            "visit Ha",
+            "Long Bay",
+            "every summer",
+            "for seafood."
           ],
-          "meaning": "Dãy Himalaya là một dãy núi nổi tiếng ở châu Á.",
-          "note": "Ôn từ vựng: mountain range (/ˈmaʊntən reɪndʒ/) = dãy núi"
+          "meaning": "Nhiều du khách đến thăm Vịnh Hạ Long mỗi mùa hè.",
+          "note": "Ôn từ vựng: bay (/beɪ/) = vịnh"
         },
         {
           "id": "g6u5-s11",
-          "sentence": "Mui Ne is popular for its amazing natural landscapes.",
+          "sentence": "Cat Tien is a famous national park in southern Viet Nam.",
+          "chunks": [
+            "Cat Tien",
+            "is a",
+            "famous national",
+            "park in",
+            "southern Viet",
+            "Nam."
+          ],
+          "meaning": "Cát Tiên là một vườn quốc gia nổi tiếng ở miền Nam.",
+          "note": "Ôn từ vựng: national park (/ˌnæʃnəl ˈpɑːk/) = vườn quốc gia"
+        },
+        {
+          "id": "g6u5-s12",
+          "sentence": "Mui Ne is popular for its amazing red sand landscape.",
           "chunks": [
             "Mui Ne",
             "is popular",
             "for its",
-            "amazing natural",
-            "landscapes."
+            "amazing red",
+            "sand landscape."
           ],
-          "meaning": "Mũi Né nổi tiếng với những phong cảnh thiên nhiên tuyệt vời.",
+          "meaning": "Mũi Né nổi tiếng với phong cảnh cát đỏ tuyệt đẹp.",
           "note": "Ôn từ vựng: landscape (/ˈlændskeɪp/) = phong cảnh"
         },
         {
-          "id": "g6u5-s12",
+          "id": "g6u5-s13",
           "sentence": "Ha Long Bay is charming and the scenery is wonderful.",
           "chunks": [
             "Ha Long",
@@ -3894,176 +5608,297 @@ window.APP_DATA.grades["6"] = {
             "the scenery",
             "is wonderful."
           ],
-          "meaning": "Vịnh Hạ Long quyến rũ và phong cảnh thì tuyệt vời.",
-          "note": "Ôn từ vựng: scenery (/ˈsiːnəri/) = phong cảnh (nói chung)"
+          "meaning": "Vịnh Hạ Long quyến rũ và cảnh đẹp thì thật tuyệt vời.",
+          "note": "Ôn từ vựng: scenery (/ˈsiːnəri/) = cảnh đẹp"
         },
         {
-          "id": "g6u5-s13",
-          "sentence": "Ganh Da Dia has natural rocks of different shapes.",
+          "id": "g6u5-s14",
+          "sentence": "Ganh Da Dia has natural rocks of many different shapes.",
           "chunks": [
             "Ganh Da",
             "Dia has",
             "natural rocks",
-            "of different",
-            "shapes."
+            "of many",
+            "different shapes."
           ],
-          "meaning": "Gành Đá Đĩa có những phiến đá tự nhiên nhiều hình dạng.",
-          "note": "Ôn từ vựng: rock (/rɒk/) = tảng đá, phiến đá"
-        },
-        {
-          "id": "g6u5-s14",
-          "sentence": "Mount Fansipan is in Lao Cai in northern Viet Nam.",
-          "chunks": [
-            "Mount Fansipan",
-            "is in",
-            "Lao Cai",
-            "in northern",
-            "Viet Nam."
-          ],
-          "meaning": "Núi Fansipan ở Lào Cai thuộc miền Bắc Việt Nam.",
-          "note": "Ôn từ vựng: mount (/maʊnt/) = núi, đỉnh núi"
+          "meaning": "Gành Đá Đĩa có những tảng đá tự nhiên nhiều hình dạng.",
+          "note": "Ôn từ vựng: rock (/rɒk/) = tảng đá"
         },
         {
           "id": "g6u5-s15",
-          "sentence": "My foot hurts, so I need a plaster now.",
+          "sentence": "The best time to visit Mui Ne sand dunes is morning.",
+          "chunks": [
+            "The best",
+            "time to",
+            "visit Mui",
+            "Ne sand",
+            "dunes is",
+            "morning."
+          ],
+          "meaning": "Thời điểm đẹp nhất thăm đồi cát Mũi Né là buổi sáng.",
+          "note": "Ôn từ vựng: sand dune (/ˈsænd djuːn/) = đồi cát"
+        },
+        {
+          "id": "g6u5-s16",
+          "sentence": "Tourists can ride a bike down the sandy slopes there.",
+          "chunks": [
+            "Tourists can",
+            "ride a",
+            "bike down",
+            "the sandy",
+            "slopes there."
+          ],
+          "meaning": "Du khách có thể đạp xe xuống những con dốc cát.",
+          "note": "Ôn từ vựng: slope (/sləʊp/) = con dốc"
+        },
+        {
+          "id": "g6u5-s17",
+          "sentence": "Visitors can enjoy fresh and tasty seafood at Tuan Chau.",
+          "chunks": [
+            "Visitors can",
+            "enjoy fresh",
+            "and tasty",
+            "seafood at",
+            "Tuan Chau."
+          ],
+          "meaning": "Du khách có thể thưởng thức hải sản tươi ngon ở Tuần Châu.",
+          "note": "Ôn từ vựng: seafood (/ˈsiːfuːd/) = hải sản"
+        },
+        {
+          "id": "g6u5-s18",
+          "sentence": "My foot hurts, so I need to put a plaster on.",
           "chunks": [
             "My foot",
             "hurts,",
             "so I",
-            "need a",
-            "plaster now."
+            "need to",
+            "put a",
+            "plaster on."
           ],
-          "meaning": "Chân tôi bị đau, nên tôi cần một miếng băng y tế ngay.",
-          "note": "Ôn từ vựng: plaster (/ˈplɑːstə/) = băng, gạc y tế"
-        },
-        {
-          "id": "g6u5-s16",
-          "sentence": "A sleeping bag is useful when camping overnight outside.",
-          "chunks": [
-            "A sleeping",
-            "bag is",
-            "useful when",
-            "camping overnight",
-            "outside."
-          ],
-          "meaning": "Túi ngủ rất hữu ích khi đi cắm trại qua đêm ngoài trời.",
-          "note": "Ôn từ vựng: sleeping bag (/ˈsliːpɪŋ bæɡ/) = túi ngủ"
-        },
-        {
-          "id": "g6u5-s17",
-          "sentence": "All my travel items are packed in my backpack.",
-          "chunks": [
-            "All my",
-            "travel items",
-            "are packed",
-            "in my",
-            "backpack."
-          ],
-          "meaning": "Mọi đồ dùng du lịch của tôi đã xếp vào ba-lô.",
-          "note": "Ôn từ vựng: backpack (/ˈbækpæk/) = ba-lô"
-        },
-        {
-          "id": "g6u5-s18",
-          "sentence": "We're lost in the woods; give me the compass.",
-          "chunks": [
-            "We're lost",
-            "in the",
-            "woods;",
-            "give me",
-            "the compass."
-          ],
-          "meaning": "Chúng ta bị lạc trong rừng; hãy đưa cho tôi la bàn.",
-          "note": "Ôn từ vựng: compass (/ˈkʌmpəs/) = la bàn"
+          "meaning": "Chân tôi bị đau nên tôi cần dán băng cá nhân.",
+          "note": "Ôn từ vựng: plaster (/ˈplɑːstə/) = băng dán cá nhân"
         },
         {
           "id": "g6u5-s19",
-          "sentence": "Remember to wear suncream when you visit the beach.",
+          "sentence": "A warm sleeping bag is useful when you camp overnight.",
           "chunks": [
-            "Remember to",
-            "wear suncream",
+            "A warm",
+            "sleeping bag",
+            "is useful",
             "when you",
-            "visit the",
-            "beach."
+            "camp overnight."
           ],
-          "meaning": "Hãy nhớ thoa kem chống nắng khi bạn đến thăm bãi biển.",
-          "note": "Ôn từ vựng: suncream (/ˈsʌnkriːm/) = kem chống nắng"
+          "meaning": "Một chiếc túi ngủ ấm áp rất hữu ích khi cắm trại.",
+          "note": "Ôn từ vựng: sleeping bag (/ˈsliːpɪŋ bæɡ/) = túi ngủ"
         },
         {
           "id": "g6u5-s20",
-          "sentence": "Please pass me those small scissors on the table.",
+          "sentence": "I finished packing and put all things in my backpack.",
           "chunks": [
-            "Please pass",
-            "me those",
-            "small scissors",
-            "on the",
-            "table."
+            "I finished",
+            "packing and",
+            "put all",
+            "things in",
+            "my backpack."
           ],
-          "meaning": "Làm ơn đưa cho tôi chiếc kéo nhỏ ở trên bàn.",
-          "note": "Ôn từ vựng: scissors (/ˈsɪzəz/) = cái kéo"
+          "meaning": "Tôi đã gói xong và cất mọi thứ vào ba-lô.",
+          "note": "Ôn từ vựng: backpack (/ˈbækpæk/) = ba-lô"
         },
         {
           "id": "g6u5-s21",
-          "sentence": "We can visit the islands and caves by small boat.",
+          "sentence": "It is sunny today, so put on some suncream first.",
           "chunks": [
-            "We can",
-            "visit the",
-            "islands and",
-            "caves by",
-            "small boat."
+            "It is",
+            "sunny today,",
+            "so put",
+            "on some",
+            "suncream first."
           ],
-          "meaning": "Chúng ta có thể thăm các hòn đảo và hang động bằng thuyền nhỏ.",
-          "note": "Ôn từ vựng: boat (/bəʊt/) = con thuyền"
+          "meaning": "Hôm nay trời nắng nên hãy thoa một ít kem chống nắng.",
+          "note": "Ôn từ vựng: suncream (/ˈsʌnkriːm/) = kem chống nắng"
         },
         {
           "id": "g6u5-s22",
-          "sentence": "You mustn't litter when visiting any natural wonders today.",
+          "sentence": "Please bring a pair of small scissors for our trip.",
           "chunks": [
-            "You mustn't",
-            "litter when",
-            "visiting any",
-            "natural wonders",
-            "today."
+            "Please bring",
+            "a pair",
+            "of small",
+            "scissors for",
+            "our trip."
           ],
-          "meaning": "Bạn không được vứt rác khi đi thăm các kì quan thiên nhiên.",
-          "note": "Ôn từ vựng: litter (/ˈlɪtə/) = rác thải, vứt rác"
+          "meaning": "Làm ơn mang theo một chiếc kéo nhỏ cho chuyến đi.",
+          "note": "Ôn từ vựng: scissors (/ˈsɪzəz/) = cái kéo"
         },
         {
           "id": "g6u5-s23",
-          "sentence": "Ganh Da Dia in Phu Yen looks really amazing today.",
+          "sentence": "You must bring a waterproof coat to the rainy mountains.",
+          "chunks": [
+            "You must",
+            "bring a",
+            "waterproof coat",
+            "to the",
+            "rainy mountains."
+          ],
+          "meaning": "Bạn phải mang áo khoác chống nước lên vùng núi mưa.",
+          "note": "Ôn từ vựng: waterproof coat (/ˈwɔːtəpruːf kəʊt/) = áo khoác chống nước"
+        },
+        {
+          "id": "g6u5-s24",
+          "sentence": "Remember to bring an umbrella because it often rains there.",
+          "chunks": [
+            "Remember to",
+            "bring an",
+            "umbrella because",
+            "it often",
+            "rains there."
+          ],
+          "meaning": "Hãy nhớ mang theo một cái ô vì ở đó hay mưa.",
+          "note": "Ôn từ vựng: umbrella (/ʌmˈbrelə/) = cái ô"
+        },
+        {
+          "id": "g6u5-s25",
+          "sentence": "Don't take too much heavy luggage on your short trip.",
+          "chunks": [
+            "Don't take",
+            "too much",
+            "heavy luggage",
+            "on your",
+            "short trip."
+          ],
+          "meaning": "Đừng mang quá nhiều hành lý nặng cho chuyến đi ngắn.",
+          "note": "Ôn từ vựng: luggage (/ˈlʌɡɪdʒ/) = hành lý"
+        },
+        {
+          "id": "g6u5-s26",
+          "sentence": "We often go camping in the forest on summer weekends.",
+          "chunks": [
+            "We often",
+            "go camping",
+            "in the",
+            "forest on",
+            "summer weekends."
+          ],
+          "meaning": "Chúng tôi thường đi cắm trại trong rừng cuối tuần mùa hè.",
+          "note": "Ôn từ vựng: go camping (/ɡəʊ ˈkæmpɪŋ/) = đi cắm trại"
+        },
+        {
+          "id": "g6u5-s27",
+          "sentence": "Ganh Da Dia in Phu Yen looks really amazing in photos.",
           "chunks": [
             "Ganh Da",
             "Dia in",
             "Phu Yen",
             "looks really",
-            "amazing today."
+            "amazing in",
+            "photos."
           ],
-          "meaning": "Gành Đá Đĩa ở Phú Yên hôm nay trông thực sự tuyệt vời.",
+          "meaning": "Gành Đá Đĩa ở Phú Yên trông thực sự tuyệt vời.",
           "note": "Ôn từ vựng: amazing (/əˈmeɪzɪŋ/) = tuyệt vời"
         },
         {
-          "id": "g6u5-s24",
-          "sentence": "Viet Nam has both natural and man-made wonders.",
+          "id": "g6u5-s28",
+          "sentence": "The islands in Ha Long Bay look green and charming.",
           "chunks": [
-            "Viet Nam",
-            "has both",
-            "natural and",
-            "man-made wonders."
+            "The islands",
+            "in Ha",
+            "Long Bay",
+            "look green",
+            "and charming."
           ],
-          "meaning": "Việt Nam có cả các kì quan thiên nhiên và nhân tạo.",
+          "meaning": "Các hòn đảo ở Vịnh Hạ Long trông xanh và quyến rũ.",
+          "note": "Ôn từ vựng: charming (/ˈtʃɑːmɪŋ/) = quyến rũ"
+        },
+        {
+          "id": "g6u5-s29",
+          "sentence": "You must bring only the necessary travel items with you.",
+          "chunks": [
+            "You must",
+            "bring only",
+            "the necessary",
+            "travel items",
+            "with you."
+          ],
+          "meaning": "Bạn chỉ được mang theo những đồ du lịch cần thiết thôi.",
+          "note": "Ôn từ vựng: necessary (/ˈnesəsəri/) = cần thiết"
+        },
+        {
+          "id": "g6u5-s30",
+          "sentence": "There are many natural and man-made wonders in Viet Nam.",
+          "chunks": [
+            "There are",
+            "many natural",
+            "and man-made",
+            "wonders in",
+            "Viet Nam."
+          ],
+          "meaning": "Có nhiều kỳ quan thiên nhiên và nhân tạo ở Việt Nam.",
           "note": "Ôn từ vựng: man-made (/ˌmæn ˈmeɪd/) = nhân tạo"
         },
         {
-          "id": "g6u5-s25",
-          "sentence": "Tourists can join in exciting activities at the beach.",
+          "id": "g6u5-s31",
+          "sentence": "Visitors must follow the rules and must not litter here.",
           "chunks": [
-            "Tourists can",
-            "join in",
-            "exciting activities",
-            "at the",
-            "beach."
+            "Visitors must",
+            "follow the",
+            "rules and",
+            "must not",
+            "litter here."
           ],
-          "meaning": "Du khách có thể tham gia các hoạt động thú vị ở bãi biển.",
+          "meaning": "Du khách phải tuân theo nội quy và không được vứt rác.",
+          "note": "Ôn từ vựng: litter (/ˈlɪtə/) = vứt rác"
+        },
+        {
+          "id": "g6u5-s32",
+          "sentence": "You can join in many exciting activities at the beach.",
+          "chunks": [
+            "You can",
+            "join in",
+            "many exciting",
+            "activities at",
+            "the beach."
+          ],
+          "meaning": "Bạn có thể tham gia nhiều hoạt động thú vị ở bãi biển.",
           "note": "Ôn từ vựng: join in (/dʒɔɪn ɪn/) = tham gia"
+        },
+        {
+          "id": "g6u5-s33",
+          "sentence": "I want to explore the green island by wooden boat.",
+          "chunks": [
+            "I want",
+            "to explore",
+            "the green",
+            "island by",
+            "wooden boat."
+          ],
+          "meaning": "Tôi muốn khám phá hòn đảo xanh bằng thuyền gỗ.",
+          "note": "Ôn từ vựng: explore (/ɪkˈsplɔː/) = khám phá"
+        },
+        {
+          "id": "g6u5-s34",
+          "sentence": "It is dangerous to go hiking alone in the mountains.",
+          "chunks": [
+            "It is",
+            "dangerous to",
+            "go hiking",
+            "alone in",
+            "the mountains."
+          ],
+          "meaning": "Rất nguy hiểm khi đi bộ đường dài một mình trên núi.",
+          "note": "Ôn từ vựng: go hiking (/ɡəʊ ˈhaɪkɪŋ/) = đi bộ đường dài"
+        },
+        {
+          "id": "g6u5-s35",
+          "sentence": "Remember that all club members must always arrive on time.",
+          "chunks": [
+            "Remember that",
+            "all club",
+            "members must",
+            "always arrive",
+            "on time."
+          ],
+          "meaning": "Hãy nhớ rằng tất cả thành viên phải luôn đến đúng giờ.",
+          "note": "Ôn từ vựng: on time (/ɒn taɪm/) = đúng giờ"
         }
       ]
     },
@@ -4074,184 +5909,359 @@ window.APP_DATA.grades["6"] = {
       "vocab": [
         {
           "id": "g6u6-v1",
-          "word": "lucky money",
-          "phonetic": "/ˈlʌki ˈmʌni/",
-          "meaning": "tiền lì xì",
-          "example": "Children get lucky money in red envelopes at Tet."
+          "word": "celebrate",
+          "phonetic": "/ˈselɪbreɪt/",
+          "meaning": "ăn mừng, tổ chức",
+          "example": "In Viet Nam, we celebrate Tet in January or February.",
+          "visual": "🎉",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f389.svg"
         },
         {
           "id": "g6u6-v2",
-          "word": "peach flowers",
-          "phonetic": "/piːtʃ ˈflaʊəz/",
-          "meaning": "hoa đào",
-          "example": "People in northern Viet Nam buy peach flowers for Tet."
+          "word": "decorate",
+          "phonetic": "/ˈdekəreɪt/",
+          "meaning": "trang trí",
+          "example": "Before Tet, we clean and decorate our homes with flowers.",
+          "visual": "🎀",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f380.svg"
         },
         {
           "id": "g6u6-v3",
           "word": "family gathering",
           "phonetic": "/ˈfæməli ˈɡæðərɪŋ/",
           "meaning": "sum họp gia đình",
-          "example": "Tet is a happy time for family gatherings everywhere."
+          "example": "Tet is a happy time for every big family gathering.",
+          "visual": "👨‍👩‍👧‍👦",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f468-200d-1f469-200d-1f467-200d-1f466.svg"
         },
         {
           "id": "g6u6-v4",
-          "word": "firework",
-          "phonetic": "/ˈfaɪəwɜːk/",
-          "meaning": "pháo hoa",
-          "example": "We watch colourful fireworks on New Year's Eve night."
+          "word": "lucky money",
+          "phonetic": "/ˈlʌki ˈmʌni/",
+          "meaning": "tiền lì xì",
+          "example": "Children dress nicely and get lucky money at Tet holiday.",
+          "visual": "🧧",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e7.svg"
         },
         {
           "id": "g6u6-v5",
-          "word": "furniture",
-          "phonetic": "/ˈfɜːnɪtʃə/",
-          "meaning": "đồ đạc trong nhà",
-          "example": "We clean all the furniture before Tet starts here."
+          "word": "red envelope",
+          "phonetic": "/red ˈenvələʊp/",
+          "meaning": "phong bao đỏ",
+          "example": "My mother puts new money into bright red envelopes daily.",
+          "visual": "💰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4b0.svg"
         },
         {
           "id": "g6u6-v6",
-          "word": "relative",
-          "phonetic": "/ˈrelətɪv/",
-          "meaning": "bà con (họ hàng)",
-          "example": "On New Year's Day, we visit our relatives early."
+          "word": "peach flower",
+          "phonetic": "/piːtʃ ˈflaʊə/",
+          "meaning": "hoa đào",
+          "example": "People in northern Viet Nam buy peach flowers for Tet.",
+          "visual": "🌸",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
         },
         {
           "id": "g6u6-v7",
-          "word": "decorate",
-          "phonetic": "/ˈdekəreɪt/",
-          "meaning": "trang hoàng, trang trí",
-          "example": "We decorate our house with flowers before Tet holiday."
-        },
-        {
-          "id": "g6u6-v8",
-          "word": "celebrate",
-          "phonetic": "/ˈselɪbreɪt/",
-          "meaning": "kỉ niệm, tổ chức",
-          "example": "In Viet Nam, we celebrate Tet in January or February."
-        },
-        {
-          "id": "g6u6-v9",
-          "word": "behave",
-          "phonetic": "/bɪˈheɪv/",
-          "meaning": "đối xử, cư xử",
-          "example": "Children should behave well during the Tet holiday days."
-        },
-        {
-          "id": "g6u6-v10",
-          "word": "cheer",
-          "phonetic": "/tʃɪə/",
-          "meaning": "chúc mừng, reo hò",
-          "example": "Everybody cheers and sings when the clock strikes midnight."
-        },
-        {
-          "id": "g6u6-v11",
-          "word": "strike",
-          "phonetic": "/straɪk/",
-          "meaning": "đánh, điểm (giờ)",
-          "example": "The big clock strikes twelve at midnight on Eve."
-        },
-        {
-          "id": "g6u6-v12",
-          "word": "throw",
-          "phonetic": "/θrəʊ/",
-          "meaning": "ném, vứt",
-          "example": "In Thailand, people throw water to wash bad luck."
-        },
-        {
-          "id": "g6u6-v13",
-          "word": "welcome",
-          "phonetic": "/ˈwelkəm/",
-          "meaning": "chào đón",
-          "example": "Families gather together to welcome the new spring happily."
-        },
-        {
-          "id": "g6u6-v14",
-          "word": "wish",
-          "phonetic": "/wɪʃ/",
-          "meaning": "điều ước, ước, chúc",
-          "example": "We say Happy New Year and wish everyone luck."
-        },
-        {
-          "id": "g6u6-v15",
-          "word": "luck",
-          "phonetic": "/lʌk/",
-          "meaning": "điều may mắn",
-          "example": "People buy salt at Tet to wish for luck."
-        },
-        {
-          "id": "g6u6-v16",
-          "word": "fun",
-          "phonetic": "/fʌn/",
-          "meaning": "sự vui đùa, vui vẻ",
-          "example": "We wish you a new year full of fun."
-        },
-        {
-          "id": "g6u6-v17",
           "word": "special food",
           "phonetic": "/ˈspeʃl fuːd/",
           "meaning": "món ăn đặc biệt",
-          "example": "My mum cooks special food like banh chung for Tet."
+          "example": "My mum cooks special food like banh chung during Tet.",
+          "visual": "🍲",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f372.svg"
         },
         {
-          "id": "g6u6-v18",
-          "word": "mochi rice cake",
-          "phonetic": "/ˈməʊtʃi raɪs keɪk/",
-          "meaning": "bánh gạo mochi",
-          "example": "Japanese people eat mochi rice cakes at New Year."
+          "id": "g6u6-v8",
+          "word": "rice cake",
+          "phonetic": "/raɪs keɪk/",
+          "meaning": "bánh gạo",
+          "example": "In Japan, people eat traditional mochi rice cakes at New Year.",
+          "visual": "🍡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f361.svg"
         },
         {
-          "id": "g6u6-v19",
-          "word": "clean the furniture",
-          "phonetic": "/kliːn ðə ˈfɜːnɪtʃə/",
-          "meaning": "lau dọn đồ đạc",
-          "example": "Children help their parents clean the furniture before Tet."
-        },
-        {
-          "id": "g6u6-v20",
-          "word": "make a wish",
-          "phonetic": "/meɪk ə wɪʃ/",
-          "meaning": "điều ước",
-          "example": "Children make a wish when New Year comes around."
-        },
-        {
-          "id": "g6u6-v21",
+          "id": "g6u6-v9",
           "word": "watch fireworks",
           "phonetic": "/wɒtʃ ˈfaɪəwɜːks/",
           "meaning": "xem pháo hoa",
-          "example": "We often watch fireworks with our family at midnight."
+          "example": "Families go out to watch fireworks on New Year's Eve.",
+          "visual": "🎆",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f386.svg"
         },
         {
-          "id": "g6u6-v22",
+          "id": "g6u6-v10",
           "word": "visit relatives",
           "phonetic": "/ˈvɪzɪt ˈrelətɪvz/",
           "meaning": "thăm họ hàng",
-          "example": "We dress nicely and visit relatives on New Year."
+          "example": "On New Year's Day, we dress nicely and visit relatives.",
+          "visual": "👨‍👩‍👧",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f468-200d-1f469-200d-1f467.svg"
         },
         {
-          "id": "g6u6-v23",
-          "word": "give lucky money",
-          "phonetic": "/ɡɪv ˈlʌki ˈmʌni/",
-          "meaning": "lì xì",
-          "example": "Grandparents give lucky money to children on Tet Day."
+          "id": "g6u6-v11",
+          "word": "make a wish",
+          "phonetic": "/meɪk ə wɪʃ/",
+          "meaning": "ước nguyện",
+          "example": "Every child loves to make a wish when New Year comes.",
+          "visual": "🌠",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f320.svg"
         },
         {
-          "id": "g6u6-v24",
+          "id": "g6u6-v12",
+          "word": "clean the house",
+          "phonetic": "/kliːn ðə haʊs/",
+          "meaning": "dọn dẹp nhà cửa",
+          "example": "Children should help their parents clean the house before Tet.",
+          "visual": "🧹",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f9.svg"
+        },
+        {
+          "id": "g6u6-v13",
+          "word": "do the shopping",
+          "phonetic": "/duː ðə ˈʃɒpɪŋ/",
+          "meaning": "đi mua sắm",
+          "example": "Parents do the shopping to buy new clothes before Tet.",
+          "visual": "🛍️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cd.svg"
+        },
+        {
+          "id": "g6u6-v14",
+          "word": "plant trees",
+          "phonetic": "/plɑːnt triːz/",
+          "meaning": "trồng cây",
+          "example": "Students often plant trees around their school in early spring.",
+          "visual": "🌱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f331.svg"
+        },
+        {
+          "id": "g6u6-v15",
+          "word": "dress beautifully",
+          "phonetic": "/dres ˈbjuːtɪfli/",
+          "meaning": "ăn mặc đẹp",
+          "example": "Children dress beautifully and visit their grandparents on Tet Day.",
+          "visual": "🍽️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+        },
+        {
+          "id": "g6u6-v16",
+          "word": "behave well",
+          "phonetic": "/bɪˈheɪv wel/",
+          "meaning": "cư xử tốt",
+          "example": "All children should behave well and be polite at Tet.",
+          "visual": "👍",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f44d.svg"
+        },
+        {
+          "id": "g6u6-v17",
           "word": "break things",
           "phonetic": "/breɪk θɪŋz/",
           "meaning": "làm vỡ đồ",
-          "example": "People shouldn't break things during the first Tet days."
+          "example": "Vietnamese people believe they shouldn't break things during Tet days.",
+          "visual": "🎊",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38a.svg"
+        },
+        {
+          "id": "g6u6-v18",
+          "word": "fight",
+          "phonetic": "/faɪt/",
+          "meaning": "đánh nhau",
+          "example": "Children must be friendly and should not fight at Tet.",
+          "visual": "🥳",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f973.svg"
+        },
+        {
+          "id": "g6u6-v19",
+          "word": "throw away",
+          "phonetic": "/θrəʊ əˈweɪ/",
+          "meaning": "vứt bỏ",
+          "example": "Before Tet, families throw away old things in the house.",
+          "visual": "🏮",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ee.svg"
+        },
+        {
+          "id": "g6u6-v20",
+          "word": "ask for permission",
+          "phonetic": "/ɑːsk fə pəˈmɪʃn/",
+          "meaning": "xin phép",
+          "example": "You should always ask for permission before entering a room.",
+          "visual": "🎇",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f387.svg"
+        },
+        {
+          "id": "g6u6-v21",
+          "word": "cheer",
+          "phonetic": "/tʃɪə/",
+          "meaning": "reo hò",
+          "example": "Everybody starts to cheer and sing loudly at midnight there.",
+          "visual": "🎁",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f381.svg"
+        },
+        {
+          "id": "g6u6-v22",
+          "word": "strike midnight",
+          "phonetic": "/straɪk ˈmɪdnaɪt/",
+          "meaning": "điểm nửa đêm",
+          "example": "Colourful fireworks light the sky when clocks strike midnight today.",
+          "visual": "🌙",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f319.svg"
+        },
+        {
+          "id": "g6u6-v23",
+          "word": "welcome",
+          "phonetic": "/ˈwelkəm/",
+          "meaning": "chào đón",
+          "example": "People go to Times Square to welcome the New Year.",
+          "visual": "🎈",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f388.svg"
+        },
+        {
+          "id": "g6u6-v24",
+          "word": "ring a bell",
+          "phonetic": "/rɪŋ ə bel/",
+          "meaning": "rung chuông",
+          "example": "In Japan, temples ring a bell 108 times at midnight.",
+          "visual": "🎄",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f384.svg"
         },
         {
           "id": "g6u6-v25",
-          "word": "old things",
-          "phonetic": "/əʊld θɪŋz/",
-          "meaning": "đồ cũ",
-          "example": "We throw away old things before Tet arrives home."
+          "word": "wash away",
+          "phonetic": "/wɒʃ əˈweɪ/",
+          "meaning": "gột rửa",
+          "example": "People in Thailand throw water to wash away bad things.",
+          "visual": "🎃",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f383.svg"
+        },
+        {
+          "id": "g6u6-v26",
+          "word": "good luck",
+          "phonetic": "/ɡʊd lʌk/",
+          "meaning": "sự may mắn",
+          "example": "People buy salt at Tet to wish for good luck.",
+          "visual": "🐰",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f430.svg"
+        },
+        {
+          "id": "g6u6-v27",
+          "word": "invite friends",
+          "phonetic": "/ɪnˈvaɪt frendz/",
+          "meaning": "mời bạn bè",
+          "example": "At Tet, we often invite friends home for a meal.",
+          "visual": "🧑‍🤝‍🧑",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f91d-200d-1f9d1.svg"
+        },
+        {
+          "id": "g6u6-v28",
+          "word": "custom",
+          "phonetic": "/ˈkʌstəm/",
+          "meaning": "phong tục",
+          "example": "I learn many interesting customs about Tet from my parents.",
+          "visual": "🙏",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f64f.svg"
+        },
+        {
+          "id": "g6u6-v29",
+          "word": "traditional game",
+          "phonetic": "/trəˈdɪʃənl ɡeɪm/",
+          "meaning": "trò chơi dân gian",
+          "example": "Are there any traditional games in your village during Tet?",
+          "visual": "🎎",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38e.svg"
+        },
+        {
+          "id": "g6u6-v30",
+          "word": "human chess",
+          "phonetic": "/ˈhjuːmən tʃes/",
+          "meaning": "cờ người",
+          "example": "People love watching human chess at spring festivals in Viet Nam.",
+          "visual": "♟️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/265f.svg"
+        },
+        {
+          "id": "g6u6-v31",
+          "word": "balloon",
+          "phonetic": "/bəˈluːn/",
+          "meaning": "bóng bay",
+          "example": "There are some colourful balloons by my bedroom window today.",
+          "visual": "⚽",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
+        },
+        {
+          "id": "g6u6-v32",
+          "word": "sunlight",
+          "phonetic": "/ˈsʌnlaɪt/",
+          "meaning": "ánh nắng",
+          "example": "This small green plant does not need much bright sunlight.",
+          "visual": "☀️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2600.svg"
+        },
+        {
+          "id": "g6u6-v33",
+          "word": "sweet",
+          "phonetic": "/swiːt/",
+          "meaning": "kẹo ngọt",
+          "example": "Children shouldn't eat too many sweets before going to bed.",
+          "visual": "🍬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f36c.svg"
+        },
+        {
+          "id": "g6u6-v34",
+          "word": "salt",
+          "phonetic": "/sɔːlt/",
+          "meaning": "muối",
+          "example": "Many Vietnamese people buy white salt on New Year's Day.",
+          "visual": "🧂",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9c2.svg"
+        },
+        {
+          "id": "g6u6-v35",
+          "word": "have fun",
+          "phonetic": "/hæv fʌn/",
+          "meaning": "vui chơi",
+          "example": "On Tet Day, we go out and have fun together.",
+          "visual": "😊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f60a.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u6-g1",
-          "question": "You ________ keep quiet inside the school library room.",
+          "question": "You ________ keep quiet when reading in the library.",
           "options": [
             "should",
             "shouldn't",
@@ -4259,7 +6269,7 @@ window.APP_DATA.grades["6"] = {
             "don't"
           ],
           "answer": 0,
-          "explanation": "Dùng \"should\" để khuyên điều nên làm (giữ yên lặng trong thư viện)."
+          "explanation": "Dùng \"should\" khuyên điều tốt nên làm (giữ trật tự)."
         },
         {
           "id": "g6u6-g2",
@@ -4271,11 +6281,11 @@ window.APP_DATA.grades["6"] = {
             "do"
           ],
           "answer": 0,
-          "explanation": "Dùng \"shouldn't\" để khuyên không nên ăn uống trong phòng máy tính."
+          "explanation": "Dùng \"shouldn't\" khuyên không nên ăn uống trong phòng máy."
         },
         {
           "id": "g6u6-g3",
-          "question": "You ________ knock before you enter a teacher's room.",
+          "question": "You ________ knock on the door before you enter.",
           "options": [
             "should",
             "shouldn't",
@@ -4283,7 +6293,7 @@ window.APP_DATA.grades["6"] = {
             "doesn't"
           ],
           "answer": 0,
-          "explanation": "Dùng \"should\" để chỉ hành động lịch sự nên làm."
+          "explanation": "Dùng \"should\" khuyên hành động lịch sự nên làm."
         },
         {
           "id": "g6u6-g4",
@@ -4295,7 +6305,7 @@ window.APP_DATA.grades["6"] = {
             "do"
           ],
           "answer": 0,
-          "explanation": "Dùng \"shouldn't\" để khuyên trẻ không nên chạy nhảy trong nhà ngày Tết."
+          "explanation": "Dùng \"shouldn't\" khuyên trẻ không nên chạy nhảy ồn ào."
         },
         {
           "id": "g6u6-g5",
@@ -4307,11 +6317,11 @@ window.APP_DATA.grades["6"] = {
             "don't"
           ],
           "answer": 0,
-          "explanation": "Dùng \"should\" để chỉ hành vi tốt trẻ em nên làm."
+          "explanation": "Dùng \"should\" khuyên hành vi tốt trẻ em nên làm."
         },
         {
           "id": "g6u6-g6",
-          "question": "Children ________ eat lots of sweets before going bed.",
+          "question": "Children ________ eat lots of sweets at night.",
           "options": [
             "shouldn't",
             "should",
@@ -4319,7 +6329,7 @@ window.APP_DATA.grades["6"] = {
             "can"
           ],
           "answer": 0,
-          "explanation": "Dùng \"shouldn't\" để khuyên không nên ăn quá nhiều kẹo."
+          "explanation": "Dùng \"shouldn't\" khuyên không nên ăn quá nhiều đồ ngọt."
         },
         {
           "id": "g6u6-g7",
@@ -4331,7 +6341,7 @@ window.APP_DATA.grades["6"] = {
             "don't"
           ],
           "answer": 0,
-          "explanation": "Dùng \"should\" để đưa ra lời khuyên việc làm tích cực."
+          "explanation": "Dùng \"should\" gợi ý việc làm tích cực nên thực hiện."
         },
         {
           "id": "g6u6-g8",
@@ -4347,7 +6357,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u6-g9",
-          "question": "Children ________ ask adults for lucky money rudely.",
+          "question": "Children ________ ask other people for lucky money.",
           "options": [
             "shouldn't",
             "should",
@@ -4355,47 +6365,23 @@ window.APP_DATA.grades["6"] = {
             "do"
           ],
           "answer": 0,
-          "explanation": "Dùng \"shouldn't\" để khuyên trẻ không nên vòi tiền lì xì."
+          "explanation": "Dùng \"shouldn't\" khuyên trẻ không nên vòi vĩnh tiền lì xì."
         },
         {
           "id": "g6u6-g10",
-          "question": "He or she ________ ask for permission before entering rooms.",
-          "options": [
-            "should",
-            "shouldn't",
-            "aren't",
-            "doesn't"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"should\" để chỉ điều nên làm (xin phép trước khi vào phòng)."
-        },
-        {
-          "id": "g6u6-g11",
-          "question": "He or she ________ make a lot of noise at home.",
-          "options": [
-            "shouldn't",
-            "should",
-            "are",
-            "doesn't"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"shouldn't\" để khuyên không nên làm ồn."
-        },
-        {
-          "id": "g6u6-g12",
-          "question": "What ________ I do if I get lost in town?",
+          "question": "What ________ I do if I get lost?",
           "options": [
             "should",
             "shouldn't",
             "am",
-            "do"
+            "are"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi lời khuyên dùng \"What should + S + V nguyên mẫu?\"."
+          "explanation": "Hỏi lời khuyên dùng cấu trúc \"What should + S + V?\"."
         },
         {
-          "id": "g6u6-g13",
-          "question": "What do you need? - I need ________ colour paper.",
+          "id": "g6u6-g11",
+          "question": "I need ________ colour paper to decorate my room.",
           "options": [
             "some",
             "any",
@@ -4403,11 +6389,11 @@ window.APP_DATA.grades["6"] = {
             "an"
           ],
           "answer": 0,
-          "explanation": "Dùng \"some\" trong câu khẳng định với danh từ không đếm được."
+          "explanation": "Dùng \"some\" trong câu khẳng định trước danh từ không đếm được."
         },
         {
-          "id": "g6u6-g14",
-          "question": "Do you have ________ free time for sports today?",
+          "id": "g6u6-g12",
+          "question": "Do you have ________ free time for playing sports?",
           "options": [
             "any",
             "some",
@@ -4418,8 +6404,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dùng \"any\" trong câu nghi vấn với danh từ không đếm được."
         },
         {
-          "id": "g6u6-g15",
-          "question": "Are there ________ interesting activities here during Tet?",
+          "id": "g6u6-g13",
+          "question": "Are there ________ interesting games here during Tet?",
           "options": [
             "any",
             "some",
@@ -4430,8 +6416,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dùng \"any\" trong câu hỏi với danh từ đếm được số nhiều."
         },
         {
-          "id": "g6u6-g16",
-          "question": "Yes, there are ________ traditional games to play outside.",
+          "id": "g6u6-g14",
+          "question": "Yes, there are ________ traditional games like human chess.",
           "options": [
             "some",
             "any",
@@ -4442,7 +6428,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dùng \"some\" trong câu khẳng định với danh từ đếm được số nhiều."
         },
         {
-          "id": "g6u6-g17",
+          "id": "g6u6-g15",
           "question": "There is not ________ ice cream in the fridge.",
           "options": [
             "any",
@@ -4454,7 +6440,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dùng \"any\" trong câu phủ định với danh từ không đếm được."
         },
         {
-          "id": "g6u6-g18",
+          "id": "g6u6-g16",
           "question": "There are ________ fresh cucumbers on the kitchen table.",
           "options": [
             "some",
@@ -4463,22 +6449,10 @@ window.APP_DATA.grades["6"] = {
             "much"
           ],
           "answer": 0,
-          "explanation": "Dùng \"some\" trong câu khẳng định với danh từ đếm được số nhiều."
+          "explanation": "Dùng \"some\" trong câu khẳng định với danh từ số nhiều."
         },
         {
-          "id": "g6u6-g19",
-          "question": "By the window are ________ colourful balloons for Tet.",
-          "options": [
-            "some",
-            "any",
-            "a",
-            "much"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"some\" trong câu khẳng định với danh từ đếm được số nhiều."
-        },
-        {
-          "id": "g6u6-g20",
+          "id": "g6u6-g17",
           "question": "There is a picture made from ________ old magazines.",
           "options": [
             "some",
@@ -4490,7 +6464,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dùng \"some\" trong câu khẳng định trước danh từ số nhiều."
         },
         {
-          "id": "g6u6-g21",
+          "id": "g6u6-g18",
           "question": "It's colourful, but I didn't use ________ paint.",
           "options": [
             "any",
@@ -4502,7 +6476,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dùng \"any\" trong câu phủ định (\"didn't use\")."
         },
         {
-          "id": "g6u6-g22",
+          "id": "g6u6-g19",
           "question": "I love flowers, but I don't have ________ yet.",
           "options": [
             "any",
@@ -4514,136 +6488,21 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dùng \"any\" trong câu phủ định (\"don't have\")."
         },
         {
-          "id": "g6u6-g23",
-          "question": "This new plant needs ________ water every two days.",
+          "id": "g6u6-g20",
+          "question": "This plant needs ________ water, not ________ sunlight.",
           "options": [
-            "some",
-            "any",
-            "many",
-            "a"
+            "some / any",
+            "any / some",
+            "some / some",
+            "any / any"
           ],
           "answer": 0,
-          "explanation": "Dùng \"some\" trong câu khẳng định trước danh từ không đếm được \"water\"."
-        },
-        {
-          "id": "g6u6-g24",
-          "question": "It doesn't need ________ sunlight to live indoors.",
-          "options": [
-            "any",
-            "some",
-            "many",
-            "a"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"any\" trong câu phủ định (\"doesn't need\")."
-        },
-        {
-          "id": "g6u6-g25",
-          "question": "There are not ________ apples left in the basket.",
-          "options": [
-            "any",
-            "some",
-            "a",
-            "much"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"any\" trong câu phủ định với danh từ số nhiều \"apples\"."
+          "explanation": "Vế đầu khẳng định dùng \"some\", vế sau phủ định dùng \"any\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u6-s1",
-          "sentence": "Children get lucky money in red envelopes at Tet.",
-          "chunks": [
-            "Children get",
-            "lucky money",
-            "in red",
-            "envelopes at",
-            "Tet."
-          ],
-          "meaning": "Trẻ em nhận tiền lì xì trong phong bao đỏ vào dịp Tết.",
-          "note": "Ôn từ vựng: lucky money (/ˈlʌki ˈmʌni/) = tiền lì xì"
-        },
-        {
-          "id": "g6u6-s2",
-          "sentence": "People in northern Viet Nam buy peach flowers for Tet.",
-          "chunks": [
-            "People in",
-            "northern Viet",
-            "Nam buy",
-            "peach flowers",
-            "for Tet."
-          ],
-          "meaning": "Người dân miền Bắc Việt Nam mua hoa đào cho ngày Tết.",
-          "note": "Ôn từ vựng: peach flowers (/piːtʃ ˈflaʊəz/) = hoa đào"
-        },
-        {
-          "id": "g6u6-s3",
-          "sentence": "Tet is a happy time for family gatherings everywhere.",
-          "chunks": [
-            "Tet is",
-            "a happy",
-            "time for",
-            "family gatherings",
-            "everywhere."
-          ],
-          "meaning": "Tết là khoảng thời gian vui vẻ cho sum họp gia đình ở khắp nơi.",
-          "note": "Ôn từ vựng: family gathering (/ˈfæməli ˈɡæðərɪŋ/) = sum họp gia đình"
-        },
-        {
-          "id": "g6u6-s4",
-          "sentence": "We watch colourful fireworks on New Year's Eve night.",
-          "chunks": [
-            "We watch",
-            "colourful fireworks",
-            "on New",
-            "Year's Eve",
-            "night."
-          ],
-          "meaning": "Chúng tôi xem pháo hoa rực rỡ vào đêm Giao thừa.",
-          "note": "Ôn từ vựng: firework (/ˈfaɪəwɜːk/) = pháo hoa"
-        },
-        {
-          "id": "g6u6-s5",
-          "sentence": "We clean all the furniture before Tet starts here.",
-          "chunks": [
-            "We clean",
-            "all the",
-            "furniture before",
-            "Tet starts",
-            "here."
-          ],
-          "meaning": "Chúng tôi lau dọn toàn bộ đồ đạc trước khi Tết bắt đầu.",
-          "note": "Ôn từ vựng: furniture (/ˈfɜːnɪtʃə/) = đồ đạc trong nhà"
-        },
-        {
-          "id": "g6u6-s6",
-          "sentence": "On New Year's Day, we visit our relatives early.",
-          "chunks": [
-            "On New",
-            "Year's Day,",
-            "we visit",
-            "our relatives",
-            "early."
-          ],
-          "meaning": "Vào ngày đầu năm mới, chúng tôi đi thăm họ hàng sớm.",
-          "note": "Ôn từ vựng: relative (/ˈrelətɪv/) = bà con (họ hàng)"
-        },
-        {
-          "id": "g6u6-s7",
-          "sentence": "We decorate our house with flowers before Tet holiday.",
-          "chunks": [
-            "We decorate",
-            "our house",
-            "with flowers",
-            "before Tet",
-            "holiday."
-          ],
-          "meaning": "Chúng tôi trang trí nhà cửa bằng hoa trước kỳ nghỉ Tết.",
-          "note": "Ôn từ vựng: decorate (/ˈdekəreɪt/) = trang hoàng, trang trí"
-        },
-        {
-          "id": "g6u6-s8",
           "sentence": "In Viet Nam, we celebrate Tet in January or February.",
           "chunks": [
             "In Viet",
@@ -4653,229 +6512,1053 @@ window.APP_DATA.grades["6"] = {
             "January or",
             "February."
           ],
-          "meaning": "Ở Việt Nam, chúng tôi đón Tết vào tháng Một hoặc tháng Hai.",
-          "note": "Ôn từ vựng: celebrate (/ˈselɪbreɪt/) = kỉ niệm, tổ chức"
+          "meaning": "Ở Việt Nam, chúng tôi đón Tết vào tháng Một hoặc Hai.",
+          "note": "Ôn từ vựng: celebrate (/ˈselɪbreɪt/) = ăn mừng, tổ chức"
         },
         {
-          "id": "g6u6-s9",
-          "sentence": "Children should behave well during the Tet holiday days.",
+          "id": "g6u6-s2",
+          "sentence": "Before Tet, we clean and decorate our homes with flowers.",
           "chunks": [
-            "Children should",
-            "behave well",
-            "during the",
-            "Tet holiday",
-            "days."
+            "Before Tet,",
+            "we clean",
+            "and decorate",
+            "our homes",
+            "with flowers."
           ],
-          "meaning": "Trẻ em nên cư xử ngoan ngoãn trong những ngày nghỉ Tết.",
-          "note": "Ôn từ vựng: behave (/bɪˈheɪv/) = đối xử, cư xử"
+          "meaning": "Trước Tết, chúng tôi dọn dẹp và trang trí nhà bằng hoa.",
+          "note": "Ôn từ vựng: decorate (/ˈdekəreɪt/) = trang trí"
         },
         {
-          "id": "g6u6-s10",
-          "sentence": "Everybody cheers and sings when the clock strikes midnight.",
+          "id": "g6u6-s3",
+          "sentence": "Tet is a happy time for every big family gathering.",
           "chunks": [
-            "Everybody cheers",
-            "and sings",
-            "when the",
-            "clock strikes",
-            "midnight."
+            "Tet is",
+            "a happy",
+            "time for",
+            "every big",
+            "family gathering."
           ],
-          "meaning": "Mọi người reo hò và ca hát khi đồng hồ điểm nửa đêm.",
-          "note": "Ôn từ vựng: cheer (/tʃɪə/) = chúc mừng, reo hò"
+          "meaning": "Tết là khoảng thời gian vui vẻ cho mỗi buổi sum họp.",
+          "note": "Ôn từ vựng: family gathering (/ˈfæməli ˈɡæðərɪŋ/) = sum họp gia đình"
         },
         {
-          "id": "g6u6-s11",
-          "sentence": "The big clock strikes twelve at midnight on Eve.",
+          "id": "g6u6-s4",
+          "sentence": "Children dress nicely and get lucky money at Tet holiday.",
           "chunks": [
-            "The big",
-            "clock strikes",
-            "twelve at",
-            "midnight on",
-            "Eve."
+            "Children dress",
+            "nicely and",
+            "get lucky",
+            "money at",
+            "Tet holiday."
           ],
-          "meaning": "Chiếc đồng hồ lớn điểm mười hai tiếng vào lúc nửa đêm.",
-          "note": "Ôn từ vựng: strike (/straɪk/) = đánh, điểm (giờ)"
+          "meaning": "Trẻ em ăn mặc đẹp và nhận tiền lì xì dịp Tết.",
+          "note": "Ôn từ vựng: lucky money (/ˈlʌki ˈmʌni/) = tiền lì xì"
         },
         {
-          "id": "g6u6-s12",
-          "sentence": "In Thailand, people throw water to wash bad luck.",
+          "id": "g6u6-s5",
+          "sentence": "My mother puts new money into bright red envelopes daily.",
           "chunks": [
-            "In Thailand,",
-            "people throw",
-            "water to",
-            "wash bad",
-            "luck."
+            "My mother",
+            "puts new",
+            "money into",
+            "bright red",
+            "envelopes daily."
           ],
-          "meaning": "Ở Thái Lan, người dân té nước để gột rửa điều xui xẻo.",
-          "note": "Ôn từ vựng: throw (/θrəʊ/) = ném, vứt"
+          "meaning": "Mẹ tôi bỏ tiền mới vào những chiếc phong bao đỏ tươi.",
+          "note": "Ôn từ vựng: red envelope (/red ˈenvələʊp/) = phong bao đỏ"
         },
         {
-          "id": "g6u6-s13",
-          "sentence": "Families gather together to welcome the new spring happily.",
+          "id": "g6u6-s6",
+          "sentence": "People in northern Viet Nam buy peach flowers for Tet.",
           "chunks": [
-            "Families gather",
-            "together to",
-            "welcome the",
-            "new spring",
-            "happily."
+            "People in",
+            "northern Viet",
+            "Nam buy",
+            "peach flowers",
+            "for Tet."
           ],
-          "meaning": "Các gia đình quây quần bên nhau để chào đón mùa xuân mới.",
-          "note": "Ôn từ vựng: welcome (/ˈwelkəm/) = chào đón"
+          "meaning": "Người dân miền Bắc Việt Nam mua hoa đào đón Tết.",
+          "note": "Ôn từ vựng: peach flower (/piːtʃ ˈflaʊə/) = hoa đào"
         },
         {
-          "id": "g6u6-s14",
-          "sentence": "We say Happy New Year and wish everyone luck.",
-          "chunks": [
-            "We say",
-            "Happy New",
-            "Year and",
-            "wish everyone",
-            "luck."
-          ],
-          "meaning": "Chúng tôi chúc mừng Năm Mới và chúc mọi người may mắn.",
-          "note": "Ôn từ vựng: wish (/wɪʃ/) = điều ước, ước, chúc"
-        },
-        {
-          "id": "g6u6-s15",
-          "sentence": "People buy salt at Tet to wish for luck.",
-          "chunks": [
-            "People buy",
-            "salt at",
-            "Tet to",
-            "wish for",
-            "luck."
-          ],
-          "meaning": "Mọi người mua muối vào dịp Tết để cầu mong sự may mắn.",
-          "note": "Ôn từ vựng: luck (/lʌk/) = điều may mắn"
-        },
-        {
-          "id": "g6u6-s16",
-          "sentence": "We wish you a new year full of fun.",
-          "chunks": [
-            "We wish",
-            "you a",
-            "new year",
-            "full of",
-            "fun."
-          ],
-          "meaning": "Chúng tôi chúc bạn một năm mới tràn ngập niềm vui.",
-          "note": "Ôn từ vựng: fun (/fʌn/) = sự vui đùa, vui vẻ"
-        },
-        {
-          "id": "g6u6-s17",
-          "sentence": "My mum cooks special food like banh chung for Tet.",
+          "id": "g6u6-s7",
+          "sentence": "My mum cooks special food like banh chung during Tet.",
           "chunks": [
             "My mum",
             "cooks special",
             "food like",
             "banh chung",
-            "for Tet."
+            "during Tet."
           ],
-          "meaning": "Mẹ tôi nấu món ăn đặc biệt như bánh chưng cho ngày Tết.",
+          "meaning": "Mẹ tôi nấu món ăn đặc biệt như bánh chưng dịp Tết.",
           "note": "Ôn từ vựng: special food (/ˈspeʃl fuːd/) = món ăn đặc biệt"
         },
         {
-          "id": "g6u6-s18",
-          "sentence": "Japanese people eat mochi rice cakes at New Year.",
+          "id": "g6u6-s8",
+          "sentence": "In Japan, people eat traditional mochi rice cakes at New Year.",
           "chunks": [
-            "Japanese people",
-            "eat mochi",
+            "In Japan,",
+            "people eat",
+            "traditional mochi",
             "rice cakes",
             "at New",
             "Year."
           ],
-          "meaning": "Người Nhật ăn bánh gạo mochi vào dịp Năm Mới.",
-          "note": "Ôn từ vựng: mochi rice cake (/ˈməʊtʃi raɪs keɪk/) = bánh gạo mochi"
+          "meaning": "Ở Nhật Bản, mọi người ăn bánh gạo mochi dịp Năm Mới.",
+          "note": "Ôn từ vựng: rice cake (/raɪs keɪk/) = bánh gạo"
         },
         {
-          "id": "g6u6-s19",
-          "sentence": "Children help their parents clean the furniture before Tet.",
+          "id": "g6u6-s9",
+          "sentence": "Families go out to watch fireworks on New Year's Eve.",
           "chunks": [
-            "Children help",
-            "their parents",
-            "clean the",
-            "furniture before",
-            "Tet."
-          ],
-          "meaning": "Trẻ em giúp bố mẹ lau dọn đồ đạc trước Tết.",
-          "note": "Ôn từ vựng: clean the furniture (/kliːn ðə ˈfɜːnɪtʃə/) = lau dọn đồ đạc"
-        },
-        {
-          "id": "g6u6-s20",
-          "sentence": "Children make a wish when New Year comes around.",
-          "chunks": [
-            "Children make",
-            "a wish",
-            "when New",
-            "Year comes",
-            "around."
-          ],
-          "meaning": "Trẻ em ước một điều ước khi Năm Mới đến gần.",
-          "note": "Ôn từ vựng: make a wish (/meɪk ə wɪʃ/) = điều ước"
-        },
-        {
-          "id": "g6u6-s21",
-          "sentence": "We often watch fireworks with our family at midnight.",
-          "chunks": [
-            "We often",
+            "Families go",
+            "out to",
             "watch fireworks",
-            "with our",
-            "family at",
-            "midnight."
+            "on New",
+            "Year's Eve."
           ],
-          "meaning": "Chúng tôi thường xem pháo hoa cùng gia đình lúc nửa đêm.",
+          "meaning": "Các gia đình ra ngoài xem pháo hoa vào đêm Giao thừa.",
           "note": "Ôn từ vựng: watch fireworks (/wɒtʃ ˈfaɪəwɜːks/) = xem pháo hoa"
         },
         {
-          "id": "g6u6-s22",
-          "sentence": "We dress nicely and visit relatives on New Year.",
+          "id": "g6u6-s10",
+          "sentence": "On New Year's Day, we dress nicely and visit relatives.",
           "chunks": [
-            "We dress",
+            "On New",
+            "Year's Day,",
+            "we dress",
             "nicely and",
-            "visit relatives",
-            "on New",
-            "Year."
+            "visit relatives."
           ],
-          "meaning": "Chúng tôi ăn mặc đẹp và đi thăm họ hàng dịp Năm Mới.",
+          "meaning": "Vào ngày mùng Một, chúng tôi ăn mặc đẹp đi thăm họ hàng.",
           "note": "Ôn từ vựng: visit relatives (/ˈvɪzɪt ˈrelətɪvz/) = thăm họ hàng"
         },
         {
-          "id": "g6u6-s23",
-          "sentence": "Grandparents give lucky money to children on Tet Day.",
+          "id": "g6u6-s11",
+          "sentence": "Every child loves to make a wish when New Year comes.",
           "chunks": [
-            "Grandparents give",
-            "lucky money",
-            "to children",
-            "on Tet",
-            "Day."
+            "Every child",
+            "loves to",
+            "make a",
+            "wish when",
+            "New Year",
+            "comes."
           ],
-          "meaning": "Ông bà lì xì cho trẻ em vào ngày mùng Một Tết.",
-          "note": "Ôn từ vựng: give lucky money (/ɡɪv ˈlʌki ˈmʌni/) = lì xì"
+          "meaning": "Mọi đứa trẻ đều thích ước nguyện khi Năm Mới đến.",
+          "note": "Ôn từ vựng: make a wish (/meɪk ə wɪʃ/) = ước nguyện"
         },
         {
-          "id": "g6u6-s24",
-          "sentence": "People shouldn't break things during the first Tet days.",
+          "id": "g6u6-s12",
+          "sentence": "Children should help their parents clean the house before Tet.",
           "chunks": [
-            "People shouldn't",
-            "break things",
-            "during the",
-            "first Tet",
-            "days."
+            "Children should",
+            "help their",
+            "parents clean",
+            "the house",
+            "before Tet."
           ],
-          "meaning": "Mọi người không nên làm vỡ đồ đạc trong những ngày đầu Tết.",
+          "meaning": "Trẻ em nên giúp bố mẹ dọn dẹp nhà cửa trước Tết.",
+          "note": "Ôn từ vựng: clean the house (/kliːn ðə haʊs/) = dọn dẹp nhà cửa"
+        },
+        {
+          "id": "g6u6-s13",
+          "sentence": "Parents do the shopping to buy new clothes before Tet.",
+          "chunks": [
+            "Parents do",
+            "the shopping",
+            "to buy",
+            "new clothes",
+            "before Tet."
+          ],
+          "meaning": "Bố mẹ đi mua sắm để mua quần áo mới trước Tết.",
+          "note": "Ôn từ vựng: do the shopping (/duː ðə ˈʃɒpɪŋ/) = đi mua sắm"
+        },
+        {
+          "id": "g6u6-s14",
+          "sentence": "Students often plant trees around their school in early spring.",
+          "chunks": [
+            "Students often",
+            "plant trees",
+            "around their",
+            "school in",
+            "early spring."
+          ],
+          "meaning": "Học sinh thường trồng cây quanh trường vào đầu mùa xuân.",
+          "note": "Ôn từ vựng: plant trees (/plɑːnt triːz/) = trồng cây"
+        },
+        {
+          "id": "g6u6-s15",
+          "sentence": "Children dress beautifully and visit their grandparents on Tet Day.",
+          "chunks": [
+            "Children dress",
+            "beautifully and",
+            "visit their",
+            "grandparents on",
+            "Tet Day."
+          ],
+          "meaning": "Trẻ em ăn mặc đẹp và đi thăm ông bà ngày Tết.",
+          "note": "Ôn từ vựng: dress beautifully (/dres ˈbjuːtɪfli/) = ăn mặc đẹp"
+        },
+        {
+          "id": "g6u6-s16",
+          "sentence": "All children should behave well and be polite at Tet.",
+          "chunks": [
+            "All children",
+            "should behave",
+            "well and",
+            "be polite",
+            "at Tet."
+          ],
+          "meaning": "Tất cả trẻ em nên cư xử tốt và lễ phép dịp Tết.",
+          "note": "Ôn từ vựng: behave well (/bɪˈheɪv wel/) = cư xử tốt"
+        },
+        {
+          "id": "g6u6-s17",
+          "sentence": "Vietnamese people believe they shouldn't break things during Tet days.",
+          "chunks": [
+            "Vietnamese people",
+            "believe they",
+            "shouldn't break",
+            "things during",
+            "Tet days."
+          ],
+          "meaning": "Người Việt tin rằng không nên làm vỡ đồ ngày Tết.",
           "note": "Ôn từ vựng: break things (/breɪk θɪŋz/) = làm vỡ đồ"
         },
         {
-          "id": "g6u6-s25",
-          "sentence": "We throw away old things before Tet arrives home.",
+          "id": "g6u6-s18",
+          "sentence": "Children must be friendly and should not fight at Tet.",
           "chunks": [
-            "We throw",
-            "away old",
-            "things before",
-            "Tet arrives",
-            "home."
+            "Children must",
+            "be friendly",
+            "and should",
+            "not fight",
+            "at Tet."
           ],
-          "meaning": "Chúng tôi vứt bỏ đồ cũ trước khi Tết về tới nhà.",
-          "note": "Ôn từ vựng: old things (/əʊld θɪŋz/) = đồ cũ"
+          "meaning": "Trẻ em phải thân thiện và không nên đánh nhau ngày Tết.",
+          "note": "Ôn từ vựng: fight (/faɪt/) = đánh nhau"
+        },
+        {
+          "id": "g6u6-s19",
+          "sentence": "Before Tet, families throw away old things in the house.",
+          "chunks": [
+            "Before Tet,",
+            "families throw",
+            "away old",
+            "things in",
+            "the house."
+          ],
+          "meaning": "Trước Tết, các gia đình vứt bỏ những đồ cũ trong nhà.",
+          "note": "Ôn từ vựng: throw away (/θrəʊ əˈweɪ/) = vứt bỏ"
+        },
+        {
+          "id": "g6u6-s20",
+          "sentence": "You should always ask for permission before entering a room.",
+          "chunks": [
+            "You should",
+            "always ask",
+            "for permission",
+            "before entering",
+            "a room."
+          ],
+          "meaning": "Bạn nên luôn xin phép trước khi bước vào một căn phòng.",
+          "note": "Ôn từ vựng: ask for permission (/ɑːsk fə pəˈmɪʃn/) = xin phép"
+        },
+        {
+          "id": "g6u6-s21",
+          "sentence": "Everybody starts to cheer and sing loudly at midnight there.",
+          "chunks": [
+            "Everybody starts",
+            "to cheer",
+            "and sing",
+            "loudly at",
+            "midnight there."
+          ],
+          "meaning": "Mọi người bắt đầu reo hò và ca hát lớn lúc nửa đêm.",
+          "note": "Ôn từ vựng: cheer (/tʃɪə/) = reo hò"
+        },
+        {
+          "id": "g6u6-s22",
+          "sentence": "Colourful fireworks light the sky when clocks strike midnight today.",
+          "chunks": [
+            "Colourful fireworks",
+            "light the",
+            "sky when",
+            "clocks strike",
+            "midnight today."
+          ],
+          "meaning": "Pháo hoa rực sáng bầu trời khi đồng hồ điểm nửa đêm.",
+          "note": "Ôn từ vựng: strike midnight (/straɪk ˈmɪdnaɪt/) = điểm nửa đêm"
+        },
+        {
+          "id": "g6u6-s23",
+          "sentence": "People go to Times Square to welcome the New Year.",
+          "chunks": [
+            "People go",
+            "to Times",
+            "Square to",
+            "welcome the",
+            "New Year."
+          ],
+          "meaning": "Mọi người đến Quảng trường Thời đại để chào đón Năm Mới.",
+          "note": "Ôn từ vựng: welcome (/ˈwelkəm/) = chào đón"
+        },
+        {
+          "id": "g6u6-s24",
+          "sentence": "In Japan, temples ring a bell 108 times at midnight.",
+          "chunks": [
+            "In Japan,",
+            "temples ring",
+            "a bell",
+            "108 times",
+            "at midnight."
+          ],
+          "meaning": "Ở Nhật Bản, các ngôi chùa rung chuông 108 lần lúc nửa đêm.",
+          "note": "Ôn từ vựng: ring a bell (/rɪŋ ə bel/) = rung chuông"
+        },
+        {
+          "id": "g6u6-s25",
+          "sentence": "People in Thailand throw water to wash away bad things.",
+          "chunks": [
+            "People in",
+            "Thailand throw",
+            "water to",
+            "wash away",
+            "bad things."
+          ],
+          "meaning": "Người dân Thái Lan té nước để gột rửa những điều xấu.",
+          "note": "Ôn từ vựng: wash away (/wɒʃ əˈweɪ/) = gột rửa"
+        },
+        {
+          "id": "g6u6-s26",
+          "sentence": "People buy salt at Tet to wish for good luck.",
+          "chunks": [
+            "People buy",
+            "salt at",
+            "Tet to",
+            "wish for",
+            "good luck."
+          ],
+          "meaning": "Mọi người mua muối dịp Tết để cầu mong sự may mắn.",
+          "note": "Ôn từ vựng: good luck (/ɡʊd lʌk/) = sự may mắn"
+        },
+        {
+          "id": "g6u6-s27",
+          "sentence": "At Tet, we often invite friends home for a meal.",
+          "chunks": [
+            "At Tet,",
+            "we often",
+            "invite friends",
+            "home for",
+            "a meal."
+          ],
+          "meaning": "Vào dịp Tết, chúng tôi thường mời bạn bè về nhà ăn cơm.",
+          "note": "Ôn từ vựng: invite friends (/ɪnˈvaɪt frendz/) = mời bạn bè"
+        },
+        {
+          "id": "g6u6-s28",
+          "sentence": "I learn many interesting customs about Tet from my parents.",
+          "chunks": [
+            "I learn",
+            "many interesting",
+            "customs about",
+            "Tet from",
+            "my parents."
+          ],
+          "meaning": "Tôi học được nhiều phong tục Tết thú vị từ bố mẹ.",
+          "note": "Ôn từ vựng: custom (/ˈkʌstəm/) = phong tục"
+        },
+        {
+          "id": "g6u6-s29",
+          "sentence": "Are there any traditional games in your village during Tet?",
+          "chunks": [
+            "Are there",
+            "any traditional",
+            "games in",
+            "your village",
+            "during Tet?"
+          ],
+          "meaning": "Có trò chơi dân gian nào ở làng bạn vào dịp Tết không?",
+          "note": "Ôn từ vựng: traditional game (/trəˈdɪʃənl ɡeɪm/) = trò chơi dân gian"
+        },
+        {
+          "id": "g6u6-s30",
+          "sentence": "People love watching human chess at spring festivals in Viet Nam.",
+          "chunks": [
+            "People love",
+            "watching human",
+            "chess at",
+            "spring festivals",
+            "in Viet",
+            "Nam."
+          ],
+          "meaning": "Mọi người thích xem cờ người tại lễ hội xuân Việt Nam.",
+          "note": "Ôn từ vựng: human chess (/ˈhjuːmən tʃes/) = cờ người"
+        },
+        {
+          "id": "g6u6-s31",
+          "sentence": "There are some colourful balloons by my bedroom window today.",
+          "chunks": [
+            "There are",
+            "some colourful",
+            "balloons by",
+            "my bedroom",
+            "window today."
+          ],
+          "meaning": "Có một vài quả bóng bay nhiều màu bên cửa sổ.",
+          "note": "Ôn từ vựng: balloon (/bəˈluːn/) = bóng bay"
+        },
+        {
+          "id": "g6u6-s32",
+          "sentence": "This small green plant does not need much bright sunlight.",
+          "chunks": [
+            "This small",
+            "green plant",
+            "does not",
+            "need much",
+            "bright sunlight."
+          ],
+          "meaning": "Cái cây xanh nhỏ này không cần nhiều ánh nắng mặt trời.",
+          "note": "Ôn từ vựng: sunlight (/ˈsʌnlaɪt/) = ánh nắng"
+        },
+        {
+          "id": "g6u6-s33",
+          "sentence": "Children shouldn't eat too many sweets before going to bed.",
+          "chunks": [
+            "Children shouldn't",
+            "eat too",
+            "many sweets",
+            "before going",
+            "to bed."
+          ],
+          "meaning": "Trẻ em không nên ăn quá nhiều kẹo ngọt trước khi ngủ.",
+          "note": "Ôn từ vựng: sweet (/swiːt/) = kẹo ngọt"
+        },
+        {
+          "id": "g6u6-s34",
+          "sentence": "Many Vietnamese people buy white salt on New Year's Day.",
+          "chunks": [
+            "Many Vietnamese",
+            "people buy",
+            "white salt",
+            "on New",
+            "Year's Day."
+          ],
+          "meaning": "Nhiều người Việt Nam mua muối trắng vào ngày đầu năm.",
+          "note": "Ôn từ vựng: salt (/sɔːlt/) = muối"
+        },
+        {
+          "id": "g6u6-s35",
+          "sentence": "On Tet Day, we go out and have fun together.",
+          "chunks": [
+            "On Tet",
+            "Day,",
+            "we go",
+            "out and",
+            "have fun",
+            "together."
+          ],
+          "meaning": "Vào ngày Tết, chúng tôi đi chơi và vui đùa cùng nhau.",
+          "note": "Ôn từ vựng: have fun (/hæv fʌn/) = vui chơi"
+        }
+      ]
+    },
+    {
+      "id": "g6-r2",
+      "title": "Review 2 (Units 4–5–6)",
+      "topic": "Ôn tập Units 4–5–6 • So sánh hơn, Danh từ đếm được/không đếm được, Must/Should & Some/Any",
+      "vocab": [
+        {
+          "id": "g6r2-v1",
+          "word": "famous for",
+          "phonetic": "/ˈfeɪməs fɔː/",
+          "meaning": "nổi tiếng về",
+          "example": "Ha Long Bay is famous for its many green islands.",
+          "visual": "🏫",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+        },
+        {
+          "id": "g6r2-v2",
+          "word": "faraway",
+          "phonetic": "/ˈfɑːrəweɪ/",
+          "meaning": "xa xôi",
+          "example": "The schools in her neighbourhood are not faraway from home.",
+          "visual": "🎒",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+        },
+        {
+          "id": "g6r2-v3",
+          "word": "outdoor activity",
+          "phonetic": "/ˈaʊtdɔː ækˈtɪvəti/",
+          "meaning": "hoạt động ngoài trời",
+          "example": "Cycling and walking are great outdoor activities for city children.",
+          "visual": "📚",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+        },
+        {
+          "id": "g6r2-v4",
+          "word": "buy souvenirs",
+          "phonetic": "/baɪ ˌsuːvəˈnɪəz/",
+          "meaning": "mua quà lưu niệm",
+          "example": "Visitors can try local food and buy souvenirs at Chinatown.",
+          "visual": "🛒",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6d2.svg"
+        },
+        {
+          "id": "g6r2-v5",
+          "word": "attract visitors",
+          "phonetic": "/əˈtrækt ˈvɪzɪtəz/",
+          "meaning": "thu hút du khách",
+          "example": "Colourful festivals in Singapore attract visitors from all over world.",
+          "visual": "📖",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+        },
+        {
+          "id": "g6r2-v6",
+          "word": "museum",
+          "phonetic": "/mjuˈziːəm/",
+          "meaning": "bảo tàng",
+          "example": "A museum is a building where people see old things.",
+          "visual": "🏛️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3db.svg"
+        },
+        {
+          "id": "g6r2-v7",
+          "word": "theatre",
+          "phonetic": "/ˈθɪətə/",
+          "meaning": "nhà hát",
+          "example": "We went to the big theatre to see a play.",
+          "visual": "🎭",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ad.svg"
+        },
+        {
+          "id": "g6r2-v8",
+          "word": "culture",
+          "phonetic": "/ˈkʌltʃə/",
+          "meaning": "văn hóa",
+          "example": "Tourists go to Chinatown to learn about the Chinese culture.",
+          "visual": "🌏",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30f.svg"
+        },
+        {
+          "id": "g6r2-v9",
+          "word": "travel agent",
+          "phonetic": "/ˈtrævl ˈeɪdʒənt/",
+          "meaning": "nhân viên du lịch",
+          "example": "Mai's family is talking to a travel agent about Singapore.",
+          "visual": "✈️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2708.svg"
+        },
+        {
+          "id": "g6r2-v10",
+          "word": "aquarium",
+          "phonetic": "/əˈkweəriəm/",
+          "meaning": "thủy cung",
+          "example": "The Sea Aquarium is a huge underwater zoo for fish.",
+          "visual": "✏️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+        },
+        {
+          "id": "g6r2-v11",
+          "word": "tourist attraction",
+          "phonetic": "/ˈtʊərɪst əˈtrækʃn/",
+          "meaning": "điểm du lịch",
+          "example": "Tuan Chau Island is a popular tourist attraction in Viet Nam.",
+          "visual": "🗺️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fa.svg"
+        },
+        {
+          "id": "g6r2-v12",
+          "word": "in real life",
+          "phonetic": "/ɪn rɪəl laɪf/",
+          "meaning": "ngoài đời thực",
+          "example": "Children go to the zoo to see animals in real life.",
+          "visual": "🖊️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f58a.svg"
+        },
+        {
+          "id": "g6r2-v13",
+          "word": "get bored",
+          "phonetic": "/ɡet bɔːd/",
+          "meaning": "cảm thấy chán",
+          "example": "There are many things to do, so you never get bored.",
+          "visual": "📏",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4cf.svg"
+        },
+        {
+          "id": "g6r2-v14",
+          "word": "fly a kite",
+          "phonetic": "/flaɪ ə kaɪt/",
+          "meaning": "thả diều",
+          "example": "We can fly a kite on the windy beach today.",
+          "visual": "🪁",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa81.svg"
+        },
+        {
+          "id": "g6r2-v15",
+          "word": "full of",
+          "phonetic": "/fʊl əv/",
+          "meaning": "đầy, tràn ngập",
+          "example": "I wish you a happy new year full of joy.",
+          "visual": "📐",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d0.svg"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "g6r2-g1",
+          "question": "________ long rivers of the world begin from Himalayas.",
+          "options": [
+            "Some",
+            "Any",
+            "A",
+            "An"
+          ],
+          "answer": 0,
+          "explanation": "Câu khẳng định với danh từ đếm được số nhiều \"rivers\" dùng \"Some\"."
+        },
+        {
+          "id": "g6r2-g2",
+          "question": "Sue's drawings are more colourful ________ her teacher's.",
+          "options": [
+            "than",
+            "as",
+            "most",
+            "from"
+          ],
+          "answer": 0,
+          "explanation": "Cấu trúc so sánh hơn luôn đi với từ nối \"than\"."
+        },
+        {
+          "id": "g6r2-g3",
+          "question": "You ________ buy a ticket to enter the zoo.",
+          "options": [
+            "must",
+            "mustn't",
+            "don't",
+            "aren't"
+          ],
+          "answer": 0,
+          "explanation": "Quy định bắt buộc (\"It's not free\") dùng động từ khuyết thiếu \"must\"."
+        },
+        {
+          "id": "g6r2-g4",
+          "question": "Do you know ________ English songs for young children?",
+          "options": [
+            "any",
+            "some",
+            "a",
+            "much"
+          ],
+          "answer": 0,
+          "explanation": "Câu nghi vấn với danh từ đếm được số nhiều dùng \"any\"."
+        },
+        {
+          "id": "g6r2-g5",
+          "question": "The USA has ________ famous natural wonders to visit.",
+          "options": [
+            "many",
+            "much",
+            "a little",
+            "a"
+          ],
+          "answer": 0,
+          "explanation": "\"Natural wonders\" đếm được số nhiều nên dùng \"many\"."
+        },
+        {
+          "id": "g6r2-g6",
+          "question": "When you get help, you ________ say \"Thank you!\".",
+          "options": [
+            "should",
+            "shouldn't",
+            "mustn't",
+            "aren't"
+          ],
+          "answer": 0,
+          "explanation": "Dùng \"should\" để khuyên hành vi lịch sự nên làm."
+        },
+        {
+          "id": "g6r2-g7",
+          "question": "You ________ make noise when you are eating meals.",
+          "options": [
+            "shouldn't",
+            "should",
+            "must",
+            "are"
+          ],
+          "answer": 0,
+          "explanation": "Dùng \"shouldn't\" khuyên không nên làm ồn lúc ăn uống."
+        },
+        {
+          "id": "g6r2-g8",
+          "question": "Before visiting a wonder, you ________ learn about it.",
+          "options": [
+            "should",
+            "shouldn't",
+            "mustn't",
+            "aren't"
+          ],
+          "answer": 0,
+          "explanation": "Dùng \"should\" khuyên nên tìm hiểu trước chuyến đi."
+        },
+        {
+          "id": "g6r2-g9",
+          "question": "This street is ________ than that quiet village road.",
+          "options": [
+            "busier",
+            "more busy",
+            "busiest",
+            "busy"
+          ],
+          "answer": 0,
+          "explanation": "Tính từ \"busy\" đổi \"-y\" thành \"-ier\" trong so sánh hơn."
+        },
+        {
+          "id": "g6r2-g10",
+          "question": "Life in the city is ________ than in villages.",
+          "options": [
+            "more expensive",
+            "expensiver",
+            "most expensive",
+            "expensive"
+          ],
+          "answer": 0,
+          "explanation": "Tính từ dài \"expensive\" dùng \"more expensive\" trong so sánh hơn."
+        },
+        {
+          "id": "g6r2-g11",
+          "question": "How ________ water should we bring for the trip?",
+          "options": [
+            "much",
+            "many",
+            "a few",
+            "some"
+          ],
+          "answer": 0,
+          "explanation": "\"Water\" là danh từ không đếm được nên dùng \"How much\"."
+        },
+        {
+          "id": "g6r2-g12",
+          "question": "There are ________ green parks in Singapore to visit.",
+          "options": [
+            "many",
+            "much",
+            "a little",
+            "any"
+          ],
+          "answer": 0,
+          "explanation": "\"Parks\" là danh từ đếm được số nhiều nên dùng \"many\"."
+        },
+        {
+          "id": "g6r2-g13",
+          "question": "You ________ take photos inside that old city museum.",
+          "options": [
+            "mustn't",
+            "must",
+            "should",
+            "are"
+          ],
+          "answer": 0,
+          "explanation": "Biển cấm chụp ảnh trong bảo tàng dùng \"mustn't\"."
+        },
+        {
+          "id": "g6r2-g14",
+          "question": "A mountain is much ________ than a small hill.",
+          "options": [
+            "higher",
+            "more high",
+            "highest",
+            "high"
+          ],
+          "answer": 0,
+          "explanation": "Tính từ ngắn \"high\" thêm \"-er\" thành \"higher\" trước \"than\"."
+        },
+        {
+          "id": "g6r2-g15",
+          "question": "We don't have ________ time before the bus leaves.",
+          "options": [
+            "much",
+            "many",
+            "a few",
+            "a"
+          ],
+          "answer": 0,
+          "explanation": "\"Time\" không đếm được trong câu phủ định dùng \"much\"."
+        },
+        {
+          "id": "g6r2-g16",
+          "question": "Only ________ people live in that dry desert area.",
+          "options": [
+            "a few",
+            "a little",
+            "much",
+            "any"
+          ],
+          "answer": 0,
+          "explanation": "\"People\" đếm được số nhiều, nghĩa \"chỉ một vài\" dùng \"a few\"."
+        },
+        {
+          "id": "g6r2-g17",
+          "question": "My sister bought ________ new clothes for Tet holiday.",
+          "options": [
+            "some",
+            "any",
+            "a",
+            "much"
+          ],
+          "answer": 0,
+          "explanation": "Câu khẳng định với danh từ số nhiều \"clothes\" dùng \"some\"."
+        },
+        {
+          "id": "g6r2-g18",
+          "question": "Is there ________ sugar left in the kitchen jar?",
+          "options": [
+            "any",
+            "some",
+            "many",
+            "a"
+          ],
+          "answer": 0,
+          "explanation": "Câu hỏi với danh từ không đếm được \"sugar\" dùng \"any\"."
+        },
+        {
+          "id": "g6r2-g19",
+          "question": "The weather today is ________ than yesterday's cold rain.",
+          "options": [
+            "better",
+            "gooder",
+            "more good",
+            "best"
+          ],
+          "answer": 0,
+          "explanation": "So sánh hơn bất quy tắc của \"good\" là \"better\"."
+        },
+        {
+          "id": "g6r2-g20",
+          "question": "Children ________ help their parents decorate the house.",
+          "options": [
+            "should",
+            "shouldn't",
+            "mustn't",
+            "aren't"
+          ],
+          "answer": 0,
+          "explanation": "Dùng \"should\" khuyên việc tốt nên làm giúp bố mẹ."
+        }
+      ],
+      "sentences": [
+        {
+          "id": "g6r2-s1",
+          "sentence": "Ha Long Bay is famous for its many green islands.",
+          "chunks": [
+            "Ha Long",
+            "Bay is",
+            "famous for",
+            "its many",
+            "green islands."
+          ],
+          "meaning": "Vịnh Hạ Long nổi tiếng về rất nhiều hòn đảo xanh.",
+          "note": "Ôn từ vựng: famous for (/ˈfeɪməs fɔː/) = nổi tiếng về"
+        },
+        {
+          "id": "g6r2-s2",
+          "sentence": "The schools in her neighbourhood are not faraway from home.",
+          "chunks": [
+            "The schools",
+            "in her",
+            "neighbourhood are",
+            "not faraway",
+            "from home."
+          ],
+          "meaning": "Các trường học trong khu phố cô ấy không ở xa nhà.",
+          "note": "Ôn từ vựng: faraway (/ˈfɑːrəweɪ/) = xa xôi"
+        },
+        {
+          "id": "g6r2-s3",
+          "sentence": "Cycling and walking are great outdoor activities for city children.",
+          "chunks": [
+            "Cycling and",
+            "walking are",
+            "great outdoor",
+            "activities for",
+            "city children."
+          ],
+          "meaning": "Đạp xe và đi bộ là các hoạt động ngoài trời tuyệt vời.",
+          "note": "Ôn từ vựng: outdoor activity (/ˈaʊtdɔː ækˈtɪvəti/) = hoạt động ngoài trời"
+        },
+        {
+          "id": "g6r2-s4",
+          "sentence": "Visitors can try local food and buy souvenirs at Chinatown.",
+          "chunks": [
+            "Visitors can",
+            "try local",
+            "food and",
+            "buy souvenirs",
+            "at Chinatown."
+          ],
+          "meaning": "Du khách có thể thử đồ ăn và mua quà lưu niệm.",
+          "note": "Ôn từ vựng: buy souvenirs (/baɪ ˌsuːvəˈnɪəz/) = mua quà lưu niệm"
+        },
+        {
+          "id": "g6r2-s5",
+          "sentence": "Colourful festivals in Singapore attract visitors from all over world.",
+          "chunks": [
+            "Colourful festivals",
+            "in Singapore",
+            "attract visitors",
+            "from all",
+            "over world."
+          ],
+          "meaning": "Các lễ hội rực rỡ ở Singapore thu hút du khách khắp nơi.",
+          "note": "Ôn từ vựng: attract visitors (/əˈtrækt ˈvɪzɪtəz/) = thu hút du khách"
+        },
+        {
+          "id": "g6r2-s6",
+          "sentence": "A museum is a building where people see old things.",
+          "chunks": [
+            "A museum",
+            "is a",
+            "building where",
+            "people see",
+            "old things."
+          ],
+          "meaning": "Bảo tàng là tòa nhà nơi mọi người xem các cổ vật.",
+          "note": "Ôn từ vựng: museum (/mjuˈziːəm/) = bảo tàng"
+        },
+        {
+          "id": "g6r2-s7",
+          "sentence": "We went to the big theatre to see a play.",
+          "chunks": [
+            "We went",
+            "to the",
+            "big theatre",
+            "to see",
+            "a play."
+          ],
+          "meaning": "Chúng tôi đến nhà hát lớn để xem một vở kịch.",
+          "note": "Ôn từ vựng: theatre (/ˈθɪətə/) = nhà hát"
+        },
+        {
+          "id": "g6r2-s8",
+          "sentence": "Tourists go to Chinatown to learn about the Chinese culture.",
+          "chunks": [
+            "Tourists go",
+            "to Chinatown",
+            "to learn",
+            "about the",
+            "Chinese culture."
+          ],
+          "meaning": "Du khách đến Phố Tàu để tìm hiểu về văn hóa Hoa.",
+          "note": "Ôn từ vựng: culture (/ˈkʌltʃə/) = văn hóa"
+        },
+        {
+          "id": "g6r2-s9",
+          "sentence": "Mai's family is talking to a travel agent about Singapore.",
+          "chunks": [
+            "Mai's family",
+            "is talking",
+            "to a",
+            "travel agent",
+            "about Singapore."
+          ],
+          "meaning": "Gia đình Mai đang nói chuyện với nhân viên du lịch.",
+          "note": "Ôn từ vựng: travel agent (/ˈtrævl ˈeɪdʒənt/) = nhân viên du lịch"
+        },
+        {
+          "id": "g6r2-s10",
+          "sentence": "The Sea Aquarium is a huge underwater zoo for fish.",
+          "chunks": [
+            "The Sea",
+            "Aquarium is",
+            "a huge",
+            "underwater zoo",
+            "for fish."
+          ],
+          "meaning": "Thủy cung biển là một sở thú khổng lồ dưới nước.",
+          "note": "Ôn từ vựng: aquarium (/əˈkweəriəm/) = thủy cung"
+        },
+        {
+          "id": "g6r2-s11",
+          "sentence": "Tuan Chau Island is a popular tourist attraction in Viet Nam.",
+          "chunks": [
+            "Tuan Chau",
+            "Island is",
+            "a popular",
+            "tourist attraction",
+            "in Viet",
+            "Nam."
+          ],
+          "meaning": "Đảo Tuần Châu là một điểm du lịch nổi tiếng ở Việt Nam.",
+          "note": "Ôn từ vựng: tourist attraction (/ˈtʊərɪst əˈtrækʃn/) = điểm du lịch"
+        },
+        {
+          "id": "g6r2-s12",
+          "sentence": "Children go to the zoo to see animals in real life.",
+          "chunks": [
+            "Children go",
+            "to the",
+            "zoo to",
+            "see animals",
+            "in real",
+            "life."
+          ],
+          "meaning": "Trẻ em đến sở thú để ngắm động vật ngoài đời thực.",
+          "note": "Ôn từ vựng: in real life (/ɪn rɪəl laɪf/) = ngoài đời thực"
+        },
+        {
+          "id": "g6r2-s13",
+          "sentence": "There are many things to do, so you never get bored.",
+          "chunks": [
+            "There are",
+            "many things",
+            "to do,",
+            "so you",
+            "never get",
+            "bored."
+          ],
+          "meaning": "Có nhiều việc để làm nên bạn không bao giờ chán.",
+          "note": "Ôn từ vựng: get bored (/ɡet bɔːd/) = cảm thấy chán"
+        },
+        {
+          "id": "g6r2-s14",
+          "sentence": "We can fly a kite on the windy beach today.",
+          "chunks": [
+            "We can",
+            "fly a",
+            "kite on",
+            "the windy",
+            "beach today."
+          ],
+          "meaning": "Hôm nay chúng ta có thể thả diều trên bãi biển lộng gió.",
+          "note": "Ôn từ vựng: fly a kite (/flaɪ ə kaɪt/) = thả diều"
+        },
+        {
+          "id": "g6r2-s15",
+          "sentence": "I wish you a happy new year full of joy.",
+          "chunks": [
+            "I wish",
+            "you a",
+            "happy new",
+            "year full",
+            "of joy."
+          ],
+          "meaning": "Tôi chúc bạn một năm mới hạnh phúc tràn ngập niềm vui.",
+          "note": "Ôn từ vựng: full of (/fʊl əv/) = đầy, tràn ngập"
         }
       ]
     },
@@ -4886,184 +7569,359 @@ window.APP_DATA.grades["6"] = {
       "vocab": [
         {
           "id": "g6u7-v1",
-          "word": "animated film",
-          "phonetic": "/ˈænɪmeɪtɪd fɪlm/",
-          "meaning": "phim hoạt hình",
-          "example": "Phong likes animated films like The Lion King best."
+          "word": "television",
+          "phonetic": "/ˈtelɪvɪʒn/",
+          "meaning": "ti vi",
+          "example": "There are many good educational programmes on television today.",
+          "visual": "📺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4fa.svg"
         },
         {
           "id": "g6u7-v2",
-          "word": "cartoon",
-          "phonetic": "/kɑːˈtuːn/",
-          "meaning": "phim hoạt hình",
-          "example": "My little brother loves Tom and Jerry cartoons daily."
+          "word": "programme",
+          "phonetic": "/ˈprəʊɡræm/",
+          "meaning": "chương trình",
+          "example": "What TV programme do you often watch after dinner?",
+          "visual": "🎞️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f39e.svg"
         },
         {
           "id": "g6u7-v3",
           "word": "channel",
           "phonetic": "/ˈtʃænl/",
-          "meaning": "kênh (truyền hình)",
-          "example": "VTV7 has many good educational programmes for kids."
+          "meaning": "kênh truyền hình",
+          "example": "VTV7 is a great channel for Vietnamese school children.",
+          "visual": "📡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4e1.svg"
         },
         {
           "id": "g6u7-v4",
-          "word": "character",
-          "phonetic": "/ˈkærəktə/",
-          "meaning": "nhân vật",
-          "example": "Jerry the mouse is a clever cartoon character."
+          "word": "viewer",
+          "phonetic": "/ˈvjuːə/",
+          "meaning": "người xem",
+          "example": "A popular TV programme always attracts many young viewers.",
+          "visual": "📱",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
         },
         {
           "id": "g6u7-v5",
-          "word": "clever",
-          "phonetic": "/ˈklevə/",
-          "meaning": "khôn ngoan, thông minh",
-          "example": "Hello Fatty is about a clever little fox."
+          "word": "character",
+          "phonetic": "/ˈkærəktə/",
+          "meaning": "nhân vật",
+          "example": "Which character do you prefer: Jerry or Tom?",
+          "visual": "💻",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bb.svg"
         },
         {
           "id": "g6u7-v6",
-          "word": "clip",
-          "phonetic": "/klɪp/",
-          "meaning": "đoạn phim ngắn",
-          "example": "We watched funny clips of dolphins in the sea."
+          "word": "animated film",
+          "phonetic": "/ˈænɪmeɪtɪd fɪlm/",
+          "meaning": "phim hoạt hình",
+          "example": "Phong loves watching animated films like The Lion King.",
+          "visual": "🦁",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f981.svg"
         },
         {
           "id": "g6u7-v7",
-          "word": "comedy",
-          "phonetic": "/ˈkɒmədi/",
-          "meaning": "phim hài",
-          "example": "Comedies are funny and make people laugh a lot."
+          "word": "cartoon",
+          "phonetic": "/kɑːˈtuːn/",
+          "meaning": "phim hoạt hình ngắn",
+          "example": "My little brother prefers watching Tom and Jerry cartoons.",
+          "visual": "🐱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f431.svg"
         },
         {
           "id": "g6u7-v8",
-          "word": "compete",
-          "phonetic": "/kəmˈpiːt/",
-          "meaning": "thi đấu",
-          "example": "Cute pigs compete in exciting races on TV."
+          "word": "comedy",
+          "phonetic": "/ˈkɒmədi/",
+          "meaning": "phim hài",
+          "example": "My father often watches comedies because they are funny.",
+          "visual": "😂",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f602.svg"
         },
         {
           "id": "g6u7-v9",
-          "word": "cute",
-          "phonetic": "/kjuːt/",
-          "meaning": "xinh xắn",
-          "example": "Cat Kitty is a cute character children love."
+          "word": "talent show",
+          "phonetic": "/ˈtælənt ʃəʊ/",
+          "meaning": "cuộc thi tài năng",
+          "example": "The Voice Kids is a popular music talent show.",
+          "visual": "🎤",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a4.svg"
         },
         {
           "id": "g6u7-v10",
-          "word": "dolphin",
-          "phonetic": "/ˈdɒlfɪn/",
-          "meaning": "cá heo",
-          "example": "Intelligent dolphins live in the sea in clips."
-        },
-        {
-          "id": "g6u7-v11",
-          "word": "educate",
-          "phonetic": "/ˈedʒukeɪt/",
-          "meaning": "giáo dục",
-          "example": "Good programmes can educate children in fun ways."
-        },
-        {
-          "id": "g6u7-v12",
-          "word": "educational",
-          "phonetic": "/ˌedʒuˈkeɪʃənl/",
-          "meaning": "mang tính giáo dục",
-          "example": "We learn much from educational programmes on TV."
-        },
-        {
-          "id": "g6u7-v13",
-          "word": "funny",
-          "phonetic": "/ˈfʌni/",
-          "meaning": "buồn cười, ngộ nghĩnh",
-          "example": "Nobita is a very funny character in stories."
-        },
-        {
-          "id": "g6u7-v14",
-          "word": "TV guide",
-          "phonetic": "/ˌtiː ˈviː ɡaɪd/",
-          "meaning": "chương trình TV",
-          "example": "Let's read the TV guide to check times."
-        },
-        {
-          "id": "g6u7-v15",
-          "word": "live",
-          "phonetic": "/laɪv/",
-          "meaning": "(truyền) trực tiếp",
-          "example": "You can watch this football match live now."
-        },
-        {
-          "id": "g6u7-v16",
-          "word": "programme",
-          "phonetic": "/ˈprəʊɡræm/",
-          "meaning": "chương trình (truyền hình)",
-          "example": "What is your favourite TV programme at night?"
-        },
-        {
-          "id": "g6u7-v17",
-          "word": "talent show",
-          "phonetic": "/ˈtælənt ʃəʊ/",
-          "meaning": "cuộc thi tài năng trên truyền hình",
-          "example": "The Voice Kids is a music talent show."
-        },
-        {
-          "id": "g6u7-v18",
-          "word": "viewer",
-          "phonetic": "/ˈvjuːə/",
-          "meaning": "người xem (TV)",
-          "example": "Popular TV programmes attract many viewers every day."
-        },
-        {
-          "id": "g6u7-v19",
-          "word": "boring",
-          "phonetic": "/ˈbɔːrɪŋ/",
-          "meaning": "nhàm chán",
-          "example": "This film is boring, so I turn off."
-        },
-        {
-          "id": "g6u7-v20",
-          "word": "popular",
-          "phonetic": "/ˈpɒpjʊlə/",
-          "meaning": "phổ biến, được ưa chuộng",
-          "example": "Cartoon Network is a popular channel for kids."
-        },
-        {
-          "id": "g6u7-v21",
           "word": "game show",
           "phonetic": "/ˈɡeɪm ʃəʊ/",
           "meaning": "trò chơi truyền hình",
-          "example": "Children are Always Right is a game show."
+          "example": "I love Children are Always Right, a funny game show.",
+          "visual": "🎯",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3af.svg"
         },
         {
-          "id": "g6u7-v22",
+          "id": "g6u7-v11",
           "word": "wildlife",
           "phonetic": "/ˈwaɪldlaɪf/",
           "meaning": "động vật hoang dã",
-          "example": "Wildlife programmes show animals in their real life."
+          "example": "Wildlife programmes show plants and animals in real life.",
+          "visual": "🦌",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f98c.svg"
+        },
+        {
+          "id": "g6u7-v12",
+          "word": "TV guide",
+          "phonetic": "/ˌtiː ˈviː ɡaɪd/",
+          "meaning": "lịch chiếu TV",
+          "example": "Read the TV guide to know when programmes start.",
+          "visual": "🖥️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a5.svg"
+        },
+        {
+          "id": "g6u7-v13",
+          "word": "clip",
+          "phonetic": "/klɪp/",
+          "meaning": "đoạn phim ngắn",
+          "example": "Watch funny clips of dolphins swimming in the sea.",
+          "visual": "▶️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/25b6.svg"
+        },
+        {
+          "id": "g6u7-v14",
+          "word": "series",
+          "phonetic": "/ˈsɪəriːz/",
+          "meaning": "loạt phim",
+          "example": "Along the Coast is a famous television series now.",
+          "visual": "🎬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ac.svg"
+        },
+        {
+          "id": "g6u7-v15",
+          "word": "dolphin",
+          "phonetic": "/ˈdɒlfɪn/",
+          "meaning": "cá heo",
+          "example": "Linh likes watching intelligent dolphins on the science show.",
+          "visual": "🐬",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f42c.svg"
+        },
+        {
+          "id": "g6u7-v16",
+          "word": "fox",
+          "phonetic": "/fɒks/",
+          "meaning": "con cáo",
+          "example": "Hello Fatty is a cartoon about a clever fox.",
+          "visual": "🦊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f98a.svg"
+        },
+        {
+          "id": "g6u7-v17",
+          "word": "tiger",
+          "phonetic": "/ˈtaɪɡə/",
+          "meaning": "con hổ",
+          "example": "The animal programmes show wild tigers and tall giraffes.",
+          "visual": "🐯",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f42f.svg"
+        },
+        {
+          "id": "g6u7-v18",
+          "word": "giraffe",
+          "phonetic": "/dʒəˈrɑːf/",
+          "meaning": "hươu cao cổ",
+          "example": "A giraffe has a very long neck to eat leaves.",
+          "visual": "🦒",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f992.svg"
+        },
+        {
+          "id": "g6u7-v19",
+          "word": "race",
+          "phonetic": "/reɪs/",
+          "meaning": "cuộc đua",
+          "example": "Minh likes watching exciting sports races on weekend television.",
+          "visual": "⌨️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2328.svg"
+        },
+        {
+          "id": "g6u7-v20",
+          "word": "compete",
+          "phonetic": "/kəmˈpiːt/",
+          "meaning": "thi đấu",
+          "example": "Watch the cute pigs compete in the funniest races.",
+          "visual": "🖱️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5b1.svg"
+        },
+        {
+          "id": "g6u7-v21",
+          "word": "educate",
+          "phonetic": "/ˈedʒukeɪt/",
+          "meaning": "giáo dục",
+          "example": "Good television programmes can both entertain and educate children.",
+          "visual": "🏷️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3f7.svg"
+        },
+        {
+          "id": "g6u7-v22",
+          "word": "educational",
+          "phonetic": "/ˌedʒuˈkeɪʃənl/",
+          "meaning": "mang tính giáo dục",
+          "example": "We learn many useful things from Discovery educational channel.",
+          "visual": "💲",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4b2.svg"
         },
         {
           "id": "g6u7-v23",
-          "word": "sports programme",
-          "phonetic": "/ˈspɔːts ˈprəʊɡræm/",
-          "meaning": "chương trình thể thao",
-          "example": "Mai likes watching sports programmes on TV daily."
+          "word": "popular",
+          "phonetic": "/ˈpɒpjʊlə/",
+          "meaning": "phổ biến",
+          "example": "Cartoon Network is the most popular channel for kids.",
+          "visual": "🎧",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a7.svg"
         },
         {
           "id": "g6u7-v24",
-          "word": "animal programme",
-          "phonetic": "/ˈænɪml ˈprəʊɡræm/",
-          "meaning": "chương trình động vật",
-          "example": "I like the animal programme about wild tigers."
+          "word": "cute",
+          "phonetic": "/kjuːt/",
+          "meaning": "dễ thương",
+          "example": "Cat Kitty is a cute character that children love.",
+          "visual": "📷",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f7.svg"
         },
         {
           "id": "g6u7-v25",
+          "word": "live",
+          "phonetic": "/laɪv/",
+          "meaning": "trực tiếp",
+          "example": "You can watch this football match live right now.",
+          "visual": "📹",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f9.svg"
+        },
+        {
+          "id": "g6u7-v26",
+          "word": "wonderful",
+          "phonetic": "/ˈwʌndəfl/",
+          "meaning": "tuyệt vời",
+          "example": "I love animated films because they are truly wonderful.",
+          "visual": "🌟",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f31f.svg"
+        },
+        {
+          "id": "g6u7-v27",
           "word": "interesting",
           "phonetic": "/ˈɪntrəstɪŋ/",
           "meaning": "thú vị",
-          "example": "VTV1 attracts viewers because of interesting programmes."
+          "example": "That music talent show is very interesting to watch.",
+          "visual": "⌚",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/231a.svg"
+        },
+        {
+          "id": "g6u7-v28",
+          "word": "colourful",
+          "phonetic": "/ˈkʌləfl/",
+          "meaning": "đầy màu sắc",
+          "example": "Watch the colourful world of plants and wild animals.",
+          "visual": "🔋",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50b.svg"
+        },
+        {
+          "id": "g6u7-v29",
+          "word": "intelligent",
+          "phonetic": "/ɪnˈtelɪdʒənt/",
+          "meaning": "thông minh",
+          "example": "Dolphins are very intelligent animals living in the sea.",
+          "visual": "🔌",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50c.svg"
+        },
+        {
+          "id": "g6u7-v30",
+          "word": "laugh",
+          "phonetic": "/lɑːf/",
+          "meaning": "cười",
+          "example": "People laugh a lot when they watch funny comedies.",
+          "visual": "😄",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f604.svg"
+        },
+        {
+          "id": "g6u7-v31",
+          "word": "prefer",
+          "phonetic": "/prɪˈfɜː/",
+          "meaning": "thích hơn",
+          "example": "Which TV programme do you prefer watching at night?",
+          "visual": "⚡",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+        },
+        {
+          "id": "g6u7-v32",
+          "word": "watch TV",
+          "phonetic": "/wɒtʃ ˌtiː ˈviː/",
+          "meaning": "xem ti vi",
+          "example": "How many hours a day do you watch TV?",
+          "visual": "🛋️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cb.svg"
+        },
+        {
+          "id": "g6u7-v33",
+          "word": "exhibition",
+          "phonetic": "/ˌeksɪˈbɪʃn/",
+          "meaning": "cuộc triển lãm",
+          "example": "Phong is going to a book exhibition tomorrow morning.",
+          "visual": "💡",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
+        },
+        {
+          "id": "g6u7-v34",
+          "word": "instruction",
+          "phonetic": "/ɪnˈstrʌkʃn/",
+          "meaning": "hướng dẫn",
+          "example": "I will write him some clear instructions to follow.",
+          "visual": "🤖",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f916.svg"
+        },
+        {
+          "id": "g6u7-v35",
+          "word": "stadium",
+          "phonetic": "/ˈsteɪdiəm/",
+          "meaning": "sân vận động",
+          "example": "I will get up early to reach the stadium.",
+          "visual": "🏟️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3df.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u7-g1",
-          "question": "________ do you watch TV? - Two times weekly.",
+          "question": "________ do you watch TV? - Twice a week.",
           "options": [
             "How often",
             "How many",
@@ -5071,7 +7929,7 @@ window.APP_DATA.grades["6"] = {
             "Where"
           ],
           "answer": 0,
-          "explanation": "Trả lời chỉ tần suất (\"Two times weekly\") dùng \"How often\"."
+          "explanation": "Câu trả lời chỉ tần suất (\"Twice a week\") dùng \"How often\"."
         },
         {
           "id": "g6u7-g2",
@@ -5083,11 +7941,11 @@ window.APP_DATA.grades["6"] = {
             "When"
           ],
           "answer": 0,
-          "explanation": "Hỏi về loại chương trình/sự vật dùng \"What\"."
+          "explanation": "Hỏi về vật/tên chương trình dùng từ để hỏi \"What\"."
         },
         {
           "id": "g6u7-g3",
-          "question": "________ character do you like most? - Nobita.",
+          "question": "________ do you like most in Doraemon? - Nobita.",
           "options": [
             "Who",
             "What",
@@ -5095,11 +7953,11 @@ window.APP_DATA.grades["6"] = {
             "Why"
           ],
           "answer": 0,
-          "explanation": "Hỏi về nhân vật/người (\"Nobita\") dùng \"Who\"."
+          "explanation": "Câu trả lời chỉ người/nhân vật (\"Nobita\") dùng \"Who\"."
         },
         {
           "id": "g6u7-g4",
-          "question": "________ do you play football? - On Sundays.",
+          "question": "________ do you play football? - On Saturday mornings.",
           "options": [
             "When",
             "Where",
@@ -5107,7 +7965,7 @@ window.APP_DATA.grades["6"] = {
             "How many"
           ],
           "answer": 0,
-          "explanation": "Trả lời chỉ thời gian (\"On Sundays\") dùng \"When\"."
+          "explanation": "Câu trả lời chỉ thời gian dùng từ để hỏi \"When\"."
         },
         {
           "id": "g6u7-g5",
@@ -5119,7 +7977,7 @@ window.APP_DATA.grades["6"] = {
             "Who"
           ],
           "answer": 0,
-          "explanation": "Trả lời chỉ địa điểm (\"In the yard\") dùng \"Where\"."
+          "explanation": "Câu trả lời chỉ địa điểm (\"In the yard\") dùng \"Where\"."
         },
         {
           "id": "g6u7-g6",
@@ -5135,7 +7993,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u7-g7",
-          "question": "________ do you like the Wildlife programme?",
+          "question": "________ do you like wildlife shows? - Because I love animals.",
           "options": [
             "Why",
             "What",
@@ -5143,11 +8001,11 @@ window.APP_DATA.grades["6"] = {
             "Where"
           ],
           "answer": 0,
-          "explanation": "Hỏi về lý do/nguyên nhân dùng từ để hỏi \"Why\"."
+          "explanation": "Câu trả lời bắt đầu bằng \"Because\" nên dùng \"Why\"."
         },
         {
           "id": "g6u7-g8",
-          "question": "________ hours a day do you watch TV?",
+          "question": "________ hours a day do you watch television?",
           "options": [
             "How many",
             "How much",
@@ -5155,58 +8013,34 @@ window.APP_DATA.grades["6"] = {
             "What"
           ],
           "answer": 0,
-          "explanation": "Hỏi số lượng danh từ đếm được số nhiều \"hours\" dùng \"How many\"."
+          "explanation": "Hỏi số lượng với danh từ đếm được số nhiều \"hours\" dùng \"How many\"."
         },
         {
           "id": "g6u7-g9",
-          "question": "________ is the book exhibition on? - In January.",
+          "question": "________ is the exhibition on? - From 4th to 7th.",
           "options": [
-            "When",
-            "Where",
-            "Who",
-            "How many"
+            "How long",
+            "How often",
+            "How many",
+            "Where"
           ],
           "answer": 0,
-          "explanation": "Hỏi về thời gian diễn ra sự kiện dùng \"When\"."
+          "explanation": "Câu trả lời chỉ khoảng thời gian kéo dài dùng \"How long\"."
         },
         {
           "id": "g6u7-g10",
-          "question": "________ is the book exhibition? - In Van Ho Street.",
+          "question": "________ sports do you like playing at school?",
           "options": [
-            "Where",
-            "When",
+            "What",
             "Who",
-            "How many"
+            "Where",
+            "When"
           ],
           "answer": 0,
-          "explanation": "Trả lời chỉ địa điểm (\"In Van Ho Street\") dùng \"Where\"."
+          "explanation": "Hỏi về tên/loại môn thể thao đứng trước danh từ dùng \"What\"."
         },
         {
           "id": "g6u7-g11",
-          "question": "________ are you doing tomorrow? - Going to school.",
-          "options": [
-            "What",
-            "Who",
-            "Where",
-            "When"
-          ],
-          "answer": 0,
-          "explanation": "Hỏi về hành động/việc làm dùng từ để hỏi \"What\"."
-        },
-        {
-          "id": "g6u7-g12",
-          "question": "________ is your favourite person on TV?",
-          "options": [
-            "Who",
-            "What",
-            "Where",
-            "When"
-          ],
-          "answer": 0,
-          "explanation": "Hỏi về người (\"favourite person\") dùng từ để hỏi \"Who\"."
-        },
-        {
-          "id": "g6u7-g13",
           "question": "I like animal programmes, ________ my brother does too.",
           "options": [
             "and",
@@ -5218,8 +8052,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Nối hai mệnh đề bổ sung ý tương đồng dùng \"and\"."
         },
         {
-          "id": "g6u7-g14",
-          "question": "I'll get up early, ________ I won't be late.",
+          "id": "g6u7-g12",
+          "question": "I'll get up early, ________ I can be on time.",
           "options": [
             "so",
             "but",
@@ -5227,58 +8061,46 @@ window.APP_DATA.grades["6"] = {
             "or"
           ],
           "answer": 0,
-          "explanation": "Nối nguyên nhân và kết quả dùng liên từ \"so\"."
+          "explanation": "Mệnh đề sau là kết quả của việc dậy sớm, dùng \"so\"."
+        },
+        {
+          "id": "g6u7-g13",
+          "question": "My little brother can colour, ________ he can't draw.",
+          "options": [
+            "but",
+            "so",
+            "and",
+            "or"
+          ],
+          "answer": 0,
+          "explanation": "Nối hai mệnh đề mang ý nghĩa tương phản dùng \"but\"."
+        },
+        {
+          "id": "g6u7-g14",
+          "question": "We love outdoor activities, ________ we play every Saturday.",
+          "options": [
+            "so",
+            "but",
+            "and",
+            "or"
+          ],
+          "answer": 0,
+          "explanation": "Mệnh đề sau là hệ quả của việc yêu thích hoạt động ngoài trời, dùng \"so\"."
         },
         {
           "id": "g6u7-g15",
-          "question": "Sometimes we read books, ________ sometimes we play sports.",
+          "question": "I'm very tired tonight, ________ I'll go to bed.",
           "options": [
-            "and",
-            "but",
             "so",
+            "but",
+            "and",
             "or"
           ],
           "answer": 0,
-          "explanation": "Nối hai hoạt động bổ sung cho nhau dùng \"and\"."
+          "explanation": "Đi ngủ sớm là kết quả của việc mệt mỏi, dùng \"so\"."
         },
         {
           "id": "g6u7-g16",
-          "question": "My brother can colour, ________ he can't draw.",
-          "options": [
-            "but",
-            "so",
-            "and",
-            "or"
-          ],
-          "answer": 0,
-          "explanation": "Nối hai mệnh đề mang ý tương phản dùng \"but\"."
-        },
-        {
-          "id": "g6u7-g17",
-          "question": "We love sports, ________ we play every Saturday.",
-          "options": [
-            "so",
-            "but",
-            "and",
-            "or"
-          ],
-          "answer": 0,
-          "explanation": "Nối lý do và hệ quả thực tế dùng liên từ \"so\"."
-        },
-        {
-          "id": "g6u7-g18",
-          "question": "I'm very tired, ________ I'll go to bed early.",
-          "options": [
-            "so",
-            "but",
-            "and",
-            "or"
-          ],
-          "answer": 0,
-          "explanation": "Nối trạng thái mệt mỏi với hành động kết quả dùng \"so\"."
-        },
-        {
-          "id": "g6u7-g19",
           "question": "My sister is good at school, ________ I'm not.",
           "options": [
             "but",
@@ -5287,11 +8109,11 @@ window.APP_DATA.grades["6"] = {
             "or"
           ],
           "answer": 0,
-          "explanation": "Nối hai vế có ý nghĩa đối lập nhau dùng \"but\"."
+          "explanation": "Hai vế câu đối lập nhau nên dùng liên từ \"but\"."
         },
         {
-          "id": "g6u7-g20",
-          "question": "We trained hard, ________ we won the game.",
+          "id": "g6u7-g17",
+          "question": "We trained very hard, ________ we won the game.",
           "options": [
             "so",
             "but",
@@ -5299,11 +8121,11 @@ window.APP_DATA.grades["6"] = {
             "or"
           ],
           "answer": 0,
-          "explanation": "Chiến thắng là kết quả của việc tập luyện chăm chỉ, dùng \"so\"."
+          "explanation": "Chiến thắng là kết quả của việc tập luyện, dùng \"so\"."
         },
         {
-          "id": "g6u7-g21",
-          "question": "The programme is good, ________ it's too long.",
+          "id": "g6u7-g18",
+          "question": "The programme is interesting, ________ it's too long.",
           "options": [
             "but",
             "so",
@@ -5311,34 +8133,10 @@ window.APP_DATA.grades["6"] = {
             "or"
           ],
           "answer": 0,
-          "explanation": "Nối hai ý trái ngược (hay nhưng quá dài) dùng \"but\"."
+          "explanation": "Hai tính chất trái ngược nhau (hay nhưng quá dài) dùng \"but\"."
         },
         {
-          "id": "g6u7-g22",
-          "question": "Ocean Life is on at 7.30, ________ Laughing out Loud follows.",
-          "options": [
-            "and",
-            "but",
-            "so",
-            "or"
-          ],
-          "answer": 0,
-          "explanation": "Nối hai sự kiện nối tiếp nhau trong lịch chiếu dùng \"and\"."
-        },
-        {
-          "id": "g6u7-g23",
-          "question": "I like the show very much, ________ I watch it daily.",
-          "options": [
-            "so",
-            "but",
-            "and",
-            "or"
-          ],
-          "answer": 0,
-          "explanation": "Xem hàng ngày là kết quả của việc thích chương trình, dùng \"so\"."
-        },
-        {
-          "id": "g6u7-g24",
+          "id": "g6u7-g19",
           "question": "BBC One is British, ________ VTV6 is Vietnamese.",
           "options": [
             "but",
@@ -5347,11 +8145,11 @@ window.APP_DATA.grades["6"] = {
             "or"
           ],
           "answer": 0,
-          "explanation": "Nối hai vế đối lập về quốc gia của kênh TV dùng \"but\"."
+          "explanation": "Nêu sự khác biệt giữa hai kênh truyền hình dùng \"but\"."
         },
         {
-          "id": "g6u7-g25",
-          "question": "I have much homework tonight, ________ I can't watch TV.",
+          "id": "g6u7-g20",
+          "question": "I have much homework, ________ I can't watch TV.",
           "options": [
             "so",
             "but",
@@ -5359,313 +8157,464 @@ window.APP_DATA.grades["6"] = {
             "or"
           ],
           "answer": 0,
-          "explanation": "Không xem được TV là kết quả của việc có nhiều bài tập, dùng \"so\"."
+          "explanation": "Không thể xem TV là kết quả của việc nhiều bài tập, dùng \"so\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u7-s1",
-          "sentence": "Phong likes animated films like The Lion King best.",
+          "sentence": "There are many good educational programmes on television today.",
           "chunks": [
-            "Phong likes",
-            "animated films",
-            "like The",
-            "Lion King",
-            "best."
+            "There are",
+            "many good",
+            "educational programmes",
+            "on television",
+            "today."
           ],
-          "meaning": "Phong thích phim hoạt hình như Vua Sư Tử nhất.",
-          "note": "Ôn từ vựng: animated film (/ˈænɪmeɪtɪd fɪlm/) = phim hoạt hình"
+          "meaning": "Ngày nay có rất nhiều chương trình giáo dục trên ti vi.",
+          "note": "Ôn từ vựng: television (/ˈtelɪvɪʒn/) = ti vi"
         },
         {
           "id": "g6u7-s2",
-          "sentence": "My little brother loves Tom and Jerry cartoons daily.",
+          "sentence": "What TV programme do you often watch after dinner?",
           "chunks": [
-            "My little",
-            "brother loves",
-            "Tom and",
-            "Jerry cartoons",
-            "daily."
+            "What TV",
+            "programme do",
+            "you often",
+            "watch after",
+            "dinner?"
           ],
-          "meaning": "Em trai tôi rất thích phim hoạt hình Tom và Jerry hàng ngày.",
-          "note": "Ôn từ vựng: cartoon (/kɑːˈtuːn/) = phim hoạt hình"
+          "meaning": "Bạn thường xem chương trình TV nào sau bữa tối?",
+          "note": "Ôn từ vựng: programme (/ˈprəʊɡræm/) = chương trình"
         },
         {
           "id": "g6u7-s3",
-          "sentence": "VTV7 has many good educational programmes for kids.",
+          "sentence": "VTV7 is a great channel for Vietnamese school children.",
           "chunks": [
-            "VTV7 has",
-            "many good",
-            "educational programmes",
-            "for kids."
+            "VTV7 is",
+            "a great",
+            "channel for",
+            "Vietnamese school",
+            "children."
           ],
-          "meaning": "VTV7 có nhiều chương trình giáo dục hay cho trẻ em.",
-          "note": "Ôn từ vựng: channel (/ˈtʃænl/) = kênh (truyền hình)"
+          "meaning": "VTV7 là một kênh truyền hình tuyệt vời cho học sinh.",
+          "note": "Ôn từ vựng: channel (/ˈtʃænl/) = kênh truyền hình"
         },
         {
           "id": "g6u7-s4",
-          "sentence": "Jerry the mouse is a clever cartoon character.",
+          "sentence": "A popular TV programme always attracts many young viewers.",
           "chunks": [
-            "Jerry the",
-            "mouse is",
-            "a clever",
-            "cartoon character."
+            "A popular",
+            "TV programme",
+            "always attracts",
+            "many young",
+            "viewers."
           ],
-          "meaning": "Chuột Jerry là một nhân vật hoạt hình thông minh.",
-          "note": "Ôn từ vựng: character (/ˈkærəktə/) = nhân vật"
+          "meaning": "Một chương trình TV nổi tiếng luôn thu hút nhiều người xem.",
+          "note": "Ôn từ vựng: viewer (/ˈvjuːə/) = người xem"
         },
         {
           "id": "g6u7-s5",
-          "sentence": "Hello Fatty is about a clever little fox.",
+          "sentence": "Which character do you prefer: Jerry or Tom?",
           "chunks": [
-            "Hello Fatty",
-            "is about",
-            "a clever",
-            "little fox."
+            "Which character",
+            "do you",
+            "prefer:",
+            "Jerry or",
+            "Tom?"
           ],
-          "meaning": "Xin chào Fatty kể về một chú cáo nhỏ thông minh.",
-          "note": "Ôn từ vựng: clever (/ˈklevə/) = khôn ngoan, thông minh"
+          "meaning": "Bạn thích nhân vật nào hơn: Jerry hay Tom?",
+          "note": "Ôn từ vựng: character (/ˈkærəktə/) = nhân vật"
         },
         {
           "id": "g6u7-s6",
-          "sentence": "We watched funny clips of dolphins in the sea.",
+          "sentence": "Phong loves watching animated films like The Lion King.",
           "chunks": [
-            "We watched",
-            "funny clips",
-            "of dolphins",
-            "in the",
-            "sea."
+            "Phong loves",
+            "watching animated",
+            "films like",
+            "The Lion",
+            "King."
           ],
-          "meaning": "Chúng tôi đã xem các đoạn phim ngắn vui nhộn về cá heo.",
-          "note": "Ôn từ vựng: clip (/klɪp/) = đoạn phim ngắn"
+          "meaning": "Phong thích xem những bộ phim hoạt hình như Vua Sư Tử.",
+          "note": "Ôn từ vựng: animated film (/ˈænɪmeɪtɪd fɪlm/) = phim hoạt hình"
         },
         {
           "id": "g6u7-s7",
-          "sentence": "Comedies are funny and make people laugh a lot.",
+          "sentence": "My little brother prefers watching Tom and Jerry cartoons.",
           "chunks": [
-            "Comedies are",
-            "funny and",
-            "make people",
-            "laugh a",
-            "lot."
+            "My little",
+            "brother prefers",
+            "watching Tom",
+            "and Jerry",
+            "cartoons."
           ],
-          "meaning": "Phim hài rất vui nhộn và làm mọi người cười nhiều.",
-          "note": "Ôn từ vựng: comedy (/ˈkɒmədi/) = phim hài"
+          "meaning": "Em trai tôi thích xem phim hoạt hình Tom và Jerry hơn.",
+          "note": "Ôn từ vựng: cartoon (/kɑːˈtuːn/) = phim hoạt hình ngắn"
         },
         {
           "id": "g6u7-s8",
-          "sentence": "Cute pigs compete in exciting races on TV.",
+          "sentence": "My father often watches comedies because they are funny.",
           "chunks": [
-            "Cute pigs",
-            "compete in",
-            "exciting races",
-            "on TV."
+            "My father",
+            "often watches",
+            "comedies because",
+            "they are",
+            "funny."
           ],
-          "meaning": "Những chú lợn dễ thương thi đấu trong các cuộc đua hấp dẫn.",
-          "note": "Ôn từ vựng: compete (/kəmˈpiːt/) = thi đấu"
+          "meaning": "Bố tôi thường xem phim hài vì chúng rất buồn cười.",
+          "note": "Ôn từ vựng: comedy (/ˈkɒmədi/) = phim hài"
         },
         {
           "id": "g6u7-s9",
-          "sentence": "Cat Kitty is a cute character children love.",
+          "sentence": "The Voice Kids is a popular music talent show.",
+          "chunks": [
+            "The Voice",
+            "Kids is",
+            "a popular",
+            "music talent",
+            "show."
+          ],
+          "meaning": "Giọng Hát Việt Nhí là cuộc thi tài năng âm nhạc.",
+          "note": "Ôn từ vựng: talent show (/ˈtælənt ʃəʊ/) = cuộc thi tài năng"
+        },
+        {
+          "id": "g6u7-s10",
+          "sentence": "I love Children are Always Right, a funny game show.",
+          "chunks": [
+            "I love",
+            "Children are",
+            "Always Right,",
+            "a funny",
+            "game show."
+          ],
+          "meaning": "Tôi thích Trẻ Em Luôn Đúng, một trò chơi truyền hình.",
+          "note": "Ôn từ vựng: game show (/ˈɡeɪm ʃəʊ/) = trò chơi truyền hình"
+        },
+        {
+          "id": "g6u7-s11",
+          "sentence": "Wildlife programmes show plants and animals in real life.",
+          "chunks": [
+            "Wildlife programmes",
+            "show plants",
+            "and animals",
+            "in real",
+            "life."
+          ],
+          "meaning": "Chương trình động vật hoang dã chiếu cây cối và thú.",
+          "note": "Ôn từ vựng: wildlife (/ˈwaɪldlaɪf/) = động vật hoang dã"
+        },
+        {
+          "id": "g6u7-s12",
+          "sentence": "Read the TV guide to know when programmes start.",
+          "chunks": [
+            "Read the",
+            "TV guide",
+            "to know",
+            "when programmes",
+            "start."
+          ],
+          "meaning": "Hãy đọc lịch chiếu TV để biết giờ chương trình bắt đầu.",
+          "note": "Ôn từ vựng: TV guide (/ˌtiː ˈviː ɡaɪd/) = lịch chiếu TV"
+        },
+        {
+          "id": "g6u7-s13",
+          "sentence": "Watch funny clips of dolphins swimming in the sea.",
+          "chunks": [
+            "Watch funny",
+            "clips of",
+            "dolphins swimming",
+            "in the",
+            "sea."
+          ],
+          "meaning": "Hãy xem những đoạn phim ngắn vui nhộn về cá heo.",
+          "note": "Ôn từ vựng: clip (/klɪp/) = đoạn phim ngắn"
+        },
+        {
+          "id": "g6u7-s14",
+          "sentence": "Along the Coast is a famous television series now.",
+          "chunks": [
+            "Along the",
+            "Coast is",
+            "a famous",
+            "television series",
+            "now."
+          ],
+          "meaning": "Dọc Theo Bờ Biển hiện là một loạt phim nổi tiếng.",
+          "note": "Ôn từ vựng: series (/ˈsɪəriːz/) = loạt phim"
+        },
+        {
+          "id": "g6u7-s15",
+          "sentence": "Linh likes watching intelligent dolphins on the science show.",
+          "chunks": [
+            "Linh likes",
+            "watching intelligent",
+            "dolphins on",
+            "the science",
+            "show."
+          ],
+          "meaning": "Linh thích xem những chú cá heo thông minh trên TV.",
+          "note": "Ôn từ vựng: dolphin (/ˈdɒlfɪn/) = cá heo"
+        },
+        {
+          "id": "g6u7-s16",
+          "sentence": "Hello Fatty is a cartoon about a clever fox.",
+          "chunks": [
+            "Hello Fatty",
+            "is a",
+            "cartoon about",
+            "a clever",
+            "fox."
+          ],
+          "meaning": "Xin chào Fatty là phim hoạt hình về chú cáo thông minh.",
+          "note": "Ôn từ vựng: fox (/fɒks/) = con cáo"
+        },
+        {
+          "id": "g6u7-s17",
+          "sentence": "The animal programmes show wild tigers and tall giraffes.",
+          "chunks": [
+            "The animal",
+            "programmes show",
+            "wild tigers",
+            "and tall",
+            "giraffes."
+          ],
+          "meaning": "Các chương trình động vật chiếu hổ hoang dã và hươu cao cổ.",
+          "note": "Ôn từ vựng: tiger (/ˈtaɪɡə/) = con hổ"
+        },
+        {
+          "id": "g6u7-s18",
+          "sentence": "A giraffe has a very long neck to eat leaves.",
+          "chunks": [
+            "A giraffe",
+            "has a",
+            "very long",
+            "neck to",
+            "eat leaves."
+          ],
+          "meaning": "Hươu cao cổ có cái cổ rất dài để ăn lá.",
+          "note": "Ôn từ vựng: giraffe (/dʒəˈrɑːf/) = hươu cao cổ"
+        },
+        {
+          "id": "g6u7-s19",
+          "sentence": "Minh likes watching exciting sports races on weekend television.",
+          "chunks": [
+            "Minh likes",
+            "watching exciting",
+            "sports races",
+            "on weekend",
+            "television."
+          ],
+          "meaning": "Minh thích xem những cuộc đua thể thao hấp dẫn cuối tuần.",
+          "note": "Ôn từ vựng: race (/reɪs/) = cuộc đua"
+        },
+        {
+          "id": "g6u7-s20",
+          "sentence": "Watch the cute pigs compete in the funniest races.",
+          "chunks": [
+            "Watch the",
+            "cute pigs",
+            "compete in",
+            "the funniest",
+            "races."
+          ],
+          "meaning": "Hãy xem những chú lợn dễ thương thi đấu trong cuộc đua.",
+          "note": "Ôn từ vựng: compete (/kəmˈpiːt/) = thi đấu"
+        },
+        {
+          "id": "g6u7-s21",
+          "sentence": "Good television programmes can both entertain and educate children.",
+          "chunks": [
+            "Good television",
+            "programmes can",
+            "both entertain",
+            "and educate",
+            "children."
+          ],
+          "meaning": "Các chương trình truyền hình hay vừa giải trí vừa giáo dục trẻ.",
+          "note": "Ôn từ vựng: educate (/ˈedʒukeɪt/) = giáo dục"
+        },
+        {
+          "id": "g6u7-s22",
+          "sentence": "We learn many useful things from Discovery educational channel.",
+          "chunks": [
+            "We learn",
+            "many useful",
+            "things from",
+            "Discovery educational",
+            "channel."
+          ],
+          "meaning": "Chúng tôi học nhiều điều bổ ích từ kênh giáo dục Discovery.",
+          "note": "Ôn từ vựng: educational (/ˌedʒuˈkeɪʃənl/) = mang tính giáo dục"
+        },
+        {
+          "id": "g6u7-s23",
+          "sentence": "Cartoon Network is the most popular channel for kids.",
+          "chunks": [
+            "Cartoon Network",
+            "is the",
+            "most popular",
+            "channel for",
+            "kids."
+          ],
+          "meaning": "Cartoon Network là kênh truyền hình phổ biến nhất cho trẻ.",
+          "note": "Ôn từ vựng: popular (/ˈpɒpjʊlə/) = phổ biến"
+        },
+        {
+          "id": "g6u7-s24",
+          "sentence": "Cat Kitty is a cute character that children love.",
           "chunks": [
             "Cat Kitty",
             "is a",
             "cute character",
-            "children love."
+            "that children",
+            "love."
           ],
-          "meaning": "Mèo Kitty là một nhân vật xinh xắn trẻ em yêu thích.",
-          "note": "Ôn từ vựng: cute (/kjuːt/) = xinh xắn"
+          "meaning": "Mèo Kitty là một nhân vật dễ thương trẻ em yêu thích.",
+          "note": "Ôn từ vựng: cute (/kjuːt/) = dễ thương"
         },
         {
-          "id": "g6u7-s10",
-          "sentence": "Intelligent dolphins live in the sea in clips.",
-          "chunks": [
-            "Intelligent dolphins",
-            "live in",
-            "the sea",
-            "in clips."
-          ],
-          "meaning": "Những chú cá heo thông minh sống ở biển trong các đoạn phim.",
-          "note": "Ôn từ vựng: dolphin (/ˈdɒlfɪn/) = cá heo"
-        },
-        {
-          "id": "g6u7-s11",
-          "sentence": "Good programmes can educate children in fun ways.",
-          "chunks": [
-            "Good programmes",
-            "can educate",
-            "children in",
-            "fun ways."
-          ],
-          "meaning": "Các chương trình hay có thể giáo dục trẻ em một cách vui vẻ.",
-          "note": "Ôn từ vựng: educate (/ˈedʒukeɪt/) = giáo dục"
-        },
-        {
-          "id": "g6u7-s12",
-          "sentence": "We learn much from educational programmes on TV.",
-          "chunks": [
-            "We learn",
-            "much from",
-            "educational programmes",
-            "on TV."
-          ],
-          "meaning": "Chúng tôi học được nhiều từ các chương trình giáo dục trên TV.",
-          "note": "Ôn từ vựng: educational (/ˌedʒuˈkeɪʃənl/) = mang tính giáo dục"
-        },
-        {
-          "id": "g6u7-s13",
-          "sentence": "Nobita is a very funny character in stories.",
-          "chunks": [
-            "Nobita is",
-            "a very",
-            "funny character",
-            "in stories."
-          ],
-          "meaning": "Nobita là một nhân vật rất buồn cười trong truyện.",
-          "note": "Ôn từ vựng: funny (/ˈfʌni/) = buồn cười, ngộ nghĩnh"
-        },
-        {
-          "id": "g6u7-s14",
-          "sentence": "Let's read the TV guide to check times.",
-          "chunks": [
-            "Let's read",
-            "the TV",
-            "guide to",
-            "check times."
-          ],
-          "meaning": "Hãy đọc lịch chương trình TV để kiểm tra giờ phát sóng.",
-          "note": "Ôn từ vựng: TV guide (/ˌtiː ˈviː ɡaɪd/) = chương trình TV"
-        },
-        {
-          "id": "g6u7-s15",
-          "sentence": "You can watch this football match live now.",
+          "id": "g6u7-s25",
+          "sentence": "You can watch this football match live right now.",
           "chunks": [
             "You can",
             "watch this",
             "football match",
-            "live now."
+            "live right",
+            "now."
           ],
-          "meaning": "Bạn có thể xem trận bóng đá này trực tiếp ngay bây giờ.",
-          "note": "Ôn từ vựng: live (/laɪv/) = (truyền) trực tiếp"
+          "meaning": "Bạn có thể xem trận đấu bóng đá này trực tiếp ngay.",
+          "note": "Ôn từ vựng: live (/laɪv/) = trực tiếp"
         },
         {
-          "id": "g6u7-s16",
-          "sentence": "What is your favourite TV programme at night?",
+          "id": "g6u7-s26",
+          "sentence": "I love animated films because they are truly wonderful.",
           "chunks": [
-            "What is",
-            "your favourite",
-            "TV programme",
-            "at night?"
+            "I love",
+            "animated films",
+            "because they",
+            "are truly",
+            "wonderful."
           ],
-          "meaning": "Chương trình truyền hình yêu thích của bạn vào buổi tối là gì?",
-          "note": "Ôn từ vựng: programme (/ˈprəʊɡræm/) = chương trình (truyền hình)"
+          "meaning": "Tôi thích phim hoạt hình vì chúng thực sự tuyệt vời.",
+          "note": "Ôn từ vựng: wonderful (/ˈwʌndəfl/) = tuyệt vời"
         },
         {
-          "id": "g6u7-s17",
-          "sentence": "The Voice Kids is a music talent show.",
+          "id": "g6u7-s27",
+          "sentence": "That music talent show is very interesting to watch.",
           "chunks": [
-            "The Voice",
-            "Kids is",
-            "a music",
-            "talent show."
+            "That music",
+            "talent show",
+            "is very",
+            "interesting to",
+            "watch."
           ],
-          "meaning": "Giọng Hát Việt Nhí là một cuộc thi tài năng âm nhạc.",
-          "note": "Ôn từ vựng: talent show (/ˈtælənt ʃəʊ/) = cuộc thi tài năng trên truyền hình"
-        },
-        {
-          "id": "g6u7-s18",
-          "sentence": "Popular TV programmes attract many viewers every day.",
-          "chunks": [
-            "Popular TV",
-            "programmes attract",
-            "many viewers",
-            "every day."
-          ],
-          "meaning": "Các chương trình TV nổi tiếng thu hút nhiều người xem mỗi ngày.",
-          "note": "Ôn từ vựng: viewer (/ˈvjuːə/) = người xem (TV)"
-        },
-        {
-          "id": "g6u7-s19",
-          "sentence": "This film is boring, so I turn off.",
-          "chunks": [
-            "This film",
-            "is boring,",
-            "so I",
-            "turn off."
-          ],
-          "meaning": "Bộ phim này nhàm chán, nên tôi tắt ti vi đi.",
-          "note": "Ôn từ vựng: boring (/ˈbɔːrɪŋ/) = nhàm chán"
-        },
-        {
-          "id": "g6u7-s20",
-          "sentence": "Cartoon Network is a popular channel for kids.",
-          "chunks": [
-            "Cartoon Network",
-            "is a",
-            "popular channel",
-            "for kids."
-          ],
-          "meaning": "Cartoon Network là một kênh phổ biến cho trẻ em.",
-          "note": "Ôn từ vựng: popular (/ˈpɒpjʊlə/) = phổ biến, được ưa chuộng"
-        },
-        {
-          "id": "g6u7-s21",
-          "sentence": "Children are Always Right is a game show.",
-          "chunks": [
-            "Children are",
-            "Always Right",
-            "is a",
-            "game show."
-          ],
-          "meaning": "Trẻ Em Luôn Đúng là một chương trình trò chơi truyền hình.",
-          "note": "Ôn từ vựng: game show (/ˈɡeɪm ʃəʊ/) = trò chơi truyền hình"
-        },
-        {
-          "id": "g6u7-s22",
-          "sentence": "Wildlife programmes show animals in their real life.",
-          "chunks": [
-            "Wildlife programmes",
-            "show animals",
-            "in their",
-            "real life."
-          ],
-          "meaning": "Các chương trình động vật hoang dã chiếu động vật trong đời thực.",
-          "note": "Ôn từ vựng: wildlife (/ˈwaɪldlaɪf/) = động vật hoang dã"
-        },
-        {
-          "id": "g6u7-s23",
-          "sentence": "Mai likes watching sports programmes on TV daily.",
-          "chunks": [
-            "Mai likes",
-            "watching sports",
-            "programmes on",
-            "TV daily."
-          ],
-          "meaning": "Mai thích xem các chương trình thể thao trên TV hàng ngày.",
-          "note": "Ôn từ vựng: sports programme (/ˈspɔːts ˈprəʊɡræm/) = chương trình thể thao"
-        },
-        {
-          "id": "g6u7-s24",
-          "sentence": "I like the animal programme about wild tigers.",
-          "chunks": [
-            "I like",
-            "the animal",
-            "programme about",
-            "wild tigers."
-          ],
-          "meaning": "Tôi thích chương trình động vật về những chú hổ hoang dã.",
-          "note": "Ôn từ vựng: animal programme (/ˈænɪml ˈprəʊɡræm/) = chương trình động vật"
-        },
-        {
-          "id": "g6u7-s25",
-          "sentence": "VTV1 attracts viewers because of interesting programmes.",
-          "chunks": [
-            "VTV1 attracts",
-            "viewers because",
-            "of interesting",
-            "programmes."
-          ],
-          "meaning": "VTV1 thu hút người xem nhờ các chương trình thú vị.",
+          "meaning": "Cuộc thi tài năng âm nhạc đó rất thú vị để xem.",
           "note": "Ôn từ vựng: interesting (/ˈɪntrəstɪŋ/) = thú vị"
+        },
+        {
+          "id": "g6u7-s28",
+          "sentence": "Watch the colourful world of plants and wild animals.",
+          "chunks": [
+            "Watch the",
+            "colourful world",
+            "of plants",
+            "and wild",
+            "animals."
+          ],
+          "meaning": "Hãy xem thế giới đầy màu sắc của cây cối và thú.",
+          "note": "Ôn từ vựng: colourful (/ˈkʌləfl/) = đầy màu sắc"
+        },
+        {
+          "id": "g6u7-s29",
+          "sentence": "Dolphins are very intelligent animals living in the sea.",
+          "chunks": [
+            "Dolphins are",
+            "very intelligent",
+            "animals living",
+            "in the",
+            "sea."
+          ],
+          "meaning": "Cá heo là loài động vật rất thông minh sống ở biển.",
+          "note": "Ôn từ vựng: intelligent (/ɪnˈtelɪdʒənt/) = thông minh"
+        },
+        {
+          "id": "g6u7-s30",
+          "sentence": "People laugh a lot when they watch funny comedies.",
+          "chunks": [
+            "People laugh",
+            "a lot",
+            "when they",
+            "watch funny",
+            "comedies."
+          ],
+          "meaning": "Mọi người cười rất nhiều khi xem những bộ phim hài.",
+          "note": "Ôn từ vựng: laugh (/lɑːf/) = cười"
+        },
+        {
+          "id": "g6u7-s31",
+          "sentence": "Which TV programme do you prefer watching at night?",
+          "chunks": [
+            "Which TV",
+            "programme do",
+            "you prefer",
+            "watching at",
+            "night?"
+          ],
+          "meaning": "Bạn thích xem chương trình TV nào hơn vào buổi tối?",
+          "note": "Ôn từ vựng: prefer (/prɪˈfɜː/) = thích hơn"
+        },
+        {
+          "id": "g6u7-s32",
+          "sentence": "How many hours a day do you watch TV?",
+          "chunks": [
+            "How many",
+            "hours a",
+            "day do",
+            "you watch",
+            "TV?"
+          ],
+          "meaning": "Bạn xem ti vi bao nhiêu tiếng mỗi ngày?",
+          "note": "Ôn từ vựng: watch TV (/wɒtʃ ˌtiː ˈviː/) = xem ti vi"
+        },
+        {
+          "id": "g6u7-s33",
+          "sentence": "Phong is going to a book exhibition tomorrow morning.",
+          "chunks": [
+            "Phong is",
+            "going to",
+            "a book",
+            "exhibition tomorrow",
+            "morning."
+          ],
+          "meaning": "Phong sẽ đi đến một cuộc triển lãm sách sáng mai.",
+          "note": "Ôn từ vựng: exhibition (/ˌeksɪˈbɪʃn/) = cuộc triển lãm"
+        },
+        {
+          "id": "g6u7-s34",
+          "sentence": "I will write him some clear instructions to follow.",
+          "chunks": [
+            "I will",
+            "write him",
+            "some clear",
+            "instructions to",
+            "follow."
+          ],
+          "meaning": "Tôi sẽ viết cho cậu ấy vài hướng dẫn rõ ràng.",
+          "note": "Ôn từ vựng: instruction (/ɪnˈstrʌkʃn/) = hướng dẫn"
+        },
+        {
+          "id": "g6u7-s35",
+          "sentence": "I will get up early to reach the stadium.",
+          "chunks": [
+            "I will",
+            "get up",
+            "early to",
+            "reach the",
+            "stadium."
+          ],
+          "meaning": "Tôi sẽ dậy sớm để kịp đến sân vận động.",
+          "note": "Ôn từ vựng: stadium (/ˈsteɪdiəm/) = sân vận động"
         }
       ]
     },
@@ -5676,178 +8625,353 @@ window.APP_DATA.grades["6"] = {
       "vocab": [
         {
           "id": "g6u8-v1",
-          "word": "aerobics",
-          "phonetic": "/eəˈrəʊbɪks/",
-          "meaning": "thể dục nhịp điệu",
-          "example": "The girls are doing aerobics in the playground now."
+          "word": "gym",
+          "phonetic": "/dʒɪm/",
+          "meaning": "phòng tập",
+          "example": "Mai likes coming to the big gym every weekend.",
+          "visual": "🏋️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3cb.svg"
         },
         {
           "id": "g6u8-v2",
-          "word": "career",
-          "phonetic": "/kəˈrɪə/",
-          "meaning": "nghề nghiệp, sự nghiệp",
-          "example": "Pelé scored many goals during his football career."
+          "word": "equipment",
+          "phonetic": "/ɪˈkwɪpmənt/",
+          "meaning": "thiết bị",
+          "example": "This new gym is huge and the equipment is great.",
+          "visual": "🎉",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f389.svg"
         },
         {
           "id": "g6u8-v3",
-          "word": "competition",
-          "phonetic": "/ˌkɒmpəˈtɪʃn/",
-          "meaning": "cuộc đua, cuộc thi",
-          "example": "She won a prize in a sports competition."
+          "word": "fit",
+          "phonetic": "/fɪt/",
+          "meaning": "cân đối, khỏe mạnh",
+          "example": "Duong looks very fit because he exercises every day.",
+          "visual": "💪",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4aa.svg"
         },
         {
           "id": "g6u8-v4",
-          "word": "congratulation",
-          "phonetic": "/kənˌɡrætʃəˈleɪʃn/",
-          "meaning": "lời chúc mừng",
-          "example": "Send my congratulations to the winner of contest."
+          "word": "sporty",
+          "phonetic": "/ˈspɔːti/",
+          "meaning": "yêu thể thao",
+          "example": "My friend David is sporty and plays outdoors daily.",
+          "visual": "⚽",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
         },
         {
           "id": "g6u8-v5",
-          "word": "equipment",
-          "phonetic": "/ɪˈkwɪpmənt/",
-          "meaning": "thiết bị, dụng cụ",
-          "example": "This big gym has great new sports equipment."
+          "word": "fantastic",
+          "phonetic": "/fænˈtæstɪk/",
+          "meaning": "tuyệt vời",
+          "example": "My favourite team scored a fantastic goal last Sunday.",
+          "visual": "🌟",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f31f.svg"
         },
         {
           "id": "g6u8-v6",
-          "word": "fantastic",
-          "phonetic": "/fænˈtæstɪk/",
-          "meaning": "tuyệt",
-          "example": "My favourite team scored a fantastic goal yesterday."
+          "word": "exhausted",
+          "phonetic": "/ɪɡˈzɔːstɪd/",
+          "meaning": "kiệt sức",
+          "example": "I played football all afternoon, so I was exhausted.",
+          "visual": "🥵",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f975.svg"
         },
         {
           "id": "g6u8-v7",
-          "word": "fit",
-          "phonetic": "/fɪt/",
-          "meaning": "mạnh khoẻ",
-          "example": "Duong looks fit because he does karate daily."
+          "word": "do karate",
+          "phonetic": "/duː kəˈrɑːti/",
+          "meaning": "tập võ ka-ra-tê",
+          "example": "Duong can do karate and play table tennis well.",
+          "visual": "🥋",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f94b.svg"
         },
         {
           "id": "g6u8-v8",
-          "word": "goggles",
-          "phonetic": "/ˈɡɒɡlz/",
-          "meaning": "kính bơi",
-          "example": "Wear swimming goggles to protect your eyes underwater."
+          "word": "do aerobics",
+          "phonetic": "/duː eəˈrəʊbɪks/",
+          "meaning": "tập thể dục nhịp điệu",
+          "example": "The girls often do aerobics in the school yard.",
+          "visual": "🤸",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f938.svg"
         },
         {
           "id": "g6u8-v9",
-          "word": "gym",
-          "phonetic": "/dʒɪm/",
-          "meaning": "trung tâm thể dục thể thao",
-          "example": "Duong and Mai meet at the gym now."
+          "word": "play table tennis",
+          "phonetic": "/pleɪ ˈteɪbl tenɪs/",
+          "meaning": "chơi bóng bàn",
+          "example": "Yesterday I went to play table tennis with Duy.",
+          "visual": "🏓",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d3.svg"
         },
         {
           "id": "g6u8-v10",
-          "word": "karate",
-          "phonetic": "/kəˈrɑːti/",
-          "meaning": "môn võ ka-ra-tê",
-          "example": "Duong does karate and plays table tennis well."
+          "word": "play chess",
+          "phonetic": "/pleɪ tʃes/",
+          "meaning": "chơi cờ vua",
+          "example": "We play chess together in class every Saturday morning.",
+          "visual": "♟️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/265f.svg"
         },
         {
           "id": "g6u8-v11",
-          "word": "last",
-          "phonetic": "/lɑːst/",
-          "meaning": "kéo dài",
-          "example": "How long does a football match last today?"
+          "word": "play volleyball",
+          "phonetic": "/pleɪ ˈvɒlibɔːl/",
+          "meaning": "chơi bóng chuyền",
+          "example": "Khang likes to play volleyball with his friends daily.",
+          "visual": "🏐",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d0.svg"
         },
         {
           "id": "g6u8-v12",
-          "word": "marathon",
-          "phonetic": "/ˈmærəθən/",
-          "meaning": "cuộc đua ma-ra-tông",
-          "example": "The first marathon took place in Greece in 1896."
+          "word": "play badminton",
+          "phonetic": "/pleɪ ˈbædmɪntən/",
+          "meaning": "chơi cầu lông",
+          "example": "I often play badminton with Phong in the afternoon.",
+          "visual": "🏸",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3f8.svg"
         },
         {
           "id": "g6u8-v13",
-          "word": "racket",
-          "phonetic": "/ˈrækɪt/",
-          "meaning": "cái vợt (cầu lông...)",
-          "example": "Please get the badminton racket for me now."
+          "word": "go swimming",
+          "phonetic": "/ɡəʊ ˈswɪmɪŋ/",
+          "meaning": "đi bơi",
+          "example": "Michael wants to go swimming nearly every single day.",
+          "visual": "🏊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ca.svg"
         },
         {
           "id": "g6u8-v14",
-          "word": "score",
-          "phonetic": "/skɔː/",
-          "meaning": "ghi bàn, ghi điểm",
-          "example": "My team scored a fantastic goal last Sunday."
+          "word": "go cycling",
+          "phonetic": "/ɡəʊ ˈsaɪklɪŋ/",
+          "meaning": "đi đạp xe",
+          "example": "Hai likes to go cycling around the lake weekly.",
+          "visual": "🚴",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6b4.svg"
         },
         {
           "id": "g6u8-v15",
-          "word": "shoot",
-          "phonetic": "/ʃuːt/",
-          "meaning": "bắn, bắn súng",
-          "example": "Hoang Giang is a top sportsman in shooting."
+          "word": "go fishing",
+          "phonetic": "/ɡəʊ ˈfɪʃɪŋ/",
+          "meaning": "đi câu cá",
+          "example": "Nick and his dad go fishing every Sunday morning.",
+          "visual": "🎣",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a3.svg"
         },
         {
           "id": "g6u8-v16",
-          "word": "sporty",
-          "phonetic": "/ˈspɔːti/",
-          "meaning": "khoẻ mạnh, dáng thể thao",
-          "example": "David is sporty and exercises every single day."
+          "word": "go boating",
+          "phonetic": "/ɡəʊ ˈbəʊtɪŋ/",
+          "meaning": "đi chèo thuyền",
+          "example": "You need a small boat to go boating safely.",
+          "visual": "🚣",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6a3.svg"
         },
         {
           "id": "g6u8-v17",
-          "word": "take place",
-          "phonetic": "/ˈteɪk pleɪs/",
-          "meaning": "diễn ra, được tổ chức",
-          "example": "The Olympic Games take place every four years."
+          "word": "go skiing",
+          "phonetic": "/ɡəʊ ˈskiːɪŋ/",
+          "meaning": "đi trượt tuyết",
+          "example": "Children in snowy countries go skiing with their parents.",
+          "visual": "⛷️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f7.svg"
         },
         {
           "id": "g6u8-v18",
-          "word": "tournament",
-          "phonetic": "/ˈtʊənəmənt/",
-          "meaning": "giải đấu",
-          "example": "Jenny Green played in a golf tournament once."
+          "word": "racket",
+          "phonetic": "/ˈrækɪt/",
+          "meaning": "cái vợt",
+          "example": "Please get the badminton racket for me right now.",
+          "visual": "🎾",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3be.svg"
         },
         {
           "id": "g6u8-v19",
-          "word": "chess",
-          "phonetic": "/tʃes/",
-          "meaning": "cờ vua",
-          "example": "We play chess in class during break time."
+          "word": "goggles",
+          "phonetic": "/ˈɡɒɡlz/",
+          "meaning": "kính bơi",
+          "example": "Always wear swimming goggles to protect your eyes underwater.",
+          "visual": "🥽",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f97d.svg"
         },
         {
           "id": "g6u8-v20",
-          "word": "table tennis",
-          "phonetic": "/ˈteɪbl tenɪs/",
-          "meaning": "bóng bàn",
-          "example": "Duong played table tennis with Duy and won."
+          "word": "sports shoes",
+          "phonetic": "/ˈspɔːts ʃuːz/",
+          "meaning": "giày thể thao",
+          "example": "Remember to wear comfortable sports shoes when running outside.",
+          "visual": "👟",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f45f.svg"
         },
         {
           "id": "g6u8-v21",
-          "word": "champion",
-          "phonetic": "/ˈtʃæmpiən/",
-          "meaning": "nhà vô địch",
-          "example": "He became the world tennis champion very young."
+          "word": "ball",
+          "phonetic": "/bɔːl/",
+          "meaning": "quả bóng",
+          "example": "You need a round ball to play ball games.",
+          "visual": "🏀",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3c0.svg"
         },
         {
           "id": "g6u8-v22",
-          "word": "volleyball",
-          "phonetic": "/ˈvɒlibɔːl/",
-          "meaning": "bóng chuyền",
-          "example": "Khang played volleyball with friends last Saturday."
+          "word": "marathon",
+          "phonetic": "/ˈmærəθən/",
+          "meaning": "chạy ma-ra-tông",
+          "example": "The first modern marathon took place in the year 1896.",
+          "visual": "🏃",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3c3.svg"
         },
         {
           "id": "g6u8-v23",
-          "word": "swimming",
-          "phonetic": "/ˈswɪmɪŋ/",
-          "meaning": "môn bơi lội",
-          "example": "Michael goes swimming nearly every day after school."
+          "word": "competition",
+          "phonetic": "/ˌkɒmpəˈtɪʃn/",
+          "meaning": "cuộc thi",
+          "example": "She won an international sports competition two years ago.",
+          "visual": "🏆",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3c6.svg"
         },
         {
           "id": "g6u8-v24",
-          "word": "cycling",
-          "phonetic": "/ˈsaɪklɪŋ/",
-          "meaning": "đi xe đạp",
-          "example": "I went cycling round the lake with friends."
+          "word": "tournament",
+          "phonetic": "/ˈtʊənəmənt/",
+          "meaning": "giải đấu",
+          "example": "Jenny Green took part in a female golf tournament.",
+          "visual": "🗺️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fa.svg"
         },
         {
           "id": "g6u8-v25",
-          "word": "blind man's buff",
-          "phonetic": "/ˌblaɪnd mænz ˈbʌf/",
-          "meaning": "trò chơi bịt mắt bắt dê",
-          "example": "Blind man's buff is a fun traditional game."
+          "word": "champion",
+          "phonetic": "/ˈtʃæmpiən/",
+          "meaning": "nhà vô địch",
+          "example": "He became the world tennis champion when very young.",
+          "visual": "🥇",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f947.svg"
+        },
+        {
+          "id": "g6u8-v26",
+          "word": "congratulation",
+          "phonetic": "/kənˌɡrætʃəˈleɪʃn/",
+          "meaning": "lời chúc mừng",
+          "example": "Can you send my warm congratulations to the winner?",
+          "visual": "🎊",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f38a.svg"
+        },
+        {
+          "id": "g6u8-v27",
+          "word": "gold medal",
+          "phonetic": "/ˌɡəʊld ˈmedl/",
+          "meaning": "huy chương vàng",
+          "example": "Hoang Giang won a gold medal for shooting in 2001.",
+          "visual": "🎖️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f396.svg"
+        },
+        {
+          "id": "g6u8-v28",
+          "word": "career",
+          "phonetic": "/kəˈrɪə/",
+          "meaning": "sự nghiệp",
+          "example": "Pelé scored over one thousand goals in his career.",
+          "visual": "💼",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bc.svg"
+        },
+        {
+          "id": "g6u8-v29",
+          "word": "score a goal",
+          "phonetic": "/skɔːr ə ɡəʊl/",
+          "meaning": "ghi bàn",
+          "example": "My favourite player tried hard to score a goal.",
+          "visual": "🥳",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f973.svg"
+        },
+        {
+          "id": "g6u8-v30",
+          "word": "win a prize",
+          "phonetic": "/wɪn ə praɪz/",
+          "meaning": "giành giải thưởng",
+          "example": "My friend was happy to win a prize yesterday.",
+          "visual": "🎁",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f381.svg"
+        },
+        {
+          "id": "g6u8-v31",
+          "word": "take place",
+          "phonetic": "/ˈteɪk pleɪs/",
+          "meaning": "diễn ra",
+          "example": "The Olympic Games take place every four years worldwide.",
+          "visual": "🏮",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ee.svg"
+        },
+        {
+          "id": "g6u8-v32",
+          "word": "last",
+          "phonetic": "/lɑːst/",
+          "meaning": "kéo dài",
+          "example": "How long does a normal football match usually last?",
+          "visual": "🎆",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f386.svg"
+        },
+        {
+          "id": "g6u8-v33",
+          "word": "shoot",
+          "phonetic": "/ʃuːt/",
+          "meaning": "bắn súng",
+          "example": "Hoang Giang is the number one sportsman to shoot.",
+          "visual": "🎇",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f387.svg"
+        },
+        {
+          "id": "g6u8-v34",
+          "word": "national hero",
+          "phonetic": "/ˌnæʃnəl ˈhɪərəʊ/",
+          "meaning": "anh hùng dân tộc",
+          "example": "Surely Pelé is a great national hero in Brazil.",
+          "visual": "🧧",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9e7.svg"
+        },
+        {
+          "id": "g6u8-v35",
+          "word": "tug of war",
+          "phonetic": "/ˌtʌɡ əv ˈwɔː/",
+          "meaning": "kéo co",
+          "example": "Tug of war is an exciting traditional group game.",
+          "visual": "🪢",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1faa2.svg"
         }
       ],
       "grammar": [
@@ -5873,11 +8997,11 @@ window.APP_DATA.grades["6"] = {
             "play"
           ],
           "answer": 0,
-          "explanation": "Thời gian quá khứ \"years ago\" dùng động từ quá khứ \"played\"."
+          "explanation": "Dấu hiệu \"years ago\" chia thì quá khứ đơn \"played\"."
         },
         {
           "id": "g6u8-g3",
-          "question": "I was at the gym, but I ________ you there.",
+          "question": "I was at the gym, but I ________ you.",
           "options": [
             "didn't see",
             "not saw",
@@ -5897,7 +9021,7 @@ window.APP_DATA.grades["6"] = {
             "wasn't ask"
           ],
           "answer": 0,
-          "explanation": "Hành động trong quá khứ (\"this morning\") phủ định dùng \"didn't ask\"."
+          "explanation": "Hành động đã qua (\"this morning\") phủ định dùng \"didn't ask\"."
         },
         {
           "id": "g6u8-g5",
@@ -5909,7 +9033,7 @@ window.APP_DATA.grades["6"] = {
             "Are you"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi quá khứ đơn (\"last night\") với động từ \"sleep\" dùng \"Did you\"."
+          "explanation": "Câu hỏi quá khứ đơn (\"last night\") với \"sleep\" dùng \"Did you\"."
         },
         {
           "id": "g6u8-g6",
@@ -5921,23 +9045,11 @@ window.APP_DATA.grades["6"] = {
             "am going"
           ],
           "answer": 0,
-          "explanation": "Hành động đã xảy ra vào Chủ nhật qua dùng quá khứ \"went\"."
+          "explanation": "Quá khứ bất quy tắc của \"go\" là \"went\"."
         },
         {
           "id": "g6u8-g7",
-          "question": "I ________ a good weekend at home with family.",
-          "options": [
-            "had",
-            "have",
-            "has",
-            "am having"
-          ],
-          "answer": 0,
-          "explanation": "Quá khứ đơn của động từ \"have\" là \"had\"."
-        },
-        {
-          "id": "g6u8-g8",
-          "question": "What ________ you ________ last weekend with friends?",
+          "question": "What ________ you ________ last weekend? - I cycled.",
           "options": [
             "did / do",
             "do / do",
@@ -5945,23 +9057,11 @@ window.APP_DATA.grades["6"] = {
             "did / did"
           ],
           "answer": 0,
-          "explanation": "Câu hỏi quá khứ đơn (\"last weekend\") dùng \"did you do\"."
+          "explanation": "Câu hỏi quá khứ đơn (\"last weekend\") dùng \"did + S + V nguyên mẫu\"."
         },
         {
-          "id": "g6u8-g9",
-          "question": "I ________ the museum with my family on Sunday.",
-          "options": [
-            "visited",
-            "visit",
-            "visits",
-            "am visiting"
-          ],
-          "answer": 0,
-          "explanation": "Hành động đã qua dùng động từ quá khứ đơn \"visited\"."
-        },
-        {
-          "id": "g6u8-g10",
-          "question": "Then we ________ at my favourite restaurant in town.",
+          "id": "g6u8-g8",
+          "question": "Then we ________ at my favourite restaurant yesterday.",
           "options": [
             "ate",
             "eat",
@@ -5969,11 +9069,11 @@ window.APP_DATA.grades["6"] = {
             "are eating"
           ],
           "answer": 0,
-          "explanation": "Quá khứ đơn của động từ bất quy tắc \"eat\" là \"ate\"."
+          "explanation": "Quá khứ bất quy tắc của \"eat\" là \"ate\"."
         },
         {
-          "id": "g6u8-g11",
-          "question": "My favourite team ________ a fantastic goal then!",
+          "id": "g6u8-g9",
+          "question": "My favourite team ________ a fantastic goal last Sunday!",
           "options": [
             "scored",
             "scores",
@@ -5981,10 +9081,10 @@ window.APP_DATA.grades["6"] = {
             "is scoring"
           ],
           "answer": 0,
-          "explanation": "Kể sự việc đã xảy ra trong quá khứ dùng \"scored\"."
+          "explanation": "Dấu hiệu \"last Sunday\" chia quá khứ đơn \"scored\"."
         },
         {
-          "id": "g6u8-g12",
+          "id": "g6u8-g10",
           "question": "The first Olympic Games ________ place in 776 BC.",
           "options": [
             "took",
@@ -5993,11 +9093,11 @@ window.APP_DATA.grades["6"] = {
             "taken"
           ],
           "answer": 0,
-          "explanation": "Mốc thời gian quá khứ \"in 776 BC\" dùng quá khứ \"took\"."
+          "explanation": "Mốc thời gian quá khứ dùng quá khứ bất quy tắc \"took\"."
         },
         {
-          "id": "g6u8-g13",
-          "question": "People ________ to use computers 50 years ago.",
+          "id": "g6u8-g11",
+          "question": "People ________ to use computers about 50 years ago.",
           "options": [
             "started",
             "start",
@@ -6008,7 +9108,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Dấu hiệu \"50 years ago\" dùng quá khứ đơn \"started\"."
         },
         {
-          "id": "g6u8-g14",
+          "id": "g6u8-g12",
           "question": "My brother ________ games when he was small.",
           "options": [
             "didn't like",
@@ -6017,35 +9117,35 @@ window.APP_DATA.grades["6"] = {
             "wasn't like"
           ],
           "answer": 0,
-          "explanation": "Sự việc trong quá khứ (\"when he was small\") phủ định dùng \"didn't like\"."
+          "explanation": "Phủ định quá khứ đơn (\"when he was small\") dùng \"didn't like\"."
+        },
+        {
+          "id": "g6u8-g13",
+          "question": "Pelé ________ born in 1940 in Brazil.",
+          "options": [
+            "was",
+            "is",
+            "were",
+            "be"
+          ],
+          "answer": 0,
+          "explanation": "Mốc năm quá khứ với chủ ngữ số ít \"Pelé\" dùng \"was\"."
+        },
+        {
+          "id": "g6u8-g14",
+          "question": "In 1958, Pelé ________ his first World Cup.",
+          "options": [
+            "won",
+            "wins",
+            "win",
+            "winning"
+          ],
+          "answer": 0,
+          "explanation": "Quá khứ bất quy tắc của \"win\" là \"won\"."
         },
         {
           "id": "g6u8-g15",
-          "question": "I ________ round the lake with my friends yesterday.",
-          "options": [
-            "cycled",
-            "cycle",
-            "cycles",
-            "am cycling"
-          ],
-          "answer": 0,
-          "explanation": "Dấu hiệu \"yesterday\" dùng thì quá khứ đơn \"cycled\"."
-        },
-        {
-          "id": "g6u8-g16",
-          "question": "Then I ________ TV in the afternoon last Sunday.",
-          "options": [
-            "watched",
-            "watch",
-            "watches",
-            "am watching"
-          ],
-          "answer": 0,
-          "explanation": "Hành động trong quá khứ dùng động từ thêm \"-ed\" (\"watched\")."
-        },
-        {
-          "id": "g6u8-g17",
-          "question": "________ the window; it's very windy outside now.",
+          "question": "It's windy outside. Please ________ the window now.",
           "options": [
             "Close",
             "Don't close",
@@ -6056,8 +9156,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Câu mệnh lệnh khẳng định bắt đầu bằng động từ nguyên mẫu \"Close\"."
         },
         {
-          "id": "g6u8-g18",
-          "question": "________ the lift when there is a fire inside.",
+          "id": "g6u8-g16",
+          "question": "________ the lift when there is a fire!",
           "options": [
             "Don't use",
             "Use",
@@ -6068,8 +9168,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Câu mệnh lệnh phủ định cảnh báo bắt đầu bằng \"Don't + V nguyên mẫu\"."
         },
         {
-          "id": "g6u8-g19",
-          "question": "________ to get up early to exercise daily.",
+          "id": "g6u8-g17",
+          "question": "________ to get up early to do exercise!",
           "options": [
             "Try",
             "Don't try",
@@ -6080,32 +9180,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Câu mệnh lệnh khuyên nhủ dùng động từ nguyên mẫu \"Try\"."
         },
         {
-          "id": "g6u8-g20",
-          "question": "Please ________ making noise in the classroom now.",
-          "options": [
-            "stop",
-            "don't stop",
-            "stopping",
-            "stops"
-          ],
-          "answer": 0,
-          "explanation": "Câu mệnh lệnh yêu cầu dùng động từ nguyên mẫu \"stop\"."
-        },
-        {
-          "id": "g6u8-g21",
-          "question": "Please go out ________ with your friends now.",
-          "options": [
-            "to play",
-            "play",
-            "played",
-            "plays"
-          ],
-          "answer": 0,
-          "explanation": "Sau \"go out\" chỉ mục đích dùng \"to play\"."
-        },
-        {
-          "id": "g6u8-g22",
-          "question": "________ the animals at the zoo; it's forbidden.",
+          "id": "g6u8-g18",
+          "question": "________ the animals at the zoo; it's not allowed.",
           "options": [
             "Don't feed",
             "Feed",
@@ -6113,10 +9189,10 @@ window.APP_DATA.grades["6"] = {
             "Doesn't feed"
           ],
           "answer": 0,
-          "explanation": "Câu mệnh lệnh cấm đoán dùng \"Don't + V nguyên mẫu\" (\"Don't feed\")."
+          "explanation": "Câu mệnh lệnh cấm đoán dùng \"Don't + V nguyên mẫu\"."
         },
         {
-          "id": "g6u8-g23",
+          "id": "g6u8-g19",
           "question": "Please ________ in a straight line before entering.",
           "options": [
             "stand",
@@ -6125,335 +9201,476 @@ window.APP_DATA.grades["6"] = {
             "stands"
           ],
           "answer": 0,
-          "explanation": "Câu mệnh lệnh khẳng định dùng động từ nguyên mẫu \"stand\"."
+          "explanation": "Câu mệnh lệnh yêu cầu dùng động từ nguyên mẫu \"stand\"."
         },
         {
-          "id": "g6u8-g24",
-          "question": "________ the big dog; it might bite you.",
+          "id": "g6u8-g20",
+          "question": "________ any objects on display in the museum.",
           "options": [
             "Don't touch",
-            "Touch",
             "Not touch",
+            "Don't touching",
             "Doesn't touch"
           ],
           "answer": 0,
-          "explanation": "Câu mệnh lệnh phủ định cảnh báo dùng \"Don't touch\"."
-        },
-        {
-          "id": "g6u8-g25",
-          "question": "________ your clothes before entering the gym room.",
-          "options": [
-            "Change",
-            "Don't change",
-            "Changing",
-            "Changes"
-          ],
-          "answer": 0,
-          "explanation": "Câu mệnh lệnh quy định trong phòng tập dùng \"Change\"."
+          "explanation": "Câu mệnh lệnh phủ định trong bảo tàng dùng \"Don't touch\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u8-s1",
-          "sentence": "The girls are doing aerobics in the playground now.",
+          "sentence": "Mai likes coming to the big gym every weekend.",
           "chunks": [
-            "The girls",
-            "are doing",
-            "aerobics in",
-            "the playground",
-            "now."
+            "Mai likes",
+            "coming to",
+            "the big",
+            "gym every",
+            "weekend."
           ],
-          "meaning": "Các bạn nữ đang tập thể dục nhịp điệu ở sân ngay lúc này.",
-          "note": "Ôn từ vựng: aerobics (/eəˈrəʊbɪks/) = thể dục nhịp điệu"
+          "meaning": "Mai thích đến phòng tập lớn vào mỗi cuối tuần.",
+          "note": "Ôn từ vựng: gym (/dʒɪm/) = phòng tập"
         },
         {
           "id": "g6u8-s2",
-          "sentence": "Pelé scored many goals during his football career.",
+          "sentence": "This new gym is huge and the equipment is great.",
           "chunks": [
-            "Pelé scored",
-            "many goals",
-            "during his",
-            "football career."
+            "This new",
+            "gym is",
+            "huge and",
+            "the equipment",
+            "is great."
           ],
-          "meaning": "Pelé đã ghi nhiều bàn thắng trong sự nghiệp bóng đá.",
-          "note": "Ôn từ vựng: career (/kəˈrɪə/) = nghề nghiệp, sự nghiệp"
+          "meaning": "Phòng tập mới này rất lớn và thiết bị rất tuyệt.",
+          "note": "Ôn từ vựng: equipment (/ɪˈkwɪpmənt/) = thiết bị"
         },
         {
           "id": "g6u8-s3",
-          "sentence": "She won a prize in a sports competition.",
+          "sentence": "Duong looks very fit because he exercises every day.",
           "chunks": [
-            "She won",
-            "a prize",
-            "in a",
-            "sports competition."
+            "Duong looks",
+            "very fit",
+            "because he",
+            "exercises every",
+            "day."
           ],
-          "meaning": "Cô ấy đã giành giải trong một cuộc thi thể thao.",
-          "note": "Ôn từ vựng: competition (/ˌkɒmpəˈtɪʃn/) = cuộc đua, cuộc thi"
+          "meaning": "Dương trông rất khỏe mạnh vì cậu ấy tập thể dục hàng ngày.",
+          "note": "Ôn từ vựng: fit (/fɪt/) = cân đối, khỏe mạnh"
         },
         {
           "id": "g6u8-s4",
-          "sentence": "Send my congratulations to the winner of contest.",
+          "sentence": "My friend David is sporty and plays outdoors daily.",
           "chunks": [
-            "Send my",
-            "congratulations to",
-            "the winner",
-            "of contest."
+            "My friend",
+            "David is",
+            "sporty and",
+            "plays outdoors",
+            "daily."
           ],
-          "meaning": "Hãy gửi lời chúc mừng của tôi tới người thắng cuộc.",
-          "note": "Ôn từ vựng: congratulation (/kənˌɡrætʃəˈleɪʃn/) = lời chúc mừng"
+          "meaning": "Bạn tôi David rất yêu thể thao và chơi ngoài trời.",
+          "note": "Ôn từ vựng: sporty (/ˈspɔːti/) = yêu thể thao"
         },
         {
           "id": "g6u8-s5",
-          "sentence": "This big gym has great new sports equipment.",
-          "chunks": [
-            "This big",
-            "gym has",
-            "great new",
-            "sports equipment."
-          ],
-          "meaning": "Phòng tập lớn này có thiết bị thể thao mới tuyệt vời.",
-          "note": "Ôn từ vựng: equipment (/ɪˈkwɪpmənt/) = thiết bị, dụng cụ"
-        },
-        {
-          "id": "g6u8-s6",
-          "sentence": "My favourite team scored a fantastic goal yesterday.",
+          "sentence": "My favourite team scored a fantastic goal last Sunday.",
           "chunks": [
             "My favourite",
             "team scored",
             "a fantastic",
-            "goal yesterday."
+            "goal last",
+            "Sunday."
           ],
-          "meaning": "Đội bóng yêu thích của tôi ghi bàn thắng tuyệt vời hôm qua.",
-          "note": "Ôn từ vựng: fantastic (/fænˈtæstɪk/) = tuyệt"
+          "meaning": "Đội bóng yêu thích của tôi đã ghi bàn thắng tuyệt vời.",
+          "note": "Ôn từ vựng: fantastic (/fænˈtæstɪk/) = tuyệt vời"
+        },
+        {
+          "id": "g6u8-s6",
+          "sentence": "I played football all afternoon, so I was exhausted.",
+          "chunks": [
+            "I played",
+            "football all",
+            "afternoon,",
+            "so I",
+            "was exhausted."
+          ],
+          "meaning": "Tôi chơi bóng đá cả buổi chiều nên rất kiệt sức.",
+          "note": "Ôn từ vựng: exhausted (/ɪɡˈzɔːstɪd/) = kiệt sức"
         },
         {
           "id": "g6u8-s7",
-          "sentence": "Duong looks fit because he does karate daily.",
+          "sentence": "Duong can do karate and play table tennis well.",
           "chunks": [
-            "Duong looks",
-            "fit because",
-            "he does",
-            "karate daily."
+            "Duong can",
+            "do karate",
+            "and play",
+            "table tennis",
+            "well."
           ],
-          "meaning": "Dương trông khỏe mạnh vì cậu ấy tập ka-ra-tê hàng ngày.",
-          "note": "Ôn từ vựng: fit (/fɪt/) = mạnh khoẻ"
+          "meaning": "Dương có thể tập võ ka-ra-tê và chơi bóng bàn giỏi.",
+          "note": "Ôn từ vựng: do karate (/duː kəˈrɑːti/) = tập võ ka-ra-tê"
         },
         {
           "id": "g6u8-s8",
-          "sentence": "Wear swimming goggles to protect your eyes underwater.",
+          "sentence": "The girls often do aerobics in the school yard.",
           "chunks": [
-            "Wear swimming",
-            "goggles to",
-            "protect your",
-            "eyes underwater."
+            "The girls",
+            "often do",
+            "aerobics in",
+            "the school",
+            "yard."
           ],
-          "meaning": "Hãy đeo kính bơi để bảo vệ mắt khi ở dưới nước.",
-          "note": "Ôn từ vựng: goggles (/ˈɡɒɡlz/) = kính bơi"
+          "meaning": "Các bạn nữ thường tập thể dục nhịp điệu ở sân trường.",
+          "note": "Ôn từ vựng: do aerobics (/duː eəˈrəʊbɪks/) = tập thể dục nhịp điệu"
         },
         {
           "id": "g6u8-s9",
-          "sentence": "Duong and Mai meet at the gym now.",
+          "sentence": "Yesterday I went to play table tennis with Duy.",
           "chunks": [
-            "Duong and",
-            "Mai meet",
-            "at the",
-            "gym now."
+            "Yesterday I",
+            "went to",
+            "play table",
+            "tennis with",
+            "Duy."
           ],
-          "meaning": "Dương và Mai đang gặp nhau ở phòng tập thể dục.",
-          "note": "Ôn từ vựng: gym (/dʒɪm/) = trung tâm thể dục thể thao"
+          "meaning": "Hôm qua tôi đã đi chơi bóng bàn cùng với Duy.",
+          "note": "Ôn từ vựng: play table tennis (/pleɪ ˈteɪbl tenɪs/) = chơi bóng bàn"
         },
         {
           "id": "g6u8-s10",
-          "sentence": "Duong does karate and plays table tennis well.",
+          "sentence": "We play chess together in class every Saturday morning.",
           "chunks": [
-            "Duong does",
-            "karate and",
-            "plays table",
-            "tennis well."
+            "We play",
+            "chess together",
+            "in class",
+            "every Saturday",
+            "morning."
           ],
-          "meaning": "Dương tập ka-ra-tê và chơi bóng bàn rất giỏi.",
-          "note": "Ôn từ vựng: karate (/kəˈrɑːti/) = môn võ ka-ra-tê"
+          "meaning": "Chúng tôi chơi cờ vua cùng nhau mỗi sáng thứ Bảy.",
+          "note": "Ôn từ vựng: play chess (/pleɪ tʃes/) = chơi cờ vua"
         },
         {
           "id": "g6u8-s11",
-          "sentence": "How long does a football match last today?",
+          "sentence": "Khang likes to play volleyball with his friends daily.",
           "chunks": [
-            "How long",
-            "does a",
-            "football match",
-            "last today?"
+            "Khang likes",
+            "to play",
+            "volleyball with",
+            "his friends",
+            "daily."
           ],
-          "meaning": "Một trận bóng đá kéo dài bao lâu hôm nay?",
-          "note": "Ôn từ vựng: last (/lɑːst/) = kéo dài"
+          "meaning": "Khang thích chơi bóng chuyền cùng bạn bè hàng ngày.",
+          "note": "Ôn từ vựng: play volleyball (/pleɪ ˈvɒlibɔːl/) = chơi bóng chuyền"
         },
         {
           "id": "g6u8-s12",
-          "sentence": "The first marathon took place in Greece in 1896.",
+          "sentence": "I often play badminton with Phong in the afternoon.",
           "chunks": [
-            "The first",
-            "marathon took",
-            "place in",
-            "Greece in",
-            "1896."
+            "I often",
+            "play badminton",
+            "with Phong",
+            "in the",
+            "afternoon."
           ],
-          "meaning": "Cuộc đua ma-ra-tông đầu tiên diễn ra ở Hy Lạp năm 1896.",
-          "note": "Ôn từ vựng: marathon (/ˈmærəθən/) = cuộc đua ma-ra-tông"
+          "meaning": "Tôi thường chơi cầu lông với Phong vào buổi chiều.",
+          "note": "Ôn từ vựng: play badminton (/pleɪ ˈbædmɪntən/) = chơi cầu lông"
         },
         {
           "id": "g6u8-s13",
-          "sentence": "Please get the badminton racket for me now.",
+          "sentence": "Michael wants to go swimming nearly every single day.",
+          "chunks": [
+            "Michael wants",
+            "to go",
+            "swimming nearly",
+            "every single",
+            "day."
+          ],
+          "meaning": "Michael muốn đi bơi gần như mỗi ngày trong tuần.",
+          "note": "Ôn từ vựng: go swimming (/ɡəʊ ˈswɪmɪŋ/) = đi bơi"
+        },
+        {
+          "id": "g6u8-s14",
+          "sentence": "Hai likes to go cycling around the lake weekly.",
+          "chunks": [
+            "Hai likes",
+            "to go",
+            "cycling around",
+            "the lake",
+            "weekly."
+          ],
+          "meaning": "Hải thích đi đạp xe quanh hồ mỗi tuần.",
+          "note": "Ôn từ vựng: go cycling (/ɡəʊ ˈsaɪklɪŋ/) = đi đạp xe"
+        },
+        {
+          "id": "g6u8-s15",
+          "sentence": "Nick and his dad go fishing every Sunday morning.",
+          "chunks": [
+            "Nick and",
+            "his dad",
+            "go fishing",
+            "every Sunday",
+            "morning."
+          ],
+          "meaning": "Nick và bố đi câu cá mỗi sáng Chủ nhật.",
+          "note": "Ôn từ vựng: go fishing (/ɡəʊ ˈfɪʃɪŋ/) = đi câu cá"
+        },
+        {
+          "id": "g6u8-s16",
+          "sentence": "You need a small boat to go boating safely.",
+          "chunks": [
+            "You need",
+            "a small",
+            "boat to",
+            "go boating",
+            "safely."
+          ],
+          "meaning": "Bạn cần một chiếc thuyền nhỏ để đi chèo thuyền.",
+          "note": "Ôn từ vựng: go boating (/ɡəʊ ˈbəʊtɪŋ/) = đi chèo thuyền"
+        },
+        {
+          "id": "g6u8-s17",
+          "sentence": "Children in snowy countries go skiing with their parents.",
+          "chunks": [
+            "Children in",
+            "snowy countries",
+            "go skiing",
+            "with their",
+            "parents."
+          ],
+          "meaning": "Trẻ em ở các nước có tuyết đi trượt tuyết cùng bố mẹ.",
+          "note": "Ôn từ vựng: go skiing (/ɡəʊ ˈskiːɪŋ/) = đi trượt tuyết"
+        },
+        {
+          "id": "g6u8-s18",
+          "sentence": "Please get the badminton racket for me right now.",
           "chunks": [
             "Please get",
             "the badminton",
             "racket for",
-            "me now."
+            "me right",
+            "now."
           ],
-          "meaning": "Làm ơn lấy chiếc vợt cầu lông cho tôi ngay bây giờ.",
-          "note": "Ôn từ vựng: racket (/ˈrækɪt/) = cái vợt (cầu lông...)"
-        },
-        {
-          "id": "g6u8-s14",
-          "sentence": "My team scored a fantastic goal last Sunday.",
-          "chunks": [
-            "My team",
-            "scored a",
-            "fantastic goal",
-            "last Sunday."
-          ],
-          "meaning": "Đội của tôi đã ghi một bàn thắng tuyệt vời Chủ nhật trước.",
-          "note": "Ôn từ vựng: score (/skɔː/) = ghi bàn, ghi điểm"
-        },
-        {
-          "id": "g6u8-s15",
-          "sentence": "Hoang Giang is a top sportsman in shooting.",
-          "chunks": [
-            "Hoang Giang",
-            "is a",
-            "top sportsman",
-            "in shooting."
-          ],
-          "meaning": "Hoàng Giang là vận động viên hàng đầu môn bắn súng.",
-          "note": "Ôn từ vựng: shoot (/ʃuːt/) = bắn, bắn súng"
-        },
-        {
-          "id": "g6u8-s16",
-          "sentence": "David is sporty and exercises every single day.",
-          "chunks": [
-            "David is",
-            "sporty and",
-            "exercises every",
-            "single day."
-          ],
-          "meaning": "David có dáng thể thao và tập luyện mỗi ngày.",
-          "note": "Ôn từ vựng: sporty (/ˈspɔːti/) = khoẻ mạnh, dáng thể thao"
-        },
-        {
-          "id": "g6u8-s17",
-          "sentence": "The Olympic Games take place every four years.",
-          "chunks": [
-            "The Olympic",
-            "Games take",
-            "place every",
-            "four years."
-          ],
-          "meaning": "Thế vận hội Olympic diễn ra bốn năm một lần.",
-          "note": "Ôn từ vựng: take place (/ˈteɪk pleɪs/) = diễn ra, được tổ chức"
-        },
-        {
-          "id": "g6u8-s18",
-          "sentence": "Jenny Green played in a golf tournament once.",
-          "chunks": [
-            "Jenny Green",
-            "played in",
-            "a golf",
-            "tournament once."
-          ],
-          "meaning": "Jenny Green từng tham gia một giải đấu gôn.",
-          "note": "Ôn từ vựng: tournament (/ˈtʊənəmənt/) = giải đấu"
+          "meaning": "Làm ơn lấy chiếc vợt cầu lông cho tôi ngay nhé.",
+          "note": "Ôn từ vựng: racket (/ˈrækɪt/) = cái vợt"
         },
         {
           "id": "g6u8-s19",
-          "sentence": "We play chess in class during break time.",
+          "sentence": "Always wear swimming goggles to protect your eyes underwater.",
           "chunks": [
-            "We play",
-            "chess in",
-            "class during",
-            "break time."
+            "Always wear",
+            "swimming goggles",
+            "to protect",
+            "your eyes",
+            "underwater."
           ],
-          "meaning": "Chúng tôi chơi cờ vua ở lớp vào giờ ra chơi.",
-          "note": "Ôn từ vựng: chess (/tʃes/) = cờ vua"
+          "meaning": "Luôn đeo kính bơi để bảo vệ mắt khi ở dưới nước.",
+          "note": "Ôn từ vựng: goggles (/ˈɡɒɡlz/) = kính bơi"
         },
         {
           "id": "g6u8-s20",
-          "sentence": "Duong played table tennis with Duy and won.",
+          "sentence": "Remember to wear comfortable sports shoes when running outside.",
           "chunks": [
-            "Duong played",
-            "table tennis",
-            "with Duy",
-            "and won."
+            "Remember to",
+            "wear comfortable",
+            "sports shoes",
+            "when running",
+            "outside."
           ],
-          "meaning": "Dương đã chơi bóng bàn với Duy và giành chiến thắng.",
-          "note": "Ôn từ vựng: table tennis (/ˈteɪbl tenɪs/) = bóng bàn"
+          "meaning": "Hãy nhớ đi giày thể thao thoải mái khi chạy ngoài trời.",
+          "note": "Ôn từ vựng: sports shoes (/ˈspɔːts ʃuːz/) = giày thể thao"
         },
         {
           "id": "g6u8-s21",
-          "sentence": "He became the world tennis champion very young.",
+          "sentence": "You need a round ball to play ball games.",
+          "chunks": [
+            "You need",
+            "a round",
+            "ball to",
+            "play ball",
+            "games."
+          ],
+          "meaning": "Bạn cần một quả bóng tròn để chơi các trò bóng.",
+          "note": "Ôn từ vựng: ball (/bɔːl/) = quả bóng"
+        },
+        {
+          "id": "g6u8-s22",
+          "sentence": "The first modern marathon took place in the year 1896.",
+          "chunks": [
+            "The first",
+            "modern marathon",
+            "took place",
+            "in the",
+            "year 1896."
+          ],
+          "meaning": "Cuộc chạy ma-ra-tông đầu tiên diễn ra vào năm 1896.",
+          "note": "Ôn từ vựng: marathon (/ˈmærəθən/) = chạy ma-ra-tông"
+        },
+        {
+          "id": "g6u8-s23",
+          "sentence": "She won an international sports competition two years ago.",
+          "chunks": [
+            "She won",
+            "an international",
+            "sports competition",
+            "two years",
+            "ago."
+          ],
+          "meaning": "Cô ấy thắng một cuộc thi thể thao quốc tế hai năm trước.",
+          "note": "Ôn từ vựng: competition (/ˌkɒmpəˈtɪʃn/) = cuộc thi"
+        },
+        {
+          "id": "g6u8-s24",
+          "sentence": "Jenny Green took part in a female golf tournament.",
+          "chunks": [
+            "Jenny Green",
+            "took part",
+            "in a",
+            "female golf",
+            "tournament."
+          ],
+          "meaning": "Jenny Green đã tham gia một giải đấu gôn dành cho nữ.",
+          "note": "Ôn từ vựng: tournament (/ˈtʊənəmənt/) = giải đấu"
+        },
+        {
+          "id": "g6u8-s25",
+          "sentence": "He became the world tennis champion when very young.",
           "chunks": [
             "He became",
             "the world",
             "tennis champion",
-            "very young."
+            "when very",
+            "young."
           ],
-          "meaning": "Anh ấy trở thành nhà vô địch quần vợt thế giới khi còn trẻ.",
+          "meaning": "Anh ấy trở thành nhà vô địch quần vợt khi còn trẻ.",
           "note": "Ôn từ vựng: champion (/ˈtʃæmpiən/) = nhà vô địch"
         },
         {
-          "id": "g6u8-s22",
-          "sentence": "Khang played volleyball with friends last Saturday.",
+          "id": "g6u8-s26",
+          "sentence": "Can you send my warm congratulations to the winner?",
           "chunks": [
-            "Khang played",
-            "volleyball with",
-            "friends last",
-            "Saturday."
+            "Can you",
+            "send my",
+            "warm congratulations",
+            "to the",
+            "winner?"
           ],
-          "meaning": "Khang đã chơi bóng chuyền với bạn bè thứ Bảy trước.",
-          "note": "Ôn từ vựng: volleyball (/ˈvɒlibɔːl/) = bóng chuyền"
+          "meaning": "Bạn có thể gửi lời chúc mừng của tôi tới người thắng không?",
+          "note": "Ôn từ vựng: congratulation (/kənˌɡrætʃəˈleɪʃn/) = lời chúc mừng"
         },
         {
-          "id": "g6u8-s23",
-          "sentence": "Michael goes swimming nearly every day after school.",
+          "id": "g6u8-s27",
+          "sentence": "Hoang Giang won a gold medal for shooting in 2001.",
           "chunks": [
-            "Michael goes",
-            "swimming nearly",
-            "every day",
-            "after school."
+            "Hoang Giang",
+            "won a",
+            "gold medal",
+            "for shooting",
+            "in 2001."
           ],
-          "meaning": "Michael đi bơi gần như mỗi ngày sau giờ học.",
-          "note": "Ôn từ vựng: swimming (/ˈswɪmɪŋ/) = môn bơi lội"
+          "meaning": "Hoàng Giang giành huy chương vàng bắn súng năm 2001.",
+          "note": "Ôn từ vựng: gold medal (/ˌɡəʊld ˈmedl/) = huy chương vàng"
         },
         {
-          "id": "g6u8-s24",
-          "sentence": "I went cycling round the lake with friends.",
+          "id": "g6u8-s28",
+          "sentence": "Pelé scored over one thousand goals in his career.",
           "chunks": [
-            "I went",
-            "cycling round",
-            "the lake",
-            "with friends."
+            "Pelé scored",
+            "over one",
+            "thousand goals",
+            "in his",
+            "career."
           ],
-          "meaning": "Tôi đã đi đạp xe quanh hồ cùng các bạn.",
-          "note": "Ôn từ vựng: cycling (/ˈsaɪklɪŋ/) = đi xe đạp"
+          "meaning": "Pelé đã ghi hơn một nghìn bàn trong sự nghiệp.",
+          "note": "Ôn từ vựng: career (/kəˈrɪə/) = sự nghiệp"
         },
         {
-          "id": "g6u8-s25",
-          "sentence": "Blind man's buff is a fun traditional game.",
+          "id": "g6u8-s29",
+          "sentence": "My favourite player tried hard to score a goal.",
           "chunks": [
-            "Blind man's",
-            "buff is",
-            "a fun",
-            "traditional game."
+            "My favourite",
+            "player tried",
+            "hard to",
+            "score a",
+            "goal."
           ],
-          "meaning": "Bịt mắt bắt dê là một trò chơi dân gian vui nhộn.",
-          "note": "Ôn từ vựng: blind man's buff (/ˌblaɪnd mænz ˈbʌf/) = trò chơi bịt mắt bắt dê"
+          "meaning": "Cầu thủ yêu thích của tôi cố gắng để ghi bàn.",
+          "note": "Ôn từ vựng: score a goal (/skɔːr ə ɡəʊl/) = ghi bàn"
+        },
+        {
+          "id": "g6u8-s30",
+          "sentence": "My friend was happy to win a prize yesterday.",
+          "chunks": [
+            "My friend",
+            "was happy",
+            "to win",
+            "a prize",
+            "yesterday."
+          ],
+          "meaning": "Bạn tôi rất vui khi giành giải thưởng hôm qua.",
+          "note": "Ôn từ vựng: win a prize (/wɪn ə praɪz/) = giành giải thưởng"
+        },
+        {
+          "id": "g6u8-s31",
+          "sentence": "The Olympic Games take place every four years worldwide.",
+          "chunks": [
+            "The Olympic",
+            "Games take",
+            "place every",
+            "four years",
+            "worldwide."
+          ],
+          "meaning": "Thế vận hội Olympic diễn ra bốn năm một lần.",
+          "note": "Ôn từ vựng: take place (/ˈteɪk pleɪs/) = diễn ra"
+        },
+        {
+          "id": "g6u8-s32",
+          "sentence": "How long does a normal football match usually last?",
+          "chunks": [
+            "How long",
+            "does a",
+            "normal football",
+            "match usually",
+            "last?"
+          ],
+          "meaning": "Một trận đấu bóng đá bình thường kéo dài bao lâu?",
+          "note": "Ôn từ vựng: last (/lɑːst/) = kéo dài"
+        },
+        {
+          "id": "g6u8-s33",
+          "sentence": "Hoang Giang is the number one sportsman to shoot.",
+          "chunks": [
+            "Hoang Giang",
+            "is the",
+            "number one",
+            "sportsman to",
+            "shoot."
+          ],
+          "meaning": "Hoàng Giang là vận động viên bắn súng số một.",
+          "note": "Ôn từ vựng: shoot (/ʃuːt/) = bắn súng"
+        },
+        {
+          "id": "g6u8-s34",
+          "sentence": "Surely Pelé is a great national hero in Brazil.",
+          "chunks": [
+            "Surely Pelé",
+            "is a",
+            "great national",
+            "hero in",
+            "Brazil."
+          ],
+          "meaning": "Chắc chắn Pelé là một anh hùng dân tộc ở Brazil.",
+          "note": "Ôn từ vựng: national hero (/ˌnæʃnəl ˈhɪərəʊ/) = anh hùng dân tộc"
+        },
+        {
+          "id": "g6u8-s35",
+          "sentence": "Tug of war is an exciting traditional group game.",
+          "chunks": [
+            "Tug of",
+            "war is",
+            "an exciting",
+            "traditional group",
+            "game."
+          ],
+          "meaning": "Kéo co là một trò chơi tập thể dân gian hấp dẫn.",
+          "note": "Ôn từ vựng: tug of war (/ˌtʌɡ əv ˈwɔː/) = kéo co"
         }
       ]
     },
@@ -6466,176 +9683,351 @@ window.APP_DATA.grades["6"] = {
           "id": "g6u9-v1",
           "word": "landmark",
           "phonetic": "/ˈlændmɑːk/",
-          "meaning": "địa điểm/công trình thu hút du khách",
-          "example": "Big Ben is a famous landmark on the river."
+          "meaning": "địa danh nổi tiếng",
+          "example": "Big Ben is a famous landmark of London city.",
+          "visual": "🗼",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fc.svg"
         },
         {
           "id": "g6u9-v2",
           "word": "tower",
           "phonetic": "/ˈtaʊə/",
-          "meaning": "tháp",
-          "example": "Millions of visitors climb to the tower top."
+          "meaning": "ngọn tháp",
+          "example": "Millions of visitors climb to the Eiffel Tower top.",
+          "visual": "🏰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3f0.svg"
         },
         {
           "id": "g6u9-v3",
           "word": "palace",
           "phonetic": "/ˈpæləs/",
           "meaning": "cung điện",
-          "example": "Bangkok is famous for its palaces and food."
+          "example": "Bangkok is famous for its ancient golden royal palaces.",
+          "visual": "👑",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f451.svg"
         },
         {
           "id": "g6u9-v4",
           "word": "floating market",
           "phonetic": "/ˈfləʊtɪŋ ˈmɑːkɪt/",
           "meaning": "chợ nổi",
-          "example": "Can Tho is famous for its floating market."
+          "example": "Tourists love buying fruit at the colourful floating market.",
+          "visual": "🧺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9fa.svg"
         },
         {
           "id": "g6u9-v5",
-          "word": "stall",
-          "phonetic": "/stɔːl/",
-          "meaning": "gian hàng",
-          "example": "Chatuchak market has over 15,000 stalls inside."
+          "word": "bridge",
+          "phonetic": "/brɪdʒ/",
+          "meaning": "cây cầu",
+          "example": "California is famous for its red Golden Gate Bridge.",
+          "visual": "🌉",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f309.svg"
         },
         {
           "id": "g6u9-v6",
-          "word": "street food",
-          "phonetic": "/ˈstriːt fuːd/",
-          "meaning": "đồ ăn bán ở đường phố",
-          "example": "Ha Noi is famous for its street food."
+          "word": "stall",
+          "phonetic": "/stɔːl/",
+          "meaning": "gian hàng",
+          "example": "Chatuchak market has over fifteen thousand small shopping stalls.",
+          "visual": "🏙️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d9.svg"
         },
         {
           "id": "g6u9-v7",
-          "word": "river bank",
-          "phonetic": "/ˈrɪvə bæŋk/",
-          "meaning": "bờ (sông)",
-          "example": "Big Ben stands on the River Thames bank."
+          "word": "street food",
+          "phonetic": "/ˈstriːt fuːd/",
+          "meaning": "đồ ăn đường phố",
+          "example": "Ha Noi is very famous for its delicious street food.",
+          "visual": "🍢",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f362.svg"
         },
         {
           "id": "g6u9-v8",
-          "word": "city map",
-          "phonetic": "/ˈsɪti mæp/",
-          "meaning": "bản đồ thành phố",
-          "example": "They cannot find their city map anywhere here."
+          "word": "river bank",
+          "phonetic": "/ˈrɪvə bæŋk/",
+          "meaning": "bờ sông",
+          "example": "Big Ben stands on the bank of River Thames.",
+          "visual": "🏞️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3de.svg"
         },
         {
           "id": "g6u9-v9",
-          "word": "postcard",
-          "phonetic": "/ˈpəʊstkɑːd/",
-          "meaning": "bưu thiếp",
-          "example": "Mai wrote a postcard to her grandparents daily."
+          "word": "harbour",
+          "phonetic": "/ˈhɑːbə/",
+          "meaning": "bến cảng",
+          "example": "Sydney Opera House is a theatre on Sydney Harbour.",
+          "visual": "⚓",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2693.svg"
         },
         {
           "id": "g6u9-v10",
-          "word": "rent",
-          "phonetic": "/rent/",
-          "meaning": "thuê",
-          "example": "We rented three bikes and cycled to town."
+          "word": "coast",
+          "phonetic": "/kəʊst/",
+          "meaning": "bờ biển",
+          "example": "All of Australia's big cities are along the coast.",
+          "visual": "🏖️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d6.svg"
         },
         {
           "id": "g6u9-v11",
-          "word": "Royal Palace",
-          "phonetic": "/ˈrɔɪəl ˈpæləs/",
-          "meaning": "Cung điện Hoàng gia",
-          "example": "We visited the Royal Palace first in Stockholm."
+          "word": "city map",
+          "phonetic": "/ˈsɪti mæp/",
+          "meaning": "bản đồ thành phố",
+          "example": "They cannot find their city map anywhere in room.",
+          "visual": "🗺️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fa.svg"
         },
         {
           "id": "g6u9-v12",
-          "word": "Times Square",
-          "phonetic": "/ˌtaɪmz ˈskweə/",
-          "meaning": "Quảng trường Thời đại",
-          "example": "Times Square in New York is very crowded."
+          "word": "postcard",
+          "phonetic": "/ˈpəʊstkɑːd/",
+          "meaning": "bưu thiếp",
+          "example": "Mai wrote a nice holiday postcard to her grandparents.",
+          "visual": "✉️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2709.svg"
         },
         {
           "id": "g6u9-v13",
-          "word": "shell",
-          "phonetic": "/ʃel/",
-          "meaning": "vỏ sò",
-          "example": "The white roofs look like sea shells."
+          "word": "helmet",
+          "phonetic": "/ˈhelmɪt/",
+          "meaning": "mũ bảo hiểm",
+          "example": "My parents wore their helmets and I wore mine.",
+          "visual": "🪖",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa96.svg"
         },
         {
           "id": "g6u9-v14",
-          "word": "crowded",
-          "phonetic": "/ˈkraʊdɪd/",
-          "meaning": "đông đúc",
-          "example": "Our city is very crowded with many people."
+          "word": "shell",
+          "phonetic": "/ʃel/",
+          "meaning": "vỏ sò",
+          "example": "The white roofs of the theatre look like shells.",
+          "visual": "🏘️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d8.svg"
         },
         {
           "id": "g6u9-v15",
-          "word": "helpful",
-          "phonetic": "/ˈhelpfl/",
-          "meaning": "sẵn sàng giúp đỡ",
-          "example": "The people in my city are very helpful."
+          "word": "capital city",
+          "phonetic": "/ˈkæpɪtl ˈsɪti/",
+          "meaning": "thủ đô",
+          "example": "Phnom Penh is the capital city of Cambodia today.",
+          "visual": "🏛️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3db.svg"
         },
         {
           "id": "g6u9-v16",
-          "word": "tasty",
-          "phonetic": "/ˈteɪsti/",
-          "meaning": "ngon miệng",
-          "example": "The hotel offers a tasty breakfast every morning."
+          "word": "ancient town",
+          "phonetic": "/ˈeɪnʃənt taʊn/",
+          "meaning": "phố cổ",
+          "example": "Quang Nam people are proud of Hoi An ancient town.",
+          "visual": "🏮",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ee.svg"
         },
         {
           "id": "g6u9-v17",
-          "word": "sunny",
-          "phonetic": "/ˈsʌni/",
-          "meaning": "có nắng",
-          "example": "The weather in Stockholm is sunny all time."
+          "word": "hotel",
+          "phonetic": "/həʊˈtel/",
+          "meaning": "khách sạn",
+          "example": "Our hotel in Stockholm has a gym and pool.",
+          "visual": "🏨",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e8.svg"
         },
         {
           "id": "g6u9-v18",
-          "word": "exciting",
-          "phonetic": "/ɪkˈsaɪtɪŋ/",
-          "meaning": "thú vị, hào hứng",
-          "example": "Sydney is an exciting city with many beaches."
+          "word": "café",
+          "phonetic": "/ˈkæfeɪ/",
+          "meaning": "quán cà phê",
+          "example": "We had a warm drink in a traditional café.",
+          "visual": "☕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2615.svg"
         },
         {
           "id": "g6u9-v19",
-          "word": "delicious",
-          "phonetic": "/dɪˈlɪʃəs/",
-          "meaning": "ngon",
-          "example": "The street food in Bangkok is very delicious."
+          "word": "coffee break",
+          "phonetic": "/ˈkɒfi breɪk/",
+          "meaning": "giờ giải lao cà phê",
+          "example": "In Sweden, people enjoy \"fika\", a relaxing coffee break.",
+          "visual": "🥐",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f950.svg"
         },
         {
           "id": "g6u9-v20",
-          "word": "friendly",
-          "phonetic": "/ˈfrendli/",
-          "meaning": "thân thiện",
-          "example": "People in my city are friendly and kind."
+          "word": "old",
+          "phonetic": "/əʊld/",
+          "meaning": "cũ, cổ kính",
+          "example": "I love the old buildings in Edinburgh city centre.",
+          "visual": "🏺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3fa.svg"
         },
         {
           "id": "g6u9-v21",
-          "word": "wide",
-          "phonetic": "/waɪd/",
-          "meaning": "rộng",
-          "example": "The streets in this city are very wide."
+          "word": "rent a bike",
+          "phonetic": "/rent ə baɪk/",
+          "meaning": "thuê xe đạp",
+          "example": "Yesterday we decided to rent a bike and explore.",
+          "visual": "🚲",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6b2.svg"
         },
         {
           "id": "g6u9-v22",
-          "word": "tall",
-          "phonetic": "/tɔːl/",
-          "meaning": "cao",
-          "example": "What tall buildings there are in the city!"
+          "word": "watch the sunrise",
+          "phonetic": "/wɒtʃ ðə ˈsʌnraɪz/",
+          "meaning": "ngắm bình minh",
+          "example": "We got up early to watch the sunrise together.",
+          "visual": "🗽",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fd.svg"
         },
         {
           "id": "g6u9-v23",
-          "word": "night market",
-          "phonetic": "/ˈnaɪt mɑːkɪt/",
-          "meaning": "chợ đêm",
-          "example": "We often visit the night market at weekends."
+          "word": "discover",
+          "phonetic": "/dɪˈskʌvə/",
+          "meaning": "khám phá",
+          "example": "Visitors love to discover Beijing through local street tours.",
+          "visual": "🏬",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ec.svg"
         },
         {
           "id": "g6u9-v24",
-          "word": "beach",
-          "phonetic": "/biːtʃ/",
-          "meaning": "bãi biển",
-          "example": "Sydney has many clean and beautiful sandy beaches."
+          "word": "climb",
+          "phonetic": "/klaɪm/",
+          "meaning": "leo trèo",
+          "example": "Visitors can climb to the top of the tower.",
+          "visual": "🏪",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ea.svg"
         },
         {
           "id": "g6u9-v25",
-          "word": "possessive",
-          "phonetic": "/pəˈzesɪv/",
-          "meaning": "sở hữu",
-          "example": "We learn possessive adjectives and pronouns in class."
+          "word": "borrow",
+          "phonetic": "/ˈbɒrəʊ/",
+          "meaning": "mượn",
+          "example": "Sue doesn't need to borrow my blue pen today.",
+          "visual": "🏥",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e5.svg"
+        },
+        {
+          "id": "g6u9-v26",
+          "word": "sunny",
+          "phonetic": "/ˈsʌni/",
+          "meaning": "có nắng",
+          "example": "The weather in Sydney is sunny and very warm.",
+          "visual": "☀️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2600.svg"
+        },
+        {
+          "id": "g6u9-v27",
+          "word": "rainy",
+          "phonetic": "/ˈreɪni/",
+          "meaning": "có mưa",
+          "example": "London is often rainy, so bring your umbrella along.",
+          "visual": "🌧️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f327.svg"
+        },
+        {
+          "id": "g6u9-v28",
+          "word": "hot",
+          "phonetic": "/hɒt/",
+          "meaning": "nóng",
+          "example": "The summer weather in Delhi is usually very hot.",
+          "visual": "🔥",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f525.svg"
+        },
+        {
+          "id": "g6u9-v29",
+          "word": "cold",
+          "phonetic": "/kəʊld/",
+          "meaning": "lạnh",
+          "example": "It is very cold on the boat in winter.",
+          "visual": "🥶",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f976.svg"
+        },
+        {
+          "id": "g6u9-v30",
+          "word": "tasty",
+          "phonetic": "/ˈteɪsti/",
+          "meaning": "ngon miệng",
+          "example": "Every stall around Bangkok sells cheap and tasty snacks.",
+          "visual": "🏫",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+        },
+        {
+          "id": "g6u9-v31",
+          "word": "delicious",
+          "phonetic": "/dɪˈlɪʃəs/",
+          "meaning": "rất ngon",
+          "example": "Our hotel offers a delicious breakfast every single morning.",
+          "visual": "🚉",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f689.svg"
+        },
+        {
+          "id": "g6u9-v32",
+          "word": "helpful",
+          "phonetic": "/ˈhelpfl/",
+          "meaning": "hay giúp đỡ",
+          "example": "The people in my hometown are kind and helpful.",
+          "visual": "🤝",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f91d.svg"
+        },
+        {
+          "id": "g6u9-v33",
+          "word": "lucky",
+          "phonetic": "/ˈlʌki/",
+          "meaning": "may mắn",
+          "example": "You are very lucky to visit many famous places.",
+          "visual": "🚌",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f68c.svg"
+        },
+        {
+          "id": "g6u9-v34",
+          "word": "local",
+          "phonetic": "/ˈləʊkl/",
+          "meaning": "địa phương",
+          "example": "We watched the sunrise with our nice local friends.",
+          "visual": "🚇",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f687.svg"
+        },
+        {
+          "id": "g6u9-v35",
+          "word": "snow",
+          "phonetic": "/snəʊ/",
+          "meaning": "tuyết",
+          "example": "There is lots of white snow in Tokyo winter.",
+          "visual": "❄️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2744.svg"
         }
       ],
       "grammar": [
@@ -6649,7 +10041,7 @@ window.APP_DATA.grades["6"] = {
             "Me"
           ],
           "answer": 0,
-          "explanation": "Trước danh từ \"favourite cartoon\" dùng tính từ sở hữu \"My\"."
+          "explanation": "Đứng trước danh từ \"favourite cartoon\" dùng tính từ sở hữu \"My\"."
         },
         {
           "id": "g6u9-g2",
@@ -6689,7 +10081,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u9-g5",
-          "question": "We are from Switzerland. ________ country has chocolate.",
+          "question": "We are from Switzerland. ________ country makes chocolate.",
           "options": [
             "Our",
             "Ours",
@@ -6713,7 +10105,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u9-g7",
-          "question": "These are Mai's maps. These maps are ________.",
+          "question": "These are Mai's and Lan's maps. They are ________.",
           "options": [
             "theirs",
             "their",
@@ -6721,7 +10113,7 @@ window.APP_DATA.grades["6"] = {
             "them"
           ],
           "answer": 0,
-          "explanation": "Đứng một mình cuối câu thay cho danh từ số nhiều dùng \"theirs\"."
+          "explanation": "Đứng một mình cuối câu thay cho \"their maps\" dùng \"theirs\"."
         },
         {
           "id": "g6u9-g8",
@@ -6833,18 +10225,6 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u9-g17",
-          "question": "________ bike is dirty, so I can't see colour.",
-          "options": [
-            "Your",
-            "Yours",
-            "You",
-            "Theirs"
-          ],
-          "answer": 0,
-          "explanation": "Trước danh từ \"bike\" dùng tính từ sở hữu \"Your\"."
-        },
-        {
-          "id": "g6u9-g18",
           "question": "Your country is much bigger than ________ in area.",
           "options": [
             "ours",
@@ -6856,19 +10236,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Sau \"than\" không có danh từ đi kèm dùng đại từ sở hữu \"ours\"."
         },
         {
-          "id": "g6u9-g19",
-          "question": "________ dog is so friendly and never barks loudly.",
-          "options": [
-            "Their",
-            "Theirs",
-            "They",
-            "Them"
-          ],
-          "answer": 0,
-          "explanation": "Trước danh từ \"dog\" dùng tính từ sở hữu \"Their\"."
-        },
-        {
-          "id": "g6u9-g20",
+          "id": "g6u9-g18",
           "question": "________ not easy to find your way in strange cities.",
           "options": [
             "It's",
@@ -6880,7 +10248,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Viết tắt của \"It is\" làm chủ ngữ giả đầu câu dùng \"It's\"."
         },
         {
-          "id": "g6u9-g21",
+          "id": "g6u9-g19",
           "question": "You're wearing my hat. It's not ________!",
           "options": [
             "yours",
@@ -6889,46 +10257,10 @@ window.APP_DATA.grades["6"] = {
             "mine"
           ],
           "answer": 0,
-          "explanation": "Đứng cuối câu thay thế cho \"your hat\" dùng \"yours\"."
+          "explanation": "Đứng cuối câu thay cho \"your hat\" dùng đại từ sở hữu \"yours\"."
         },
         {
-          "id": "g6u9-g22",
-          "question": "We're looking for their house. Is that ________?",
-          "options": [
-            "theirs",
-            "their",
-            "they",
-            "them"
-          ],
-          "answer": 0,
-          "explanation": "Đứng một mình cuối câu thay thế cho \"their house\" dùng \"theirs\"."
-        },
-        {
-          "id": "g6u9-g23",
-          "question": "This is my drawing. It's ________ on the wall.",
-          "options": [
-            "mine",
-            "my",
-            "yours",
-            "me"
-          ],
-          "answer": 0,
-          "explanation": "Thay thế cho \"my drawing\" đứng một mình dùng \"mine\"."
-        },
-        {
-          "id": "g6u9-g24",
-          "question": "This is your room. ________ is next door now.",
-          "options": [
-            "Yours",
-            "Your",
-            "You",
-            "Our"
-          ],
-          "answer": 0,
-          "explanation": "Đứng làm chủ ngữ thay thế cho \"your room\" dùng \"Yours\"."
-        },
-        {
-          "id": "g6u9-g25",
+          "id": "g6u9-g20",
           "question": "Sue doesn't borrow my pen; she's got ________.",
           "options": [
             "hers",
@@ -6937,310 +10269,1060 @@ window.APP_DATA.grades["6"] = {
             "theirs"
           ],
           "answer": 0,
-          "explanation": "Thay thế cho \"her pen\" đứng một mình dùng \"hers\"."
+          "explanation": "Đứng cuối câu thay cho \"her pen\" dùng đại từ sở hữu \"hers\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u9-s1",
-          "sentence": "Big Ben is a famous landmark on the river.",
+          "sentence": "Big Ben is a famous landmark of London city.",
           "chunks": [
             "Big Ben",
             "is a",
             "famous landmark",
-            "on the",
-            "river."
+            "of London",
+            "city."
           ],
-          "meaning": "Big Ben là một địa danh nổi tiếng nằm bên dòng sông.",
-          "note": "Ôn từ vựng: landmark (/ˈlændmɑːk/) = địa điểm/công trình thu hút du khách"
+          "meaning": "Big Ben là một địa danh nổi tiếng của thành phố London.",
+          "note": "Ôn từ vựng: landmark (/ˈlændmɑːk/) = địa danh nổi tiếng"
         },
         {
           "id": "g6u9-s2",
-          "sentence": "Millions of visitors climb to the tower top.",
+          "sentence": "Millions of visitors climb to the Eiffel Tower top.",
           "chunks": [
             "Millions of",
             "visitors climb",
             "to the",
-            "tower top."
+            "Eiffel Tower",
+            "top."
           ],
-          "meaning": "Hàng triệu du khách trèo lên đỉnh của ngọn tháp.",
-          "note": "Ôn từ vựng: tower (/ˈtaʊə/) = tháp"
+          "meaning": "Hàng triệu du khách trèo lên đỉnh Tháp Eiffel.",
+          "note": "Ôn từ vựng: tower (/ˈtaʊə/) = ngọn tháp"
         },
         {
           "id": "g6u9-s3",
-          "sentence": "Bangkok is famous for its palaces and food.",
+          "sentence": "Bangkok is famous for its ancient golden royal palaces.",
           "chunks": [
             "Bangkok is",
             "famous for",
-            "its palaces",
-            "and food."
+            "its ancient",
+            "golden royal",
+            "palaces."
           ],
-          "meaning": "Bangkok nổi tiếng với các cung điện và đồ ăn.",
+          "meaning": "Bangkok nổi tiếng với những cung điện hoàng gia dát vàng.",
           "note": "Ôn từ vựng: palace (/ˈpæləs/) = cung điện"
         },
         {
           "id": "g6u9-s4",
-          "sentence": "Can Tho is famous for its floating market.",
+          "sentence": "Tourists love buying fruit at the colourful floating market.",
           "chunks": [
-            "Can Tho",
-            "is famous",
-            "for its",
-            "floating market."
+            "Tourists love",
+            "buying fruit",
+            "at the",
+            "colourful floating",
+            "market."
           ],
-          "meaning": "Cần Thơ nổi tiếng với khu chợ nổi của mình.",
+          "meaning": "Du khách thích mua trái cây ở khu chợ nổi sặc sỡ.",
           "note": "Ôn từ vựng: floating market (/ˈfləʊtɪŋ ˈmɑːkɪt/) = chợ nổi"
         },
         {
           "id": "g6u9-s5",
-          "sentence": "Chatuchak market has over 15,000 stalls inside.",
+          "sentence": "California is famous for its red Golden Gate Bridge.",
           "chunks": [
-            "Chatuchak market",
-            "has over",
-            "15,000 stalls",
-            "inside."
+            "California is",
+            "famous for",
+            "its red",
+            "Golden Gate",
+            "Bridge."
           ],
-          "meaning": "Chợ Chatuchak có hơn 15.000 gian hàng bên trong.",
-          "note": "Ôn từ vựng: stall (/stɔːl/) = gian hàng"
+          "meaning": "California nổi tiếng với cây cầu Cổng Vàng màu đỏ.",
+          "note": "Ôn từ vựng: bridge (/brɪdʒ/) = cây cầu"
         },
         {
           "id": "g6u9-s6",
-          "sentence": "Ha Noi is famous for its street food.",
+          "sentence": "Chatuchak market has over fifteen thousand small shopping stalls.",
           "chunks": [
-            "Ha Noi",
-            "is famous",
-            "for its",
-            "street food."
+            "Chatuchak market",
+            "has over",
+            "fifteen thousand",
+            "small shopping",
+            "stalls."
           ],
-          "meaning": "Hà Nội nổi tiếng với món ăn đường phố của mình.",
-          "note": "Ôn từ vựng: street food (/ˈstriːt fuːd/) = đồ ăn bán ở đường phố"
+          "meaning": "Chợ Chatuchak có hơn mười lăm nghìn gian hàng nhỏ.",
+          "note": "Ôn từ vựng: stall (/stɔːl/) = gian hàng"
         },
         {
           "id": "g6u9-s7",
-          "sentence": "Big Ben stands on the River Thames bank.",
+          "sentence": "Ha Noi is very famous for its delicious street food.",
           "chunks": [
-            "Big Ben",
-            "stands on",
-            "the River",
-            "Thames bank."
+            "Ha Noi",
+            "is very",
+            "famous for",
+            "its delicious",
+            "street food."
           ],
-          "meaning": "Big Ben đứng trên bờ sông Thames.",
-          "note": "Ôn từ vựng: river bank (/ˈrɪvə bæŋk/) = bờ (sông)"
+          "meaning": "Hà Nội rất nổi tiếng với những món ăn đường phố ngon.",
+          "note": "Ôn từ vựng: street food (/ˈstriːt fuːd/) = đồ ăn đường phố"
         },
         {
           "id": "g6u9-s8",
-          "sentence": "They cannot find their city map anywhere here.",
+          "sentence": "Big Ben stands on the bank of River Thames.",
+          "chunks": [
+            "Big Ben",
+            "stands on",
+            "the bank",
+            "of River",
+            "Thames."
+          ],
+          "meaning": "Big Ben nằm trên bờ của dòng sông Thames.",
+          "note": "Ôn từ vựng: river bank (/ˈrɪvə bæŋk/) = bờ sông"
+        },
+        {
+          "id": "g6u9-s9",
+          "sentence": "Sydney Opera House is a theatre on Sydney Harbour.",
+          "chunks": [
+            "Sydney Opera",
+            "House is",
+            "a theatre",
+            "on Sydney",
+            "Harbour."
+          ],
+          "meaning": "Nhà hát Opera Sydney nằm trên bến cảng Sydney.",
+          "note": "Ôn từ vựng: harbour (/ˈhɑːbə/) = bến cảng"
+        },
+        {
+          "id": "g6u9-s10",
+          "sentence": "All of Australia's big cities are along the coast.",
+          "chunks": [
+            "All of",
+            "Australia's big",
+            "cities are",
+            "along the",
+            "coast."
+          ],
+          "meaning": "Tất cả thành phố lớn của Úc đều dọc theo bờ biển.",
+          "note": "Ôn từ vựng: coast (/kəʊst/) = bờ biển"
+        },
+        {
+          "id": "g6u9-s11",
+          "sentence": "They cannot find their city map anywhere in room.",
           "chunks": [
             "They cannot",
             "find their",
             "city map",
-            "anywhere here."
+            "anywhere in",
+            "room."
           ],
           "meaning": "Họ không thể tìm thấy bản đồ thành phố ở đâu cả.",
           "note": "Ôn từ vựng: city map (/ˈsɪti mæp/) = bản đồ thành phố"
         },
         {
-          "id": "g6u9-s9",
-          "sentence": "Mai wrote a postcard to her grandparents daily.",
+          "id": "g6u9-s12",
+          "sentence": "Mai wrote a nice holiday postcard to her grandparents.",
           "chunks": [
             "Mai wrote",
-            "a postcard",
+            "a nice",
+            "holiday postcard",
             "to her",
-            "grandparents daily."
+            "grandparents."
           ],
-          "meaning": "Mai đã viết một tấm bưu thiếp cho ông bà.",
+          "meaning": "Mai đã viết một tấm bưu thiếp kỳ nghỉ cho ông bà.",
           "note": "Ôn từ vựng: postcard (/ˈpəʊstkɑːd/) = bưu thiếp"
         },
         {
-          "id": "g6u9-s10",
-          "sentence": "We rented three bikes and cycled to town.",
-          "chunks": [
-            "We rented",
-            "three bikes",
-            "and cycled",
-            "to town."
-          ],
-          "meaning": "Chúng tôi đã thuê ba chiếc xe đạp và đạp tới thị trấn.",
-          "note": "Ôn từ vựng: rent (/rent/) = thuê"
-        },
-        {
-          "id": "g6u9-s11",
-          "sentence": "We visited the Royal Palace first in Stockholm.",
-          "chunks": [
-            "We visited",
-            "the Royal",
-            "Palace first",
-            "in Stockholm."
-          ],
-          "meaning": "Chúng tôi đã thăm Cung điện Hoàng gia đầu tiên ở Stockholm.",
-          "note": "Ôn từ vựng: Royal Palace (/ˈrɔɪəl ˈpæləs/) = Cung điện Hoàng gia"
-        },
-        {
-          "id": "g6u9-s12",
-          "sentence": "Times Square in New York is very crowded.",
-          "chunks": [
-            "Times Square",
-            "in New",
-            "York is",
-            "very crowded."
-          ],
-          "meaning": "Quảng trường Thời đại ở New York rất đông đúc.",
-          "note": "Ôn từ vựng: Times Square (/ˌtaɪmz ˈskweə/) = Quảng trường Thời đại"
-        },
-        {
           "id": "g6u9-s13",
-          "sentence": "The white roofs look like sea shells.",
+          "sentence": "My parents wore their helmets and I wore mine.",
           "chunks": [
-            "The white",
-            "roofs look",
-            "like sea",
-            "shells."
+            "My parents",
+            "wore their",
+            "helmets and",
+            "I wore",
+            "mine."
           ],
-          "meaning": "Những mái vòm trắng trông giống như những vỏ sò biển.",
-          "note": "Ôn từ vựng: shell (/ʃel/) = vỏ sò"
+          "meaning": "Bố mẹ tôi đội mũ bảo hiểm và tôi đội cái của tôi.",
+          "note": "Ôn từ vựng: helmet (/ˈhelmɪt/) = mũ bảo hiểm"
         },
         {
           "id": "g6u9-s14",
-          "sentence": "Our city is very crowded with many people.",
+          "sentence": "The white roofs of the theatre look like shells.",
           "chunks": [
-            "Our city",
-            "is very",
-            "crowded with",
-            "many people."
+            "The white",
+            "roofs of",
+            "the theatre",
+            "look like",
+            "shells."
           ],
-          "meaning": "Thành phố của chúng tôi rất đông đúc với nhiều người.",
-          "note": "Ôn từ vựng: crowded (/ˈkraʊdɪd/) = đông đúc"
+          "meaning": "Những mái vòm trắng của nhà hát trông giống vỏ sò.",
+          "note": "Ôn từ vựng: shell (/ʃel/) = vỏ sò"
         },
         {
           "id": "g6u9-s15",
-          "sentence": "The people in my city are very helpful.",
+          "sentence": "Phnom Penh is the capital city of Cambodia today.",
           "chunks": [
-            "The people",
-            "in my",
-            "city are",
-            "very helpful."
+            "Phnom Penh",
+            "is the",
+            "capital city",
+            "of Cambodia",
+            "today."
           ],
-          "meaning": "Người dân ở thành phố tôi rất sẵn lòng giúp đỡ.",
-          "note": "Ôn từ vựng: helpful (/ˈhelpfl/) = sẵn sàng giúp đỡ"
+          "meaning": "Phnom Penh là thủ đô của đất nước Campuchia.",
+          "note": "Ôn từ vựng: capital city (/ˈkæpɪtl ˈsɪti/) = thủ đô"
         },
         {
           "id": "g6u9-s16",
-          "sentence": "The hotel offers a tasty breakfast every morning.",
+          "sentence": "Quang Nam people are proud of Hoi An ancient town.",
           "chunks": [
-            "The hotel",
-            "offers a",
-            "tasty breakfast",
-            "every morning."
+            "Quang Nam",
+            "people are",
+            "proud of",
+            "Hoi An",
+            "ancient town."
           ],
-          "meaning": "Khách sạn phục vụ bữa sáng ngon miệng mỗi sáng.",
-          "note": "Ôn từ vựng: tasty (/ˈteɪsti/) = ngon miệng"
+          "meaning": "Người Quảng Nam tự hào về phố cổ Hội An.",
+          "note": "Ôn từ vựng: ancient town (/ˈeɪnʃənt taʊn/) = phố cổ"
         },
         {
           "id": "g6u9-s17",
-          "sentence": "The weather in Stockholm is sunny all time.",
+          "sentence": "Our hotel in Stockholm has a gym and pool.",
           "chunks": [
-            "The weather",
+            "Our hotel",
             "in Stockholm",
-            "is sunny",
-            "all time."
+            "has a",
+            "gym and",
+            "pool."
           ],
-          "meaning": "Thời tiết ở Stockholm có nắng suốt cả ngày.",
-          "note": "Ôn từ vựng: sunny (/ˈsʌni/) = có nắng"
+          "meaning": "Khách sạn của chúng tôi ở Stockholm có phòng tập.",
+          "note": "Ôn từ vựng: hotel (/həʊˈtel/) = khách sạn"
         },
         {
           "id": "g6u9-s18",
-          "sentence": "Sydney is an exciting city with many beaches.",
+          "sentence": "We had a warm drink in a traditional café.",
           "chunks": [
-            "Sydney is",
-            "an exciting",
-            "city with",
-            "many beaches."
+            "We had",
+            "a warm",
+            "drink in",
+            "a traditional",
+            "café."
           ],
-          "meaning": "Sydney là một thành phố thú vị có nhiều bãi biển.",
-          "note": "Ôn từ vựng: exciting (/ɪkˈsaɪtɪŋ/) = thú vị, hào hứng"
+          "meaning": "Chúng tôi uống đồ uống ấm ở một quán cà phê.",
+          "note": "Ôn từ vựng: café (/ˈkæfeɪ/) = quán cà phê"
         },
         {
           "id": "g6u9-s19",
-          "sentence": "The street food in Bangkok is very delicious.",
+          "sentence": "In Sweden, people enjoy \"fika\", a relaxing coffee break.",
           "chunks": [
-            "The street",
-            "food in",
-            "Bangkok is",
-            "very delicious."
+            "In Sweden,",
+            "people enjoy",
+            "\"fika\",",
+            "a relaxing",
+            "coffee break."
           ],
-          "meaning": "Đồ ăn đường phố ở Bangkok thì rất ngon.",
-          "note": "Ôn từ vựng: delicious (/dɪˈlɪʃəs/) = ngon"
+          "meaning": "Ở Thụy Điển, mọi người tận hưởng \"fika\", giờ nghỉ cà phê.",
+          "note": "Ôn từ vựng: coffee break (/ˈkɒfi breɪk/) = giờ giải lao cà phê"
         },
         {
           "id": "g6u9-s20",
-          "sentence": "People in my city are friendly and kind.",
+          "sentence": "I love the old buildings in Edinburgh city centre.",
           "chunks": [
-            "People in",
-            "my city",
-            "are friendly",
-            "and kind."
+            "I love",
+            "the old",
+            "buildings in",
+            "Edinburgh city",
+            "centre."
           ],
-          "meaning": "Người dân ở thành phố tôi thân thiện và tốt bụng.",
-          "note": "Ôn từ vựng: friendly (/ˈfrendli/) = thân thiện"
+          "meaning": "Tôi yêu những tòa nhà cổ kính ở trung tâm Edinburgh.",
+          "note": "Ôn từ vựng: old (/əʊld/) = cũ, cổ kính"
         },
         {
           "id": "g6u9-s21",
-          "sentence": "The streets in this city are very wide.",
+          "sentence": "Yesterday we decided to rent a bike and explore.",
           "chunks": [
-            "The streets",
-            "in this",
-            "city are",
-            "very wide."
+            "Yesterday we",
+            "decided to",
+            "rent a",
+            "bike and",
+            "explore."
           ],
-          "meaning": "Đường phố ở thành phố này rất rộng rãi.",
-          "note": "Ôn từ vựng: wide (/waɪd/) = rộng"
+          "meaning": "Hôm qua chúng tôi quyết định thuê xe đạp khám phá.",
+          "note": "Ôn từ vựng: rent a bike (/rent ə baɪk/) = thuê xe đạp"
         },
         {
           "id": "g6u9-s22",
-          "sentence": "What tall buildings there are in the city!",
+          "sentence": "We got up early to watch the sunrise together.",
           "chunks": [
-            "What tall",
-            "buildings there",
-            "are in",
-            "the city!"
+            "We got",
+            "up early",
+            "to watch",
+            "the sunrise",
+            "together."
           ],
-          "meaning": "Các tòa nhà trong thành phố mới cao làm sao!",
-          "note": "Ôn từ vựng: tall (/tɔːl/) = cao"
+          "meaning": "Chúng tôi dậy sớm để cùng nhau ngắm bình minh.",
+          "note": "Ôn từ vựng: watch the sunrise (/wɒtʃ ðə ˈsʌnraɪz/) = ngắm bình minh"
         },
         {
           "id": "g6u9-s23",
-          "sentence": "We often visit the night market at weekends.",
+          "sentence": "Visitors love to discover Beijing through local street tours.",
           "chunks": [
-            "We often",
-            "visit the",
-            "night market",
-            "at weekends."
+            "Visitors love",
+            "to discover",
+            "Beijing through",
+            "local street",
+            "tours."
           ],
-          "meaning": "Chúng tôi thường đến chợ đêm vào dịp cuối tuần.",
-          "note": "Ôn từ vựng: night market (/ˈnaɪt mɑːkɪt/) = chợ đêm"
+          "meaning": "Du khách thích khám phá Bắc Kinh qua các chuyến đi.",
+          "note": "Ôn từ vựng: discover (/dɪˈskʌvə/) = khám phá"
         },
         {
           "id": "g6u9-s24",
-          "sentence": "Sydney has many clean and beautiful sandy beaches.",
+          "sentence": "Visitors can climb to the top of the tower.",
           "chunks": [
-            "Sydney has",
-            "many clean",
-            "and beautiful",
-            "sandy beaches."
+            "Visitors can",
+            "climb to",
+            "the top",
+            "of the",
+            "tower."
           ],
-          "meaning": "Sydney có nhiều bãi biển cát sạch sẽ và đẹp.",
-          "note": "Ôn từ vựng: beach (/biːtʃ/) = bãi biển"
+          "meaning": "Du khách có thể leo lên đỉnh của ngọn tháp.",
+          "note": "Ôn từ vựng: climb (/klaɪm/) = leo trèo"
         },
         {
           "id": "g6u9-s25",
-          "sentence": "We learn possessive adjectives and pronouns in class.",
+          "sentence": "Sue doesn't need to borrow my blue pen today.",
           "chunks": [
-            "We learn",
-            "possessive adjectives",
-            "and pronouns",
-            "in class."
+            "Sue doesn't",
+            "need to",
+            "borrow my",
+            "blue pen",
+            "today."
           ],
-          "meaning": "Chúng tôi học tính từ và đại từ sở hữu ở lớp.",
-          "note": "Ôn từ vựng: possessive (/pəˈzesɪv/) = sở hữu"
+          "meaning": "Hôm nay Sue không cần mượn chiếc bút xanh của tôi.",
+          "note": "Ôn từ vựng: borrow (/ˈbɒrəʊ/) = mượn"
+        },
+        {
+          "id": "g6u9-s26",
+          "sentence": "The weather in Sydney is sunny and very warm.",
+          "chunks": [
+            "The weather",
+            "in Sydney",
+            "is sunny",
+            "and very",
+            "warm."
+          ],
+          "meaning": "Thời tiết ở Sydney có nắng và rất ấm áp.",
+          "note": "Ôn từ vựng: sunny (/ˈsʌni/) = có nắng"
+        },
+        {
+          "id": "g6u9-s27",
+          "sentence": "London is often rainy, so bring your umbrella along.",
+          "chunks": [
+            "London is",
+            "often rainy,",
+            "so bring",
+            "your umbrella",
+            "along."
+          ],
+          "meaning": "London thường có mưa nên hãy mang theo ô nhé.",
+          "note": "Ôn từ vựng: rainy (/ˈreɪni/) = có mưa"
+        },
+        {
+          "id": "g6u9-s28",
+          "sentence": "The summer weather in Delhi is usually very hot.",
+          "chunks": [
+            "The summer",
+            "weather in",
+            "Delhi is",
+            "usually very",
+            "hot."
+          ],
+          "meaning": "Thời tiết mùa hè ở Delhi thường rất nóng bức.",
+          "note": "Ôn từ vựng: hot (/hɒt/) = nóng"
+        },
+        {
+          "id": "g6u9-s29",
+          "sentence": "It is very cold on the boat in winter.",
+          "chunks": [
+            "It is",
+            "very cold",
+            "on the",
+            "boat in",
+            "winter."
+          ],
+          "meaning": "Ở trên thuyền vào mùa đông trời rất lạnh.",
+          "note": "Ôn từ vựng: cold (/kəʊld/) = lạnh"
+        },
+        {
+          "id": "g6u9-s30",
+          "sentence": "Every stall around Bangkok sells cheap and tasty snacks.",
+          "chunks": [
+            "Every stall",
+            "around Bangkok",
+            "sells cheap",
+            "and tasty",
+            "snacks."
+          ],
+          "meaning": "Mọi gian hàng quanh Bangkok bán đồ ăn vặt ngon rẻ.",
+          "note": "Ôn từ vựng: tasty (/ˈteɪsti/) = ngon miệng"
+        },
+        {
+          "id": "g6u9-s31",
+          "sentence": "Our hotel offers a delicious breakfast every single morning.",
+          "chunks": [
+            "Our hotel",
+            "offers a",
+            "delicious breakfast",
+            "every single",
+            "morning."
+          ],
+          "meaning": "Khách sạn chúng tôi phục vụ bữa sáng rất ngon mỗi sáng.",
+          "note": "Ôn từ vựng: delicious (/dɪˈlɪʃəs/) = rất ngon"
+        },
+        {
+          "id": "g6u9-s32",
+          "sentence": "The people in my hometown are kind and helpful.",
+          "chunks": [
+            "The people",
+            "in my",
+            "hometown are",
+            "kind and",
+            "helpful."
+          ],
+          "meaning": "Người dân ở quê tôi rất tốt bụng và hay giúp đỡ.",
+          "note": "Ôn từ vựng: helpful (/ˈhelpfl/) = hay giúp đỡ"
+        },
+        {
+          "id": "g6u9-s33",
+          "sentence": "You are very lucky to visit many famous places.",
+          "chunks": [
+            "You are",
+            "very lucky",
+            "to visit",
+            "many famous",
+            "places."
+          ],
+          "meaning": "Bạn thật may mắn khi được thăm nhiều nơi nổi tiếng.",
+          "note": "Ôn từ vựng: lucky (/ˈlʌki/) = may mắn"
+        },
+        {
+          "id": "g6u9-s34",
+          "sentence": "We watched the sunrise with our nice local friends.",
+          "chunks": [
+            "We watched",
+            "the sunrise",
+            "with our",
+            "nice local",
+            "friends."
+          ],
+          "meaning": "Chúng tôi ngắm bình minh cùng những người bạn địa phương.",
+          "note": "Ôn từ vựng: local (/ˈləʊkl/) = địa phương"
+        },
+        {
+          "id": "g6u9-s35",
+          "sentence": "There is lots of white snow in Tokyo winter.",
+          "chunks": [
+            "There is",
+            "lots of",
+            "white snow",
+            "in Tokyo",
+            "winter."
+          ],
+          "meaning": "Có rất nhiều tuyết trắng vào mùa đông ở Tokyo.",
+          "note": "Ôn từ vựng: snow (/snəʊ/) = tuyết"
+        }
+      ]
+    },
+    {
+      "id": "g6-r3",
+      "title": "Review 3 (Units 7–8–9)",
+      "topic": "Ôn tập Units 7–8–9 • Wh-questions, Liên từ, Quá khứ đơn, Mệnh lệnh & Đại từ sở hữu",
+      "vocab": [
+        {
+          "id": "g6r3-v1",
+          "word": "play a part in",
+          "phonetic": "/pleɪ ə pɑːt ɪn/",
+          "meaning": "đóng vai trò",
+          "example": "Sports and games play a part in our lives.",
+          "visual": "⚽",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26bd.svg"
+        },
+        {
+          "id": "g6r3-v2",
+          "word": "on display",
+          "phonetic": "/ɒn dɪˈspleɪ/",
+          "meaning": "đang trưng bày",
+          "example": "Do not touch any old objects on display here.",
+          "visual": "🎮",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ae.svg"
+        },
+        {
+          "id": "g6r3-v3",
+          "word": "double-decker bus",
+          "phonetic": "/ˌdʌbl ˈdekə bʌs/",
+          "meaning": "xe buýt hai tầng",
+          "example": "Hong Kong is famous for its red double-decker buses.",
+          "visual": "🚌",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f68c.svg"
+        },
+        {
+          "id": "g6r3-v4",
+          "word": "go skateboarding",
+          "phonetic": "/ɡəʊ ˈskeɪtbɔːdɪŋ/",
+          "meaning": "đi trượt ván",
+          "example": "Children play football or go skateboarding in good weather.",
+          "visual": "🛹",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f9.svg"
+        },
+        {
+          "id": "g6r3-v5",
+          "word": "summer sports",
+          "phonetic": "/ˈsʌmə spɔːts/",
+          "meaning": "thể thao mùa hè",
+          "example": "Summer sports are very popular in sunny Australia today.",
+          "visual": "🏀",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3c0.svg"
+        },
+        {
+          "id": "g6r3-v6",
+          "word": "competitor",
+          "phonetic": "/kəmˈpetɪtə/",
+          "meaning": "người thi đấu",
+          "example": "Every competitor runs fast to catch the rolling cheese.",
+          "visual": "🏫",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+        },
+        {
+          "id": "g6r3-v7",
+          "word": "hill",
+          "phonetic": "/hɪl/",
+          "meaning": "ngọn đồi",
+          "example": "Competitors roll a round cheese down a steep hill.",
+          "visual": "⛰️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f0.svg"
+        },
+        {
+          "id": "g6r3-v8",
+          "word": "catch",
+          "phonetic": "/kætʃ/",
+          "meaning": "bắt lấy",
+          "example": "Very few people can catch it because it's fast.",
+          "visual": "🎒",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+        },
+        {
+          "id": "g6r3-v9",
+          "word": "push",
+          "phonetic": "/pʊʃ/",
+          "meaning": "đẩy",
+          "example": "Two children try to push the other's foot down.",
+          "visual": "📚",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+        },
+        {
+          "id": "g6r3-v10",
+          "word": "ground",
+          "phonetic": "/ɡraʊnd/",
+          "meaning": "mặt đất",
+          "example": "Try to push your partner's foot to the ground.",
+          "visual": "📖",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+        },
+        {
+          "id": "g6r3-v11",
+          "word": "similar to",
+          "phonetic": "/ˈsɪmələ tuː/",
+          "meaning": "tương tự",
+          "example": "Toe wrestling is an interesting game similar to arm wrestling.",
+          "visual": "✏️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+        },
+        {
+          "id": "g6r3-v12",
+          "word": "tour cost",
+          "phonetic": "/tʊə kɒst/",
+          "meaning": "chi phí chuyến đi",
+          "example": "The tour cost for this city bus is thirty dollars.",
+          "visual": "🗺️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5fa.svg"
+        },
+        {
+          "id": "g6r3-v13",
+          "word": "snake",
+          "phonetic": "/sneɪk/",
+          "meaning": "con rắn",
+          "example": "Last summer, Mark watched a snake performance in India.",
+          "visual": "🐍",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f40d.svg"
+        },
+        {
+          "id": "g6r3-v14",
+          "word": "performance",
+          "phonetic": "/pəˈfɔːməns/",
+          "meaning": "buổi biểu diễn",
+          "example": "Visitors enjoyed watching the exciting street performance in Delhi.",
+          "visual": "🖊️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f58a.svg"
+        },
+        {
+          "id": "g6r3-v15",
+          "word": "article",
+          "phonetic": "/ˈɑːtɪkl/",
+          "meaning": "bài báo",
+          "example": "Open a newspaper to find an article about sports.",
+          "visual": "👕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "g6r3-g1",
+          "question": "John, you're late. The match ________ ten minutes ago.",
+          "options": [
+            "started",
+            "starts",
+            "is starting",
+            "start"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"ten minutes ago\" chia thì quá khứ đơn \"started\"."
+        },
+        {
+          "id": "g6r3-g2",
+          "question": "Hong Kong is famous for ________ double-decker buses.",
+          "options": [
+            "its",
+            "it's",
+            "it",
+            "theirs"
+          ],
+          "answer": 0,
+          "explanation": "Trước cụm danh từ \"double-decker buses\" dùng tính từ sở hữu \"its\"."
+        },
+        {
+          "id": "g6r3-g3",
+          "question": "The USA first ________ colour television in 1953.",
+          "options": [
+            "had",
+            "has",
+            "have",
+            "having"
+          ],
+          "answer": 0,
+          "explanation": "Năm quá khứ \"in 1953\" dùng quá khứ của \"have\" là \"had\"."
+        },
+        {
+          "id": "g6r3-g4",
+          "question": "We are in the museum. ________ any objects here!",
+          "options": [
+            "Don't touch",
+            "Not touch",
+            "Don't touching",
+            "Doesn't touch"
+          ],
+          "answer": 0,
+          "explanation": "Câu mệnh lệnh cấm đoán bắt đầu bằng \"Don't + V nguyên mẫu\"."
+        },
+        {
+          "id": "g6r3-g5",
+          "question": "________ sports do you like playing in free time?",
+          "options": [
+            "What",
+            "Who",
+            "Where",
+            "When"
+          ],
+          "answer": 0,
+          "explanation": "Hỏi về loại môn thể thao dùng từ để hỏi \"What\"."
+        },
+        {
+          "id": "g6r3-g6",
+          "question": "________ do you like Hoi An? - Because it's peaceful.",
+          "options": [
+            "Why",
+            "What",
+            "Where",
+            "When"
+          ],
+          "answer": 0,
+          "explanation": "Câu trả lời có \"Because\" chỉ lý do dùng \"Why\"."
+        },
+        {
+          "id": "g6r3-g7",
+          "question": "________ tall are the Twin Towers in Kuala Lumpur?",
+          "options": [
+            "How",
+            "What",
+            "Which",
+            "Where"
+          ],
+          "answer": 0,
+          "explanation": "Hỏi về chiều cao dùng cụm từ để hỏi \"How tall\"."
+        },
+        {
+          "id": "g6r3-g8",
+          "question": "________ is the Great Wall: in China or Korea?",
+          "options": [
+            "Where",
+            "When",
+            "Who",
+            "Why"
+          ],
+          "answer": 0,
+          "explanation": "Câu trả lời chỉ vị trí địa lý dùng \"Where\"."
+        },
+        {
+          "id": "g6r3-g9",
+          "question": "I wanted to watch cartoons, ________ my dad watched news.",
+          "options": [
+            "but",
+            "so",
+            "and",
+            "or"
+          ],
+          "answer": 0,
+          "explanation": "Nối hai mệnh đề có ý nghĩa đối lập dùng \"but\"."
+        },
+        {
+          "id": "g6r3-g10",
+          "question": "She was very tired, ________ she went home early.",
+          "options": [
+            "so",
+            "but",
+            "and",
+            "or"
+          ],
+          "answer": 0,
+          "explanation": "Mệnh đề sau là kết quả của việc mệt mỏi, dùng \"so\"."
+        },
+        {
+          "id": "g6r3-g11",
+          "question": "This is my bicycle, and that blue one is ________.",
+          "options": [
+            "hers",
+            "her",
+            "she",
+            "my"
+          ],
+          "answer": 0,
+          "explanation": "Đứng cuối câu thay cho \"her bicycle\" dùng đại từ sở hữu \"hers\"."
+        },
+        {
+          "id": "g6r3-g12",
+          "question": "________ you watch the football match on TV yesterday?",
+          "options": [
+            "Did",
+            "Do",
+            "Were",
+            "Are"
+          ],
+          "answer": 0,
+          "explanation": "Câu hỏi quá khứ đơn (\"yesterday\") với động từ thường \"watch\" dùng \"Did\"."
+        },
+        {
+          "id": "g6r3-g13",
+          "question": "Last summer, Mark ________ Delhi in India for 7 days.",
+          "options": [
+            "visited",
+            "visits",
+            "is visiting",
+            "visit"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"Last summer\" chia thì quá khứ đơn \"visited\"."
+        },
+        {
+          "id": "g6r3-g14",
+          "question": "________ your homework carefully before watching TV tonight!",
+          "options": [
+            "Do",
+            "Don't doing",
+            "Doing",
+            "Does"
+          ],
+          "answer": 0,
+          "explanation": "Câu mệnh lệnh khẳng định dùng động từ nguyên mẫu \"Do\"."
+        },
+        {
+          "id": "g6r3-g15",
+          "question": "We love our hometown, and they love ________ too.",
+          "options": [
+            "theirs",
+            "their",
+            "they",
+            "them"
+          ],
+          "answer": 0,
+          "explanation": "Đứng cuối câu thay cho \"their hometown\" dùng đại từ sở hữu \"theirs\"."
+        },
+        {
+          "id": "g6r3-g16",
+          "question": "________ does the bus come? - Every twenty minutes.",
+          "options": [
+            "How often",
+            "How many",
+            "What",
+            "Where"
+          ],
+          "answer": 0,
+          "explanation": "Hỏi tần suất lặp lại (\"Every twenty minutes\") dùng \"How often\"."
+        },
+        {
+          "id": "g6r3-g17",
+          "question": "There ________ many interesting programmes on VTV1 last night.",
+          "options": [
+            "were",
+            "was",
+            "are",
+            "is"
+          ],
+          "answer": 0,
+          "explanation": "Dấu hiệu \"last night\" và danh từ số nhiều \"programmes\" dùng \"were\"."
+        },
+        {
+          "id": "g6r3-g18",
+          "question": "I like swimming, ________ I also enjoy playing badminton.",
+          "options": [
+            "and",
+            "but",
+            "so",
+            "or"
+          ],
+          "answer": 0,
+          "explanation": "Nối hai sở thích bổ sung tương đồng dùng \"and\"."
+        },
+        {
+          "id": "g6r3-g19",
+          "question": "My shoes are black, while ________ are bright white.",
+          "options": [
+            "yours",
+            "your",
+            "you",
+            "my"
+          ],
+          "answer": 0,
+          "explanation": "Đứng làm chủ ngữ thay cho \"your shoes\" dùng \"yours\"."
+        },
+        {
+          "id": "g6r3-g20",
+          "question": "They ________ play football yesterday because of heavy rain.",
+          "options": [
+            "didn't",
+            "don't",
+            "weren't",
+            "aren't"
+          ],
+          "answer": 0,
+          "explanation": "Phủ định quá khứ đơn (\"yesterday\") trước động từ thường dùng \"didn't\"."
+        }
+      ],
+      "sentences": [
+        {
+          "id": "g6r3-s1",
+          "sentence": "Sports and games play a part in our lives.",
+          "chunks": [
+            "Sports and",
+            "games play",
+            "a part",
+            "in our",
+            "lives."
+          ],
+          "meaning": "Thể thao và trò chơi đóng vai trò trong đời sống.",
+          "note": "Ôn từ vựng: play a part in (/pleɪ ə pɑːt ɪn/) = đóng vai trò"
+        },
+        {
+          "id": "g6r3-s2",
+          "sentence": "Do not touch any old objects on display here.",
+          "chunks": [
+            "Do not",
+            "touch any",
+            "old objects",
+            "on display",
+            "here."
+          ],
+          "meaning": "Không chạm vào bất kỳ đồ vật cổ đang trưng bày nào.",
+          "note": "Ôn từ vựng: on display (/ɒn dɪˈspleɪ/) = đang trưng bày"
+        },
+        {
+          "id": "g6r3-s3",
+          "sentence": "Hong Kong is famous for its red double-decker buses.",
+          "chunks": [
+            "Hong Kong",
+            "is famous",
+            "for its",
+            "red double-decker",
+            "buses."
+          ],
+          "meaning": "Hồng Kông nổi tiếng với những chiếc xe buýt hai tầng đỏ.",
+          "note": "Ôn từ vựng: double-decker bus (/ˌdʌbl ˈdekə bʌs/) = xe buýt hai tầng"
+        },
+        {
+          "id": "g6r3-s4",
+          "sentence": "Children play football or go skateboarding in good weather.",
+          "chunks": [
+            "Children play",
+            "football or",
+            "go skateboarding",
+            "in good",
+            "weather."
+          ],
+          "meaning": "Trẻ em đá bóng hoặc đi trượt ván khi trời đẹp.",
+          "note": "Ôn từ vựng: go skateboarding (/ɡəʊ ˈskeɪtbɔːdɪŋ/) = đi trượt ván"
+        },
+        {
+          "id": "g6r3-s5",
+          "sentence": "Summer sports are very popular in sunny Australia today.",
+          "chunks": [
+            "Summer sports",
+            "are very",
+            "popular in",
+            "sunny Australia",
+            "today."
+          ],
+          "meaning": "Thể thao mùa hè rất phổ biến ở nước Úc đầy nắng.",
+          "note": "Ôn từ vựng: summer sports (/ˈsʌmə spɔːts/) = thể thao mùa hè"
+        },
+        {
+          "id": "g6r3-s6",
+          "sentence": "Every competitor runs fast to catch the rolling cheese.",
+          "chunks": [
+            "Every competitor",
+            "runs fast",
+            "to catch",
+            "the rolling",
+            "cheese."
+          ],
+          "meaning": "Mỗi người thi đấu chạy nhanh để bắt miếng phô mai.",
+          "note": "Ôn từ vựng: competitor (/kəmˈpetɪtə/) = người thi đấu"
+        },
+        {
+          "id": "g6r3-s7",
+          "sentence": "Competitors roll a round cheese down a steep hill.",
+          "chunks": [
+            "Competitors roll",
+            "a round",
+            "cheese down",
+            "a steep",
+            "hill."
+          ],
+          "meaning": "Người thi đấu lăn miếng phô mai tròn xuống ngọn đồi.",
+          "note": "Ôn từ vựng: hill (/hɪl/) = ngọn đồi"
+        },
+        {
+          "id": "g6r3-s8",
+          "sentence": "Very few people can catch it because it's fast.",
+          "chunks": [
+            "Very few",
+            "people can",
+            "catch it",
+            "because it's",
+            "fast."
+          ],
+          "meaning": "Rất ít người bắt được nó vì nó lăn rất nhanh.",
+          "note": "Ôn từ vựng: catch (/kætʃ/) = bắt lấy"
+        },
+        {
+          "id": "g6r3-s9",
+          "sentence": "Two children try to push the other's foot down.",
+          "chunks": [
+            "Two children",
+            "try to",
+            "push the",
+            "other's foot",
+            "down."
+          ],
+          "meaning": "Hai đứa trẻ cố đẩy bàn chân của đối thủ xuống.",
+          "note": "Ôn từ vựng: push (/pʊʃ/) = đẩy"
+        },
+        {
+          "id": "g6r3-s10",
+          "sentence": "Try to push your partner's foot to the ground.",
+          "chunks": [
+            "Try to",
+            "push your",
+            "partner's foot",
+            "to the",
+            "ground."
+          ],
+          "meaning": "Hãy cố đẩy bàn chân của đối phương chạm mặt đất.",
+          "note": "Ôn từ vựng: ground (/ɡraʊnd/) = mặt đất"
+        },
+        {
+          "id": "g6r3-s11",
+          "sentence": "Toe wrestling is an interesting game similar to arm wrestling.",
+          "chunks": [
+            "Toe wrestling",
+            "is an",
+            "interesting game",
+            "similar to",
+            "arm wrestling."
+          ],
+          "meaning": "Vật ngón chân là trò chơi thú vị tương tự vật tay.",
+          "note": "Ôn từ vựng: similar to (/ˈsɪmələ tuː/) = tương tự"
+        },
+        {
+          "id": "g6r3-s12",
+          "sentence": "The tour cost for this city bus is thirty dollars.",
+          "chunks": [
+            "The tour",
+            "cost for",
+            "this city",
+            "bus is",
+            "thirty dollars."
+          ],
+          "meaning": "Chi phí chuyến đi cho xe buýt thành phố là 30 đô.",
+          "note": "Ôn từ vựng: tour cost (/tʊə kɒst/) = chi phí chuyến đi"
+        },
+        {
+          "id": "g6r3-s13",
+          "sentence": "Last summer, Mark watched a snake performance in India.",
+          "chunks": [
+            "Last summer,",
+            "Mark watched",
+            "a snake",
+            "performance in",
+            "India."
+          ],
+          "meaning": "Mùa hè trước, Mark xem màn biểu diễn rắn ở Ấn Độ.",
+          "note": "Ôn từ vựng: snake (/sneɪk/) = con rắn"
+        },
+        {
+          "id": "g6r3-s14",
+          "sentence": "Visitors enjoyed watching the exciting street performance in Delhi.",
+          "chunks": [
+            "Visitors enjoyed",
+            "watching the",
+            "exciting street",
+            "performance in",
+            "Delhi."
+          ],
+          "meaning": "Du khách thích thú xem buổi biểu diễn đường phố ở Delhi.",
+          "note": "Ôn từ vựng: performance (/pəˈfɔːməns/) = buổi biểu diễn"
+        },
+        {
+          "id": "g6r3-s15",
+          "sentence": "Open a newspaper to find an article about sports.",
+          "chunks": [
+            "Open a",
+            "newspaper to",
+            "find an",
+            "article about",
+            "sports."
+          ],
+          "meaning": "Mở một tờ báo để tìm một bài báo về thể thao.",
+          "note": "Ôn từ vựng: article (/ˈɑːtɪkl/) = bài báo"
         }
       ]
     },
@@ -7253,182 +11335,357 @@ window.APP_DATA.grades["6"] = {
           "id": "g6u10-v1",
           "word": "appliance",
           "phonetic": "/əˈplaɪəns/",
-          "meaning": "thiết bị",
-          "example": "Future houses might have many smart home appliances."
+          "meaning": "thiết bị gia dụng",
+          "example": "Future houses will have many modern smart home appliances.",
+          "visual": "🏠",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e0.svg"
         },
         {
           "id": "g6u10-v2",
           "word": "cottage",
           "phonetic": "/ˈkɒtɪdʒ/",
           "meaning": "nhà tranh",
-          "example": "We'll live in a small cottage near the sea."
+          "example": "We will live in a peaceful cottage next year.",
+          "visual": "🏡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e1.svg"
         },
         {
           "id": "g6u10-v3",
-          "word": "dishwasher",
-          "phonetic": "/ˈdɪʃwɒʃə/",
-          "meaning": "máy rửa bát",
-          "example": "A dishwasher can help us wash and dry dishes."
+          "word": "villa",
+          "phonetic": "/ˈvɪlə/",
+          "meaning": "biệt thự",
+          "example": "My dream house will be a large sea villa.",
+          "visual": "🏰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3f0.svg"
         },
         {
           "id": "g6u10-v4",
-          "word": "dry",
-          "phonetic": "/draɪ/",
-          "meaning": "làm khô, sấy khô",
-          "example": "The new machine will wash and dry our clothes."
+          "word": "apartment",
+          "phonetic": "/əˈpɑːtmənt/",
+          "meaning": "căn hộ chung cư",
+          "example": "Nick wants to live in a modern city apartment.",
+          "visual": "🏢",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e2.svg"
         },
         {
           "id": "g6u10-v5",
-          "word": "electric cooker",
-          "phonetic": "/ɪˈlektrɪk ˈkʊkə/",
-          "meaning": "bếp điện",
-          "example": "An electric cooker helps us cook rice very fast."
+          "word": "UFO",
+          "phonetic": "/ˌjuː ef ˈəʊ/",
+          "meaning": "đĩa bay",
+          "example": "Phong's future house looks like a big yellow UFO.",
+          "visual": "🛸",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f8.svg"
         },
         {
           "id": "g6u10-v6",
-          "word": "helicopter",
-          "phonetic": "/ˈhelɪkɒptə/",
-          "meaning": "máy bay lên thẳng",
-          "example": "There will be a helicopter on my house roof."
+          "word": "location",
+          "phonetic": "/ləʊˈkeɪʃn/",
+          "meaning": "vị trí",
+          "example": "Where is the best location for your dream house?",
+          "visual": "🛋️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cb.svg"
         },
         {
           "id": "g6u10-v7",
-          "word": "hi-tech",
-          "phonetic": "/ˌhaɪ ˈtek/",
-          "meaning": "công nghệ cao",
-          "example": "Will you live in a hi-tech house in future?"
-        },
-        {
-          "id": "g6u10-v8",
-          "word": "housework",
-          "phonetic": "/ˈhaʊswɜːk/",
-          "meaning": "công việc nhà",
-          "example": "Robots might clean our houses and do the housework."
-        },
-        {
-          "id": "g6u10-v9",
-          "word": "location",
-          "phonetic": "/ləʊˈkeɪʃn/",
-          "meaning": "địa điểm",
-          "example": "My future house will have a nice sea location."
-        },
-        {
-          "id": "g6u10-v10",
-          "word": "look after",
-          "phonetic": "/lʊk ˈɑːftə/",
-          "meaning": "trông nom, chăm sóc",
-          "example": "Robots might look after our children when we work."
-        },
-        {
-          "id": "g6u10-v11",
-          "word": "ocean",
-          "phonetic": "/ˈəʊʃn/",
-          "meaning": "đại dương",
-          "example": "My dream house might be under the deep ocean."
-        },
-        {
-          "id": "g6u10-v12",
-          "word": "outside",
-          "phonetic": "/ˌaʊtˈsaɪd/",
-          "meaning": "ngoài",
-          "example": "Outside my window, I can see green tall trees."
-        },
-        {
-          "id": "g6u10-v13",
-          "word": "solar energy",
-          "phonetic": "/ˌsəʊlər ˈenədʒi/",
-          "meaning": "năng lượng mặt trời",
-          "example": "Phong's future house will use clean solar energy daily."
-        },
-        {
-          "id": "g6u10-v14",
-          "word": "space",
-          "phonetic": "/speɪs/",
-          "meaning": "không gian vũ trụ",
-          "example": "Will your house be in space in the future?"
-        },
-        {
-          "id": "g6u10-v15",
-          "word": "super",
-          "phonetic": "/ˈsuːpə/",
-          "meaning": "siêu đẳng",
-          "example": "There will be a super smart TV in room."
-        },
-        {
-          "id": "g6u10-v16",
           "word": "type",
           "phonetic": "/taɪp/",
           "meaning": "kiểu, loại",
-          "example": "What type of future house do you like best?"
+          "example": "What type of future house do you want most?",
+          "visual": "🛏️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cf.svg"
         },
         {
-          "id": "g6u10-v17",
-          "word": "UFO",
-          "phonetic": "/ˌjuː ef ˈəʊ/",
-          "meaning": "vật thể bay, đĩa bay",
-          "example": "That house looks like a UFO in the sky."
+          "id": "g6u10-v8",
+          "word": "hi-tech",
+          "phonetic": "/ˌhaɪ ˈtek/",
+          "meaning": "công nghệ cao",
+          "example": "In the future, Nam will live in a hi-tech house.",
+          "visual": "🛁",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6c1.svg"
         },
         {
-          "id": "g6u10-v18",
-          "word": "washing machine",
-          "phonetic": "/ˈwɒʃɪŋ məʃiːn/",
-          "meaning": "máy giặt",
-          "example": "We use a washing machine to clean dirty clothes."
+          "id": "g6u10-v9",
+          "word": "super",
+          "phonetic": "/ˈsuːpə/",
+          "meaning": "siêu đẳng",
+          "example": "My house will have a super smart TV inside.",
+          "visual": "🚿",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6bf.svg"
         },
         {
-          "id": "g6u10-v19",
-          "word": "wireless",
-          "phonetic": "/ˈwaɪələs/",
-          "meaning": "không dây",
-          "example": "We might have a wireless TV in living room."
+          "id": "g6u10-v10",
+          "word": "wireless TV",
+          "phonetic": "/ˈwaɪələs ˌtiː ˈviː/",
+          "meaning": "ti vi không dây",
+          "example": "We might put a big wireless TV in bedroom.",
+          "visual": "📺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4fa.svg"
         },
         {
-          "id": "g6u10-v20",
-          "word": "fridge",
-          "phonetic": "/frɪdʒ/",
-          "meaning": "tủ lạnh",
-          "example": "A fridge keeps our food fresh every single day."
-        },
-        {
-          "id": "g6u10-v21",
+          "id": "g6u10-v11",
           "word": "smart clock",
           "phonetic": "/smɑːt klɒk/",
           "meaning": "đồng hồ thông minh",
-          "example": "I have a smart clock on my bedside table."
+          "example": "A smart clock can wake you up every morning.",
+          "visual": "⏰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/23f0.svg"
         },
         {
-          "id": "g6u10-v22",
+          "id": "g6u10-v12",
+          "word": "electric cooker",
+          "phonetic": "/ɪˈlektrɪk ˈkʊkə/",
+          "meaning": "nồi cơm điện",
+          "example": "An electric cooker helps us cook white rice fast.",
+          "visual": "🍚",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f35a.svg"
+        },
+        {
+          "id": "g6u10-v13",
           "word": "electric fan",
           "phonetic": "/ɪˈlektrɪk fæn/",
           "meaning": "quạt điện",
-          "example": "We turn on the electric fan when it's hot."
+          "example": "Turn on the electric fan when the room's hot.",
+          "visual": "🌀",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f300.svg"
+        },
+        {
+          "id": "g6u10-v14",
+          "word": "washing machine",
+          "phonetic": "/ˈwɒʃɪŋ məʃiːn/",
+          "meaning": "máy giặt",
+          "example": "A washing machine helps wash and dry our clothes.",
+          "visual": "🧺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9fa.svg"
+        },
+        {
+          "id": "g6u10-v15",
+          "word": "smartphone",
+          "phonetic": "/ˈsmɑːtfəʊn/",
+          "meaning": "điện thoại thông minh",
+          "example": "I might use a smartphone to surf the Internet.",
+          "visual": "📱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
+        },
+        {
+          "id": "g6u10-v16",
+          "word": "computer",
+          "phonetic": "/kəmˈpjuːtə/",
+          "meaning": "máy tính",
+          "example": "A computer helps us send and receive emails daily.",
+          "visual": "🖥️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a5.svg"
+        },
+        {
+          "id": "g6u10-v17",
+          "word": "helicopter",
+          "phonetic": "/ˈhelɪkɒptə/",
+          "meaning": "máy bay trực thăng",
+          "example": "There will be a helicopter on my house roof.",
+          "visual": "🚁",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f681.svg"
+        },
+        {
+          "id": "g6u10-v18",
+          "word": "super car",
+          "phonetic": "/ˈsuːpə kɑː/",
+          "meaning": "siêu xe",
+          "example": "My dad will travel on the Moon by super car.",
+          "visual": "🏎️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ce.svg"
+        },
+        {
+          "id": "g6u10-v19",
+          "word": "solar energy",
+          "phonetic": "/ˌsəʊlər ˈenədʒi/",
+          "meaning": "năng lượng mặt trời",
+          "example": "Our future house will use clean solar energy daily.",
+          "visual": "☀️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2600.svg"
+        },
+        {
+          "id": "g6u10-v20",
+          "word": "wind energy",
+          "phonetic": "/wɪnd ˈenədʒi/",
+          "meaning": "năng lượng gió",
+          "example": "Eco-friendly houses will use solar energy or wind energy.",
+          "visual": "💨",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a8.svg"
+        },
+        {
+          "id": "g6u10-v21",
+          "word": "ocean",
+          "phonetic": "/ˈəʊʃn/",
+          "meaning": "đại dương",
+          "example": "My dream house might be under the deep ocean.",
+          "visual": "🌊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30a.svg"
+        },
+        {
+          "id": "g6u10-v22",
+          "word": "space",
+          "phonetic": "/speɪs/",
+          "meaning": "không gian vũ trụ",
+          "example": "Will people build modern cities in outer space soon?",
+          "visual": "🌌",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30c.svg"
         },
         {
           "id": "g6u10-v23",
-          "word": "palace",
-          "phonetic": "/ˈpæləs/",
-          "meaning": "cung điện",
-          "example": "My dream house is a big palace in mountains."
+          "word": "planet",
+          "phonetic": "/ˈplænɪt/",
+          "meaning": "hành tinh",
+          "example": "A smart TV helps contact friends on other planets.",
+          "visual": "🪐",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa90.svg"
         },
         {
           "id": "g6u10-v24",
-          "word": "surf",
-          "phonetic": "/sɜːf/",
-          "meaning": "lướt (web, mạng)",
-          "example": "I might have a smartphone to surf the Internet."
+          "word": "the Moon",
+          "phonetic": "/ðə muːn/",
+          "meaning": "Mặt Trăng",
+          "example": "We might go on holiday to the Moon someday.",
+          "visual": "🌕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f315.svg"
         },
         {
           "id": "g6u10-v25",
-          "word": "robot",
-          "phonetic": "/ˈrəʊbɒt/",
-          "meaning": "người máy",
-          "example": "My house might have ten robots to help me."
+          "word": "roof",
+          "phonetic": "/ruːf/",
+          "meaning": "mái nhà",
+          "example": "My helicopter will park safely on the flat roof.",
+          "visual": "🧱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f1.svg"
+        },
+        {
+          "id": "g6u10-v26",
+          "word": "outside",
+          "phonetic": "/ˌaʊtˈsaɪd/",
+          "meaning": "bên ngoài",
+          "example": "Outside my window, I can see blue sea water.",
+          "visual": "🍳",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f373.svg"
+        },
+        {
+          "id": "g6u10-v27",
+          "word": "by the sea",
+          "phonetic": "/baɪ ðə siː/",
+          "meaning": "bên bờ biển",
+          "example": "Linda's dream house is a big villa by the sea.",
+          "visual": "🏖️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d6.svg"
+        },
+        {
+          "id": "g6u10-v28",
+          "word": "do the housework",
+          "phonetic": "/duː ðə ˈhaʊswɜːk/",
+          "meaning": "làm việc nhà",
+          "example": "Smart robots will help me do the housework daily.",
+          "visual": "💼",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bc.svg"
+        },
+        {
+          "id": "g6u10-v29",
+          "word": "look after",
+          "phonetic": "/lʊk ˈɑːftə/",
+          "meaning": "chăm sóc",
+          "example": "Future robots might look after our children at home.",
+          "visual": "🍽️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
+        },
+        {
+          "id": "g6u10-v30",
+          "word": "dry clothes",
+          "phonetic": "/draɪ kləʊðz/",
+          "meaning": "sấy khô quần áo",
+          "example": "Modern machines can wash and dry clothes very fast.",
+          "visual": "👕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
+        },
+        {
+          "id": "g6u10-v31",
+          "word": "send emails",
+          "phonetic": "/send ˈiːmeɪlz/",
+          "meaning": "gửi thư điện tử",
+          "example": "My TV will help me send emails to friends.",
+          "visual": "📧",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4e7.svg"
+        },
+        {
+          "id": "g6u10-v32",
+          "word": "receive",
+          "phonetic": "/rɪˈsiːv/",
+          "meaning": "nhận",
+          "example": "You can receive messages from anywhere in the world.",
+          "visual": "🧊",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9ca.svg"
+        },
+        {
+          "id": "g6u10-v33",
+          "word": "contact friends",
+          "phonetic": "/ˈkɒntækt frendz/",
+          "meaning": "liên lạc bạn bè",
+          "example": "We use smartphones to contact friends on other planets.",
+          "visual": "🧑‍🤝‍🧑",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f91d-200d-1f9d1.svg"
+        },
+        {
+          "id": "g6u10-v34",
+          "word": "surf the Internet",
+          "phonetic": "/sɜːf ði ˈɪntənet/",
+          "meaning": "lướt mạng",
+          "example": "I use my computer to surf the Internet daily.",
+          "visual": "🌐",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f310.svg"
+        },
+        {
+          "id": "g6u10-v35",
+          "word": "surround",
+          "phonetic": "/səˈraʊnd/",
+          "meaning": "bao quanh",
+          "example": "Tall green trees surround my quiet island future house.",
+          "visual": "🪑",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa91.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u10-g1",
-          "question": "My father ________ travel on the Moon in future.",
+          "question": "My father ________ travel on the Moon someday.",
           "options": [
             "will",
             "is",
@@ -7436,11 +11693,11 @@ window.APP_DATA.grades["6"] = {
             "does"
           ],
           "answer": 0,
-          "explanation": "Dự đoán hành động trong tương lai dùng \"will + V nguyên mẫu\"."
+          "explanation": "Diễn tả dự đoán tương lai dùng \"will + V nguyên mẫu\"."
         },
         {
           "id": "g6u10-g2",
-          "question": "We ________ live in that cottage next year soon.",
+          "question": "We ________ live in that cottage next year.",
           "options": [
             "'ll",
             "are",
@@ -7452,7 +11709,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u10-g3",
-          "question": "We ________ live in that cottage anytime soon now.",
+          "question": "We ________ live in that old house anytime soon.",
           "options": [
             "won't",
             "aren't",
@@ -7496,7 +11753,7 @@ window.APP_DATA.grades["6"] = {
             "am not"
           ],
           "answer": 0,
-          "explanation": "Diễn tả sự việc không xảy ra vào ngày mai dùng \"won't\"."
+          "explanation": "Ngày mai là Chủ nhật nên không phải dậy sớm, dùng \"won't\"."
         },
         {
           "id": "g6u10-g7",
@@ -7508,7 +11765,7 @@ window.APP_DATA.grades["6"] = {
             "did"
           ],
           "answer": 0,
-          "explanation": "Diễn tả hành động trong tương lai (\"tomorrow\") dùng \"'ll\"."
+          "explanation": "Diễn tả hành động tương lai (\"tomorrow\") dùng \"'ll\"."
         },
         {
           "id": "g6u10-g8",
@@ -7520,7 +11777,7 @@ window.APP_DATA.grades["6"] = {
             "did"
           ],
           "answer": 0,
-          "explanation": "Sau \"I am sure\" dùng \"will\" để diễn tả sự chắc chắn ở tương lai."
+          "explanation": "Sau \"I am sure\" dùng \"will\" để diễn tả sự chắc chắn."
         },
         {
           "id": "g6u10-g9",
@@ -7532,7 +11789,7 @@ window.APP_DATA.grades["6"] = {
             "didn't"
           ],
           "answer": 0,
-          "explanation": "Dùng phủ định tương lai đơn \"won't\" trước \"until\"."
+          "explanation": "Chưa bắt đầu cho đến khi Jack đến, dùng phủ định \"won't\"."
         },
         {
           "id": "g6u10-g10",
@@ -7544,35 +11801,11 @@ window.APP_DATA.grades["6"] = {
             "doesn't"
           ],
           "answer": 0,
-          "explanation": "Dự đoán không đỗ do chưa học dùng \"won't + V nguyên mẫu\"."
+          "explanation": "Dự đoán không đỗ do chưa học bài dùng \"won't\"."
         },
         {
           "id": "g6u10-g11",
-          "question": "Tomorrow is Sunday, so I ________ get up late.",
-          "options": [
-            "will",
-            "won't",
-            "don't",
-            "am not"
-          ],
-          "answer": 0,
-          "explanation": "Ngày mai Chủ nhật nên có thể dậy muộn, dùng khẳng định \"will\"."
-        },
-        {
-          "id": "g6u10-g12",
-          "question": "We ________ start our lunch until all guests arrive.",
-          "options": [
-            "won't",
-            "will",
-            "aren't",
-            "didn't"
-          ],
-          "answer": 0,
-          "explanation": "Dùng \"won't\" diễn tả việc chưa bắt đầu cho đến khi khách tới."
-        },
-        {
-          "id": "g6u10-g13",
-          "question": "I ________ phone you when I get home from school.",
+          "question": "I ________ phone you when I get home later.",
           "options": [
             "will",
             "won't",
@@ -7580,10 +11813,10 @@ window.APP_DATA.grades["6"] = {
             "did"
           ],
           "answer": 0,
-          "explanation": "Hứa/dự định làm gì sau khi về nhà dùng \"will + V nguyên mẫu\"."
+          "explanation": "Hứa hẹn làm gì sau khi về nhà dùng \"will\"."
         },
         {
-          "id": "g6u10-g14",
+          "id": "g6u10-g12",
           "question": "We ________ live in a UFO, but I'm not sure.",
           "options": [
             "might",
@@ -7595,8 +11828,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Khả năng không chắc chắn (\"not sure\") trong tương lai dùng \"might\"."
         },
         {
-          "id": "g6u10-g15",
-          "question": "They ________ travel in cars in the distant future.",
+          "id": "g6u10-g13",
+          "question": "They ________ travel in normal cars in distant future.",
           "options": [
             "might not",
             "aren't",
@@ -7607,7 +11840,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Khả năng có thể không xảy ra ở tương lai dùng \"might not\"."
         },
         {
-          "id": "g6u10-g16",
+          "id": "g6u10-g14",
           "question": "Jenny thinks robots ________ clean our houses daily.",
           "options": [
             "might",
@@ -7619,7 +11852,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Diễn tả khả năng dự đoán trong tương lai dùng \"might + V\"."
         },
         {
-          "id": "g6u10-g17",
+          "id": "g6u10-g15",
           "question": "I am not sure where to go; I ________ visit Da Lat.",
           "options": [
             "might",
@@ -7628,10 +11861,10 @@ window.APP_DATA.grades["6"] = {
             "went"
           ],
           "answer": 0,
-          "explanation": "Sự không chắc chắn (\"not sure\") dùng động từ khuyết thiếu \"might\"."
+          "explanation": "Cụm từ \"not sure\" diễn tả sự không chắc chắn dùng \"might\"."
         },
         {
-          "id": "g6u10-g18",
+          "id": "g6u10-g16",
           "question": "The weather is bad; it ________ rain this afternoon.",
           "options": [
             "might",
@@ -7643,7 +11876,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Khả năng thời tiết có thể xảy ra dùng \"might\"."
         },
         {
-          "id": "g6u10-g19",
+          "id": "g6u10-g17",
           "question": "There ________ be a meeting because the teacher is ill.",
           "options": [
             "might not",
@@ -7652,10 +11885,10 @@ window.APP_DATA.grades["6"] = {
             "doesn't"
           ],
           "answer": 0,
-          "explanation": "Giáo viên ốm nên có khả năng không có buổi họp, dùng \"might not\"."
+          "explanation": "Giáo viên bị ốm nên có khả năng không họp, dùng \"might not\"."
         },
         {
-          "id": "g6u10-g20",
+          "id": "g6u10-g18",
           "question": "Ann ________ come to the party because she is busy.",
           "options": [
             "might not",
@@ -7664,11 +11897,11 @@ window.APP_DATA.grades["6"] = {
             "wasn't"
           ],
           "answer": 0,
-          "explanation": "Bận việc nên có khả năng không tới dự tiệc, dùng \"might not\"."
+          "explanation": "Bận việc nên có khả năng không đến dự, dùng \"might not\"."
         },
         {
-          "id": "g6u10-g21",
-          "question": "Phong ________ go to a judo club on Sunday.",
+          "id": "g6u10-g19",
+          "question": "Phong is thinking; he ________ go to a judo club.",
           "options": [
             "might",
             "is",
@@ -7676,22 +11909,10 @@ window.APP_DATA.grades["6"] = {
             "did"
           ],
           "answer": 0,
-          "explanation": "Diễn tả một trong các khả năng có thể chọn dùng \"might\"."
+          "explanation": "Đang phân vân chưa quyết định dùng \"might\"."
         },
         {
-          "id": "g6u10-g22",
-          "question": "He ________ stay at home and study English instead.",
-          "options": [
-            "might",
-            "is",
-            "was",
-            "did"
-          ],
-          "answer": 0,
-          "explanation": "Diễn tả khả năng lựa chọn khác có thể xảy ra dùng \"might\"."
-        },
-        {
-          "id": "g6u10-g23",
+          "id": "g6u10-g20",
           "question": "Henry thinks we ________ go on holiday to Moon.",
           "options": [
             "might",
@@ -7700,100 +11921,221 @@ window.APP_DATA.grades["6"] = {
             "has"
           ],
           "answer": 0,
-          "explanation": "Dự đoán khả năng trong tương lai của nhân vật dùng \"might\"."
-        },
-        {
-          "id": "g6u10-g24",
-          "question": "We ________ stay on the Moon for a long time.",
-          "options": [
-            "might",
-            "are",
-            "were",
-            "do"
-          ],
-          "answer": 0,
-          "explanation": "Diễn tả khả năng có thể xảy ra trong tương lai dùng \"might + V\"."
-        },
-        {
-          "id": "g6u10-g25",
-          "question": "They ________ talk to us in the same way.",
-          "options": [
-            "might not",
-            "aren't",
-            "don't",
-            "didn't"
-          ],
-          "answer": 0,
-          "explanation": "Khả năng có thể không xảy ra dùng phủ định \"might not\"."
+          "explanation": "Dự đoán khả năng có thể xảy ra ở tương lai dùng \"might\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u10-s1",
-          "sentence": "Future houses might have many smart home appliances.",
+          "sentence": "Future houses will have many modern smart home appliances.",
           "chunks": [
             "Future houses",
-            "might have",
-            "many smart",
-            "home appliances."
+            "will have",
+            "many modern",
+            "smart home",
+            "appliances."
           ],
-          "meaning": "Ngôi nhà tương lai có thể có nhiều thiết bị gia dụng thông minh.",
-          "note": "Ôn từ vựng: appliance (/əˈplaɪəns/) = thiết bị"
+          "meaning": "Ngôi nhà tương lai sẽ có nhiều thiết bị gia dụng thông minh.",
+          "note": "Ôn từ vựng: appliance (/əˈplaɪəns/) = thiết bị gia dụng"
         },
         {
           "id": "g6u10-s2",
-          "sentence": "We'll live in a small cottage near the sea.",
+          "sentence": "We will live in a peaceful cottage next year.",
           "chunks": [
-            "We'll live",
-            "in a",
-            "small cottage",
-            "near the",
-            "sea."
+            "We will",
+            "live in",
+            "a peaceful",
+            "cottage next",
+            "year."
           ],
-          "meaning": "Chúng ta sẽ sống trong một ngôi nhà tranh nhỏ gần biển.",
+          "meaning": "Chúng ta sẽ sống trong một ngôi nhà tranh yên bình.",
           "note": "Ôn từ vựng: cottage (/ˈkɒtɪdʒ/) = nhà tranh"
         },
         {
           "id": "g6u10-s3",
-          "sentence": "A dishwasher can help us wash and dry dishes.",
+          "sentence": "My dream house will be a large sea villa.",
           "chunks": [
-            "A dishwasher",
-            "can help",
-            "us wash",
-            "and dry",
-            "dishes."
+            "My dream",
+            "house will",
+            "be a",
+            "large sea",
+            "villa."
           ],
-          "meaning": "Máy rửa bát có thể giúp chúng ta rửa và làm khô bát đĩa.",
-          "note": "Ôn từ vựng: dishwasher (/ˈdɪʃwɒʃə/) = máy rửa bát"
+          "meaning": "Ngôi nhà mơ ước của tôi là một biệt thự biển.",
+          "note": "Ôn từ vựng: villa (/ˈvɪlə/) = biệt thự"
         },
         {
           "id": "g6u10-s4",
-          "sentence": "The new machine will wash and dry our clothes.",
+          "sentence": "Nick wants to live in a modern city apartment.",
           "chunks": [
-            "The new",
-            "machine will",
-            "wash and",
-            "dry our",
-            "clothes."
+            "Nick wants",
+            "to live",
+            "in a",
+            "modern city",
+            "apartment."
           ],
-          "meaning": "Chiếc máy mới sẽ giặt và sấy khô quần áo cho chúng ta.",
-          "note": "Ôn từ vựng: dry (/draɪ/) = làm khô, sấy khô"
+          "meaning": "Nick muốn sống trong một căn hộ thành phố hiện đại.",
+          "note": "Ôn từ vựng: apartment (/əˈpɑːtmənt/) = căn hộ chung cư"
         },
         {
           "id": "g6u10-s5",
-          "sentence": "An electric cooker helps us cook rice very fast.",
+          "sentence": "Phong's future house looks like a big yellow UFO.",
+          "chunks": [
+            "Phong's future",
+            "house looks",
+            "like a",
+            "big yellow",
+            "UFO."
+          ],
+          "meaning": "Ngôi nhà tương lai của Phong trông như chiếc đĩa bay.",
+          "note": "Ôn từ vựng: UFO (/ˌjuː ef ˈəʊ/) = đĩa bay"
+        },
+        {
+          "id": "g6u10-s6",
+          "sentence": "Where is the best location for your dream house?",
+          "chunks": [
+            "Where is",
+            "the best",
+            "location for",
+            "your dream",
+            "house?"
+          ],
+          "meaning": "Đâu là vị trí tốt nhất cho ngôi nhà mơ ước?",
+          "note": "Ôn từ vựng: location (/ləʊˈkeɪʃn/) = vị trí"
+        },
+        {
+          "id": "g6u10-s7",
+          "sentence": "What type of future house do you want most?",
+          "chunks": [
+            "What type",
+            "of future",
+            "house do",
+            "you want",
+            "most?"
+          ],
+          "meaning": "Bạn muốn kiểu ngôi nhà tương lai nào nhất?",
+          "note": "Ôn từ vựng: type (/taɪp/) = kiểu, loại"
+        },
+        {
+          "id": "g6u10-s8",
+          "sentence": "In the future, Nam will live in a hi-tech house.",
+          "chunks": [
+            "In the",
+            "future,",
+            "Nam will",
+            "live in",
+            "a hi-tech",
+            "house."
+          ],
+          "meaning": "Trong tương lai, Nam sẽ sống ở ngôi nhà công nghệ cao.",
+          "note": "Ôn từ vựng: hi-tech (/ˌhaɪ ˈtek/) = công nghệ cao"
+        },
+        {
+          "id": "g6u10-s9",
+          "sentence": "My house will have a super smart TV inside.",
+          "chunks": [
+            "My house",
+            "will have",
+            "a super",
+            "smart TV",
+            "inside."
+          ],
+          "meaning": "Nhà tôi sẽ có một chiếc ti vi siêu thông minh.",
+          "note": "Ôn từ vựng: super (/ˈsuːpə/) = siêu đẳng"
+        },
+        {
+          "id": "g6u10-s10",
+          "sentence": "We might put a big wireless TV in bedroom.",
+          "chunks": [
+            "We might",
+            "put a",
+            "big wireless",
+            "TV in",
+            "bedroom."
+          ],
+          "meaning": "Chúng ta có thể đặt một chiếc ti vi không dây.",
+          "note": "Ôn từ vựng: wireless TV (/ˈwaɪələs ˌtiː ˈviː/) = ti vi không dây"
+        },
+        {
+          "id": "g6u10-s11",
+          "sentence": "A smart clock can wake you up every morning.",
+          "chunks": [
+            "A smart",
+            "clock can",
+            "wake you",
+            "up every",
+            "morning."
+          ],
+          "meaning": "Một chiếc đồng hồ thông minh có thể đánh thức bạn.",
+          "note": "Ôn từ vựng: smart clock (/smɑːt klɒk/) = đồng hồ thông minh"
+        },
+        {
+          "id": "g6u10-s12",
+          "sentence": "An electric cooker helps us cook white rice fast.",
           "chunks": [
             "An electric",
             "cooker helps",
             "us cook",
-            "rice very",
+            "white rice",
             "fast."
           ],
-          "meaning": "Nồi cơm điện giúp chúng ta nấu cơm rất nhanh chóng.",
-          "note": "Ôn từ vựng: electric cooker (/ɪˈlektrɪk ˈkʊkə/) = bếp điện"
+          "meaning": "Một chiếc nồi cơm điện giúp chúng ta nấu cơm nhanh.",
+          "note": "Ôn từ vựng: electric cooker (/ɪˈlektrɪk ˈkʊkə/) = nồi cơm điện"
         },
         {
-          "id": "g6u10-s6",
+          "id": "g6u10-s13",
+          "sentence": "Turn on the electric fan when the room's hot.",
+          "chunks": [
+            "Turn on",
+            "the electric",
+            "fan when",
+            "the room's",
+            "hot."
+          ],
+          "meaning": "Hãy bật quạt điện lên khi căn phòng bị nóng.",
+          "note": "Ôn từ vựng: electric fan (/ɪˈlektrɪk fæn/) = quạt điện"
+        },
+        {
+          "id": "g6u10-s14",
+          "sentence": "A washing machine helps wash and dry our clothes.",
+          "chunks": [
+            "A washing",
+            "machine helps",
+            "wash and",
+            "dry our",
+            "clothes."
+          ],
+          "meaning": "Một chiếc máy giặt giúp giặt và sấy khô quần áo.",
+          "note": "Ôn từ vựng: washing machine (/ˈwɒʃɪŋ məʃiːn/) = máy giặt"
+        },
+        {
+          "id": "g6u10-s15",
+          "sentence": "I might use a smartphone to surf the Internet.",
+          "chunks": [
+            "I might",
+            "use a",
+            "smartphone to",
+            "surf the",
+            "Internet."
+          ],
+          "meaning": "Tôi có thể dùng điện thoại thông minh để lướt mạng.",
+          "note": "Ôn từ vựng: smartphone (/ˈsmɑːtfəʊn/) = điện thoại thông minh"
+        },
+        {
+          "id": "g6u10-s16",
+          "sentence": "A computer helps us send and receive emails daily.",
+          "chunks": [
+            "A computer",
+            "helps us",
+            "send and",
+            "receive emails",
+            "daily."
+          ],
+          "meaning": "Một chiếc máy tính giúp chúng ta gửi và nhận email.",
+          "note": "Ôn từ vựng: computer (/kəmˈpjuːtə/) = máy tính"
+        },
+        {
+          "id": "g6u10-s17",
           "sentence": "There will be a helicopter on my house roof.",
           "chunks": [
             "There will",
@@ -7802,63 +12144,50 @@ window.APP_DATA.grades["6"] = {
             "my house",
             "roof."
           ],
-          "meaning": "Sẽ có một chiếc máy bay lên thẳng trên mái nhà tôi.",
-          "note": "Ôn từ vựng: helicopter (/ˈhelɪkɒptə/) = máy bay lên thẳng"
+          "meaning": "Sẽ có một chiếc máy bay trực thăng trên mái nhà.",
+          "note": "Ôn từ vựng: helicopter (/ˈhelɪkɒptə/) = máy bay trực thăng"
         },
         {
-          "id": "g6u10-s7",
-          "sentence": "Will you live in a hi-tech house in future?",
+          "id": "g6u10-s18",
+          "sentence": "My dad will travel on the Moon by super car.",
           "chunks": [
-            "Will you",
-            "live in",
-            "a hi-tech",
-            "house in",
-            "future?"
+            "My dad",
+            "will travel",
+            "on the",
+            "Moon by",
+            "super car."
           ],
-          "meaning": "Bạn sẽ sống trong một ngôi nhà công nghệ cao ở tương lai chứ?",
-          "note": "Ôn từ vựng: hi-tech (/ˌhaɪ ˈtek/) = công nghệ cao"
+          "meaning": "Bố tôi sẽ đi trên Mặt Trăng bằng siêu xe.",
+          "note": "Ôn từ vựng: super car (/ˈsuːpə kɑː/) = siêu xe"
         },
         {
-          "id": "g6u10-s8",
-          "sentence": "Robots might clean our houses and do the housework.",
+          "id": "g6u10-s19",
+          "sentence": "Our future house will use clean solar energy daily.",
           "chunks": [
-            "Robots might",
-            "clean our",
-            "houses and",
-            "do the",
-            "housework."
-          ],
-          "meaning": "Người máy có thể dọn nhà và làm công việc nhà cho chúng ta.",
-          "note": "Ôn từ vựng: housework (/ˈhaʊswɜːk/) = công việc nhà"
-        },
-        {
-          "id": "g6u10-s9",
-          "sentence": "My future house will have a nice sea location.",
-          "chunks": [
-            "My future",
+            "Our future",
             "house will",
-            "have a",
-            "nice sea",
-            "location."
+            "use clean",
+            "solar energy",
+            "daily."
           ],
-          "meaning": "Ngôi nhà tương lai của tôi sẽ có vị trí đẹp bên biển.",
-          "note": "Ôn từ vựng: location (/ləʊˈkeɪʃn/) = địa điểm"
+          "meaning": "Ngôi nhà tương lai sẽ dùng năng lượng mặt trời sạch.",
+          "note": "Ôn từ vựng: solar energy (/ˌsəʊlər ˈenədʒi/) = năng lượng mặt trời"
         },
         {
-          "id": "g6u10-s10",
-          "sentence": "Robots might look after our children when we work.",
+          "id": "g6u10-s20",
+          "sentence": "Eco-friendly houses will use solar energy or wind energy.",
           "chunks": [
-            "Robots might",
-            "look after",
-            "our children",
-            "when we",
-            "work."
+            "Eco-friendly houses",
+            "will use",
+            "solar energy",
+            "or wind",
+            "energy."
           ],
-          "meaning": "Người máy có thể chăm sóc con cái khi chúng ta đi làm.",
-          "note": "Ôn từ vựng: look after (/lʊk ˈɑːftə/) = trông nom, chăm sóc"
+          "meaning": "Nhà thân thiện môi trường sẽ dùng năng lượng gió.",
+          "note": "Ôn từ vựng: wind energy (/wɪnd ˈenədʒi/) = năng lượng gió"
         },
         {
-          "id": "g6u10-s11",
+          "id": "g6u10-s21",
           "sentence": "My dream house might be under the deep ocean.",
           "chunks": [
             "My dream",
@@ -7867,190 +12196,190 @@ window.APP_DATA.grades["6"] = {
             "the deep",
             "ocean."
           ],
-          "meaning": "Ngôi nhà mơ ước của tôi có thể ở dưới đại dương sâu.",
+          "meaning": "Ngôi nhà mơ ước của tôi có thể dưới đại dương.",
           "note": "Ôn từ vựng: ocean (/ˈəʊʃn/) = đại dương"
         },
         {
-          "id": "g6u10-s12",
-          "sentence": "Outside my window, I can see green tall trees.",
+          "id": "g6u10-s22",
+          "sentence": "Will people build modern cities in outer space soon?",
+          "chunks": [
+            "Will people",
+            "build modern",
+            "cities in",
+            "outer space",
+            "soon?"
+          ],
+          "meaning": "Con người sẽ sớm xây thành phố ngoài vũ trụ chứ?",
+          "note": "Ôn từ vựng: space (/speɪs/) = không gian vũ trụ"
+        },
+        {
+          "id": "g6u10-s23",
+          "sentence": "A smart TV helps contact friends on other planets.",
+          "chunks": [
+            "A smart",
+            "TV helps",
+            "contact friends",
+            "on other",
+            "planets."
+          ],
+          "meaning": "Ti vi thông minh giúp liên lạc bạn trên hành tinh khác.",
+          "note": "Ôn từ vựng: planet (/ˈplænɪt/) = hành tinh"
+        },
+        {
+          "id": "g6u10-s24",
+          "sentence": "We might go on holiday to the Moon someday.",
+          "chunks": [
+            "We might",
+            "go on",
+            "holiday to",
+            "the Moon",
+            "someday."
+          ],
+          "meaning": "Chúng ta có thể đi nghỉ trên Mặt Trăng ngày nào đó.",
+          "note": "Ôn từ vựng: the Moon (/ðə muːn/) = Mặt Trăng"
+        },
+        {
+          "id": "g6u10-s25",
+          "sentence": "My helicopter will park safely on the flat roof.",
+          "chunks": [
+            "My helicopter",
+            "will park",
+            "safely on",
+            "the flat",
+            "roof."
+          ],
+          "meaning": "Máy bay trực thăng của tôi sẽ đỗ trên mái nhà.",
+          "note": "Ôn từ vựng: roof (/ruːf/) = mái nhà"
+        },
+        {
+          "id": "g6u10-s26",
+          "sentence": "Outside my window, I can see blue sea water.",
           "chunks": [
             "Outside my",
             "window,",
             "I can",
-            "see green",
-            "tall trees."
+            "see blue",
+            "sea water."
           ],
-          "meaning": "Bên ngoài cửa sổ nhà tôi, tôi có thể thấy cây xanh cao.",
-          "note": "Ôn từ vựng: outside (/ˌaʊtˈsaɪd/) = ngoài"
+          "meaning": "Bên ngoài cửa sổ, tôi có thể thấy nước biển xanh.",
+          "note": "Ôn từ vựng: outside (/ˌaʊtˈsaɪd/) = bên ngoài"
         },
         {
-          "id": "g6u10-s13",
-          "sentence": "Phong's future house will use clean solar energy daily.",
+          "id": "g6u10-s27",
+          "sentence": "Linda's dream house is a big villa by the sea.",
           "chunks": [
-            "Phong's future",
-            "house will",
-            "use clean",
-            "solar energy",
-            "daily."
-          ],
-          "meaning": "Ngôi nhà tương lai của Phong sẽ dùng năng lượng mặt trời sạch.",
-          "note": "Ôn từ vựng: solar energy (/ˌsəʊlər ˈenədʒi/) = năng lượng mặt trời"
-        },
-        {
-          "id": "g6u10-s14",
-          "sentence": "Will your house be in space in the future?",
-          "chunks": [
-            "Will your",
-            "house be",
-            "in space",
-            "in the",
-            "future?"
-          ],
-          "meaning": "Ngôi nhà của bạn sẽ ở ngoài vũ trụ trong tương lai chứ?",
-          "note": "Ôn từ vựng: space (/speɪs/) = không gian vũ trụ"
-        },
-        {
-          "id": "g6u10-s15",
-          "sentence": "There will be a super smart TV in room.",
-          "chunks": [
-            "There will",
-            "be a",
-            "super smart",
-            "TV in",
-            "room."
-          ],
-          "meaning": "Sẽ có một chiếc ti vi siêu thông minh trong căn phòng.",
-          "note": "Ôn từ vựng: super (/ˈsuːpə/) = siêu đẳng"
-        },
-        {
-          "id": "g6u10-s16",
-          "sentence": "What type of future house do you like best?",
-          "chunks": [
-            "What type",
-            "of future",
-            "house do",
-            "you like",
-            "best?"
-          ],
-          "meaning": "Bạn thích kiểu ngôi nhà tương lai nào nhất?",
-          "note": "Ôn từ vựng: type (/taɪp/) = kiểu, loại"
-        },
-        {
-          "id": "g6u10-s17",
-          "sentence": "That house looks like a UFO in the sky.",
-          "chunks": [
-            "That house",
-            "looks like",
-            "a UFO",
-            "in the",
-            "sky."
-          ],
-          "meaning": "Ngôi nhà đó trông giống như một chiếc đĩa bay trên bầu trời.",
-          "note": "Ôn từ vựng: UFO (/ˌjuː ef ˈəʊ/) = vật thể bay, đĩa bay"
-        },
-        {
-          "id": "g6u10-s18",
-          "sentence": "We use a washing machine to clean dirty clothes.",
-          "chunks": [
-            "We use",
-            "a washing",
-            "machine to",
-            "clean dirty",
-            "clothes."
-          ],
-          "meaning": "Chúng tôi dùng máy giặt để làm sạch quần áo bị bẩn.",
-          "note": "Ôn từ vựng: washing machine (/ˈwɒʃɪŋ məʃiːn/) = máy giặt"
-        },
-        {
-          "id": "g6u10-s19",
-          "sentence": "We might have a wireless TV in living room.",
-          "chunks": [
-            "We might",
-            "have a",
-            "wireless TV",
-            "in living",
-            "room."
-          ],
-          "meaning": "Chúng ta có thể có một chiếc ti vi không dây ở phòng khách.",
-          "note": "Ôn từ vựng: wireless (/ˈwaɪələs/) = không dây"
-        },
-        {
-          "id": "g6u10-s20",
-          "sentence": "A fridge keeps our food fresh every single day.",
-          "chunks": [
-            "A fridge",
-            "keeps our",
-            "food fresh",
-            "every single",
-            "day."
-          ],
-          "meaning": "Tủ lạnh giữ cho thực phẩm của chúng ta tươi ngon mỗi ngày.",
-          "note": "Ôn từ vựng: fridge (/frɪdʒ/) = tủ lạnh"
-        },
-        {
-          "id": "g6u10-s21",
-          "sentence": "I have a smart clock on my bedside table.",
-          "chunks": [
-            "I have",
-            "a smart",
-            "clock on",
-            "my bedside",
-            "table."
-          ],
-          "meaning": "Tôi có một chiếc đồng hồ thông minh trên bàn đầu giường.",
-          "note": "Ôn từ vựng: smart clock (/smɑːt klɒk/) = đồng hồ thông minh"
-        },
-        {
-          "id": "g6u10-s22",
-          "sentence": "We turn on the electric fan when it's hot.",
-          "chunks": [
-            "We turn",
-            "on the",
-            "electric fan",
-            "when it's",
-            "hot."
-          ],
-          "meaning": "Chúng tôi bật quạt điện khi trời nóng bức.",
-          "note": "Ôn từ vựng: electric fan (/ɪˈlektrɪk fæn/) = quạt điện"
-        },
-        {
-          "id": "g6u10-s23",
-          "sentence": "My dream house is a big palace in mountains.",
-          "chunks": [
-            "My dream",
+            "Linda's dream",
             "house is",
             "a big",
-            "palace in",
-            "mountains."
+            "villa by",
+            "the sea."
           ],
-          "meaning": "Ngôi nhà mơ ước của tôi là một cung điện lớn trên núi.",
-          "note": "Ôn từ vựng: palace (/ˈpæləs/) = cung điện"
+          "meaning": "Ngôi nhà mơ ước của Linda là biệt thự bên bờ biển.",
+          "note": "Ôn từ vựng: by the sea (/baɪ ðə siː/) = bên bờ biển"
         },
         {
-          "id": "g6u10-s24",
-          "sentence": "I might have a smartphone to surf the Internet.",
+          "id": "g6u10-s28",
+          "sentence": "Smart robots will help me do the housework daily.",
           "chunks": [
-            "I might",
-            "have a",
-            "smartphone to",
-            "surf the",
-            "Internet."
+            "Smart robots",
+            "will help",
+            "me do",
+            "the housework",
+            "daily."
           ],
-          "meaning": "Tôi có thể có điện thoại thông minh để lướt mạng Internet.",
-          "note": "Ôn từ vựng: surf (/sɜːf/) = lướt (web, mạng)"
+          "meaning": "Người máy thông minh sẽ giúp tôi làm việc nhà hàng ngày.",
+          "note": "Ôn từ vựng: do the housework (/duː ðə ˈhaʊswɜːk/) = làm việc nhà"
         },
         {
-          "id": "g6u10-s25",
-          "sentence": "My house might have ten robots to help me.",
+          "id": "g6u10-s29",
+          "sentence": "Future robots might look after our children at home.",
           "chunks": [
-            "My house",
-            "might have",
-            "ten robots",
-            "to help",
-            "me."
+            "Future robots",
+            "might look",
+            "after our",
+            "children at",
+            "home."
           ],
-          "meaning": "Nhà tôi có thể có mười người máy để giúp đỡ tôi.",
-          "note": "Ôn từ vựng: robot (/ˈrəʊbɒt/) = người máy"
+          "meaning": "Người máy tương lai có thể chăm sóc trẻ em ở nhà.",
+          "note": "Ôn từ vựng: look after (/lʊk ˈɑːftə/) = chăm sóc"
+        },
+        {
+          "id": "g6u10-s30",
+          "sentence": "Modern machines can wash and dry clothes very fast.",
+          "chunks": [
+            "Modern machines",
+            "can wash",
+            "and dry",
+            "clothes very",
+            "fast."
+          ],
+          "meaning": "Máy móc hiện đại có thể giặt và sấy khô quần áo.",
+          "note": "Ôn từ vựng: dry clothes (/draɪ kləʊðz/) = sấy khô quần áo"
+        },
+        {
+          "id": "g6u10-s31",
+          "sentence": "My TV will help me send emails to friends.",
+          "chunks": [
+            "My TV",
+            "will help",
+            "me send",
+            "emails to",
+            "friends."
+          ],
+          "meaning": "Ti vi sẽ giúp tôi gửi thư điện tử cho bạn bè.",
+          "note": "Ôn từ vựng: send emails (/send ˈiːmeɪlz/) = gửi thư điện tử"
+        },
+        {
+          "id": "g6u10-s32",
+          "sentence": "You can receive messages from anywhere in the world.",
+          "chunks": [
+            "You can",
+            "receive messages",
+            "from anywhere",
+            "in the",
+            "world."
+          ],
+          "meaning": "Bạn có thể nhận tin nhắn từ bất cứ đâu trên thế giới.",
+          "note": "Ôn từ vựng: receive (/rɪˈsiːv/) = nhận"
+        },
+        {
+          "id": "g6u10-s33",
+          "sentence": "We use smartphones to contact friends on other planets.",
+          "chunks": [
+            "We use",
+            "smartphones to",
+            "contact friends",
+            "on other",
+            "planets."
+          ],
+          "meaning": "Chúng tôi dùng điện thoại để liên lạc bạn trên hành tinh khác.",
+          "note": "Ôn từ vựng: contact friends (/ˈkɒntækt frendz/) = liên lạc bạn bè"
+        },
+        {
+          "id": "g6u10-s34",
+          "sentence": "I use my computer to surf the Internet daily.",
+          "chunks": [
+            "I use",
+            "my computer",
+            "to surf",
+            "the Internet",
+            "daily."
+          ],
+          "meaning": "Tôi dùng máy tính để lướt mạng Internet hàng ngày.",
+          "note": "Ôn từ vựng: surf the Internet (/sɜːf ði ˈɪntənet/) = lướt mạng"
+        },
+        {
+          "id": "g6u10-s35",
+          "sentence": "Tall green trees surround my quiet island future house.",
+          "chunks": [
+            "Tall green",
+            "trees surround",
+            "my quiet",
+            "island future",
+            "house."
+          ],
+          "meaning": "Cây xanh cao bao quanh ngôi nhà tương lai trên đảo.",
+          "note": "Ôn từ vựng: surround (/səˈraʊnd/) = bao quanh"
         }
       ]
     },
@@ -8061,178 +12390,353 @@ window.APP_DATA.grades["6"] = {
       "vocab": [
         {
           "id": "g6u11-v1",
-          "word": "go green",
-          "phonetic": "/ɡəʊ ɡriːn/",
-          "meaning": "sống xanh (thân thiện môi trường)",
-          "example": "We do many simple things to go green daily."
-        },
-        {
-          "id": "g6u11-v2",
-          "word": "reduce",
-          "phonetic": "/rɪˈdjuːs/",
-          "meaning": "giảm",
-          "example": "We should reduce plastic bags when going shopping."
-        },
-        {
-          "id": "g6u11-v3",
-          "word": "reuse",
-          "phonetic": "/ˌriːˈjuːz/",
-          "meaning": "tái sử dụng",
-          "example": "We can reuse old bottles to keep fresh flowers."
-        },
-        {
-          "id": "g6u11-v4",
-          "word": "recycle",
-          "phonetic": "/ˌriːˈsaɪkl/",
-          "meaning": "tái chế",
-          "example": "People recycle glass, paper, and plastic bottles now."
-        },
-        {
-          "id": "g6u11-v5",
-          "word": "reusable",
-          "phonetic": "/ˌriːˈjuːzəbl/",
-          "meaning": "có thể dùng lại",
-          "example": "Nick uses a reusable bag for shopping at markets."
-        },
-        {
-          "id": "g6u11-v6",
-          "word": "recycling bin",
-          "phonetic": "/ˌriːˈsaɪklɪŋ bɪn/",
-          "meaning": "thùng đựng rác tái chế",
-          "example": "Put a recycling bin in every school classroom."
-        },
-        {
-          "id": "g6u11-v7",
-          "word": "container",
-          "phonetic": "/kənˈteɪnə/",
-          "meaning": "đồ đựng",
-          "example": "A recycling bin is a container for recycled items."
-        },
-        {
-          "id": "g6u11-v8",
-          "word": "rubbish",
-          "phonetic": "/ˈrʌbɪʃ/",
-          "meaning": "rác",
-          "example": "Students often pick up rubbish in the park."
-        },
-        {
-          "id": "g6u11-v9",
-          "word": "exchange",
-          "phonetic": "/ɪksˈtʃeɪndʒ/",
-          "meaning": "trao đổi",
-          "example": "Students exchange old books at the school fair."
-        },
-        {
-          "id": "g6u11-v10",
-          "word": "charity",
-          "phonetic": "/ˈtʃærəti/",
-          "meaning": "từ thiện",
-          "example": "We give old clothes and books to local charity."
-        },
-        {
-          "id": "g6u11-v11",
-          "word": "fair",
-          "phonetic": "/feə/",
-          "meaning": "hội chợ",
-          "example": "They organise book fairs and uniform fairs yearly."
-        },
-        {
-          "id": "g6u11-v12",
-          "word": "pick up",
-          "phonetic": "/pɪk ʌp/",
-          "meaning": "nhặt (rác), đón",
-          "example": "We pick up plastic bottles along the beach."
-        },
-        {
-          "id": "g6u11-v13",
-          "word": "wrap",
-          "phonetic": "/ræp/",
-          "meaning": "gói, bọc",
-          "example": "Don't wrap your lunch food in plastic bags."
-        },
-        {
-          "id": "g6u11-v14",
-          "word": "instead of",
-          "phonetic": "/ɪnˈsted əv/",
-          "meaning": "thay cho",
-          "example": "We borrow library books instead of buying new ones."
-        },
-        {
-          "id": "g6u11-v15",
-          "word": "do a survey",
-          "phonetic": "/duː ə ˈsɜːveɪ/",
-          "meaning": "thực hiện khảo sát",
-          "example": "Our green club is doing a survey now."
-        },
-        {
-          "id": "g6u11-v16",
-          "word": "president",
-          "phonetic": "/ˈprezɪdənt/",
-          "meaning": "chủ tịch",
-          "example": "Who will become the next 3Rs Club president?"
-        },
-        {
-          "id": "g6u11-v17",
-          "word": "tip",
-          "phonetic": "/tɪp/",
-          "meaning": "mẹo, cách",
-          "example": "Nam shares good tips to make school greener."
-        },
-        {
-          "id": "g6u11-v18",
           "word": "environment",
           "phonetic": "/ɪnˈvaɪrənmənt/",
           "meaning": "môi trường",
-          "example": "Reusable bags help protect our living environment today."
+          "example": "If we use reusable bags, we help the environment.",
+          "visual": "🌍",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30d.svg"
         },
         {
-          "id": "g6u11-v19",
-          "word": "be in need",
-          "phonetic": "/bi ɪn niːd/",
-          "meaning": "cần, gặp khó khăn",
-          "example": "We give old clothes to poor people in need."
+          "id": "g6u11-v2",
+          "word": "go green",
+          "phonetic": "/ɡəʊ ɡriːn/",
+          "meaning": "sống xanh",
+          "example": "Cycling to school is a great way to go green.",
+          "visual": "🌱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f331.svg"
         },
         {
-          "id": "g6u11-v20",
-          "word": "noise",
-          "phonetic": "/nɔɪz/",
-          "meaning": "tiếng ồn",
-          "example": "Too much noise makes people feel very tired."
+          "id": "g6u11-v3",
+          "word": "reduce",
+          "phonetic": "/rɪˈdjuːs/",
+          "meaning": "giảm thiểu",
+          "example": "We should reduce the use of plastic bags daily.",
+          "visual": "⬇️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2b07.svg"
         },
         {
-          "id": "g6u11-v21",
+          "id": "g6u11-v4",
+          "word": "reuse",
+          "phonetic": "/ˌriːˈjuːz/",
+          "meaning": "tái sử dụng",
+          "example": "You can reuse old glass bottles to hold pencils.",
+          "visual": "🔄",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f504.svg"
+        },
+        {
+          "id": "g6u11-v5",
+          "word": "recycle",
+          "phonetic": "/ˌriːˈsaɪkl/",
+          "meaning": "tái chế",
+          "example": "People can recycle used paper, glass, and plastic bottles.",
+          "visual": "♻️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/267b.svg"
+        },
+        {
+          "id": "g6u11-v6",
+          "word": "reusable bag",
+          "phonetic": "/ˌriːˈjuːzəbl bæɡ/",
+          "meaning": "túi dùng lại",
+          "example": "Nick always brings a reusable bag to the supermarket.",
+          "visual": "🛍️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6cd.svg"
+        },
+        {
+          "id": "g6u11-v7",
+          "word": "recycling bin",
+          "phonetic": "/ˌriːˈsaɪklɪŋ bɪn/",
+          "meaning": "thùng rác tái chế",
+          "example": "Our club puts a recycling bin in every classroom.",
+          "visual": "🗑️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5d1.svg"
+        },
+        {
+          "id": "g6u11-v8",
+          "word": "container",
+          "phonetic": "/kənˈteɪnə/",
+          "meaning": "đồ đựng",
+          "example": "Recycling bins are special containers for recyclable old items.",
+          "visual": "🌿",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33f.svg"
+        },
+        {
+          "id": "g6u11-v9",
           "word": "plastic bag",
           "phonetic": "/ˈplæstɪk bæɡ/",
           "meaning": "túi ni-lông",
-          "example": "Using fewer plastic bags helps save our Earth."
+          "example": "A green bag is better than a plastic bag.",
+          "visual": "🚫",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6ab.svg"
         },
         {
-          "id": "g6u11-v22",
+          "id": "g6u11-v10",
           "word": "plastic bottle",
           "phonetic": "/ˈplæstɪk ˈbɒtl/",
           "meaning": "chai nhựa",
-          "example": "We collect used plastic bottles to make toys."
+          "example": "Do not throw a plastic bottle on the road.",
+          "visual": "🧴",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f4.svg"
         },
         {
-          "id": "g6u11-v23",
-          "word": "water",
-          "phonetic": "/ˈwɔːtə/",
-          "meaning": "nước",
-          "example": "We should save water when brushing our teeth."
+          "id": "g6u11-v11",
+          "word": "glass",
+          "phonetic": "/ɡlɑːs/",
+          "meaning": "thủy tinh",
+          "example": "If you find an old glass, decorate it nicely.",
+          "visual": "🌳",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f333.svg"
         },
         {
-          "id": "g6u11-v24",
+          "id": "g6u11-v12",
           "word": "paper",
           "phonetic": "/ˈpeɪpə/",
           "meaning": "giấy",
-          "example": "Write on both sides of paper to save trees."
+          "example": "Always write on both sides of a paper sheet.",
+          "visual": "🌲",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f332.svg"
+        },
+        {
+          "id": "g6u11-v13",
+          "word": "noise",
+          "phonetic": "/nɔɪz/",
+          "meaning": "tiếng ồn",
+          "example": "If there is too much noise, people cannot sleep.",
+          "visual": "🌴",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f334.svg"
+        },
+        {
+          "id": "g6u11-v14",
+          "word": "flood",
+          "phonetic": "/flʌd/",
+          "meaning": "lũ lụt",
+          "example": "If we cut down forests, there are more floods.",
+          "visual": "🌊",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30a.svg"
+        },
+        {
+          "id": "g6u11-v15",
+          "word": "fresh air",
+          "phonetic": "/freʃ eə/",
+          "meaning": "không khí trong lành",
+          "example": "If more people cycle, we will have fresh air.",
+          "visual": "🌸",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f338.svg"
+        },
+        {
+          "id": "g6u11-v16",
+          "word": "electricity",
+          "phonetic": "/ɪˌlekˈtrɪsəti/",
+          "meaning": "điện",
+          "example": "Turn off fans when leaving to save more electricity.",
+          "visual": "⚡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+        },
+        {
+          "id": "g6u11-v17",
+          "word": "dirty",
+          "phonetic": "/ˈdɜːti/",
+          "meaning": "bẩn",
+          "example": "If the river is dirty, many fish will die.",
+          "visual": "🌺",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33a.svg"
+        },
+        {
+          "id": "g6u11-v18",
+          "word": "cut down trees",
+          "phonetic": "/kʌt daʊn triːz/",
+          "meaning": "chặt phá cây",
+          "example": "People should not cut down trees in the forest.",
+          "visual": "🪓",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa93.svg"
+        },
+        {
+          "id": "g6u11-v19",
+          "word": "pick up rubbish",
+          "phonetic": "/pɪk ʌp ˈrʌbɪʃ/",
+          "meaning": "nhặt rác",
+          "example": "Students often pick up rubbish in the local park.",
+          "visual": "🧹",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9f9.svg"
+        },
+        {
+          "id": "g6u11-v20",
+          "word": "waste paper",
+          "phonetic": "/weɪst ˈpeɪpə/",
+          "meaning": "lãng phí giấy",
+          "example": "We save many trees if we don't waste paper.",
+          "visual": "🌻",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f33b.svg"
+        },
+        {
+          "id": "g6u11-v21",
+          "word": "wrap",
+          "phonetic": "/ræp/",
+          "meaning": "gói, bọc",
+          "example": "You shouldn't wrap your lunch in a plastic bag.",
+          "visual": "⛰️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26f0.svg"
+        },
+        {
+          "id": "g6u11-v22",
+          "word": "exchange",
+          "phonetic": "/ɪksˈtʃeɪndʒ/",
+          "meaning": "trao đổi",
+          "example": "Students can exchange old books with their friends here.",
+          "visual": "🏔️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d4.svg"
+        },
+        {
+          "id": "g6u11-v23",
+          "word": "charity",
+          "phonetic": "/ˈtʃærəti/",
+          "meaning": "từ thiện",
+          "example": "We give our old school uniforms to local charity.",
+          "visual": "🏞️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3de.svg"
+        },
+        {
+          "id": "g6u11-v24",
+          "word": "be in need",
+          "phonetic": "/bi ɪn niːd/",
+          "meaning": "gặp khó khăn",
+          "example": "Give your old clothes to those who are in need.",
+          "visual": "🍽️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f37d.svg"
         },
         {
           "id": "g6u11-v25",
-          "word": "glass",
-          "phonetic": "/ɡlɑːs/",
-          "meaning": "thuỷ tinh",
-          "example": "We put glass bottles into the recycling bin."
+          "word": "book fair",
+          "phonetic": "/bʊk feə/",
+          "meaning": "hội chợ sách",
+          "example": "At a book fair, students exchange their used books.",
+          "visual": "📖",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+        },
+        {
+          "id": "g6u11-v26",
+          "word": "save money",
+          "phonetic": "/seɪv ˈmʌni/",
+          "meaning": "tiết kiệm tiền",
+          "example": "Nam thinks students will save money by taking buses.",
+          "visual": "💰",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4b0.svg"
+        },
+        {
+          "id": "g6u11-v27",
+          "word": "check-out",
+          "phonetic": "/ˈtʃek aʊt/",
+          "meaning": "quầy thanh toán",
+          "example": "You can buy a green bag at the check-out.",
+          "visual": "💧",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a7.svg"
+        },
+        {
+          "id": "g6u11-v28",
+          "word": "president",
+          "phonetic": "/ˈprezɪdənt/",
+          "meaning": "chủ tịch",
+          "example": "What will you do if you become club president?",
+          "visual": "☀️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2600.svg"
+        },
+        {
+          "id": "g6u11-v29",
+          "word": "do a survey",
+          "phonetic": "/duː ə ˈsɜːveɪ/",
+          "meaning": "làm khảo sát",
+          "example": "The 3Rs Club will do a survey next week.",
+          "visual": "🌬️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f32c.svg"
+        },
+        {
+          "id": "g6u11-v30",
+          "word": "tip",
+          "phonetic": "/tɪp/",
+          "meaning": "mẹo nhỏ",
+          "example": "Nam shared many useful tips to make school greener.",
+          "visual": "🌧️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f327.svg"
+        },
+        {
+          "id": "g6u11-v31",
+          "word": "instead of",
+          "phonetic": "/ɪnˈsted əv/",
+          "meaning": "thay vì",
+          "example": "Borrow books from the library instead of buying new ones.",
+          "visual": "🌈",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f308.svg"
+        },
+        {
+          "id": "g6u11-v32",
+          "word": "breeze",
+          "phonetic": "/briːz/",
+          "meaning": "làn gió nhẹ",
+          "example": "Go outside and enjoy the cool evening breeze today.",
+          "visual": "💨",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a8.svg"
+        },
+        {
+          "id": "g6u11-v33",
+          "word": "goldfish",
+          "phonetic": "/ˈɡəʊldfɪʃ/",
+          "meaning": "cá vàng",
+          "example": "Do not give the little goldfish too much food.",
+          "visual": "🐠",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f420.svg"
+        },
+        {
+          "id": "g6u11-v34",
+          "word": "cough",
+          "phonetic": "/kɒf/",
+          "meaning": "ho",
+          "example": "If the air isn't fresh, many people will cough.",
+          "visual": "😷",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f637.svg"
+        },
+        {
+          "id": "g6u11-v35",
+          "word": "run away",
+          "phonetic": "/rʌn əˈweɪ/",
+          "meaning": "chạy trốn",
+          "example": "If I see a big dog, I'll run away.",
+          "visual": "🏃",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3c3.svg"
         }
       ],
       "grammar": [
@@ -8246,7 +12750,7 @@ window.APP_DATA.grades["6"] = {
             "Ø"
           ],
           "answer": 0,
-          "explanation": "Danh từ số ít đếm được \"ant\" bắt đầu bằng nguyên âm \"a\" dùng \"An\"."
+          "explanation": "Danh từ số ít \"ant\" bắt đầu bằng nguyên âm \"a\" dùng \"An\"."
         },
         {
           "id": "g6u11-g2",
@@ -8258,7 +12762,7 @@ window.APP_DATA.grades["6"] = {
             "Ø"
           ],
           "answer": 0,
-          "explanation": "Nghề nghiệp số ít \"doctor\" bắt đầu bằng phụ âm dùng \"a\"."
+          "explanation": "Nghề nghiệp số ít \"doctor\" bắt đầu phụ âm dùng \"a\"."
         },
         {
           "id": "g6u11-g3",
@@ -8270,7 +12774,7 @@ window.APP_DATA.grades["6"] = {
             "A / the"
           ],
           "answer": 0,
-          "explanation": "\"Sun\" và \"Earth\" là duy nhất nên dùng mạo từ xác định \"The\"."
+          "explanation": "\"Sun\" và \"Earth\" là duy nhất nên đều dùng mạo từ \"The\"."
         },
         {
           "id": "g6u11-g4",
@@ -8282,7 +12786,7 @@ window.APP_DATA.grades["6"] = {
             "Ø"
           ],
           "answer": 0,
-          "explanation": "\"Orange shirt\" bắt đầu bằng nguyên âm \"o\" nên dùng \"an\"."
+          "explanation": "\"Orange shirt\" bắt đầu nguyên âm \"o\" nên dùng \"an\"."
         },
         {
           "id": "g6u11-g5",
@@ -8294,22 +12798,10 @@ window.APP_DATA.grades["6"] = {
             "Ø"
           ],
           "answer": 0,
-          "explanation": "Chiếc bút đã được xác định trong ngữ cảnh dùng \"the\"."
+          "explanation": "Chiếc bút xanh đã được xác định trong ngữ cảnh dùng \"the\"."
         },
         {
           "id": "g6u11-g6",
-          "question": "If I see ________ dog on road, I'll run.",
-          "options": [
-            "a",
-            "an",
-            "the",
-            "Ø"
-          ],
-          "answer": 0,
-          "explanation": "\"Dog\" nhắc đến lần đầu, số ít, phụ âm dùng \"a\"."
-        },
-        {
-          "id": "g6u11-g7",
           "question": "Does your town have ________ art gallery nearby?",
           "options": [
             "an",
@@ -8321,7 +12813,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "\"Art gallery\" bắt đầu bằng nguyên âm \"a\" dùng \"an\"."
         },
         {
-          "id": "g6u11-g8",
+          "id": "g6u11-g7",
           "question": "________ Moon is very bright in the sky tonight.",
           "options": [
             "The",
@@ -8333,7 +12825,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "\"Moon\" là duy nhất nên dùng mạo từ xác định \"The\"."
         },
         {
-          "id": "g6u11-g9",
+          "id": "g6u11-g8",
           "question": "There is a big temple. ________ temple is old.",
           "options": [
             "The",
@@ -8342,10 +12834,10 @@ window.APP_DATA.grades["6"] = {
             "Ø"
           ],
           "answer": 0,
-          "explanation": "\"Temple\" được nhắc lại lần thứ hai đã xác định nên dùng \"The\"."
+          "explanation": "\"Temple\" nhắc lại lần thứ hai đã xác định dùng \"The\"."
         },
         {
-          "id": "g6u11-g10",
+          "id": "g6u11-g9",
           "question": "Is your mum a teacher? - No, she's ________ artist.",
           "options": [
             "an",
@@ -8357,7 +12849,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "\"Artist\" bắt đầu bằng nguyên âm \"a\" nên dùng \"an\"."
         },
         {
-          "id": "g6u11-g11",
+          "id": "g6u11-g10",
           "question": "If it ________ sunny next week, we'll go out.",
           "options": [
             "is",
@@ -8366,10 +12858,10 @@ window.APP_DATA.grades["6"] = {
             "be"
           ],
           "answer": 0,
-          "explanation": "Mệnh đề \"If\" của câu điều kiện loại 1 chia hiện tại đơn (\"is\")."
+          "explanation": "Mệnh đề \"If\" câu điều kiện loại 1 chia hiện tại đơn (\"is\")."
         },
         {
-          "id": "g6u11-g12",
+          "id": "g6u11-g11",
           "question": "If we recycle more, we ________ the Earth.",
           "options": [
             "will help",
@@ -8381,8 +12873,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will + V nguyên mẫu\"."
         },
         {
-          "id": "g6u11-g13",
-          "question": "We ________ many trees if we waste less paper.",
+          "id": "g6u11-g12",
+          "question": "We ________ many trees if we don't waste paper.",
           "options": [
             "will save",
             "save",
@@ -8393,7 +12885,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will save\"."
         },
         {
-          "id": "g6u11-g14",
+          "id": "g6u11-g13",
           "question": "More people ________ water if we use less water.",
           "options": [
             "will have",
@@ -8405,7 +12897,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will have\"."
         },
         {
-          "id": "g6u11-g15",
+          "id": "g6u11-g14",
           "question": "If the river ________ dirty, there'll be more fish.",
           "options": [
             "isn't",
@@ -8417,7 +12909,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề \"If\" chia hiện tại đơn phủ định \"isn't\"."
         },
         {
-          "id": "g6u11-g16",
+          "id": "g6u11-g15",
           "question": "If they ________ an airport here, it'll be noisy.",
           "options": [
             "build",
@@ -8429,8 +12921,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề \"If\" chia hiện tại đơn với \"they\" là \"build\"."
         },
         {
-          "id": "g6u11-g17",
-          "question": "People will save nature if they ________ old things.",
+          "id": "g6u11-g16",
+          "question": "People will save nature if they ________ old items.",
           "options": [
             "reuse",
             "will reuse",
@@ -8438,11 +12930,11 @@ window.APP_DATA.grades["6"] = {
             "reusing"
           ],
           "answer": 0,
-          "explanation": "Mệnh đề \"If\" chia hiện tại đơn \"reuse\"."
+          "explanation": "Mệnh đề \"if\" chia hiện tại đơn \"reuse\"."
         },
         {
-          "id": "g6u11-g18",
-          "question": "If we ________ trees, our school will be greener.",
+          "id": "g6u11-g17",
+          "question": "If we ________ more trees, our school will be greener.",
           "options": [
             "grow",
             "will grow",
@@ -8453,7 +12945,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề \"If\" chia hiện tại đơn \"grow\"."
         },
         {
-          "id": "g6u11-g19",
+          "id": "g6u11-g18",
           "question": "If we ________ enough food, we will be hungry.",
           "options": [
             "don't have",
@@ -8465,20 +12957,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề \"If\" chia hiện tại đơn phủ định \"don't have\"."
         },
         {
-          "id": "g6u11-g20",
-          "question": "If we ________ hungry, we will feel very tired.",
-          "options": [
-            "are",
-            "will be",
-            "were",
-            "be"
-          ],
-          "answer": 0,
-          "explanation": "Mệnh đề \"If\" chia hiện tại đơn của \"be\" với \"we\" là \"are\"."
-        },
-        {
-          "id": "g6u11-g21",
-          "question": "If you give fish much food, they ________ soon.",
+          "id": "g6u11-g19",
+          "question": "If you give fish too much food, they ________.",
           "options": [
             "will die",
             "die",
@@ -8489,43 +12969,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will die\"."
         },
         {
-          "id": "g6u11-g22",
-          "question": "If we walk or cycle, we ________ very healthy.",
-          "options": [
-            "will be",
-            "are",
-            "were",
-            "be"
-          ],
-          "answer": 0,
-          "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will be\"."
-        },
-        {
-          "id": "g6u11-g23",
-          "question": "If we use cars all time, air ________ dirty.",
-          "options": [
-            "will be",
-            "is",
-            "were",
-            "be"
-          ],
-          "answer": 0,
-          "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will be\"."
-        },
-        {
-          "id": "g6u11-g24",
-          "question": "If you reuse paper, you ________ many green trees.",
-          "options": [
-            "will save",
-            "save",
-            "saved",
-            "saving"
-          ],
-          "answer": 0,
-          "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will save\"."
-        },
-        {
-          "id": "g6u11-g25",
+          "id": "g6u11-g20",
           "question": "If you make noise, your sister ________ sleep well.",
           "options": [
             "won't",
@@ -8540,312 +12984,459 @@ window.APP_DATA.grades["6"] = {
       "sentences": [
         {
           "id": "g6u11-s1",
-          "sentence": "We do many simple things to go green daily.",
+          "sentence": "If we use reusable bags, we help the environment.",
           "chunks": [
-            "We do",
-            "many simple",
-            "things to",
-            "go green",
-            "daily."
+            "If we",
+            "use reusable",
+            "bags,",
+            "we help",
+            "the environment."
           ],
-          "meaning": "Chúng tôi làm nhiều việc đơn giản để sống xanh hàng ngày.",
-          "note": "Ôn từ vựng: go green (/ɡəʊ ɡriːn/) = sống xanh (thân thiện môi trường)"
+          "meaning": "Nếu chúng ta dùng túi dùng lại, ta giúp môi trường.",
+          "note": "Ôn từ vựng: environment (/ɪnˈvaɪrənmənt/) = môi trường"
         },
         {
           "id": "g6u11-s2",
-          "sentence": "We should reduce plastic bags when going shopping.",
+          "sentence": "Cycling to school is a great way to go green.",
           "chunks": [
-            "We should",
-            "reduce plastic",
-            "bags when",
-            "going shopping."
+            "Cycling to",
+            "school is",
+            "a great",
+            "way to",
+            "go green."
           ],
-          "meaning": "Chúng ta nên giảm dùng túi ni-lông khi đi mua sắm.",
-          "note": "Ôn từ vựng: reduce (/rɪˈdjuːs/) = giảm"
+          "meaning": "Đạp xe đến trường là cách tuyệt vời để sống xanh.",
+          "note": "Ôn từ vựng: go green (/ɡəʊ ɡriːn/) = sống xanh"
         },
         {
           "id": "g6u11-s3",
-          "sentence": "We can reuse old bottles to keep fresh flowers.",
+          "sentence": "We should reduce the use of plastic bags daily.",
           "chunks": [
-            "We can",
-            "reuse old",
-            "bottles to",
-            "keep fresh",
-            "flowers."
+            "We should",
+            "reduce the",
+            "use of",
+            "plastic bags",
+            "daily."
           ],
-          "meaning": "Chúng ta có thể tái sử dụng chai cũ để cắm hoa tươi.",
-          "note": "Ôn từ vựng: reuse (/ˌriːˈjuːz/) = tái sử dụng"
+          "meaning": "Chúng ta nên giảm thiểu việc sử dụng túi ni-lông.",
+          "note": "Ôn từ vựng: reduce (/rɪˈdjuːs/) = giảm thiểu"
         },
         {
           "id": "g6u11-s4",
-          "sentence": "People recycle glass, paper, and plastic bottles now.",
+          "sentence": "You can reuse old glass bottles to hold pencils.",
           "chunks": [
-            "People recycle",
-            "glass,",
-            "paper,",
-            "and plastic",
-            "bottles now."
+            "You can",
+            "reuse old",
+            "glass bottles",
+            "to hold",
+            "pencils."
           ],
-          "meaning": "Mọi người tái chế thủy tinh, giấy và chai nhựa hiện nay.",
-          "note": "Ôn từ vựng: recycle (/ˌriːˈsaɪkl/) = tái chế"
+          "meaning": "Bạn có thể tái sử dụng chai thủy tinh cũ đựng bút.",
+          "note": "Ôn từ vựng: reuse (/ˌriːˈjuːz/) = tái sử dụng"
         },
         {
           "id": "g6u11-s5",
-          "sentence": "Nick uses a reusable bag for shopping at markets.",
+          "sentence": "People can recycle used paper, glass, and plastic bottles.",
           "chunks": [
-            "Nick uses",
-            "a reusable",
-            "bag for",
-            "shopping at",
-            "markets."
+            "People can",
+            "recycle used",
+            "paper,",
+            "glass,",
+            "and plastic",
+            "bottles."
           ],
-          "meaning": "Nick dùng một chiếc túi có thể dùng lại khi đi mua sắm.",
-          "note": "Ôn từ vựng: reusable (/ˌriːˈjuːzəbl/) = có thể dùng lại"
+          "meaning": "Mọi người có thể tái chế giấy, thủy tinh và chai nhựa.",
+          "note": "Ôn từ vựng: recycle (/ˌriːˈsaɪkl/) = tái chế"
         },
         {
           "id": "g6u11-s6",
-          "sentence": "Put a recycling bin in every school classroom.",
+          "sentence": "Nick always brings a reusable bag to the supermarket.",
           "chunks": [
-            "Put a",
-            "recycling bin",
-            "in every",
-            "school classroom."
+            "Nick always",
+            "brings a",
+            "reusable bag",
+            "to the",
+            "supermarket."
           ],
-          "meaning": "Hãy đặt một thùng rác tái chế ở mỗi phòng học.",
-          "note": "Ôn từ vựng: recycling bin (/ˌriːˈsaɪklɪŋ bɪn/) = thùng đựng rác tái chế"
+          "meaning": "Nick luôn mang một chiếc túi dùng lại đến siêu thị.",
+          "note": "Ôn từ vựng: reusable bag (/ˌriːˈjuːzəbl bæɡ/) = túi dùng lại"
         },
         {
           "id": "g6u11-s7",
-          "sentence": "A recycling bin is a container for recycled items.",
+          "sentence": "Our club puts a recycling bin in every classroom.",
           "chunks": [
-            "A recycling",
-            "bin is",
-            "a container",
-            "for recycled",
-            "items."
+            "Our club",
+            "puts a",
+            "recycling bin",
+            "in every",
+            "classroom."
           ],
-          "meaning": "Thùng rác tái chế là đồ đựng các vật dụng được tái chế.",
-          "note": "Ôn từ vựng: container (/kənˈteɪnə/) = đồ đựng"
+          "meaning": "Câu lạc bộ đặt một thùng rác tái chế mỗi lớp.",
+          "note": "Ôn từ vựng: recycling bin (/ˌriːˈsaɪklɪŋ bɪn/) = thùng rác tái chế"
         },
         {
           "id": "g6u11-s8",
-          "sentence": "Students often pick up rubbish in the park.",
+          "sentence": "Recycling bins are special containers for recyclable old items.",
+          "chunks": [
+            "Recycling bins",
+            "are special",
+            "containers for",
+            "recyclable old",
+            "items."
+          ],
+          "meaning": "Thùng rác tái chế là đồ đựng các vật tái chế.",
+          "note": "Ôn từ vựng: container (/kənˈteɪnə/) = đồ đựng"
+        },
+        {
+          "id": "g6u11-s9",
+          "sentence": "A green bag is better than a plastic bag.",
+          "chunks": [
+            "A green",
+            "bag is",
+            "better than",
+            "a plastic",
+            "bag."
+          ],
+          "meaning": "Một chiếc túi xanh tốt hơn một chiếc túi ni-lông.",
+          "note": "Ôn từ vựng: plastic bag (/ˈplæstɪk bæɡ/) = túi ni-lông"
+        },
+        {
+          "id": "g6u11-s10",
+          "sentence": "Do not throw a plastic bottle on the road.",
+          "chunks": [
+            "Do not",
+            "throw a",
+            "plastic bottle",
+            "on the",
+            "road."
+          ],
+          "meaning": "Đừng vứt chai nhựa ra ngoài đường phố nhé.",
+          "note": "Ôn từ vựng: plastic bottle (/ˈplæstɪk ˈbɒtl/) = chai nhựa"
+        },
+        {
+          "id": "g6u11-s11",
+          "sentence": "If you find an old glass, decorate it nicely.",
+          "chunks": [
+            "If you",
+            "find an",
+            "old glass,",
+            "decorate it",
+            "nicely."
+          ],
+          "meaning": "Nếu bạn thấy một chiếc cốc thủy tinh cũ, hãy trang trí.",
+          "note": "Ôn từ vựng: glass (/ɡlɑːs/) = thủy tinh"
+        },
+        {
+          "id": "g6u11-s12",
+          "sentence": "Always write on both sides of a paper sheet.",
+          "chunks": [
+            "Always write",
+            "on both",
+            "sides of",
+            "a paper",
+            "sheet."
+          ],
+          "meaning": "Luôn viết lên cả hai mặt của một tờ giấy.",
+          "note": "Ôn từ vựng: paper (/ˈpeɪpə/) = giấy"
+        },
+        {
+          "id": "g6u11-s13",
+          "sentence": "If there is too much noise, people cannot sleep.",
+          "chunks": [
+            "If there",
+            "is too",
+            "much noise,",
+            "people cannot",
+            "sleep."
+          ],
+          "meaning": "Nếu có quá nhiều tiếng ồn, mọi người không ngủ được.",
+          "note": "Ôn từ vựng: noise (/nɔɪz/) = tiếng ồn"
+        },
+        {
+          "id": "g6u11-s14",
+          "sentence": "If we cut down forests, there are more floods.",
+          "chunks": [
+            "If we",
+            "cut down",
+            "forests,",
+            "there are",
+            "more floods."
+          ],
+          "meaning": "Nếu ta chặt phá rừng, sẽ có nhiều lũ lụt hơn.",
+          "note": "Ôn từ vựng: flood (/flʌd/) = lũ lụt"
+        },
+        {
+          "id": "g6u11-s15",
+          "sentence": "If more people cycle, we will have fresh air.",
+          "chunks": [
+            "If more",
+            "people cycle,",
+            "we will",
+            "have fresh",
+            "air."
+          ],
+          "meaning": "Nếu nhiều người đạp xe, ta sẽ có không khí trong lành.",
+          "note": "Ôn từ vựng: fresh air (/freʃ eə/) = không khí trong lành"
+        },
+        {
+          "id": "g6u11-s16",
+          "sentence": "Turn off fans when leaving to save more electricity.",
+          "chunks": [
+            "Turn off",
+            "fans when",
+            "leaving to",
+            "save more",
+            "electricity."
+          ],
+          "meaning": "Tắt quạt khi rời phòng để tiết kiệm thêm điện.",
+          "note": "Ôn từ vựng: electricity (/ɪˌlekˈtrɪsəti/) = điện"
+        },
+        {
+          "id": "g6u11-s17",
+          "sentence": "If the river is dirty, many fish will die.",
+          "chunks": [
+            "If the",
+            "river is",
+            "dirty,",
+            "many fish",
+            "will die."
+          ],
+          "meaning": "Nếu dòng sông bị bẩn, nhiều loài cá sẽ chết.",
+          "note": "Ôn từ vựng: dirty (/ˈdɜːti/) = bẩn"
+        },
+        {
+          "id": "g6u11-s18",
+          "sentence": "People should not cut down trees in the forest.",
+          "chunks": [
+            "People should",
+            "not cut",
+            "down trees",
+            "in the",
+            "forest."
+          ],
+          "meaning": "Con người không nên chặt phá cây ở trong rừng.",
+          "note": "Ôn từ vựng: cut down trees (/kʌt daʊn triːz/) = chặt phá cây"
+        },
+        {
+          "id": "g6u11-s19",
+          "sentence": "Students often pick up rubbish in the local park.",
           "chunks": [
             "Students often",
             "pick up",
             "rubbish in",
-            "the park."
+            "the local",
+            "park."
           ],
-          "meaning": "Học sinh thường nhặt rác ở trong công viên.",
-          "note": "Ôn từ vựng: rubbish (/ˈrʌbɪʃ/) = rác"
-        },
-        {
-          "id": "g6u11-s9",
-          "sentence": "Students exchange old books at the school fair.",
-          "chunks": [
-            "Students exchange",
-            "old books",
-            "at the",
-            "school fair."
-          ],
-          "meaning": "Học sinh trao đổi sách cũ tại hội chợ của trường.",
-          "note": "Ôn từ vựng: exchange (/ɪksˈtʃeɪndʒ/) = trao đổi"
-        },
-        {
-          "id": "g6u11-s10",
-          "sentence": "We give old clothes and books to local charity.",
-          "chunks": [
-            "We give",
-            "old clothes",
-            "and books",
-            "to local",
-            "charity."
-          ],
-          "meaning": "Chúng tôi tặng quần áo và sách cũ cho hội từ thiện.",
-          "note": "Ôn từ vựng: charity (/ˈtʃærəti/) = từ thiện"
-        },
-        {
-          "id": "g6u11-s11",
-          "sentence": "They organise book fairs and uniform fairs yearly.",
-          "chunks": [
-            "They organise",
-            "book fairs",
-            "and uniform",
-            "fairs yearly."
-          ],
-          "meaning": "Họ tổ chức hội chợ sách và hội chợ đồng phục hàng năm.",
-          "note": "Ôn từ vựng: fair (/feə/) = hội chợ"
-        },
-        {
-          "id": "g6u11-s12",
-          "sentence": "We pick up plastic bottles along the beach.",
-          "chunks": [
-            "We pick",
-            "up plastic",
-            "bottles along",
-            "the beach."
-          ],
-          "meaning": "Chúng tôi nhặt chai nhựa dọc theo bãi biển.",
-          "note": "Ôn từ vựng: pick up (/pɪk ʌp/) = nhặt (rác), đón"
-        },
-        {
-          "id": "g6u11-s13",
-          "sentence": "Don't wrap your lunch food in plastic bags.",
-          "chunks": [
-            "Don't wrap",
-            "your lunch",
-            "food in",
-            "plastic bags."
-          ],
-          "meaning": "Đừng gói đồ ăn trưa của bạn trong túi ni-lông.",
-          "note": "Ôn từ vựng: wrap (/ræp/) = gói, bọc"
-        },
-        {
-          "id": "g6u11-s14",
-          "sentence": "We borrow library books instead of buying new ones.",
-          "chunks": [
-            "We borrow",
-            "library books",
-            "instead of",
-            "buying new",
-            "ones."
-          ],
-          "meaning": "Chúng tôi mượn sách thư viện thay vì mua sách mới.",
-          "note": "Ôn từ vựng: instead of (/ɪnˈsted əv/) = thay cho"
-        },
-        {
-          "id": "g6u11-s15",
-          "sentence": "Our green club is doing a survey now.",
-          "chunks": [
-            "Our green",
-            "club is",
-            "doing a",
-            "survey now."
-          ],
-          "meaning": "Câu lạc bộ xanh của chúng tôi đang thực hiện khảo sát.",
-          "note": "Ôn từ vựng: do a survey (/duː ə ˈsɜːveɪ/) = thực hiện khảo sát"
-        },
-        {
-          "id": "g6u11-s16",
-          "sentence": "Who will become the next 3Rs Club president?",
-          "chunks": [
-            "Who will",
-            "become the",
-            "next 3Rs",
-            "Club president?"
-          ],
-          "meaning": "Ai sẽ trở thành chủ tịch Câu lạc bộ 3R tiếp theo?",
-          "note": "Ôn từ vựng: president (/ˈprezɪdənt/) = chủ tịch"
-        },
-        {
-          "id": "g6u11-s17",
-          "sentence": "Nam shares good tips to make school greener.",
-          "chunks": [
-            "Nam shares",
-            "good tips",
-            "to make",
-            "school greener."
-          ],
-          "meaning": "Nam chia sẻ các mẹo hay để làm trường xanh hơn.",
-          "note": "Ôn từ vựng: tip (/tɪp/) = mẹo, cách"
-        },
-        {
-          "id": "g6u11-s18",
-          "sentence": "Reusable bags help protect our living environment today.",
-          "chunks": [
-            "Reusable bags",
-            "help protect",
-            "our living",
-            "environment today."
-          ],
-          "meaning": "Túi dùng lại giúp bảo vệ môi trường sống hôm nay.",
-          "note": "Ôn từ vựng: environment (/ɪnˈvaɪrənmənt/) = môi trường"
-        },
-        {
-          "id": "g6u11-s19",
-          "sentence": "We give old clothes to poor people in need.",
-          "chunks": [
-            "We give",
-            "old clothes",
-            "to poor",
-            "people in",
-            "need."
-          ],
-          "meaning": "Chúng tôi tặng quần áo cũ cho người nghèo khó khăn.",
-          "note": "Ôn từ vựng: be in need (/bi ɪn niːd/) = cần, gặp khó khăn"
+          "meaning": "Học sinh thường nhặt rác ở trong công viên địa phương.",
+          "note": "Ôn từ vựng: pick up rubbish (/pɪk ʌp ˈrʌbɪʃ/) = nhặt rác"
         },
         {
           "id": "g6u11-s20",
-          "sentence": "Too much noise makes people feel very tired.",
+          "sentence": "We save many trees if we don't waste paper.",
           "chunks": [
-            "Too much",
-            "noise makes",
-            "people feel",
-            "very tired."
+            "We save",
+            "many trees",
+            "if we",
+            "don't waste",
+            "paper."
           ],
-          "meaning": "Quá nhiều tiếng ồn làm mọi người cảm thấy rất mệt.",
-          "note": "Ôn từ vựng: noise (/nɔɪz/) = tiếng ồn"
+          "meaning": "Chúng ta cứu nhiều cây nếu không lãng phí giấy.",
+          "note": "Ôn từ vựng: waste paper (/weɪst ˈpeɪpə/) = lãng phí giấy"
         },
         {
           "id": "g6u11-s21",
-          "sentence": "Using fewer plastic bags helps save our Earth.",
+          "sentence": "You shouldn't wrap your lunch in a plastic bag.",
           "chunks": [
-            "Using fewer",
-            "plastic bags",
-            "helps save",
-            "our Earth."
+            "You shouldn't",
+            "wrap your",
+            "lunch in",
+            "a plastic",
+            "bag."
           ],
-          "meaning": "Dùng ít túi ni-lông hơn giúp bảo vệ Trái Đất.",
-          "note": "Ôn từ vựng: plastic bag (/ˈplæstɪk bæɡ/) = túi ni-lông"
+          "meaning": "Bạn không nên gói bữa trưa trong túi ni-lông.",
+          "note": "Ôn từ vựng: wrap (/ræp/) = gói, bọc"
         },
         {
           "id": "g6u11-s22",
-          "sentence": "We collect used plastic bottles to make toys.",
+          "sentence": "Students can exchange old books with their friends here.",
           "chunks": [
-            "We collect",
-            "used plastic",
-            "bottles to",
-            "make toys."
+            "Students can",
+            "exchange old",
+            "books with",
+            "their friends",
+            "here."
           ],
-          "meaning": "Chúng tôi thu gom chai nhựa cũ để làm đồ chơi.",
-          "note": "Ôn từ vựng: plastic bottle (/ˈplæstɪk ˈbɒtl/) = chai nhựa"
+          "meaning": "Học sinh có thể trao đổi sách cũ với bạn bè.",
+          "note": "Ôn từ vựng: exchange (/ɪksˈtʃeɪndʒ/) = trao đổi"
         },
         {
           "id": "g6u11-s23",
-          "sentence": "We should save water when brushing our teeth.",
+          "sentence": "We give our old school uniforms to local charity.",
           "chunks": [
-            "We should",
-            "save water",
-            "when brushing",
-            "our teeth."
+            "We give",
+            "our old",
+            "school uniforms",
+            "to local",
+            "charity."
           ],
-          "meaning": "Chúng ta nên tiết kiệm nước khi đánh răng.",
-          "note": "Ôn từ vựng: water (/ˈwɔːtə/) = nước"
+          "meaning": "Chúng tôi tặng đồng phục cũ cho tổ chức từ thiện.",
+          "note": "Ôn từ vựng: charity (/ˈtʃærəti/) = từ thiện"
         },
         {
           "id": "g6u11-s24",
-          "sentence": "Write on both sides of paper to save trees.",
+          "sentence": "Give your old clothes to those who are in need.",
           "chunks": [
-            "Write on",
-            "both sides",
-            "of paper",
-            "to save",
-            "trees."
+            "Give your",
+            "old clothes",
+            "to those",
+            "who are",
+            "in need."
           ],
-          "meaning": "Hãy viết lên cả hai mặt giấy để bảo vệ cây xanh.",
-          "note": "Ôn từ vựng: paper (/ˈpeɪpə/) = giấy"
+          "meaning": "Hãy tặng quần áo cũ cho những người gặp khó khăn.",
+          "note": "Ôn từ vựng: be in need (/bi ɪn niːd/) = gặp khó khăn"
         },
         {
           "id": "g6u11-s25",
-          "sentence": "We put glass bottles into the recycling bin.",
+          "sentence": "At a book fair, students exchange their used books.",
           "chunks": [
-            "We put",
-            "glass bottles",
-            "into the",
-            "recycling bin."
+            "At a",
+            "book fair,",
+            "students exchange",
+            "their used",
+            "books."
           ],
-          "meaning": "Chúng tôi bỏ chai thủy tinh vào thùng rác tái chế.",
-          "note": "Ôn từ vựng: glass (/ɡlɑːs/) = thuỷ tinh"
+          "meaning": "Tại hội chợ sách, học sinh trao đổi sách đã dùng.",
+          "note": "Ôn từ vựng: book fair (/bʊk feə/) = hội chợ sách"
+        },
+        {
+          "id": "g6u11-s26",
+          "sentence": "Nam thinks students will save money by taking buses.",
+          "chunks": [
+            "Nam thinks",
+            "students will",
+            "save money",
+            "by taking",
+            "buses."
+          ],
+          "meaning": "Nam nghĩ học sinh sẽ tiết kiệm tiền khi đi xe buýt.",
+          "note": "Ôn từ vựng: save money (/seɪv ˈmʌni/) = tiết kiệm tiền"
+        },
+        {
+          "id": "g6u11-s27",
+          "sentence": "You can buy a green bag at the check-out.",
+          "chunks": [
+            "You can",
+            "buy a",
+            "green bag",
+            "at the",
+            "check-out."
+          ],
+          "meaning": "Bạn có thể mua một chiếc túi xanh ở quầy thanh toán.",
+          "note": "Ôn từ vựng: check-out (/ˈtʃek aʊt/) = quầy thanh toán"
+        },
+        {
+          "id": "g6u11-s28",
+          "sentence": "What will you do if you become club president?",
+          "chunks": [
+            "What will",
+            "you do",
+            "if you",
+            "become club",
+            "president?"
+          ],
+          "meaning": "Bạn sẽ làm gì nếu bạn trở thành chủ tịch câu lạc bộ?",
+          "note": "Ôn từ vựng: president (/ˈprezɪdənt/) = chủ tịch"
+        },
+        {
+          "id": "g6u11-s29",
+          "sentence": "The 3Rs Club will do a survey next week.",
+          "chunks": [
+            "The 3Rs",
+            "Club will",
+            "do a",
+            "survey next",
+            "week."
+          ],
+          "meaning": "Câu lạc bộ 3R sẽ làm khảo sát vào tuần tới.",
+          "note": "Ôn từ vựng: do a survey (/duː ə ˈsɜːveɪ/) = làm khảo sát"
+        },
+        {
+          "id": "g6u11-s30",
+          "sentence": "Nam shared many useful tips to make school greener.",
+          "chunks": [
+            "Nam shared",
+            "many useful",
+            "tips to",
+            "make school",
+            "greener."
+          ],
+          "meaning": "Nam chia sẻ nhiều mẹo nhỏ giúp trường xanh hơn.",
+          "note": "Ôn từ vựng: tip (/tɪp/) = mẹo nhỏ"
+        },
+        {
+          "id": "g6u11-s31",
+          "sentence": "Borrow books from the library instead of buying new ones.",
+          "chunks": [
+            "Borrow books",
+            "from the",
+            "library instead",
+            "of buying",
+            "new ones."
+          ],
+          "meaning": "Mượn sách ở thư viện thay vì mua sách mới.",
+          "note": "Ôn từ vựng: instead of (/ɪnˈsted əv/) = thay vì"
+        },
+        {
+          "id": "g6u11-s32",
+          "sentence": "Go outside and enjoy the cool evening breeze today.",
+          "chunks": [
+            "Go outside",
+            "and enjoy",
+            "the cool",
+            "evening breeze",
+            "today."
+          ],
+          "meaning": "Ra ngoài và tận hưởng làn gió nhẹ mát mẻ nhé.",
+          "note": "Ôn từ vựng: breeze (/briːz/) = làn gió nhẹ"
+        },
+        {
+          "id": "g6u11-s33",
+          "sentence": "Do not give the little goldfish too much food.",
+          "chunks": [
+            "Do not",
+            "give the",
+            "little goldfish",
+            "too much",
+            "food."
+          ],
+          "meaning": "Đừng cho những chú cá vàng nhỏ ăn quá nhiều.",
+          "note": "Ôn từ vựng: goldfish (/ˈɡəʊldfɪʃ/) = cá vàng"
+        },
+        {
+          "id": "g6u11-s34",
+          "sentence": "If the air isn't fresh, many people will cough.",
+          "chunks": [
+            "If the",
+            "air isn't",
+            "fresh,",
+            "many people",
+            "will cough."
+          ],
+          "meaning": "Nếu không khí không trong lành, nhiều người sẽ bị ho.",
+          "note": "Ôn từ vựng: cough (/kɒf/) = ho"
+        },
+        {
+          "id": "g6u11-s35",
+          "sentence": "If I see a big dog, I'll run away.",
+          "chunks": [
+            "If I",
+            "see a",
+            "big dog,",
+            "I'll run",
+            "away."
+          ],
+          "meaning": "Nếu tôi thấy một con chó lớn, tôi sẽ chạy trốn.",
+          "note": "Ôn từ vựng: run away (/rʌn əˈweɪ/) = chạy trốn"
         }
       ]
     },
@@ -8856,184 +13447,359 @@ window.APP_DATA.grades["6"] = {
       "vocab": [
         {
           "id": "g6u12-v1",
-          "word": "robot",
-          "phonetic": "/ˈrəʊbɒt/",
-          "meaning": "người máy",
-          "example": "That is the biggest robot in the show."
+          "word": "home robot",
+          "phonetic": "/həʊm ˈrəʊbɒt/",
+          "meaning": "người máy gia đình",
+          "example": "H8 is a very useful home robot for housework.",
+          "visual": "🤖",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f916.svg"
         },
         {
           "id": "g6u12-v2",
-          "word": "do the dishes",
-          "phonetic": "/duː ðə ˈdɪʃɪz/",
-          "meaning": "rửa bát, đĩa",
-          "example": "H8 is a home robot that does dishes."
+          "word": "worker robot",
+          "phonetic": "/ˈwɜːkə ˈrəʊbɒt/",
+          "meaning": "người máy công nhân",
+          "example": "WB2 is a strong worker robot at the show.",
+          "visual": "🏗️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3d7.svg"
         },
         {
           "id": "g6u12-v3",
-          "word": "do the washing",
-          "phonetic": "/duː ðə ˈwɒʃɪŋ/",
-          "meaning": "giặt giũ quần áo",
-          "example": "V10 can do the washing for our family."
+          "word": "doctor robot",
+          "phonetic": "/ˈdɒktə ˈrəʊbɒt/",
+          "meaning": "người máy bác sĩ",
+          "example": "Shifa is a doctor robot helping sick people daily.",
+          "visual": "🩺",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa7a.svg"
         },
         {
           "id": "g6u12-v4",
-          "word": "iron",
-          "phonetic": "/ˈaɪən/",
-          "meaning": "là, ủi (quần áo)",
-          "example": "H8 can iron clothes neatly for us now."
+          "word": "teacher robot",
+          "phonetic": "/ˈtiːtʃə ˈrəʊbɒt/",
+          "meaning": "người máy giáo viên",
+          "example": "Teacher robots can help children study English and maths.",
+          "visual": "🧑‍🏫",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f3eb.svg"
         },
         {
           "id": "g6u12-v5",
-          "word": "make meals",
-          "phonetic": "/meɪk miːlz/",
-          "meaning": "nấu các bữa ăn",
-          "example": "My home robot can even make meals daily."
-        },
-        {
-          "id": "g6u12-v6",
-          "word": "put toys away",
-          "phonetic": "/pʊt tɔɪz əˈweɪ/",
-          "meaning": "cất dọn đồ chơi",
-          "example": "My robot helps me put toys away quickly."
-        },
-        {
-          "id": "g6u12-v7",
-          "word": "repair",
-          "phonetic": "/rɪˈpeə/",
-          "meaning": "sửa chữa",
-          "example": "WB2 can repair broken machines in the factory."
-        },
-        {
-          "id": "g6u12-v8",
-          "word": "broken",
-          "phonetic": "/ˈbrəʊkən/",
-          "meaning": "bị hỏng, bị vỡ",
-          "example": "Can you repair my broken clock at home?"
-        },
-        {
-          "id": "g6u12-v9",
-          "word": "pick",
-          "phonetic": "/pɪk/",
-          "meaning": "hái, thu hoạch (hoa, quả...)",
-          "example": "Jimba can water plants and pick fruit daily."
-        },
-        {
-          "id": "g6u12-v10",
-          "word": "water",
-          "phonetic": "/ˈwɔːtə/",
-          "meaning": "tưới nước",
-          "example": "My dad and I water plants every morning."
-        },
-        {
-          "id": "g6u12-v11",
-          "word": "guard",
-          "phonetic": "/ɡɑːd/",
-          "meaning": "bảo vệ, người canh gác",
-          "example": "Jimba can work as a guard at night."
-        },
-        {
-          "id": "g6u12-v12",
-          "word": "feelings",
-          "phonetic": "/ˈfiːlɪŋz/",
-          "meaning": "cảm xúc, tình cảm",
-          "example": "My robot can understand what I say well."
-        },
-        {
-          "id": "g6u12-v13",
           "word": "space station",
           "phonetic": "/ˈspeɪs steɪʃn/",
           "meaning": "trạm vũ trụ",
-          "example": "Space robots build space stations on the Moon."
+          "example": "Space robots build space stations on the Moon today.",
+          "visual": "🛰️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f0.svg"
+        },
+        {
+          "id": "g6u12-v6",
+          "word": "do the dishes",
+          "phonetic": "/duː ðə ˈdɪʃɪz/",
+          "meaning": "rửa bát đĩa",
+          "example": "It is your turn to do the dishes tonight.",
+          "visual": "📱",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f1.svg"
+        },
+        {
+          "id": "g6u12-v7",
+          "word": "do the washing",
+          "phonetic": "/duː ðə ˈwɒʃɪŋ/",
+          "meaning": "giặt quần áo",
+          "example": "V10 can do the washing and guard our house.",
+          "visual": "👕",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f455.svg"
+        },
+        {
+          "id": "g6u12-v8",
+          "word": "iron clothes",
+          "phonetic": "/ˈaɪən kləʊðz/",
+          "meaning": "ủi quần áo",
+          "example": "Home robots can make meals and iron clothes neatly.",
+          "visual": "👗",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f457.svg"
+        },
+        {
+          "id": "g6u12-v9",
+          "word": "make meals",
+          "phonetic": "/meɪk miːlz/",
+          "meaning": "nấu bữa ăn",
+          "example": "My father can make meals at home very well.",
+          "visual": "🍱",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f371.svg"
+        },
+        {
+          "id": "g6u12-v10",
+          "word": "put toys away",
+          "phonetic": "/pʊt tɔɪz əˈweɪ/",
+          "meaning": "cất đồ chơi",
+          "example": "My robot helps me put toys away after playing.",
+          "visual": "💻",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bb.svg"
+        },
+        {
+          "id": "g6u12-v11",
+          "word": "move heavy things",
+          "phonetic": "/muːv ˈhevi θɪŋz/",
+          "meaning": "di chuyển đồ nặng",
+          "example": "Strong worker robots can move heavy things easily now.",
+          "visual": "🖥️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5a5.svg"
+        },
+        {
+          "id": "g6u12-v12",
+          "word": "build houses",
+          "phonetic": "/bɪld ˈhaʊzɪz/",
+          "meaning": "xây nhà",
+          "example": "Worker robots can build houses and tall modern buildings.",
+          "visual": "🏠",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e0.svg"
+        },
+        {
+          "id": "g6u12-v13",
+          "word": "take care of",
+          "phonetic": "/teɪk keər əv/",
+          "meaning": "chăm sóc",
+          "example": "Doctor robots can take care of sick people well.",
+          "visual": "⌨️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2328.svg"
         },
         {
           "id": "g6u12-v14",
-          "word": "planet",
-          "phonetic": "/ˈplænɪt/",
-          "meaning": "hành tinh",
-          "example": "Space robots work on the Moon and planets."
+          "word": "repair",
+          "phonetic": "/rɪˈpeə/",
+          "meaning": "sửa chữa",
+          "example": "Can your strong robot repair my broken wall clock?",
+          "visual": "🖱️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5b1.svg"
         },
         {
           "id": "g6u12-v15",
-          "word": "age",
-          "phonetic": "/eɪdʒ/",
-          "meaning": "độ tuổi",
-          "example": "M10 has the smallest age among three robots."
+          "word": "broken",
+          "phonetic": "/ˈbrəʊkən/",
+          "meaning": "bị hỏng",
+          "example": "WB2 can fix and repair broken machines very fast.",
+          "visual": "🎧",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3a7.svg"
         },
         {
           "id": "g6u12-v16",
-          "word": "height",
-          "phonetic": "/haɪt/",
-          "meaning": "chiều cao",
-          "example": "A3 is the tallest with 150 cm height."
+          "word": "machine",
+          "phonetic": "/məˈʃiːn/",
+          "meaning": "máy móc",
+          "example": "This factory has many modern machines to make cars.",
+          "visual": "📷",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f7.svg"
         },
         {
           "id": "g6u12-v17",
-          "word": "weight",
-          "phonetic": "/weɪt/",
-          "meaning": "trọng lượng",
-          "example": "M10 is the lightest with 20 kg weight."
+          "word": "water plants",
+          "phonetic": "/ˈwɔːtə plɑːnts/",
+          "meaning": "tưới cây",
+          "example": "I often water plants in the garden after school.",
+          "visual": "🚿",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6bf.svg"
         },
         {
           "id": "g6u12-v18",
-          "word": "price",
-          "phonetic": "/praɪs/",
-          "meaning": "giá, số tiền mua hoặc bán",
-          "example": "This small robot has a very cheap price."
+          "word": "pick fruit",
+          "phonetic": "/pɪk fruːt/",
+          "meaning": "hái quả",
+          "example": "Jimba can water green plants and pick ripe fruit.",
+          "visual": "🍓",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f353.svg"
         },
         {
           "id": "g6u12-v19",
-          "word": "choice",
-          "phonetic": "/tʃɔɪs/",
-          "meaning": "sự lựa chọn",
-          "example": "Teacher robots are a good choice for kids."
+          "word": "work as a guard",
+          "phonetic": "/wɜːk æz ə ɡɑːd/",
+          "meaning": "làm bảo vệ",
+          "example": "My home robot can work as a guard nightly.",
+          "visual": "💼",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4bc.svg"
         },
         {
           "id": "g6u12-v20",
-          "word": "useful",
-          "phonetic": "/ˈjuːsfl/",
-          "meaning": "hữu ích",
-          "example": "H8 is a very useful home robot today."
+          "word": "understand feelings",
+          "phonetic": "/ˌʌndəˈstænd ˈfiːlɪŋz/",
+          "meaning": "hiểu cảm xúc",
+          "example": "Can smart robots understand feelings like real humans do?",
+          "visual": "📹",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4f9.svg"
         },
         {
           "id": "g6u12-v21",
-          "word": "heavy",
-          "phonetic": "/ˈhevi/",
-          "meaning": "nặng",
-          "example": "The table is too heavy for me alone."
+          "word": "read moods",
+          "phonetic": "/riːd muːdz/",
+          "meaning": "đọc tâm trạng",
+          "example": "V10 is useful, but it cannot read moods yet.",
+          "visual": "📖",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
         },
         {
           "id": "g6u12-v22",
-          "word": "smart",
-          "phonetic": "/smɑːt/",
-          "meaning": "thông minh",
-          "example": "Shifa is the smartest robot in the show."
+          "word": "pronunciation",
+          "phonetic": "/prəˌnʌnsiˈeɪʃn/",
+          "meaning": "phát âm",
+          "example": "Teacher robots help children improve their English pronunciation well.",
+          "visual": "📺",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4fa.svg"
         },
         {
           "id": "g6u12-v23",
-          "word": "fast",
-          "phonetic": "/fɑːst/",
-          "meaning": "nhanh",
-          "example": "WB2 is the fastest robot in this show."
+          "word": "human",
+          "phonetic": "/ˈhjuːmən/",
+          "meaning": "con người",
+          "example": "Shifa can do many things like real humans today.",
+          "visual": "⌚",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/231a.svg"
         },
         {
           "id": "g6u12-v24",
-          "word": "strong",
-          "phonetic": "/strɒŋ/",
-          "meaning": "khoẻ, mạnh",
-          "example": "Bonbon can move 10 tons; it's very strong."
+          "word": "sick",
+          "phonetic": "/sɪk/",
+          "meaning": "bị ốm",
+          "example": "Doctor robots help sick people in modern big hospitals.",
+          "visual": "🔋",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50b.svg"
         },
         {
           "id": "g6u12-v25",
-          "word": "cheap",
-          "phonetic": "/tʃiːp/",
-          "meaning": "rẻ",
-          "example": "This robot is only 200 dollars; it's cheap."
+          "word": "useful",
+          "phonetic": "/ˈjuːsfl/",
+          "meaning": "hữu ích",
+          "example": "My dad bought me a very useful robot yesterday.",
+          "visual": "🔌",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f50c.svg"
+        },
+        {
+          "id": "g6u12-v26",
+          "word": "fast",
+          "phonetic": "/fɑːst/",
+          "meaning": "nhanh",
+          "example": "This is a very fast car moving 300 km/h.",
+          "visual": "⚡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/26a1.svg"
+        },
+        {
+          "id": "g6u12-v27",
+          "word": "strong",
+          "phonetic": "/strɒŋ/",
+          "meaning": "khỏe mạnh",
+          "example": "He is very strong and can lift big boxes.",
+          "visual": "💡",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
+        },
+        {
+          "id": "g6u12-v28",
+          "word": "light",
+          "phonetic": "/laɪt/",
+          "meaning": "nhẹ",
+          "example": "This small home robot is very light to carry.",
+          "visual": "🦾",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9be.svg"
+        },
+        {
+          "id": "g6u12-v29",
+          "word": "age",
+          "phonetic": "/eɪdʒ/",
+          "meaning": "độ tuổi",
+          "example": "M10 is only five years old in robot age.",
+          "visual": "🚀",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f680.svg"
+        },
+        {
+          "id": "g6u12-v30",
+          "word": "height",
+          "phonetic": "/haɪt/",
+          "meaning": "chiều cao",
+          "example": "A3 is the tallest robot with 150 cm height.",
+          "visual": "🛸",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f6f8.svg"
+        },
+        {
+          "id": "g6u12-v31",
+          "word": "weight",
+          "phonetic": "/weɪt/",
+          "meaning": "trọng lượng",
+          "example": "M10 is the lightest robot with 20 kg weight.",
+          "visual": "🪐",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1fa90.svg"
+        },
+        {
+          "id": "g6u12-v32",
+          "word": "price",
+          "phonetic": "/praɪs/",
+          "meaning": "giá cả",
+          "example": "This small robot has a low price of $200.",
+          "visual": "🍚",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f35a.svg"
+        },
+        {
+          "id": "g6u12-v33",
+          "word": "choice",
+          "phonetic": "/tʃɔɪs/",
+          "meaning": "sự lựa chọn",
+          "example": "Teacher robots are the best choice for young students.",
+          "visual": "🌍",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30d.svg"
+        },
+        {
+          "id": "g6u12-v34",
+          "word": "improve",
+          "phonetic": "/ɪmˈpruːv/",
+          "meaning": "cải thiện",
+          "example": "Practising daily helps you improve your English speaking skills.",
+          "visual": "🌕",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f315.svg"
+        },
+        {
+          "id": "g6u12-v35",
+          "word": "agree with",
+          "phonetic": "/əˈɡriː wɪð/",
+          "meaning": "đồng ý với",
+          "example": "I agree with you that robots help daily life.",
+          "visual": "🌌",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f30c.svg"
         }
       ],
       "grammar": [
         {
           "id": "g6u12-g1",
-          "question": "Bonbon can move 10 tons; it's the ________ of all.",
+          "question": "Bonbon moves 10 tons; it's the ________ of all.",
           "options": [
             "strongest",
             "stronger",
@@ -9057,7 +13823,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u12-g3",
-          "question": "He is the ________ in our class; he is 1.8 m.",
+          "question": "He is the ________ boy in our class.",
           "options": [
             "tallest",
             "taller",
@@ -9065,7 +13831,7 @@ window.APP_DATA.grades["6"] = {
             "most tall"
           ],
           "answer": 0,
-          "explanation": "So sánh nhất trong nhóm (\"in our class\") dùng \"the tallest\"."
+          "explanation": "So sánh nhất trong nhóm (\"in our class\") dùng \"tallest\"."
         },
         {
           "id": "g6u12-g4",
@@ -9081,7 +13847,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u12-g5",
-          "question": "This robot is 200 dollars; it's the ________ in shop.",
+          "question": "This robot is $200; it's the ________ in shop.",
           "options": [
             "cheapest",
             "cheaper",
@@ -9093,7 +13859,7 @@ window.APP_DATA.grades["6"] = {
         },
         {
           "id": "g6u12-g6",
-          "question": "The ________ desert of all is the Sahara Desert.",
+          "question": "The ________ desert of all is the Sahara.",
           "options": [
             "hottest",
             "hotter",
@@ -9101,11 +13867,11 @@ window.APP_DATA.grades["6"] = {
             "hottestest"
           ],
           "answer": 0,
-          "explanation": "Tính từ ngắn \"hot\" gấp đôi \"t\" rồi thêm \"-est\" (\"hottest\")."
+          "explanation": "Tính từ ngắn \"hot\" gấp đôi \"t\" thêm \"-est\" (\"hottest\")."
         },
         {
           "id": "g6u12-g7",
-          "question": "Who is the ________ person in your big family?",
+          "question": "A3 is the ________ of the three robots.",
           "options": [
             "tallest",
             "taller",
@@ -9113,23 +13879,11 @@ window.APP_DATA.grades["6"] = {
             "most tall"
           ],
           "answer": 0,
-          "explanation": "Hỏi người cao nhất trong gia đình dùng \"the tallest\"."
+          "explanation": "So sánh từ ba đối tượng dùng so sánh nhất \"tallest\"."
         },
         {
           "id": "g6u12-g8",
-          "question": "A3 is the ________ of the three robots at 150 cm.",
-          "options": [
-            "tallest",
-            "taller",
-            "tall",
-            "most tall"
-          ],
-          "answer": 0,
-          "explanation": "So sánh ba đối tượng dùng so sánh nhất \"tallest\"."
-        },
-        {
-          "id": "g6u12-g9",
-          "question": "M10 is the ________ of the three robots at age 5.",
+          "question": "M10 is the ________ of the three robots.",
           "options": [
             "youngest",
             "younger",
@@ -9140,20 +13894,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "So sánh nhất của tính từ ngắn \"young\" là \"the youngest\"."
         },
         {
-          "id": "g6u12-g10",
-          "question": "We've made the ________ robot in the whole world.",
-          "options": [
-            "smartest",
-            "smarter",
-            "smart",
-            "most smart"
-          ],
-          "answer": 0,
-          "explanation": "So sánh nhất trong phạm vi \"in the world\" dùng \"smartest\"."
-        },
-        {
-          "id": "g6u12-g11",
-          "question": "It's the ________ robot we've made in our lab.",
+          "id": "g6u12-g9",
+          "question": "It's the ________ robot we've made; only 500 grams.",
           "options": [
             "lightest",
             "lighter",
@@ -9164,8 +13906,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "So sánh nhất của tính từ ngắn \"light\" là \"the lightest\"."
         },
         {
-          "id": "g6u12-g12",
-          "question": "What is the ________ mountain in the world now?",
+          "id": "g6u12-g10",
+          "question": "What is the ________ mountain in the world?",
           "options": [
             "highest",
             "higher",
@@ -9173,11 +13915,11 @@ window.APP_DATA.grades["6"] = {
             "most high"
           ],
           "answer": 0,
-          "explanation": "So sánh nhất của tính từ ngắn \"high\" là \"the highest\"."
+          "explanation": "So sánh nhất phạm vi toàn cầu dùng \"the highest\"."
         },
         {
-          "id": "g6u12-g13",
-          "question": "What is the ________ lake in Viet Nam today?",
+          "id": "g6u12-g11",
+          "question": "What is the ________ lake in Viet Nam?",
           "options": [
             "largest",
             "larger",
@@ -9188,8 +13930,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Tính từ \"large\" tận cùng bằng \"-e\" thêm \"-st\" (\"largest\")."
         },
         {
-          "id": "g6u12-g14",
-          "question": "What is the ________ beach in Viet Nam country?",
+          "id": "g6u12-g12",
+          "question": "What is the ________ beach in Viet Nam?",
           "options": [
             "longest",
             "longer",
@@ -9200,8 +13942,8 @@ window.APP_DATA.grades["6"] = {
           "explanation": "So sánh nhất của tính từ ngắn \"long\" là \"the longest\"."
         },
         {
-          "id": "g6u12-g15",
-          "question": "What is the ________ river in the world today?",
+          "id": "g6u12-g13",
+          "question": "What is the ________ river in the world?",
           "options": [
             "widest",
             "wider",
@@ -9212,19 +13954,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Tính từ \"wide\" tận cùng bằng \"-e\" thêm \"-st\" (\"widest\")."
         },
         {
-          "id": "g6u12-g16",
-          "question": "What is the ________ desert in the world today?",
-          "options": [
-            "hottest",
-            "hotter",
-            "hoter",
-            "hottestest"
-          ],
-          "answer": 0,
-          "explanation": "So sánh nhất của \"hot\" là \"the hottest\"."
-        },
-        {
-          "id": "g6u12-g17",
+          "id": "g6u12-g14",
           "question": "The Moon is the ________ natural object to Earth.",
           "options": [
             "closest",
@@ -9236,7 +13966,7 @@ window.APP_DATA.grades["6"] = {
           "explanation": "Tính từ \"close\" tận cùng bằng \"-e\" thêm \"-st\" (\"closest\")."
         },
         {
-          "id": "g6u12-g18",
+          "id": "g6u12-g15",
           "question": "My brother's room is ________ than mine now.",
           "options": [
             "tidier",
@@ -9245,10 +13975,10 @@ window.APP_DATA.grades["6"] = {
             "tidiest"
           ],
           "answer": 0,
-          "explanation": "So sánh hơn (\"than\") của tính từ \"tidy\" là \"tidier\"."
+          "explanation": "So sánh hơn có \"than\" của \"tidy\" là \"tidier\"."
         },
         {
-          "id": "g6u12-g19",
+          "id": "g6u12-g16",
           "question": "Travelling by plane is ________ than going by car.",
           "options": [
             "faster",
@@ -9257,10 +13987,10 @@ window.APP_DATA.grades["6"] = {
             "fastest"
           ],
           "answer": 0,
-          "explanation": "So sánh hơn (\"than\") của tính từ ngắn \"fast\" là \"faster\"."
+          "explanation": "So sánh hơn có \"than\" của \"fast\" là \"faster\"."
         },
         {
-          "id": "g6u12-g20",
+          "id": "g6u12-g17",
           "question": "I think dogs are ________ than cats in general.",
           "options": [
             "smarter",
@@ -9269,11 +13999,11 @@ window.APP_DATA.grades["6"] = {
             "smartest"
           ],
           "answer": 0,
-          "explanation": "So sánh hơn (\"than\") của tính từ ngắn \"smart\" là \"smarter\"."
+          "explanation": "So sánh hơn có \"than\" của \"smart\" là \"smarter\"."
         },
         {
-          "id": "g6u12-g21",
-          "question": "Egypt is one of the ________ countries in the world.",
+          "id": "g6u12-g18",
+          "question": "Egypt is one of the ________ countries in world.",
           "options": [
             "oldest",
             "older",
@@ -9281,10 +14011,10 @@ window.APP_DATA.grades["6"] = {
             "most old"
           ],
           "answer": 0,
-          "explanation": "Sau \"one of the\" dùng so sánh nhất \"oldest\"."
+          "explanation": "Cấu trúc \"one of the + so sánh nhất\" dùng \"oldest\"."
         },
         {
-          "id": "g6u12-g22",
+          "id": "g6u12-g19",
           "question": "Nguyen Du is one of the ________ Vietnamese poets.",
           "options": [
             "greatest",
@@ -9293,23 +14023,11 @@ window.APP_DATA.grades["6"] = {
             "most great"
           ],
           "answer": 0,
-          "explanation": "Sau \"one of the\" dùng so sánh nhất \"greatest\"."
+          "explanation": "Sau \"one of the\" dùng tính từ so sánh nhất \"greatest\"."
         },
         {
-          "id": "g6u12-g23",
-          "question": "H9 is the ________ of the three robots in price.",
-          "options": [
-            "cheapest",
-            "cheaper",
-            "cheap",
-            "most cheap"
-          ],
-          "answer": 0,
-          "explanation": "So sánh rẻ nhất trong ba đối tượng dùng \"cheapest\"."
-        },
-        {
-          "id": "g6u12-g24",
-          "question": "WB2 is the ________ robot in the robot show.",
+          "id": "g6u12-g20",
+          "question": "WB2 is the ________ robot in the entire show.",
           "options": [
             "fastest",
             "faster",
@@ -9318,321 +14036,1060 @@ window.APP_DATA.grades["6"] = {
           ],
           "answer": 0,
           "explanation": "So sánh nhất của tính từ ngắn \"fast\" là \"the fastest\"."
-        },
-        {
-          "id": "g6u12-g25",
-          "question": "Shifa is the ________ robot in the show today.",
-          "options": [
-            "smartest",
-            "smarter",
-            "smart",
-            "most smart"
-          ],
-          "answer": 0,
-          "explanation": "So sánh nhất của tính từ ngắn \"smart\" là \"the smartest\"."
         }
       ],
       "sentences": [
         {
           "id": "g6u12-s1",
-          "sentence": "That is the biggest robot in the show.",
+          "sentence": "H8 is a very useful home robot for housework.",
           "chunks": [
-            "That is",
-            "the biggest",
-            "robot in",
-            "the show."
+            "H8 is",
+            "a very",
+            "useful home",
+            "robot for",
+            "housework."
           ],
-          "meaning": "Đó là người máy lớn nhất trong buổi triển lãm.",
-          "note": "Ôn từ vựng: robot (/ˈrəʊbɒt/) = người máy"
+          "meaning": "H8 là một người máy gia đình rất hữu ích.",
+          "note": "Ôn từ vựng: home robot (/həʊm ˈrəʊbɒt/) = người máy gia đình"
         },
         {
           "id": "g6u12-s2",
-          "sentence": "H8 is a home robot that does dishes.",
+          "sentence": "WB2 is a strong worker robot at the show.",
           "chunks": [
-            "H8 is",
-            "a home",
-            "robot that",
-            "does dishes."
+            "WB2 is",
+            "a strong",
+            "worker robot",
+            "at the",
+            "show."
           ],
-          "meaning": "H8 là người máy gia đình giúp rửa bát đĩa.",
-          "note": "Ôn từ vựng: do the dishes (/duː ðə ˈdɪʃɪz/) = rửa bát, đĩa"
+          "meaning": "WB2 là một người máy công nhân khỏe tại triển lãm.",
+          "note": "Ôn từ vựng: worker robot (/ˈwɜːkə ˈrəʊbɒt/) = người máy công nhân"
         },
         {
           "id": "g6u12-s3",
-          "sentence": "V10 can do the washing for our family.",
+          "sentence": "Shifa is a doctor robot helping sick people daily.",
           "chunks": [
-            "V10 can",
-            "do the",
-            "washing for",
-            "our family."
+            "Shifa is",
+            "a doctor",
+            "robot helping",
+            "sick people",
+            "daily."
           ],
-          "meaning": "V10 có thể giặt giũ quần áo cho gia đình tôi.",
-          "note": "Ôn từ vựng: do the washing (/duː ðə ˈwɒʃɪŋ/) = giặt giũ quần áo"
+          "meaning": "Shifa là một người máy bác sĩ giúp người ốm.",
+          "note": "Ôn từ vựng: doctor robot (/ˈdɒktə ˈrəʊbɒt/) = người máy bác sĩ"
         },
         {
           "id": "g6u12-s4",
-          "sentence": "H8 can iron clothes neatly for us now.",
+          "sentence": "Teacher robots can help children study English and maths.",
           "chunks": [
-            "H8 can",
-            "iron clothes",
-            "neatly for",
-            "us now."
+            "Teacher robots",
+            "can help",
+            "children study",
+            "English and",
+            "maths."
           ],
-          "meaning": "H8 có thể là quần áo gọn gàng cho chúng tôi.",
-          "note": "Ôn từ vựng: iron (/ˈaɪən/) = là, ủi (quần áo)"
+          "meaning": "Người máy giáo viên giúp trẻ học tiếng Anh và toán.",
+          "note": "Ôn từ vựng: teacher robot (/ˈtiːtʃə ˈrəʊbɒt/) = người máy giáo viên"
         },
         {
           "id": "g6u12-s5",
-          "sentence": "My home robot can even make meals daily.",
-          "chunks": [
-            "My home",
-            "robot can",
-            "even make",
-            "meals daily."
-          ],
-          "meaning": "Người máy nhà tôi thậm chí nấu bữa ăn hàng ngày.",
-          "note": "Ôn từ vựng: make meals (/meɪk miːlz/) = nấu các bữa ăn"
-        },
-        {
-          "id": "g6u12-s6",
-          "sentence": "My robot helps me put toys away quickly.",
-          "chunks": [
-            "My robot",
-            "helps me",
-            "put toys",
-            "away quickly."
-          ],
-          "meaning": "Người máy giúp tôi cất dọn đồ chơi nhanh chóng.",
-          "note": "Ôn từ vựng: put toys away (/pʊt tɔɪz əˈweɪ/) = cất dọn đồ chơi"
-        },
-        {
-          "id": "g6u12-s7",
-          "sentence": "WB2 can repair broken machines in the factory.",
-          "chunks": [
-            "WB2 can",
-            "repair broken",
-            "machines in",
-            "the factory."
-          ],
-          "meaning": "WB2 có thể sửa chữa máy móc hỏng trong nhà máy.",
-          "note": "Ôn từ vựng: repair (/rɪˈpeə/) = sửa chữa"
-        },
-        {
-          "id": "g6u12-s8",
-          "sentence": "Can you repair my broken clock at home?",
-          "chunks": [
-            "Can you",
-            "repair my",
-            "broken clock",
-            "at home?"
-          ],
-          "meaning": "Bạn có thể sửa chiếc đồng hồ hỏng của tôi không?",
-          "note": "Ôn từ vựng: broken (/ˈbrəʊkən/) = bị hỏng, bị vỡ"
-        },
-        {
-          "id": "g6u12-s9",
-          "sentence": "Jimba can water plants and pick fruit daily.",
-          "chunks": [
-            "Jimba can",
-            "water plants",
-            "and pick",
-            "fruit daily."
-          ],
-          "meaning": "Jimba có thể tưới cây và hái quả hàng ngày.",
-          "note": "Ôn từ vựng: pick (/pɪk/) = hái, thu hoạch (hoa, quả...)"
-        },
-        {
-          "id": "g6u12-s10",
-          "sentence": "My dad and I water plants every morning.",
-          "chunks": [
-            "My dad",
-            "and I",
-            "water plants",
-            "every morning."
-          ],
-          "meaning": "Bố tôi và tôi tưới cây vào mỗi buổi sáng.",
-          "note": "Ôn từ vựng: water (/ˈwɔːtə/) = tưới nước"
-        },
-        {
-          "id": "g6u12-s11",
-          "sentence": "Jimba can work as a guard at night.",
-          "chunks": [
-            "Jimba can",
-            "work as",
-            "a guard",
-            "at night."
-          ],
-          "meaning": "Jimba có thể làm người canh gác vào ban đêm.",
-          "note": "Ôn từ vựng: guard (/ɡɑːd/) = bảo vệ, người canh gác"
-        },
-        {
-          "id": "g6u12-s12",
-          "sentence": "My robot can understand what I say well.",
-          "chunks": [
-            "My robot",
-            "can understand",
-            "what I",
-            "say well."
-          ],
-          "meaning": "Người máy của tôi hiểu tốt những gì tôi nói.",
-          "note": "Ôn từ vựng: feelings (/ˈfiːlɪŋz/) = cảm xúc, tình cảm"
-        },
-        {
-          "id": "g6u12-s13",
-          "sentence": "Space robots build space stations on the Moon.",
+          "sentence": "Space robots build space stations on the Moon today.",
           "chunks": [
             "Space robots",
             "build space",
             "stations on",
-            "the Moon."
+            "the Moon",
+            "today."
           ],
           "meaning": "Người máy vũ trụ xây trạm vũ trụ trên Mặt Trăng.",
           "note": "Ôn từ vựng: space station (/ˈspeɪs steɪʃn/) = trạm vũ trụ"
         },
         {
-          "id": "g6u12-s14",
-          "sentence": "Space robots work on the Moon and planets.",
+          "id": "g6u12-s6",
+          "sentence": "It is your turn to do the dishes tonight.",
           "chunks": [
-            "Space robots",
-            "work on",
-            "the Moon",
-            "and planets."
+            "It is",
+            "your turn",
+            "to do",
+            "the dishes",
+            "tonight."
           ],
-          "meaning": "Người máy vũ trụ làm việc trên Mặt Trăng và các hành tinh.",
-          "note": "Ôn từ vựng: planet (/ˈplænɪt/) = hành tinh"
+          "meaning": "Tối nay đến lượt bạn rửa bát đĩa rồi đấy.",
+          "note": "Ôn từ vựng: do the dishes (/duː ðə ˈdɪʃɪz/) = rửa bát đĩa"
+        },
+        {
+          "id": "g6u12-s7",
+          "sentence": "V10 can do the washing and guard our house.",
+          "chunks": [
+            "V10 can",
+            "do the",
+            "washing and",
+            "guard our",
+            "house."
+          ],
+          "meaning": "V10 có thể giặt quần áo và canh gác nhà.",
+          "note": "Ôn từ vựng: do the washing (/duː ðə ˈwɒʃɪŋ/) = giặt quần áo"
+        },
+        {
+          "id": "g6u12-s8",
+          "sentence": "Home robots can make meals and iron clothes neatly.",
+          "chunks": [
+            "Home robots",
+            "can make",
+            "meals and",
+            "iron clothes",
+            "neatly."
+          ],
+          "meaning": "Người máy gia đình nấu ăn và ủi quần áo gọn.",
+          "note": "Ôn từ vựng: iron clothes (/ˈaɪən kləʊðz/) = ủi quần áo"
+        },
+        {
+          "id": "g6u12-s9",
+          "sentence": "My father can make meals at home very well.",
+          "chunks": [
+            "My father",
+            "can make",
+            "meals at",
+            "home very",
+            "well."
+          ],
+          "meaning": "Bố tôi có thể nấu các bữa ăn ở nhà rất ngon.",
+          "note": "Ôn từ vựng: make meals (/meɪk miːlz/) = nấu bữa ăn"
+        },
+        {
+          "id": "g6u12-s10",
+          "sentence": "My robot helps me put toys away after playing.",
+          "chunks": [
+            "My robot",
+            "helps me",
+            "put toys",
+            "away after",
+            "playing."
+          ],
+          "meaning": "Người máy giúp tôi cất đồ chơi sau khi chơi.",
+          "note": "Ôn từ vựng: put toys away (/pʊt tɔɪz əˈweɪ/) = cất đồ chơi"
+        },
+        {
+          "id": "g6u12-s11",
+          "sentence": "Strong worker robots can move heavy things easily now.",
+          "chunks": [
+            "Strong worker",
+            "robots can",
+            "move heavy",
+            "things easily",
+            "now."
+          ],
+          "meaning": "Người máy công nhân khỏe có thể di chuyển đồ nặng.",
+          "note": "Ôn từ vựng: move heavy things (/muːv ˈhevi θɪŋz/) = di chuyển đồ nặng"
+        },
+        {
+          "id": "g6u12-s12",
+          "sentence": "Worker robots can build houses and tall modern buildings.",
+          "chunks": [
+            "Worker robots",
+            "can build",
+            "houses and",
+            "tall modern",
+            "buildings."
+          ],
+          "meaning": "Người máy công nhân có thể xây nhà và tòa cao tầng.",
+          "note": "Ôn từ vựng: build houses (/bɪld ˈhaʊzɪz/) = xây nhà"
+        },
+        {
+          "id": "g6u12-s13",
+          "sentence": "Doctor robots can take care of sick people well.",
+          "chunks": [
+            "Doctor robots",
+            "can take",
+            "care of",
+            "sick people",
+            "well."
+          ],
+          "meaning": "Người máy bác sĩ có thể chăm sóc người ốm tốt.",
+          "note": "Ôn từ vựng: take care of (/teɪk keər əv/) = chăm sóc"
+        },
+        {
+          "id": "g6u12-s14",
+          "sentence": "Can your strong robot repair my broken wall clock?",
+          "chunks": [
+            "Can your",
+            "strong robot",
+            "repair my",
+            "broken wall",
+            "clock?"
+          ],
+          "meaning": "Người máy của bạn có thể sửa đồng hồ hỏng không?",
+          "note": "Ôn từ vựng: repair (/rɪˈpeə/) = sửa chữa"
         },
         {
           "id": "g6u12-s15",
-          "sentence": "M10 has the smallest age among three robots.",
+          "sentence": "WB2 can fix and repair broken machines very fast.",
           "chunks": [
-            "M10 has",
-            "the smallest",
-            "age among",
-            "three robots."
+            "WB2 can",
+            "fix and",
+            "repair broken",
+            "machines very",
+            "fast."
           ],
-          "meaning": "M10 có tuổi nhỏ nhất trong ba người máy.",
-          "note": "Ôn từ vựng: age (/eɪdʒ/) = độ tuổi"
+          "meaning": "WB2 có thể sửa chữa máy móc bị hỏng rất nhanh.",
+          "note": "Ôn từ vựng: broken (/ˈbrəʊkən/) = bị hỏng"
         },
         {
           "id": "g6u12-s16",
-          "sentence": "A3 is the tallest with 150 cm height.",
+          "sentence": "This factory has many modern machines to make cars.",
           "chunks": [
-            "A3 is",
-            "the tallest",
-            "with 150",
-            "cm height."
+            "This factory",
+            "has many",
+            "modern machines",
+            "to make",
+            "cars."
           ],
-          "meaning": "A3 cao nhất với chiều cao 150 xăng-ti-mét.",
-          "note": "Ôn từ vựng: height (/haɪt/) = chiều cao"
+          "meaning": "Nhà máy này có nhiều máy móc hiện đại làm ô tô.",
+          "note": "Ôn từ vựng: machine (/məˈʃiːn/) = máy móc"
         },
         {
           "id": "g6u12-s17",
-          "sentence": "M10 is the lightest with 20 kg weight.",
+          "sentence": "I often water plants in the garden after school.",
           "chunks": [
-            "M10 is",
-            "the lightest",
-            "with 20",
-            "kg weight."
+            "I often",
+            "water plants",
+            "in the",
+            "garden after",
+            "school."
           ],
-          "meaning": "M10 nhẹ nhất với trọng lượng 20 ki-lô-gam.",
-          "note": "Ôn từ vựng: weight (/weɪt/) = trọng lượng"
+          "meaning": "Tôi thường tưới cây ở trong vườn sau giờ học.",
+          "note": "Ôn từ vựng: water plants (/ˈwɔːtə plɑːnts/) = tưới cây"
         },
         {
           "id": "g6u12-s18",
-          "sentence": "This small robot has a very cheap price.",
+          "sentence": "Jimba can water green plants and pick ripe fruit.",
           "chunks": [
-            "This small",
-            "robot has",
-            "a very",
-            "cheap price."
+            "Jimba can",
+            "water green",
+            "plants and",
+            "pick ripe",
+            "fruit."
           ],
-          "meaning": "Người máy nhỏ này có mức giá rất rẻ.",
-          "note": "Ôn từ vựng: price (/praɪs/) = giá, số tiền mua hoặc bán"
+          "meaning": "Jimba có thể tưới cây xanh và hái trái cây chín.",
+          "note": "Ôn từ vựng: pick fruit (/pɪk fruːt/) = hái quả"
         },
         {
           "id": "g6u12-s19",
-          "sentence": "Teacher robots are a good choice for kids.",
+          "sentence": "My home robot can work as a guard nightly.",
           "chunks": [
-            "Teacher robots",
-            "are a",
-            "good choice",
-            "for kids."
+            "My home",
+            "robot can",
+            "work as",
+            "a guard",
+            "nightly."
           ],
-          "meaning": "Người máy giáo viên là lựa chọn tốt cho trẻ.",
-          "note": "Ôn từ vựng: choice (/tʃɔɪs/) = sự lựa chọn"
+          "meaning": "Người máy nhà tôi có thể làm bảo vệ ban đêm.",
+          "note": "Ôn từ vựng: work as a guard (/wɜːk æz ə ɡɑːd/) = làm bảo vệ"
         },
         {
           "id": "g6u12-s20",
-          "sentence": "H8 is a very useful home robot today.",
+          "sentence": "Can smart robots understand feelings like real humans do?",
           "chunks": [
-            "H8 is",
-            "a very",
-            "useful home",
-            "robot today."
+            "Can smart",
+            "robots understand",
+            "feelings like",
+            "real humans",
+            "do?"
           ],
-          "meaning": "H8 là một người máy gia đình rất hữu ích.",
-          "note": "Ôn từ vựng: useful (/ˈjuːsfl/) = hữu ích"
+          "meaning": "Người máy có thể hiểu cảm xúc như con người không?",
+          "note": "Ôn từ vựng: understand feelings (/ˌʌndəˈstænd ˈfiːlɪŋz/) = hiểu cảm xúc"
         },
         {
           "id": "g6u12-s21",
-          "sentence": "The table is too heavy for me alone.",
+          "sentence": "V10 is useful, but it cannot read moods yet.",
           "chunks": [
-            "The table",
-            "is too",
-            "heavy for",
-            "me alone."
+            "V10 is",
+            "useful,",
+            "but it",
+            "cannot read",
+            "moods yet."
           ],
-          "meaning": "Cái bàn quá nặng để tôi di chuyển một mình.",
-          "note": "Ôn từ vựng: heavy (/ˈhevi/) = nặng"
+          "meaning": "V10 rất hữu ích, nhưng nó chưa đọc được tâm trạng.",
+          "note": "Ôn từ vựng: read moods (/riːd muːdz/) = đọc tâm trạng"
         },
         {
           "id": "g6u12-s22",
-          "sentence": "Shifa is the smartest robot in the show.",
+          "sentence": "Teacher robots help children improve their English pronunciation well.",
           "chunks": [
-            "Shifa is",
-            "the smartest",
-            "robot in",
-            "the show."
+            "Teacher robots",
+            "help children",
+            "improve their",
+            "English pronunciation",
+            "well."
           ],
-          "meaning": "Shifa là người máy thông minh nhất buổi triển lãm.",
-          "note": "Ôn từ vựng: smart (/smɑːt/) = thông minh"
+          "meaning": "Người máy giáo viên giúp trẻ cải thiện phát âm tiếng Anh.",
+          "note": "Ôn từ vựng: pronunciation (/prəˌnʌnsiˈeɪʃn/) = phát âm"
         },
         {
           "id": "g6u12-s23",
-          "sentence": "WB2 is the fastest robot in this show.",
+          "sentence": "Shifa can do many things like real humans today.",
           "chunks": [
-            "WB2 is",
-            "the fastest",
-            "robot in",
-            "this show."
+            "Shifa can",
+            "do many",
+            "things like",
+            "real humans",
+            "today."
           ],
-          "meaning": "WB2 là người máy nhanh nhất buổi triển lãm này.",
-          "note": "Ôn từ vựng: fast (/fɑːst/) = nhanh"
+          "meaning": "Shifa có thể làm nhiều việc giống con người ngày nay.",
+          "note": "Ôn từ vựng: human (/ˈhjuːmən/) = con người"
         },
         {
           "id": "g6u12-s24",
-          "sentence": "Bonbon can move 10 tons; it's very strong.",
+          "sentence": "Doctor robots help sick people in modern big hospitals.",
           "chunks": [
-            "Bonbon can",
-            "move 10",
-            "tons;",
-            "it's very",
-            "strong."
+            "Doctor robots",
+            "help sick",
+            "people in",
+            "modern big",
+            "hospitals."
           ],
-          "meaning": "Bonbon có thể di chuyển 10 tấn; nó rất khỏe.",
-          "note": "Ôn từ vựng: strong (/strɒŋ/) = khoẻ, mạnh"
+          "meaning": "Người máy bác sĩ giúp đỡ người ốm ở bệnh viện.",
+          "note": "Ôn từ vựng: sick (/sɪk/) = bị ốm"
         },
         {
           "id": "g6u12-s25",
-          "sentence": "This robot is only 200 dollars; it's cheap.",
+          "sentence": "My dad bought me a very useful robot yesterday.",
           "chunks": [
-            "This robot",
-            "is only",
-            "200 dollars;",
-            "it's cheap."
+            "My dad",
+            "bought me",
+            "a very",
+            "useful robot",
+            "yesterday."
           ],
-          "meaning": "Người máy này chỉ 200 đô la; nó rất rẻ.",
-          "note": "Ôn từ vựng: cheap (/tʃiːp/) = rẻ"
+          "meaning": "Bố tôi đã mua cho tôi người máy rất hữu ích.",
+          "note": "Ôn từ vựng: useful (/ˈjuːsfl/) = hữu ích"
+        },
+        {
+          "id": "g6u12-s26",
+          "sentence": "This is a very fast car moving 300 km/h.",
+          "chunks": [
+            "This is",
+            "a very",
+            "fast car",
+            "moving 300",
+            "km/h."
+          ],
+          "meaning": "Đây là chiếc xe rất nhanh chạy 300 km/giờ.",
+          "note": "Ôn từ vựng: fast (/fɑːst/) = nhanh"
+        },
+        {
+          "id": "g6u12-s27",
+          "sentence": "He is very strong and can lift big boxes.",
+          "chunks": [
+            "He is",
+            "very strong",
+            "and can",
+            "lift big",
+            "boxes."
+          ],
+          "meaning": "Cậu ấy rất khỏe mạnh và nâng được thùng lớn.",
+          "note": "Ôn từ vựng: strong (/strɒŋ/) = khỏe mạnh"
+        },
+        {
+          "id": "g6u12-s28",
+          "sentence": "This small home robot is very light to carry.",
+          "chunks": [
+            "This small",
+            "home robot",
+            "is very",
+            "light to",
+            "carry."
+          ],
+          "meaning": "Chiếc người máy gia đình nhỏ này rất nhẹ để mang.",
+          "note": "Ôn từ vựng: light (/laɪt/) = nhẹ"
+        },
+        {
+          "id": "g6u12-s29",
+          "sentence": "M10 is only five years old in robot age.",
+          "chunks": [
+            "M10 is",
+            "only five",
+            "years old",
+            "in robot",
+            "age."
+          ],
+          "meaning": "M10 mới chỉ năm tuổi tính theo độ tuổi người máy.",
+          "note": "Ôn từ vựng: age (/eɪdʒ/) = độ tuổi"
+        },
+        {
+          "id": "g6u12-s30",
+          "sentence": "A3 is the tallest robot with 150 cm height.",
+          "chunks": [
+            "A3 is",
+            "the tallest",
+            "robot with",
+            "150 cm",
+            "height."
+          ],
+          "meaning": "A3 là người máy cao nhất với chiều cao 150 cm.",
+          "note": "Ôn từ vựng: height (/haɪt/) = chiều cao"
+        },
+        {
+          "id": "g6u12-s31",
+          "sentence": "M10 is the lightest robot with 20 kg weight.",
+          "chunks": [
+            "M10 is",
+            "the lightest",
+            "robot with",
+            "20 kg",
+            "weight."
+          ],
+          "meaning": "M10 là người máy nhẹ nhất với trọng lượng 20 kg.",
+          "note": "Ôn từ vựng: weight (/weɪt/) = trọng lượng"
+        },
+        {
+          "id": "g6u12-s32",
+          "sentence": "This small robot has a low price of $200.",
+          "chunks": [
+            "This small",
+            "robot has",
+            "a low",
+            "price of",
+            "$200."
+          ],
+          "meaning": "Người máy nhỏ này có giá thấp là 200 đô.",
+          "note": "Ôn từ vựng: price (/praɪs/) = giá cả"
+        },
+        {
+          "id": "g6u12-s33",
+          "sentence": "Teacher robots are the best choice for young students.",
+          "chunks": [
+            "Teacher robots",
+            "are the",
+            "best choice",
+            "for young",
+            "students."
+          ],
+          "meaning": "Người máy giáo viên là sự lựa chọn tốt nhất.",
+          "note": "Ôn từ vựng: choice (/tʃɔɪs/) = sự lựa chọn"
+        },
+        {
+          "id": "g6u12-s34",
+          "sentence": "Practising daily helps you improve your English speaking skills.",
+          "chunks": [
+            "Practising daily",
+            "helps you",
+            "improve your",
+            "English speaking",
+            "skills."
+          ],
+          "meaning": "Luyện tập hàng ngày giúp bạn cải thiện kỹ năng nói.",
+          "note": "Ôn từ vựng: improve (/ɪmˈpruːv/) = cải thiện"
+        },
+        {
+          "id": "g6u12-s35",
+          "sentence": "I agree with you that robots help daily life.",
+          "chunks": [
+            "I agree",
+            "with you",
+            "that robots",
+            "help daily",
+            "life."
+          ],
+          "meaning": "Tôi đồng ý với bạn là người máy giúp ích đời sống.",
+          "note": "Ôn từ vựng: agree with (/əˈɡriː wɪð/) = đồng ý với"
+        }
+      ]
+    },
+    {
+      "id": "g6-r4",
+      "title": "Review 4 (Units 10–11–12)",
+      "topic": "Ôn tập Units 10–11–12 • Will/Might, Mạo từ a/an/the, Điều kiện loại 1 & So sánh nhất",
+      "vocab": [
+        {
+          "id": "g6r4-v1",
+          "word": "household waste",
+          "phonetic": "/ˈhaʊshəʊld weɪst/",
+          "meaning": "rác thải sinh hoạt",
+          "example": "How much household waste do we recycle every day?",
+          "visual": "🗑️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f5d1.svg"
+        },
+        {
+          "id": "g6r4-v2",
+          "word": "eco-friendly",
+          "phonetic": "/ˌiːkəʊ ˈfrendli/",
+          "meaning": "thân thiện môi trường",
+          "example": "Our houses in the future will be more eco-friendly.",
+          "visual": "🧑‍🤝‍🧑",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f9d1-200d-1f91d-200d-1f9d1.svg"
+        },
+        {
+          "id": "g6r4-v3",
+          "word": "save energy",
+          "phonetic": "/seɪv ˈenədʒi/",
+          "meaning": "tiết kiệm năng lượng",
+          "example": "Turn off TVs when not watching to save energy.",
+          "visual": "💡",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4a1.svg"
+        },
+        {
+          "id": "g6r4-v4",
+          "word": "turn off lights",
+          "phonetic": "/tɜːn ɒf laɪts/",
+          "meaning": "tắt đèn",
+          "example": "Remember to turn off lights before leaving the room.",
+          "visual": "🏫",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3eb.svg"
+        },
+        {
+          "id": "g6r4-v5",
+          "word": "control",
+          "phonetic": "/kənˈtrəʊl/",
+          "meaning": "điều khiển",
+          "example": "In the future, we will use voices to control houses.",
+          "visual": "🎒",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f392.svg"
+        },
+        {
+          "id": "g6r4-v6",
+          "word": "voice",
+          "phonetic": "/vɔɪs/",
+          "meaning": "giọng nói",
+          "example": "We will control our smart homes with our voice.",
+          "visual": "📚",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4da.svg"
+        },
+        {
+          "id": "g6r4-v7",
+          "word": "comfortable",
+          "phonetic": "/ˈkʌmftəbl/",
+          "meaning": "thoải mái",
+          "example": "Smart appliances will make our lives much more comfortable.",
+          "visual": "📖",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f4d6.svg"
+        },
+        {
+          "id": "g6r4-v8",
+          "word": "underground",
+          "phonetic": "/ˌʌndəˈɡraʊnd/",
+          "meaning": "dưới lòng đất",
+          "example": "There will be modern underground cities in the future.",
+          "visual": "🚇",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f687.svg"
+        },
+        {
+          "id": "g6r4-v9",
+          "word": "land",
+          "phonetic": "/lænd/",
+          "meaning": "đất đai",
+          "example": "We will not have enough land to build houses.",
+          "visual": "✏️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/270f.svg"
+        },
+        {
+          "id": "g6r4-v10",
+          "word": "coal",
+          "phonetic": "/kəʊl/",
+          "meaning": "than đá",
+          "example": "Future eco-friendly houses will not use energy from coal.",
+          "visual": "🪨",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1faa8.svg"
+        },
+        {
+          "id": "g6r4-v11",
+          "word": "pollute",
+          "phonetic": "/pəˈluːt/",
+          "meaning": "gây ô nhiễm",
+          "example": "Do not pollute the air with smoke from cars.",
+          "visual": "🏭",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3ed.svg"
+        },
+        {
+          "id": "g6r4-v12",
+          "word": "breathing problem",
+          "phonetic": "/ˈbriːðɪŋ ˈprɒbləm/",
+          "meaning": "vấn đề hô hấp",
+          "example": "Dirty air will cause breathing problems for many people.",
+          "visual": "🖊️",
+          "visualDirect": false,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f58a.svg"
+        },
+        {
+          "id": "g6r4-v13",
+          "word": "protect forests",
+          "phonetic": "/prəˈtekt ˈfɒrɪsts/",
+          "meaning": "bảo vệ rừng",
+          "example": "If we protect forests, we will help our planet.",
+          "visual": "🌲",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f332.svg"
+        },
+        {
+          "id": "g6r4-v14",
+          "word": "solar system",
+          "phonetic": "/ˈsəʊlə ˈsɪstəm/",
+          "meaning": "hệ mặt trời",
+          "example": "The Earth is a planet in the solar system.",
+          "visual": "☀️",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/2600.svg"
+        },
+        {
+          "id": "g6r4-v15",
+          "word": "designer",
+          "phonetic": "/dɪˈzaɪnə/",
+          "meaning": "nhà thiết kế",
+          "example": "My brother wants to be a famous robot designer.",
+          "visual": "🏠",
+          "visualDirect": true,
+          "image": "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f3e0.svg"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "g6r4-g1",
+          "question": "He is ________ robot designer at a big company.",
+          "options": [
+            "a",
+            "an",
+            "the",
+            "Ø"
+          ],
+          "answer": 0,
+          "explanation": "Nghề nghiệp số ít \"robot designer\" bắt đầu phụ âm dùng \"a\"."
+        },
+        {
+          "id": "g6r4-g2",
+          "question": "In the future, we will live on ________ Moon.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "Ø"
+          ],
+          "answer": 0,
+          "explanation": "\"Moon\" là vật thể duy nhất nên dùng mạo từ \"the\"."
+        },
+        {
+          "id": "g6r4-g3",
+          "question": "I have ________ old toy robot on my shelf.",
+          "options": [
+            "an",
+            "a",
+            "the",
+            "Ø"
+          ],
+          "answer": 0,
+          "explanation": "\"Old toy robot\" số ít bắt đầu nguyên âm \"o\" dùng \"an\"."
+        },
+        {
+          "id": "g6r4-g4",
+          "question": "________ car over there is mine, not yours.",
+          "options": [
+            "The",
+            "A",
+            "An",
+            "Ø"
+          ],
+          "answer": 0,
+          "explanation": "Chiếc ô tô đã được xác định (\"over there\") dùng \"The\"."
+        },
+        {
+          "id": "g6r4-g5",
+          "question": "________ Earth goes around ________ Sun every year.",
+          "options": [
+            "The / the",
+            "A / a",
+            "An / the",
+            "Ø / the"
+          ],
+          "answer": 0,
+          "explanation": "\"Earth\" và \"Sun\" đều là duy nhất nên dùng \"The\"."
+        },
+        {
+          "id": "g6r4-g6",
+          "question": "If we ________ our forests, we will help Earth.",
+          "options": [
+            "protect",
+            "protected",
+            "will protect",
+            "protecting"
+          ],
+          "answer": 0,
+          "explanation": "Mệnh đề \"If\" câu điều kiện loại 1 chia hiện tại đơn (\"protect\")."
+        },
+        {
+          "id": "g6r4-g7",
+          "question": "I'm not sure; I ________ go to the cinema.",
+          "options": [
+            "might",
+            "have to",
+            "am",
+            "went"
+          ],
+          "answer": 0,
+          "explanation": "Cụm \"I'm not sure\" chỉ khả năng không chắc chắn dùng \"might\"."
+        },
+        {
+          "id": "g6r4-g8",
+          "question": "I ________ fly to HCM City, but I'm unsure.",
+          "options": [
+            "might",
+            "will",
+            "am",
+            "did"
+          ],
+          "answer": 0,
+          "explanation": "Diễn tả khả năng chưa chắc chắn (\"unsure\") dùng \"might\"."
+        },
+        {
+          "id": "g6r4-g9",
+          "question": "If we pollute air, we will ________ breathing problems.",
+          "options": [
+            "have",
+            "having",
+            "had",
+            "has"
+          ],
+          "answer": 0,
+          "explanation": "Sau \"will\" ở mệnh đề chính dùng động từ nguyên mẫu \"have\"."
+        },
+        {
+          "id": "g6r4-g10",
+          "question": "It's very likely that they ________ be here soon.",
+          "options": [
+            "will",
+            "might",
+            "are",
+            "were"
+          ],
+          "answer": 0,
+          "explanation": "Cụm \"It's very likely\" (rất có khả năng cao) dùng \"will\"."
+        },
+        {
+          "id": "g6r4-g11",
+          "question": "I'm a bit ________ than my older brother now.",
+          "options": [
+            "taller",
+            "tallest",
+            "more tall",
+            "tall"
+          ],
+          "answer": 0,
+          "explanation": "So sánh hơn có \"than\" của tính từ ngắn \"tall\" là \"taller\"."
+        },
+        {
+          "id": "g6r4-g12",
+          "question": "Q5 is a fast robot, even ________ than V10.",
+          "options": [
+            "faster",
+            "fastest",
+            "more fast",
+            "fast"
+          ],
+          "answer": 0,
+          "explanation": "So sánh hơn có \"than\" của tính từ ngắn \"fast\" là \"faster\"."
+        },
+        {
+          "id": "g6r4-g13",
+          "question": "The Sahara is the ________ desert in the world.",
+          "options": [
+            "hottest",
+            "hotter",
+            "hot",
+            "most hot"
+          ],
+          "answer": 0,
+          "explanation": "So sánh nhất trong thế giới của \"hot\" là \"the hottest\"."
+        },
+        {
+          "id": "g6r4-g14",
+          "question": "If we save energy, we ________ reduce our bills.",
+          "options": [
+            "will",
+            "are",
+            "were",
+            "did"
+          ],
+          "answer": 0,
+          "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will + V nguyên mẫu\"."
+        },
+        {
+          "id": "g6r4-g15",
+          "question": "Tomorrow is Sunday, so I ________ go to school.",
+          "options": [
+            "won't",
+            "will",
+            "don't",
+            "am not"
+          ],
+          "answer": 0,
+          "explanation": "Phủ định tương lai đơn cho ngày mai Chủ nhật dùng \"won't\"."
+        },
+        {
+          "id": "g6r4-g16",
+          "question": "If she ________ enough money, she will buy robots.",
+          "options": [
+            "has",
+            "have",
+            "will have",
+            "had"
+          ],
+          "answer": 0,
+          "explanation": "Mệnh đề \"If\" chia hiện tại đơn; chủ ngữ \"she\" dùng \"has\"."
+        },
+        {
+          "id": "g6r4-g17",
+          "question": "________ you live in a hi-tech house in 2050?",
+          "options": [
+            "Will",
+            "Do",
+            "Are",
+            "Did"
+          ],
+          "answer": 0,
+          "explanation": "Câu hỏi thì tương lai đơn (\"in 2050\") bắt đầu bằng \"Will\"."
+        },
+        {
+          "id": "g6r4-g18",
+          "question": "That is the ________ lake in our whole country.",
+          "options": [
+            "largest",
+            "larger",
+            "large",
+            "most large"
+          ],
+          "answer": 0,
+          "explanation": "So sánh nhất của \"large\" tận cùng \"-e\" là \"the largest\"."
+        },
+        {
+          "id": "g6r4-g19",
+          "question": "If we don't recycle waste, our planet ________ dirty.",
+          "options": [
+            "will be",
+            "is",
+            "was",
+            "be"
+          ],
+          "answer": 0,
+          "explanation": "Mệnh đề chính câu điều kiện loại 1 dùng \"will be\"."
+        },
+        {
+          "id": "g6r4-g20",
+          "question": "This is ________ cleanest beach I have ever seen.",
+          "options": [
+            "the",
+            "a",
+            "an",
+            "Ø"
+          ],
+          "answer": 0,
+          "explanation": "Trước tính từ so sánh nhất (\"cleanest\") luôn dùng \"the\"."
+        }
+      ],
+      "sentences": [
+        {
+          "id": "g6r4-s1",
+          "sentence": "How much household waste do we recycle every day?",
+          "chunks": [
+            "How much",
+            "household waste",
+            "do we",
+            "recycle every",
+            "day?"
+          ],
+          "meaning": "Mỗi ngày chúng ta tái chế bao nhiêu rác thải sinh hoạt?",
+          "note": "Ôn từ vựng: household waste (/ˈhaʊshəʊld weɪst/) = rác thải sinh hoạt"
+        },
+        {
+          "id": "g6r4-s2",
+          "sentence": "Our houses in the future will be more eco-friendly.",
+          "chunks": [
+            "Our houses",
+            "in the",
+            "future will",
+            "be more",
+            "eco-friendly."
+          ],
+          "meaning": "Ngôi nhà tương lai sẽ thân thiện với môi trường hơn.",
+          "note": "Ôn từ vựng: eco-friendly (/ˌiːkəʊ ˈfrendli/) = thân thiện môi trường"
+        },
+        {
+          "id": "g6r4-s3",
+          "sentence": "Turn off TVs when not watching to save energy.",
+          "chunks": [
+            "Turn off",
+            "TVs when",
+            "not watching",
+            "to save",
+            "energy."
+          ],
+          "meaning": "Tắt ti vi khi không xem để tiết kiệm năng lượng.",
+          "note": "Ôn từ vựng: save energy (/seɪv ˈenədʒi/) = tiết kiệm năng lượng"
+        },
+        {
+          "id": "g6r4-s4",
+          "sentence": "Remember to turn off lights before leaving the room.",
+          "chunks": [
+            "Remember to",
+            "turn off",
+            "lights before",
+            "leaving the",
+            "room."
+          ],
+          "meaning": "Hãy nhớ tắt đèn trước khi rời khỏi căn phòng.",
+          "note": "Ôn từ vựng: turn off lights (/tɜːn ɒf laɪts/) = tắt đèn"
+        },
+        {
+          "id": "g6r4-s5",
+          "sentence": "In the future, we will use voices to control houses.",
+          "chunks": [
+            "In the",
+            "future,",
+            "we will",
+            "use voices",
+            "to control",
+            "houses."
+          ],
+          "meaning": "Trong tương lai, ta sẽ dùng giọng nói điều khiển nhà.",
+          "note": "Ôn từ vựng: control (/kənˈtrəʊl/) = điều khiển"
+        },
+        {
+          "id": "g6r4-s6",
+          "sentence": "We will control our smart homes with our voice.",
+          "chunks": [
+            "We will",
+            "control our",
+            "smart homes",
+            "with our",
+            "voice."
+          ],
+          "meaning": "Chúng ta sẽ điều khiển ngôi nhà thông minh bằng giọng nói.",
+          "note": "Ôn từ vựng: voice (/vɔɪs/) = giọng nói"
+        },
+        {
+          "id": "g6r4-s7",
+          "sentence": "Smart appliances will make our lives much more comfortable.",
+          "chunks": [
+            "Smart appliances",
+            "will make",
+            "our lives",
+            "much more",
+            "comfortable."
+          ],
+          "meaning": "Thiết bị thông minh sẽ làm cuộc sống thoải mái hơn nhiều.",
+          "note": "Ôn từ vựng: comfortable (/ˈkʌmftəbl/) = thoải mái"
+        },
+        {
+          "id": "g6r4-s8",
+          "sentence": "There will be modern underground cities in the future.",
+          "chunks": [
+            "There will",
+            "be modern",
+            "underground cities",
+            "in the",
+            "future."
+          ],
+          "meaning": "Trong tương lai sẽ có những thành phố dưới lòng đất.",
+          "note": "Ôn từ vựng: underground (/ˌʌndəˈɡraʊnd/) = dưới lòng đất"
+        },
+        {
+          "id": "g6r4-s9",
+          "sentence": "We will not have enough land to build houses.",
+          "chunks": [
+            "We will",
+            "not have",
+            "enough land",
+            "to build",
+            "houses."
+          ],
+          "meaning": "Chúng ta sẽ không có đủ đất đai để xây nhà.",
+          "note": "Ôn từ vựng: land (/lænd/) = đất đai"
+        },
+        {
+          "id": "g6r4-s10",
+          "sentence": "Future eco-friendly houses will not use energy from coal.",
+          "chunks": [
+            "Future eco-friendly",
+            "houses will",
+            "not use",
+            "energy from",
+            "coal."
+          ],
+          "meaning": "Nhà thân thiện môi trường sẽ không dùng năng lượng than.",
+          "note": "Ôn từ vựng: coal (/kəʊl/) = than đá"
+        },
+        {
+          "id": "g6r4-s11",
+          "sentence": "Do not pollute the air with smoke from cars.",
+          "chunks": [
+            "Do not",
+            "pollute the",
+            "air with",
+            "smoke from",
+            "cars."
+          ],
+          "meaning": "Đừng gây ô nhiễm không khí bằng khói từ ô tô.",
+          "note": "Ôn từ vựng: pollute (/pəˈluːt/) = gây ô nhiễm"
+        },
+        {
+          "id": "g6r4-s12",
+          "sentence": "Dirty air will cause breathing problems for many people.",
+          "chunks": [
+            "Dirty air",
+            "will cause",
+            "breathing problems",
+            "for many",
+            "people."
+          ],
+          "meaning": "Không khí bẩn sẽ gây ra vấn đề hô hấp cho người dân.",
+          "note": "Ôn từ vựng: breathing problem (/ˈbriːðɪŋ ˈprɒbləm/) = vấn đề hô hấp"
+        },
+        {
+          "id": "g6r4-s13",
+          "sentence": "If we protect forests, we will help our planet.",
+          "chunks": [
+            "If we",
+            "protect forests,",
+            "we will",
+            "help our",
+            "planet."
+          ],
+          "meaning": "Nếu chúng ta bảo vệ rừng, ta sẽ giúp hành tinh.",
+          "note": "Ôn từ vựng: protect forests (/prəˈtekt ˈfɒrɪsts/) = bảo vệ rừng"
+        },
+        {
+          "id": "g6r4-s14",
+          "sentence": "The Earth is a planet in the solar system.",
+          "chunks": [
+            "The Earth",
+            "is a",
+            "planet in",
+            "the solar",
+            "system."
+          ],
+          "meaning": "Trái Đất là một hành tinh trong hệ mặt trời.",
+          "note": "Ôn từ vựng: solar system (/ˈsəʊlə ˈsɪstəm/) = hệ mặt trời"
+        },
+        {
+          "id": "g6r4-s15",
+          "sentence": "My brother wants to be a famous robot designer.",
+          "chunks": [
+            "My brother",
+            "wants to",
+            "be a",
+            "famous robot",
+            "designer."
+          ],
+          "meaning": "Anh trai tôi muốn trở thành nhà thiết kế người máy.",
+          "note": "Ôn từ vựng: designer (/dɪˈzaɪnə/) = nhà thiết kế"
         }
       ]
     }

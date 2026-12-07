@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v3.1 — ÔN TẬP TRƯỚC GIỜ G (FLASHCARDS KHÔNG GIỚI HẠN)
+ * VOCAB & GRAMMAR ARENA v5.0 — ÔN TẬP TRƯỚC GIỜ G (FLASHCARDS HÌNH ẢNH + TỰ ĐỘNG ĐỌC)
  * Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình
  * ============================================================================
  */
@@ -28,6 +28,12 @@
     return document.getElementById(id);
   }
 
+  function buildEmojiFallbackSvg(emoji) {
+    const glyph = String(emoji || "📘").trim() || "📘";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#eef2ff"/><text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" font-size="68">${glyph}</text></svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
   function buildCardsFromUnit(unit) {
     const vocab = Array.isArray(unit?.vocab) ? unit.vocab : [];
     const sentences = Array.isArray(unit?.sentences) ? unit.sentences : [];
@@ -44,16 +50,42 @@
         phonetic: v.phonetic || "",
         meaning: v.meaning,
         example: ex,
-        exampleVi: matchedSentence ? matchedSentence.meaning : ""
+        exampleVi: matchedSentence ? matchedSentence.meaning : "",
+        visual: v.visual || "📘",
+        image: v.image || "",
+        visualDirect: Boolean(v.visualDirect)
       };
     });
   }
 
-  function renderCard() {
+  function speakCurrentWord({ immediate = true } = {}) {
+    const card = cards[currentIndex];
+    if (!card || !ctx?.speech) return;
+    if (typeof ctx.speech.unlock === "function") {
+      ctx.speech.unlock();
+    }
+    ctx.speech.speak(card.word, { userInitiated: true, immediate });
+  }
+
+  function applyCardImage(imgEl, card) {
+    if (!imgEl || !card) return;
+    const fallbackSrc = buildEmojiFallbackSvg(card.visual);
+    imgEl.dataset.fallbackApplied = "";
+    imgEl.onerror = () => {
+      if (imgEl.dataset.fallbackApplied === "1") return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.src = fallbackSrc;
+    };
+    imgEl.alt = card.word || "Từ vựng minh họa";
+    imgEl.src = card.image || fallbackSrc;
+  }
+
+  function renderCard({ autoSpeak = false } = {}) {
     const card = cards[currentIndex];
     if (!card) return;
 
     const cardInner = getEl("fc-card-inner");
+    const imgEl = getEl("fc-image");
     const wordEl = getEl("fc-word");
     const phonEl = getEl("fc-phonetic");
     const meaningEl = getEl("fc-meaning");
@@ -65,6 +97,7 @@
     const nextBtn = getEl("btn-fc-next");
 
     if (cardInner) cardInner.classList.toggle("is-flipped", isFlipped);
+    applyCardImage(imgEl, card);
     if (wordEl) wordEl.textContent = card.word;
     if (phonEl) {
       phonEl.textContent = card.phonetic || "";
@@ -83,6 +116,18 @@
     }
     if (prevBtn) prevBtn.disabled = currentIndex === 0;
     if (nextBtn) nextBtn.disabled = currentIndex >= cards.length - 1;
+
+    if (autoSpeak && !isFlipped) {
+      speakCurrentWord({ immediate: true });
+    }
+  }
+
+  function goToCard(nextIdx) {
+    if (nextIdx < 0 || nextIdx >= cards.length) return;
+    currentIndex = nextIdx;
+    isFlipped = false;
+    if (ctx?.sound) ctx.sound.playClick();
+    renderCard({ autoSpeak: true });
   }
 
   function flipCard() {
@@ -91,13 +136,9 @@
     if (ctx?.sound) ctx.sound.playClick();
     const cardInner = getEl("fc-card-inner");
     if (cardInner) cardInner.classList.toggle("is-flipped", isFlipped);
-  }
-
-  function speakCurrentSide(userInitiated = true) {
-    const card = cards[currentIndex];
-    if (!card || !ctx?.speech) return;
-    const text = isFlipped && card.example ? card.example : card.word;
-    ctx.speech.speak(text, { userInitiated });
+    if (!isFlipped) {
+      speakCurrentWord({ immediate: true });
+    }
   }
 
   function bindEventsOnce() {
@@ -106,9 +147,9 @@
 
     const modal = getEl("modal-flashcards");
     const closeBtn = getEl("btn-close-flashcards");
+    const sceneEl = modal ? modal.querySelector(".fc-scene") : null;
     const cardInner = getEl("fc-card-inner");
     const speakWordBtn = getEl("btn-fc-speak-word");
-    const speakExBtn = getEl("btn-fc-speak-example");
     const prevBtn = getEl("btn-fc-prev");
     const nextBtn = getEl("btn-fc-next");
     const flipBtn = getEl("btn-fc-flip");
@@ -124,7 +165,7 @@
 
     if (cardInner) {
       cardInner.addEventListener("click", (e) => {
-        if (e.target.closest("button")) return;
+        if (e.target.closest("#btn-fc-speak-word") || e.target.closest("button")) return;
         flipCard();
       });
     }
@@ -132,38 +173,21 @@
     if (speakWordBtn) {
       speakWordBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const card = cards[currentIndex];
-        if (card && ctx?.speech) ctx.speech.speak(card.word, { userInitiated: true });
-      });
-    }
-
-    if (speakExBtn) {
-      speakExBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const card = cards[currentIndex];
-        if (card && ctx?.speech) ctx.speech.speak(card.example || card.word, { userInitiated: true });
+        speakCurrentWord({ immediate: true });
       });
     }
 
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
         prevBtn.blur();
-        if (currentIndex <= 0) return;
-        currentIndex -= 1;
-        isFlipped = false;
-        if (ctx?.sound) ctx.sound.playClick();
-        renderCard();
+        goToCard(currentIndex - 1);
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
         nextBtn.blur();
-        if (currentIndex >= cards.length - 1) return;
-        currentIndex += 1;
-        isFlipped = false;
-        if (ctx?.sound) ctx.sound.playClick();
-        renderCard();
+        goToCard(currentIndex + 1);
       });
     }
 
@@ -181,7 +205,7 @@
         currentIndex = 0;
         isFlipped = false;
         if (ctx?.sound) ctx.sound.playClick();
-        renderCard();
+        renderCard({ autoSpeak: true });
       });
     }
 
@@ -194,6 +218,39 @@
       });
     }
 
+    // Hỗ trợ vuốt trái / phải trên điện thoại để chuyển thẻ và tự đọc từ mới
+    if (sceneEl) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      sceneEl.addEventListener(
+        "touchstart",
+        (e) => {
+          const t = e.changedTouches && e.changedTouches[0];
+          if (!t) return;
+          touchStartX = t.clientX;
+          touchStartY = t.clientY;
+        },
+        { passive: true }
+      );
+      sceneEl.addEventListener(
+        "touchend",
+        (e) => {
+          const t = e.changedTouches && e.changedTouches[0];
+          if (!t) return;
+          const dx = t.clientX - touchStartX;
+          const dy = t.clientY - touchStartY;
+          if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            if (dx < 0 && currentIndex < cards.length - 1) {
+              goToCard(currentIndex + 1);
+            } else if (dx > 0 && currentIndex > 0) {
+              goToCard(currentIndex - 1);
+            }
+          }
+        },
+        { passive: true }
+      );
+    }
+
     document.addEventListener("keydown", (e) => {
       if (!isOpen()) return;
       if (e.key === "Escape") {
@@ -204,7 +261,7 @@
       if (e.key === " ") {
         e.preventDefault();
         e.stopPropagation();
-        speakCurrentSide(true);
+        speakCurrentWord({ immediate: true });
         return;
       }
       if (e.key === "Enter") {
@@ -216,16 +273,10 @@
       }
       if (e.key === "ArrowLeft" && currentIndex > 0) {
         e.preventDefault();
-        currentIndex -= 1;
-        isFlipped = false;
-        if (ctx?.sound) ctx.sound.playClick();
-        renderCard();
+        goToCard(currentIndex - 1);
       } else if (e.key === "ArrowRight" && currentIndex < cards.length - 1) {
         e.preventDefault();
-        currentIndex += 1;
-        isFlipped = false;
-        if (ctx?.sound) ctx.sound.playClick();
-        renderCard();
+        goToCard(currentIndex + 1);
       }
     });
   }
@@ -241,6 +292,10 @@
     if (list.length === 0) {
       if (ctx?.showToast) ctx.showToast("Unit này chưa có từ vựng để ôn tập Flashcard!");
       return;
+    }
+
+    if (ctx?.speech && typeof ctx.speech.unlock === "function") {
+      ctx.speech.unlock();
     }
 
     currentUnit = unit;
@@ -264,7 +319,7 @@
       document.activeElement.blur();
     }
 
-    renderCard();
+    renderCard({ autoSpeak: true });
   }
 
   function close() {

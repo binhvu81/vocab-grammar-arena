@@ -22,8 +22,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thời gian rảnh",
           "example": "What do you usually do in your leisure time?",
           "visual": "⏰",
-          "visualDirect": true,
-          "image": "assets/img/leisure-time.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/leisure-time.mp3"
         },
         {
@@ -33,8 +33,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giờ rảnh rỗi",
           "example": "Tom loves spending his free time with close friends.",
           "visual": "⏳",
-          "visualDirect": true,
-          "image": "assets/img/free-time-01f6.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/free-time.mp3"
         },
         {
@@ -88,8 +88,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi chơi",
           "example": "I usually hang out with my friends at the park.",
           "visual": "🧋",
-          "visualDirect": true,
-          "image": "assets/img/hang-out.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/hang-out.mp3"
         },
         {
@@ -209,8 +209,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự cân bằng",
           "example": "Snowboarding at weekends helps improve my overall health and balance.",
           "visual": "😎",
-          "visualDirect": true,
-          "image": "assets/img/balance.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/balance.mp3"
         },
         {
@@ -231,8 +231,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thích",
           "example": "I want to be fond of taking photos of nature.",
           "visual": "🥳",
-          "visualDirect": true,
-          "image": "assets/img/be-fond-of.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/be-fond-of.mp3"
         },
         {
@@ -242,8 +242,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "say mê",
           "example": "My sister seems to be keen on cooking nice meals.",
           "visual": "🤩",
-          "visualDirect": true,
-          "image": "assets/img/be-keen-on.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/be-keen-on.mp3"
         },
         {
@@ -253,8 +253,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "quan tâm đến",
           "example": "Students should be interested in learning about our local history.",
           "visual": "🧠",
-          "visualDirect": true,
-          "image": "assets/img/be-interested-in.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/be-interested-in.mp3"
         },
         {
@@ -264,8 +264,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mê mẩn",
           "example": "Many boys seem to be crazy about playing computer games.",
           "visual": "💡",
-          "visualDirect": true,
-          "image": "assets/img/be-crazy-about.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/be-crazy-about.mp3"
         },
         {
@@ -275,8 +275,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thích thú",
           "example": "You might be into snowboarding if you love cold winter.",
           "visual": "❤️",
-          "visualDirect": true,
-          "image": "assets/img/be-into.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/be-into.mp3"
         },
         {
@@ -297,8 +297,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "rất yêu thích",
           "example": "Ann and her friends adore riding horses at the club.",
           "visual": "💛",
-          "visualDirect": true,
-          "image": "assets/img/adore.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/adore.mp3"
         },
         {
@@ -319,8 +319,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giữ dáng",
           "example": "Mark plays volleyball with his friends to stay in shape.",
           "visual": "👋",
-          "visualDirect": true,
-          "image": "assets/img/stay-in-shape.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/stay-in-shape.mp3"
         },
         {
@@ -352,8 +352,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nguyên liệu",
           "example": "First, we prepare every fresh ingredient and then start cooking.",
           "visual": "💪",
-          "visualDirect": true,
-          "image": "assets/img/ingredient.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/ingredient.mp3"
         },
         {
@@ -385,8 +385,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thư giãn",
           "example": "Listening to soft music helps teenagers relax after long days.",
           "visual": "😌",
-          "visualDirect": true,
-          "image": "assets/img/relax.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/relax.mp3"
         },
         {
@@ -1161,8 +1161,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chất hàng lên",
           "example": "It took the farmers an hour to load the truck.",
           "visual": "🏙️",
-          "visualDirect": true,
-          "image": "assets/img/load.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/load.mp3"
         },
         {
@@ -1326,8 +1326,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hiếu khách",
           "example": "The local people in my village are kind and hospitable.",
           "visual": "🫖",
-          "visualDirect": true,
-          "image": "assets/img/hospitable.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/hospitable.mp3"
         },
         {
@@ -1414,8 +1414,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đặc sản",
           "example": "Che lam is a famous local speciality of Duong Lam.",
           "visual": "🏰",
-          "visualDirect": true,
-          "image": "assets/img/speciality.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/speciality.mp3"
         },
         {
@@ -1469,8 +1469,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hay giúp đỡ",
           "example": "Neighbours in the countryside are very friendly, kind, and supportive.",
           "visual": "🤝",
-          "visualDirect": true,
-          "image": "assets/img/supportive.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/supportive.mp3"
         },
         {
@@ -1491,8 +1491,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "yên bình",
           "example": "I feel lucky to live in a very peaceful village.",
           "visual": "🕊️",
-          "visualDirect": true,
-          "image": "assets/img/peaceful.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/peaceful.mp3"
         }
       ],
@@ -2335,8 +2335,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đăng nhập vào",
           "example": "Ann likes to log on to YouTube every single day.",
           "visual": "🍽️",
-          "visualDirect": true,
-          "image": "assets/img/log-on-to.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/log-on-to.mp3"
         },
         {
@@ -2357,8 +2357,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "áp lực",
           "example": "She feels tired because of all the pressure from schoolwork.",
           "visual": "📋",
-          "visualDirect": true,
-          "image": "assets/img/pressure.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/pressure.mp3"
         },
         {
@@ -2368,8 +2368,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "áp lực đồng trang lứa",
           "example": "Peer pressure is one common cause of serious teen stress.",
           "visual": "📝",
-          "visualDirect": true,
-          "image": "assets/img/peer-pressure.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/peer-pressure.mp3"
         },
         {
@@ -2379,8 +2379,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "áp lực từ bố mẹ",
           "example": "Minh has parental pressure because his parents expect high marks.",
           "visual": "👨‍👩‍👧",
-          "visualDirect": true,
-          "image": "assets/img/parental-pressure.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/parental-pressure.mp3"
         },
         {
@@ -2390,8 +2390,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "căng thẳng",
           "example": "Preparing for important midterm tests can be really stressful sometimes.",
           "visual": "😫",
-          "visualDirect": true,
-          "image": "assets/img/stressful.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/stressful.mp3"
         },
         {
@@ -2401,8 +2401,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự kỳ vọng",
           "example": "It is hard to meet every high expectation of parents.",
           "visual": "💻",
-          "visualDirect": true,
-          "image": "assets/img/expectation.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/expectation.mp3"
         },
         {
@@ -2412,8 +2412,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tập trung vào",
           "example": "She was chatting, so she couldn't concentrate on the lesson.",
           "visual": "🛠️",
-          "visualDirect": true,
-          "image": "assets/img/concentrate-on.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/concentrate-on.mp3"
         },
         {
@@ -2423,8 +2423,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chú tâm vào",
           "example": "In my school, we can focus on study and play.",
           "visual": "🔧",
-          "visualDirect": true,
-          "image": "assets/img/focus-on.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/focus-on.mp3"
         },
         {
@@ -2434,8 +2434,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "kẻ bắt nạt",
           "example": "A big bully uses strength to frighten weaker school classmates.",
           "visual": "⚙️",
-          "visualDirect": true,
-          "image": "assets/img/bully.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/bully.mp3"
         },
         {
@@ -2500,8 +2500,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhạy cảm",
           "example": "She is very sensitive, so don't tease her new hairstyle.",
           "visual": "🥺",
-          "visualDirect": true,
-          "image": "assets/img/sensitive.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/sensitive.mp3"
         },
         {
@@ -2566,8 +2566,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hòa thuận với",
           "example": "Mi feels sad because she doesn't get on with sister.",
           "visual": "👮",
-          "visualDirect": true,
-          "image": "assets/img/get-on-with.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/get-on-with.mp3"
         },
         {
@@ -2577,8 +2577,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đối phó, giải quyết",
           "example": "Students discuss how to deal with stress on their forum.",
           "visual": "🧑‍🌾",
-          "visualDirect": true,
-          "image": "assets/img/deal-with.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/deal-with.mp3"
         },
         {
@@ -2588,8 +2588,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tắt đi",
           "example": "You should turn off smartphones when studying for upcoming exams.",
           "visual": "🧑‍🍳",
-          "visualDirect": true,
-          "image": "assets/img/turn-off-4373.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/turn-off.mp3"
         }
       ],
@@ -3308,8 +3308,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giữ liên lạc",
           "example": "Messaging online helps teenagers keep in touch with old friends.",
           "visual": "🏫",
-          "visualDirect": true,
-          "image": "assets/img/keep-in-touch.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/keep-in-touch.mp3"
         },
         {
@@ -3319,8 +3319,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "cải thiện trí nhớ",
           "example": "Doing crossword puzzles is a great way to improve memory.",
           "visual": "🎒",
-          "visualDirect": true,
-          "image": "assets/img/improve-memory.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/improve-memory.mp3"
         },
         {
@@ -3341,8 +3341,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giảm căng thẳng",
           "example": "Spending time in green nature helps you reduce stress quickly.",
           "visual": "😫",
-          "visualDirect": true,
-          "image": "assets/img/reduce-stress.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/reduce-stress.mp3"
         },
         {
@@ -3352,8 +3352,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ngủ đủ giấc",
           "example": "Teenagers need eight to ten hours to get enough sleep.",
           "visual": "😴",
-          "visualDirect": true,
-          "image": "assets/img/get-enough-sleep.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/get-enough-sleep.mp3"
         },
         {
@@ -3374,8 +3374,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tin tưởng",
           "example": "You should talk to a parent or teacher you trust.",
           "visual": "📖",
-          "visualDirect": true,
-          "image": "assets/img/trust.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/trust.mp3"
         },
         {
@@ -3385,8 +3385,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "viết ra",
           "example": "You can reduce stress when you write down your problems.",
           "visual": "✍️",
-          "visualDirect": true,
-          "image": "assets/img/write-down.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/write-down.mp3"
         },
         {
@@ -3396,8 +3396,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi ra ngoài",
           "example": "You will feel happier when you go outside into nature.",
           "visual": "✏️",
-          "visualDirect": true,
-          "image": "assets/img/go-outside.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/go-outside.mp3"
         },
         {
@@ -3418,8 +3418,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi lại",
           "example": "It is more convenient to get around a big city.",
           "visual": "🖊️",
-          "visualDirect": true,
-          "image": "assets/img/get-around.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/get-around.mp3"
         },
         {
@@ -3429,8 +3429,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "không hòa đồng",
           "example": "People in my village are supportive, not cold or unsociable.",
           "visual": "📏",
-          "visualDirect": true,
-          "image": "assets/img/unsociable.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/unsociable.mp3"
         },
         {
@@ -3451,8 +3451,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giải trí",
           "example": "Cities offer many modern places for weekend fun and entertainment.",
           "visual": "📐",
-          "visualDirect": true,
-          "image": "assets/img/entertainment.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/entertainment.mp3"
         },
         {
@@ -3462,8 +3462,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chiến lược, cách thức",
           "example": "Getting enough sleep is a good strategy to manage stress.",
           "visual": "🧮",
-          "visualDirect": true,
-          "image": "assets/img/strategy.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/strategy.mp3"
         }
       ],
@@ -4249,8 +4249,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "văn hóa truyền thống",
           "example": "Stilt houses show the rich traditional culture of their owners.",
           "visual": "🎎",
-          "visualDirect": true,
-          "image": "assets/img/traditional-culture.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/traditional-culture.mp3"
         },
         {
@@ -5012,8 +5012,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phong tục",
           "example": "It is a custom to have Sunday breakfast at home.",
           "visual": "🙏",
-          "visualDirect": true,
-          "image": "assets/img/custom.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/custom.mp3"
         },
         {
@@ -5023,8 +5023,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "truyền thống",
           "example": "Giving lucky money is an important Vietnamese Tet holiday tradition.",
           "visual": "🏮",
-          "visualDirect": true,
-          "image": "assets/img/tradition.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/tradition.mp3"
         },
         {
@@ -5034,8 +5034,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phá vỡ truyền thống",
           "example": "This year we will break with tradition and travel abroad.",
           "visual": "🎎",
-          "visualDirect": true,
-          "image": "assets/img/break-with-tradition.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/break-with-tradition.mp3"
         },
         {
@@ -5045,8 +5045,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "duy trì truyền thống",
           "example": "Organising a folk club helps us maintain traditions alive daily.",
           "visual": "🏛️",
-          "visualDirect": true,
-          "image": "assets/img/maintain-traditions.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/maintain-traditions.mp3"
         },
         {
@@ -5265,8 +5265,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự trường thọ",
           "example": "We hold a party to wish our grandparents good longevity.",
           "visual": "🏫",
-          "visualDirect": true,
-          "image": "assets/img/longevity.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/longevity.mp3"
         },
         {
@@ -5298,8 +5298,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chủ nhà",
           "example": "At dinner, wait politely for the host to start eating.",
           "visual": "🛋️",
-          "visualDirect": true,
-          "image": "assets/img/host.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/host.mp3"
         },
         {
@@ -5320,8 +5320,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thả ra",
           "example": "Festival workers release ducks into the river for fun games.",
           "visual": "🎀",
-          "visualDirect": true,
-          "image": "assets/img/release.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/release.mp3"
         },
         {
@@ -5386,8 +5386,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mong chờ",
           "example": "Villagers always look forward to the third day of Tet.",
           "visual": "🥚",
-          "visualDirect": true,
-          "image": "assets/img/look-forward-to.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/look-forward-to.mp3"
         }
       ],
@@ -6104,8 +6104,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "lối sống",
           "example": "The lifestyle in Viet Nam is different from Tom's country.",
           "visual": "🎉",
-          "visualDirect": true,
-          "image": "assets/img/lifestyle.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/lifestyle.mp3"
         },
         {
@@ -6181,8 +6181,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "có thói quen",
           "example": "Many adults are in the habit of eating breakfast outside.",
           "visual": "🧧",
-          "visualDirect": true,
-          "image": "assets/img/in-the-habit-of.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/in-the-habit-of.mp3"
         },
         {
@@ -6192,8 +6192,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thông lệ phổ biến",
           "example": "Eating breakfast outside has become a common practice in cities.",
           "visual": "🎁",
-          "visualDirect": true,
-          "image": "assets/img/common-practice.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/common-practice.mp3"
         },
         {
@@ -6203,8 +6203,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thong thả",
           "example": "If they aren't hurried, they enjoy a leisurely morning coffee.",
           "visual": "🎈",
-          "visualDirect": true,
-          "image": "assets/img/leisurely.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/leisurely.mp3"
         },
         {
@@ -6214,8 +6214,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phục vụ",
           "example": "Waiters and waitresses serve hot food inside that busy restaurant.",
           "visual": "🎀",
-          "visualDirect": true,
-          "image": "assets/img/serve.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/serve.mp3"
         },
         {
@@ -6379,8 +6379,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tác động lên",
           "example": "Modern technology has a huge impact on our daily lifestyles.",
           "visual": "🥚",
-          "visualDirect": true,
-          "image": "assets/img/impact-on.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/impact-on.mp3"
         },
         {
@@ -6390,8 +6390,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thuận tiện",
           "example": "Chris likes studying online at home because it is convenient.",
           "visual": "👌",
-          "visualDirect": true,
-          "image": "assets/img/convenient.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/convenient.mp3"
         },
         {
@@ -6412,8 +6412,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hồi sinh",
           "example": "She works with tribal groups to help revive their culture.",
           "visual": "🥮",
-          "visualDirect": true,
-          "image": "assets/img/revive.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/revive.mp3"
         },
         {
@@ -6423,8 +6423,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trải nghiệm",
           "example": "Visitors to Alaska can experience native life in local villages.",
           "visual": "🎂",
-          "visualDirect": true,
-          "image": "assets/img/experience.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/experience.mp3"
         },
         {
@@ -6445,8 +6445,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chế độ ăn cân bằng",
           "example": "A balanced diet and exercise are key for healthy living.",
           "visual": "🥩",
-          "visualDirect": true,
-          "image": "assets/img/balanced-diet.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/balanced-diet.mp3"
         },
         {
@@ -6456,8 +6456,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "áp dụng, theo",
           "example": "Many young people try to adopt a healthy lifestyle today.",
           "visual": "🎵",
-          "visualDirect": true,
-          "image": "assets/img/adopt.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/adopt.mp3"
         },
         {
@@ -7306,8 +7306,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đi bên trái",
           "example": "Drivers must keep to the left when driving in Singapore.",
           "visual": "📏",
-          "visualDirect": true,
-          "image": "assets/img/keep-to-the-left.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/keep-to-the-left.mp3"
         },
         {
@@ -7328,8 +7328,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gặp rắc rối",
           "example": "Obey school rules and you will never get into trouble.",
           "visual": "📐",
-          "visualDirect": true,
-          "image": "assets/img/get-into-trouble.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/get-into-trouble.mp3"
         },
         {
@@ -7339,8 +7339,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tức giận",
           "example": "Our teacher will be furious if we skip our homework.",
           "visual": "🧮",
-          "visualDirect": true,
-          "image": "assets/img/furious.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/furious.mp3"
         },
         {
@@ -7854,8 +7854,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nóng lên toàn cầu",
           "example": "Planting more trees helps slow down dangerous global warming.",
           "visual": "🌡️",
-          "visualDirect": true,
-          "image": "assets/img/global-warming.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/global-warming.mp3"
         },
         {
@@ -8008,8 +8008,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đa dạng",
           "example": "Con Dao National Park has a very diverse natural ecosystem.",
           "visual": "🌴",
-          "visualDirect": true,
-          "image": "assets/img/diverse.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/diverse.mp3"
         },
         {
@@ -8096,8 +8096,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự tuyệt chủng",
           "example": "Endangered animals face a very high risk of complete extinction.",
           "visual": "🤩",
-          "visualDirect": true,
-          "image": "assets/img/extinction.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/extinction.mp3"
         },
         {
@@ -8140,8 +8140,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giấy phép",
           "example": "Visitors need an official permit to camp inside national parks.",
           "visual": "🌻",
-          "visualDirect": true,
-          "image": "assets/img/permit.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/permit.mp3"
         },
         {
@@ -8184,8 +8184,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "mối lo môi trường",
           "example": "Cutting down forests is a very serious environmental concern today.",
           "visual": "🎒",
-          "visualDirect": true,
-          "image": "assets/img/environmental-concern.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/environmental-concern.mp3"
         }
       ],
@@ -9056,8 +9056,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đa dạng các loại",
           "example": "Both online and offline shops offer a wide range of goods.",
           "visual": "📜",
-          "visualDirect": true,
-          "image": "assets/img/wide-range-of.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/wide-range-of.mp3"
         },
         {
@@ -9155,8 +9155,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khiếu nại",
           "example": "Tom called the store to make a complaint about bags.",
           "visual": "💻",
-          "visualDirect": true,
-          "image": "assets/img/make-a-complaint.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/make-a-complaint.mp3"
         },
         {
@@ -10097,8 +10097,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dữ dội",
           "example": "A violent storm pulled up trees and damaged house roofs.",
           "visual": "🎉",
-          "visualDirect": true,
-          "image": "assets/img/violent-de9d.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/violent.mp3"
         },
         {
@@ -10196,8 +10196,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gây thiệt hại",
           "example": "Natural disasters can cause serious damage to human life yearly.",
           "visual": "🎀",
-          "visualDirect": true,
-          "image": "assets/img/damage.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/damage.mp3"
         },
         {
@@ -10207,8 +10207,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phá hủy",
           "example": "Strong earthquakes can easily destroy hundreds of old brick homes.",
           "visual": "🎄",
-          "visualDirect": true,
-          "image": "assets/img/destroy.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/destroy.mp3"
         },
         {
@@ -10218,8 +10218,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "lời cảnh báo",
           "example": "Local authorities gave a flood warning so residents moved safely.",
           "visual": "📸",
-          "visualDirect": true,
-          "image": "assets/img/warning.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/warning.mp3"
         },
         {
@@ -10229,8 +10229,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dự đoán",
           "example": "Scientists still cannot accurately predict when an earthquake will happen.",
           "visual": "🎃",
-          "visualDirect": true,
-          "image": "assets/img/predict.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/predict.mp3"
         },
         {
@@ -10306,8 +10306,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nỗi sợ hãi",
           "example": "People living in tall buildings ran outside in sudden fear.",
           "visual": "😨",
-          "visualDirect": true,
-          "image": "assets/img/fear.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/fear.mp3"
         },
         {
@@ -10317,8 +10317,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chính quyền",
           "example": "Listen carefully to every instruction given by your local authority.",
           "visual": "🥮",
-          "visualDirect": true,
-          "image": "assets/img/authority.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/authority.mp3"
         },
         {
@@ -10339,8 +10339,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gia cố, làm chắc",
           "example": "People should strengthen their roofs and windows before storms arrive.",
           "visual": "🎂",
-          "visualDirect": true,
-          "image": "assets/img/strengthen.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/strengthen.mp3"
         },
         {
@@ -10350,8 +10350,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tránh xa",
           "example": "During a flood, keep away from fast moving deep water.",
           "visual": "🍰",
-          "visualDirect": true,
-          "image": "assets/img/keep-away-from.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/keep-away-from.mp3"
         },
         {
@@ -11136,8 +11136,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "gây nghiện",
           "example": "Addictive shopping makes buyers spend money on things not needed.",
           "visual": "📖",
-          "visualDirect": true,
-          "image": "assets/img/addictive.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/addictive.mp3"
         },
         {
@@ -11147,8 +11147,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "chỉ dẫn",
           "example": "During disasters, we must listen to every official safety instruction.",
           "visual": "✏️",
-          "visualDirect": true,
-          "image": "assets/img/instruction-02ec.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/instruction.mp3"
         },
         {
@@ -11169,8 +11169,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhược điểm",
           "example": "One disadvantage of online shopping is not seeing real items.",
           "visual": "📏",
-          "visualDirect": true,
-          "image": "assets/img/disadvantage.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/disadvantage.mp3"
         },
         {
@@ -11235,8 +11235,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "đo lường",
           "example": "Scientists use the Richter scale to measure strong earthquakes accurately.",
           "visual": "🧮",
-          "visualDirect": true,
-          "image": "assets/img/measure.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/measure.mp3"
         },
         {
@@ -11891,8 +11891,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vượt qua",
           "example": "New apps help travellers easily overcome difficulties in foreign countries.",
           "visual": "🎧",
-          "visualDirect": true,
-          "image": "assets/img/overcome.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/overcome.mp3"
         },
         {
@@ -11924,8 +11924,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ngay lập tức",
           "example": "Many young people reply to friends' text messages very instantly.",
           "visual": "🔋",
-          "visualDirect": true,
-          "image": "assets/img/instantly.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/instantly.mp3"
         },
         {
@@ -11935,8 +11935,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phản hồi",
           "example": "Some people answer fast while others take long to respond.",
           "visual": "🔌",
-          "visualDirect": true,
-          "image": "assets/img/respond.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/respond.mp3"
         },
         {
@@ -11990,8 +11990,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tự động",
           "example": "Smart lights turn on automatically when you enter dark rooms.",
           "visual": "🚀",
-          "visualDirect": true,
-          "image": "assets/img/automatically.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/automatically.mp3"
         },
         {
@@ -12045,8 +12045,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ngắt lời",
           "example": "Say \"Sorry\" politely whenever you need to interrupt a speaker.",
           "visual": "🛰️",
-          "visualDirect": true,
-          "image": "assets/img/interrupt.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/interrupt.mp3"
         },
         {
@@ -12056,8 +12056,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "suy nghĩ",
           "example": "Scientists study how machines can read a simple human thought.",
           "visual": "🪐",
-          "visualDirect": true,
-          "image": "assets/img/thought.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/thought.mp3"
         },
         {
@@ -12078,8 +12078,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "suôn sẻ",
           "example": "I hope our international video conference goes very smoothly tomorrow.",
           "visual": "🌕",
-          "visualDirect": true,
-          "image": "assets/img/smoothly.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/smoothly.mp3"
         }
       ],
@@ -12811,8 +12811,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phát minh",
           "example": "The Internet is one of the greatest human inventions ever.",
           "visual": "📱",
-          "visualDirect": true,
-          "image": "assets/img/invention.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/invention.mp3"
         },
         {
@@ -12822,8 +12822,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khám phá, phát hiện",
           "example": "Scientists work hard to discover new cures for serious diseases.",
           "visual": "💻",
-          "visualDirect": true,
-          "image": "assets/img/discover-8e0a.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/discover.mp3"
         },
         {
@@ -12833,8 +12833,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thí nghiệm",
           "example": "Students do an interesting science experiment in school labs weekly.",
           "visual": "🖥️",
-          "visualDirect": true,
-          "image": "assets/img/experiment.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/experiment.mp3"
         },
         {
@@ -12976,8 +12976,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự điểm danh",
           "example": "Biometric systems check daily student attendance quickly and very accurately.",
           "visual": "💃",
-          "visualDirect": true,
-          "image": "assets/img/attendance.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/attendance.mp3"
         },
         {
@@ -12998,8 +12998,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "sự gian lận",
           "example": "New eye-tracking apps help stop student cheating during online exams.",
           "visual": "📹",
-          "visualDirect": true,
-          "image": "assets/img/cheating.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/cheating.mp3"
         },
         {
@@ -13009,8 +13009,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phản hồi",
           "example": "Smart computers can mark tests and give instant feedback immediately.",
           "visual": "📺",
-          "visualDirect": true,
-          "image": "assets/img/feedback.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/feedback.mp3"
         },
         {
@@ -13042,8 +13042,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "giải pháp",
           "example": "Online learning was a helpful solution during the school lockdown.",
           "visual": "⌚",
-          "visualDirect": true,
-          "image": "assets/img/solution.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/solution.mp3"
         },
         {
@@ -13053,8 +13053,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phàn nàn",
           "example": "Some students complain that online lessons hurt their tired eyes.",
           "visual": "🔋",
-          "visualDirect": true,
-          "image": "assets/img/complain.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/complain.mp3"
         },
         {
@@ -13075,8 +13075,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thay thế",
           "example": "Robots cannot completely replace kind human teachers in our schools.",
           "visual": "🔌",
-          "visualDirect": true,
-          "image": "assets/img/replace.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/replace.mp3"
         },
         {
@@ -13086,8 +13086,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "hiệu quả",
           "example": "Video conferencing is an effective way to hold global meetings.",
           "visual": "⚡",
-          "visualDirect": true,
-          "image": "assets/img/effective.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/effective.mp3"
         },
         {
@@ -13119,8 +13119,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "ứng dụng",
           "example": "Students download a useful study application onto their mobile phones.",
           "visual": "🚀",
-          "visualDirect": true,
-          "image": "assets/img/application.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/application.mp3"
         },
         {
@@ -13130,8 +13130,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phần mềm",
           "example": "Remember to update your computer software regularly for better speed.",
           "visual": "🛸",
-          "visualDirect": true,
-          "image": "assets/img/software.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/software.mp3"
         },
         {
@@ -13141,8 +13141,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "thiết bị",
           "example": "Every student uses an electronic device for online English classes.",
           "visual": "🛰️",
-          "visualDirect": true,
-          "image": "assets/img/device.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/device.mp3"
         },
         {
@@ -13152,8 +13152,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "phát triển",
           "example": "Tech companies develop smarter machines to help doctors and teachers.",
           "visual": "🪐",
-          "visualDirect": true,
-          "image": "assets/img/develop.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/develop.mp3"
         },
         {
@@ -14112,8 +14112,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "trọng lực",
           "example": "Without gravity, astronauts float freely inside their orbiting space station.",
           "visual": "🖥️",
-          "visualDirect": true,
-          "image": "assets/img/gravity.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/gravity.mp3"
         },
         {
@@ -14123,8 +14123,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "có thể ở được",
           "example": "Scientists search outer space for a habitable planet with water.",
           "visual": "⌨️",
-          "visualDirect": true,
-          "image": "assets/img/habitable.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/habitable.mp3"
         },
         {
@@ -14145,8 +14145,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "dấu vết",
           "example": "Rovers on Mars search for any trace of ancient water.",
           "visual": "🎧",
-          "visualDirect": true,
-          "image": "assets/img/trace.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/trace.mp3"
         },
         {
@@ -14156,8 +14156,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "khả năng",
           "example": "Students are discussing the possibility of life on distant planets.",
           "visual": "🍽️",
-          "visualDirect": true,
-          "image": "assets/img/possibility.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/possibility.mp3"
         },
         {
@@ -14189,8 +14189,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "bầu khí quyển",
           "example": "Mars has a very thin atmosphere without enough breathable air.",
           "visual": "📺",
-          "visualDirect": true,
-          "image": "assets/img/atmosphere.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/atmosphere.mp3"
         },
         {
@@ -14211,8 +14211,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "bề mặt",
           "example": "The rocky surface of Mars is covered with red dust.",
           "visual": "⌚",
-          "visualDirect": true,
-          "image": "assets/img/surface.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/surface.mp3"
         },
         {
@@ -14222,8 +14222,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "nhiệt độ",
           "example": "Venus has an extremely high surface temperature all year round.",
           "visual": "🔋",
-          "visualDirect": true,
-          "image": "assets/img/temperature.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/temperature.mp3"
         },
         {
@@ -14984,8 +14984,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "tín hiệu",
           "example": "Satellites send a strong signal for global mobile phone calls.",
           "visual": "🏫",
-          "visualDirect": true,
-          "image": "assets/img/signal.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/signal.mp3"
         },
         {
@@ -15094,8 +15094,8 @@ window.APP_DATA.grades["8"] = {
           "meaning": "vũ trụ",
           "example": "There are billions of stars and galaxies across the universe.",
           "visual": "🪐",
-          "visualDirect": true,
-          "image": "assets/img/universe.webp",
+          "visualDirect": false,
+          "image": "",
           "audio": "assets/audio/universe.mp3"
         },
         {

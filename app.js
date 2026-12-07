@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v5.1 — by Tiếng Anh cùng thầy Bình
+ * VOCAB & GRAMMAR ARENA v5.2 — by Tiếng Anh cùng thầy Bình
  * ============================================================================
  * Phân hệ:
  *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
@@ -1793,6 +1793,14 @@
 
     if (!isUnitPlayableForMode(unit, mode)) return;
 
+    if (!isMistakeLoop && mode === "picture-guess" && getVocabWithValidImage(unit).length < 4) {
+      sound.playWrong();
+      const msg = "Unit này hiện có ít hơn 4 từ có ảnh minh họa để mở game Nhìn hình đoán từ. Hãy ôn Flashcard hoặc chọn Unit khác nhé!";
+      showLobbyNotice(msg, "warning");
+      showGlobalToast("Unit này chưa đủ 4 từ có ảnh!");
+      return;
+    }
+
     // Pop-up tự động 'Bí kíp Ngữ pháp Siêu tốc' trước khi bắt đầu đếm giờ Grammar Ninja
     if (
       !isMistakeLoop &&
@@ -2301,13 +2309,18 @@
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
-  function selectPictureGuessVocab(unit, isMistakeLoop = false) {
+  function getVocabWithValidImage(unit) {
     const allVocab = Array.isArray(unit?.vocab) ? unit.vocab : [];
-    if (isMistakeLoop || allVocab.length <= PICTURE_GUESS_ROUND_LIMIT) {
-      return shuffleArray(allVocab);
+    return allVocab.filter((v) => String(v?.image || "").trim().length > 0);
+  }
+
+  function selectPictureGuessVocab(unit, isMistakeLoop = false) {
+    const validVocab = getVocabWithValidImage(unit);
+    if (isMistakeLoop || validVocab.length <= PICTURE_GUESS_ROUND_LIMIT) {
+      return shuffleArray(validVocab);
     }
-    const direct = shuffleArray(allVocab.filter((v) => v.visualDirect));
-    const fallback = shuffleArray(allVocab.filter((v) => !v.visualDirect));
+    const direct = shuffleArray(validVocab.filter((v) => v.visualDirect));
+    const fallback = shuffleArray(validVocab.filter((v) => !v.visualDirect));
     return [...direct, ...fallback].slice(0, PICTURE_GUESS_ROUND_LIMIT);
   }
 
@@ -2410,6 +2423,26 @@
   function renderPictureGuess() {
     const g = state.game;
     const md = g.modeData;
+    if (!Array.isArray(md.questions) || md.questions.length === 0) {
+      dom.arenaStage.innerHTML = `
+        <div class="p-6 sm:p-8 rounded-3xl bg-amber-50 border-2 border-amber-200 text-center space-y-4">
+          <div class="font-black text-xl text-amber-950">Chưa có đủ từ vựng có ảnh minh họa cho chế độ này!</div>
+          <p class="text-sm sm:text-base font-bold text-amber-800">Con hãy chọn Unit khác hoặc ôn tập bằng Flashcard nhé.</p>
+          <button type="button" id="btn-pg-empty-back"
+            class="btn-game min-h-[48px] px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-base">
+            Quay lại Sảnh chờ
+          </button>
+        </div>
+      `;
+      const backBtn = document.getElementById("btn-pg-empty-back");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          abortCurrentGame();
+          switchScreen("lobby");
+        });
+      }
+      return;
+    }
     const q = md.questions[md.currentIndex];
     if (!q || !q.item) {
       finishGame(true);

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v5.1 — ÔN TẬP TRƯỚC GIỜ G (FLASHCARDS ẢNH THẬT + GIỌNG NEURAL MP3)
+ * VOCAB & GRAMMAR ARENA v5.2 — ÔN TẬP TRƯỚC GIỜ G (FLASHCARDS ẢNH THẬT / THẺ CHỮ TẬP TRUNG + NEURAL MP3)
  * Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình
  * ============================================================================
  */
@@ -87,6 +87,8 @@
     if (!card) return;
 
     const cardInner = getEl("fc-card-inner");
+    const frontFace = getEl("fc-front-face");
+    const photoWrap = getEl("fc-photo-wrap");
     const imgEl = getEl("fc-image");
     const wordEl = getEl("fc-word");
     const phonEl = getEl("fc-phonetic");
@@ -98,9 +100,27 @@
     const prevBtn = getEl("btn-fc-prev");
     const nextBtn = getEl("btn-fc-next");
 
+    const hasImage = Boolean(String(card.image || "").trim());
+
     if (cardInner) cardInner.classList.toggle("is-flipped", isFlipped);
-    applyCardImage(imgEl, card);
-    if (wordEl) wordEl.textContent = card.word;
+    if (frontFace) frontFace.classList.toggle("fc-typography-mode", !hasImage);
+    if (photoWrap) photoWrap.classList.toggle("hidden", !hasImage);
+
+    if (hasImage) {
+      applyCardImage(imgEl, card);
+    } else if (imgEl) {
+      imgEl.onerror = null;
+      imgEl.dataset.fallbackApplied = "";
+      imgEl.removeAttribute("src");
+      imgEl.alt = "";
+    }
+
+    if (wordEl) {
+      wordEl.textContent = card.word;
+      wordEl.className = hasImage
+        ? "text-2xl sm:text-4xl font-black text-slate-900 break-words leading-tight text-balance"
+        : "text-3xl sm:text-4xl font-black text-slate-900 break-words leading-tight text-balance";
+    }
     if (phonEl) {
       phonEl.textContent = card.phonetic || "";
       phonEl.classList.toggle("hidden", !card.phonetic);

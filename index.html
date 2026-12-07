@@ -237,6 +237,25 @@
     .fc-face-back {
       transform: rotateY(180deg);
     }
+    .fc-face-front.fc-typography-mode {
+      background: linear-gradient(145deg, #eef2ff 0%, #f5f3ff 55%, #e0f2fe 100%) !important;
+      border-color: #818cf8 !important;
+      justify-content: center;
+      gap: 0.95rem;
+    }
+    .fc-face-front.fc-typography-mode #btn-fc-speak-word {
+      padding: 0.9rem 1.4rem;
+      border-width: 2px;
+      box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.28);
+    }
+    .fc-face-front.fc-typography-mode #fc-word {
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      line-height: 1.15;
+    }
+    body.dark-mode .fc-face-front.fc-typography-mode {
+      background: linear-gradient(145deg, #1e1b4b 0%, #1e293b 62%, #0f172a 100%) !important;
+      border-color: #818cf8 !important;
+    }
 
     /* ==================== HIỆU ỨNG PHẢN HỒI MẶT VUI / MẶT BUỒN (v5.0) ==================== */
     @keyframes reactionHappyPop {
@@ -1584,13 +1603,13 @@
         <!-- Thẻ 3D -->
         <div class="fc-scene">
           <div id="fc-card-inner" class="fc-card">
-            <!-- Mặt trước: Ảnh minh họa + Từ (chạm để nghe lại) + IPA -->
-            <div class="fc-face fc-face-front bg-gradient-to-br from-slate-50 to-indigo-50/70 border-2 border-indigo-200 shadow-game space-y-3">
+            <!-- Mặt trước: Ảnh chụp thật hoặc Thẻ chữ tập trung (từ trừu tượng) -->
+            <div id="fc-front-face" class="fc-face fc-face-front bg-gradient-to-br from-slate-50 to-indigo-50/70 border-2 border-indigo-200 shadow-game space-y-3">
               <span class="px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-black text-xs uppercase tracking-wider whitespace-nowrap">
                 Mặt trước • Chạm thẻ để lật
               </span>
 
-              <div class="vga-photo-frame w-52 sm:w-64 aspect-[4/3] rounded-2xl bg-slate-100 border-2 border-indigo-200/80 shadow-md overflow-hidden shrink-0">
+              <div id="fc-photo-wrap" class="vga-photo-frame w-52 sm:w-64 aspect-[4/3] rounded-2xl bg-slate-100 border-2 border-indigo-200/80 shadow-md overflow-hidden shrink-0">
                 <img id="fc-image" src="" alt="" class="w-full h-full object-cover select-none" />
               </div>
 

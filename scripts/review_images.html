@@ -3,37 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kiểm tra Ảnh Từ vựng (Local QA) — Vocab &amp; Grammar Arena</title>
+  <title>Duyệt &amp; Đổi Ảnh 1 Chạm (v5.2) — Vocab &amp; Grammar Arena</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen">
-  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 shadow-sm">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 shadow-sm">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-lg sm:text-xl font-black text-indigo-700">Kiểm tra &amp; Đánh dấu Ảnh Từ vựng (Local Only)</h1>
-        <p class="text-xs font-bold text-slate-500">Mở cục bộ qua HTTP server để kiểm nhanh ảnh WebP &amp; âm thanh MP3 từng Unit</p>
+        <h1 class="text-lg sm:text-xl font-black text-indigo-700">Duyệt &amp; Đổi Ảnh 1 Chạm (Local Review Server v5.2)</h1>
+        <p class="text-xs font-bold text-slate-500">
+          Chạy qua <code class="px-1.5 py-0.5 bg-slate-100 rounded">python3 scripts/review_server.py</code> • Bấm vào ảnh ứng viên hoặc nút <strong>Bỏ ảnh</strong> để ghi thẳng vào <code class="px-1 bg-slate-100 rounded">data-[X].js</code>
+        </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <span id="flag-count-badge" class="px-3 py-1.5 rounded-full bg-rose-100 text-rose-700 font-black text-xs border border-rose-200">
-          Đã đánh dấu: 0
+        <span id="stat-with-img" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs border border-emerald-200">
+          Có ảnh: 0
         </span>
-        <button id="btn-copy-flags" type="button"
-          class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow">
-          Sao chép JSON cần đổi
-        </button>
-        <button id="btn-download-flags" type="button"
-          class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow">
-          Tải JSON
-        </button>
-        <button id="btn-clear-flags" type="button"
-          class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold text-xs">
-          Xóa đánh dấu
+        <span id="stat-without-img" class="px-3 py-1.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-xs border border-indigo-200">
+          Không có ảnh (Thẻ chữ): 0
+        </span>
+        <button id="btn-reload-data" type="button"
+          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs shadow">
+          Tải lại dữ liệu
         </button>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto p-4 space-y-4">
+    <div id="server-warning" class="hidden p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 font-bold text-sm">
+      Không kết nối được tới API của <code>scripts/review_server.py</code>. Hãy mở Terminal chạy
+      <code>python3 scripts/review_server.py</code> rồi truy cập <code>http://localhost:8765/scripts/review_images.html</code>.
+    </div>
+
     <section class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center gap-3 shadow-sm">
       <div id="grade-tabs" class="flex items-center gap-1.5">
         <button data-grade="6" class="grade-btn px-3.5 py-2 rounded-xl font-black text-sm border">Khối 6</button>
@@ -44,58 +46,98 @@
 
       <select id="unit-select" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-sm min-w-[240px] flex-1"></select>
 
-      <input id="search-input" type="search" placeholder="Tìm từ / nghĩa..."
+      <input id="search-input" type="search" placeholder="Lọc từ / nghĩa trong Unit..."
         class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold min-w-[200px]" />
 
       <div class="flex items-center gap-1.5">
         <button data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold border">Tất cả</button>
-        <button data-filter="flagged" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold border">Cần đổi ảnh</button>
-        <button data-filter="fallback" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold border">Ảnh fallback</button>
+        <button data-filter="has-image" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold border">Có ảnh</button>
+        <button data-filter="no-image" class="filter-btn px-3 py-2 rounded-xl text-xs font-extrabold border">Không có ảnh</button>
       </div>
     </section>
 
     <div id="unit-stats" class="text-sm font-extrabold text-slate-600 px-1"></div>
-    <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    <div id="rows-container" class="space-y-3"></div>
   </main>
 
-  <script src="../data.js"></script>
-  <script src="../data-6.js"></script>
-  <script src="../data-7.js"></script>
-  <script src="../data-8.js"></script>
-  <script src="../data-9.js"></script>
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white font-extrabold text-sm shadow-xl border border-slate-700"></div>
+
   <script>
     (() => {
-      const STORAGE_KEY = "vga_flagged_images_v1";
+      let appPayload = null;
       let currentGrade = "6";
       let currentUnitId = "";
       let currentFilter = "all";
-      let searchQuery = "";
-      let player = new Audio();
+      let searchText = "";
+      let audioPlayer = new Audio();
+      const cacheBustMap = {};
+      const customSearchResults = {}; // vocabId -> { query, hits }
 
-      function loadFlags() {
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg, isError = false) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl font-extrabold text-sm shadow-xl border ${
+          isError ? "bg-rose-700 text-white border-rose-500" : "bg-slate-900 text-white border-slate-700"
+        }`;
+        clearTimeout(showToast._tid);
+        showToast._tid = setTimeout(() => el.classList.add("hidden"), 2800);
+      }
+
+      async function fetchData() {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
-        } catch {
-          return {};
+          const resp = await fetch("/api/data");
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) throw new Error(data.error || "API error");
+          appPayload = data;
+          document.getElementById("server-warning").classList.add("hidden");
+          updateGlobalStats();
+          populateUnits();
+          renderControls();
+          renderRows();
+        } catch (err) {
+          document.getElementById("server-warning").classList.remove("hidden");
+          showToast("Lỗi tải /api/data: " + err.message, true);
         }
       }
 
-      function saveFlags(flags) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(flags));
-        updateFlagBadge(flags);
-      }
-
-      function updateFlagBadge(flags = loadFlags()) {
-        const count = Object.keys(flags).length;
-        document.getElementById("flag-count-badge").textContent = `Đã đánh dấu: ${count}`;
+      function updateGlobalStats() {
+        if (!appPayload) return;
+        let withImg = 0;
+        let withoutImg = 0;
+        Object.values(appPayload.grades || {}).forEach((g) => {
+          (g.units || []).forEach((u) => {
+            (u.vocab || []).forEach((v) => {
+              if (String(v.image || "").trim()) withImg += 1;
+              else withoutImg += 1;
+            });
+          });
+        });
+        document.getElementById("stat-with-img").textContent = `Có ảnh: ${withImg}`;
+        document.getElementById("stat-without-img").textContent = `Không có ảnh (Thẻ chữ): ${withoutImg}`;
       }
 
       function populateUnits() {
-        const gradeData = window.APP_DATA?.grades?.[currentGrade];
+        const gradeData = appPayload?.grades?.[currentGrade];
         const select = document.getElementById("unit-select");
         if (!gradeData || !select) return;
-        select.innerHTML = `<option value="ALL">-- Tất cả Units Khối ${currentGrade} --</option>` +
-          gradeData.units.map((u) => `<option value="${u.id}">${u.title} (${u.vocab.length} từ)</option>`).join("");
+        select.innerHTML =
+          `<option value="ALL">-- Tất cả Units Khối ${currentGrade} --</option>` +
+          (gradeData.units || [])
+            .map((u) => {
+              const c = (u.vocab || []).filter((v) => String(v.image || "").trim()).length;
+              return `<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)} (${c}/${u.vocab.length} có ảnh)</option>`;
+            })
+            .join("");
+
         if (!currentUnitId || (currentUnitId !== "ALL" && !gradeData.units.some((u) => u.id === currentUnitId))) {
           currentUnitId = gradeData.units[0]?.id || "ALL";
         }
@@ -117,98 +159,256 @@
         });
       }
 
-      function renderGrid() {
-        const gradeData = window.APP_DATA?.grades?.[currentGrade];
-        const grid = document.getElementById("cards-grid");
-        const stats = document.getElementById("unit-stats");
-        if (!gradeData || !grid) return;
+      function renderRows() {
+        const gradeData = appPayload?.grades?.[currentGrade];
+        const container = document.getElementById("rows-container");
+        const unitStats = document.getElementById("unit-stats");
+        if (!gradeData || !container) return;
 
-        const flags = loadFlags();
-        const q = searchQuery.trim().toLowerCase();
+        const q = searchText.trim().toLowerCase();
         const units = currentUnitId === "ALL" ? gradeData.units : gradeData.units.filter((u) => u.id === currentUnitId);
         const rows = [];
+        let unitWithImg = 0;
+        let unitNoImg = 0;
 
         units.forEach((u) => {
-          u.vocab.forEach((v) => {
-            const isFlagged = Boolean(flags[v.id]);
-            if (currentFilter === "flagged" && !isFlagged) return;
-            if (currentFilter === "fallback" && v.visualDirect) return;
+          (u.vocab || []).forEach((v) => {
+            const hasImg = Boolean(String(v.image || "").trim());
+            if (hasImg) unitWithImg += 1;
+            else unitNoImg += 1;
+
+            if (currentFilter === "has-image" && !hasImg) return;
+            if (currentFilter === "no-image" && hasImg) return;
             if (q && !v.word.toLowerCase().includes(q) && !v.meaning.toLowerCase().includes(q)) return;
-            rows.push({ unitTitle: u.title, grade: currentGrade, v, isFlagged });
+            rows.push({ unitId: u.id, unitTitle: u.title, v, hasImg });
           });
         });
 
-        stats.textContent = `Hiển thị ${rows.length} từ vựng (Khối ${currentGrade})`;
+        unitStats.textContent = `Đang xem: ${rows.length} từ • Trong phạm vi chọn: ${unitWithImg} có ảnh / ${unitNoImg} thẻ chữ không ảnh`;
+
         if (!rows.length) {
-          grid.innerHTML = `<div class="col-span-full p-8 text-center bg-white rounded-2xl border border-slate-200 font-bold text-slate-500">Không có từ vựng nào khớp bộ lọc.</div>`;
+          container.innerHTML = `<div class="p-8 bg-white rounded-2xl border border-slate-200 text-center font-bold text-slate-500">Không có từ vựng nào khớp bộ lọc.</div>`;
           return;
         }
 
-        grid.innerHTML = rows.map(({ unitTitle, grade, v, isFlagged }) => {
-          const imgSrc = v.image ? (v.image.startsWith("http") ? v.image : `../${v.image}`) : "";
-          const audioSrc = v.audio ? `../${v.audio}` : "";
+        const candStore = appPayload.candidates || {};
+        container.innerHTML = rows.map(({ unitId, unitTitle, v, hasImg }) => {
+          const bust = cacheBustMap[v.id] ? `?t=${cacheBustMap[v.id]}` : "";
+          const curImgSrc = hasImg ? `/${v.image}${bust}` : "";
+          const audioSrc = v.audio ? `/${v.audio}` : "";
+          const candMeta = candStore[v.id] || {};
+          const storedCands = Array.isArray(candMeta.candidates) ? candMeta.candidates.slice(0, 4) : [];
+          const customSearch = customSearchResults[v.id];
+          const displayHits = customSearch ? customSearch.hits.slice(0, 6) : storedCands;
+          const queryVal = customSearch ? customSearch.query : (candMeta.query || v.word);
+
           return `
-            <article class="bg-white rounded-2xl border-2 ${isFlagged ? "border-rose-400 bg-rose-50/40" : "border-slate-200"} overflow-hidden shadow-sm flex flex-col">
-              <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                <img src="${imgSrc}" alt="${v.word}" loading="lazy" class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[11px] font-black ${
-                  v.visualDirect ? "bg-emerald-600 text-white" : "bg-amber-500 text-white"
-                }">
-                  ${v.visualDirect ? "Direct" : "Fallback"}
-                </span>
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-900/75 text-white">
-                  ${v.id}
-                </span>
-              </div>
-              <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="text-[11px] font-bold text-slate-400 truncate">${unitTitle}</div>
-                  <div class="flex items-center justify-between gap-2 mt-0.5">
-                    <h2 class="font-black text-base text-slate-900">${v.word}</h2>
-                    ${audioSrc ? `<button type="button" data-play="${audioSrc}" class="play-audio-btn px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold">🔊 Nghe</button>` : ""}
+            <article class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row gap-4 items-stretch" data-vocab-row="${escapeHtml(v.id)}">
+              <!-- Cột Trái: Thông tin từ & Ảnh hiện tại -->
+              <div class="w-full lg:w-80 shrink-0 flex flex-col justify-between gap-3 border-b lg:border-b-0 lg:border-r border-slate-200 pb-3 lg:pb-0 lg:pr-4">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-400 truncate">${escapeHtml(unitTitle)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-black ${hasImg ? "bg-emerald-100 text-emerald-800" : "bg-indigo-100 text-indigo-800"}">
+                      ${hasImg ? "Có ảnh" : "Thẻ chữ"}
+                    </span>
                   </div>
-                  <div class="text-xs font-bold text-indigo-600">${v.phonetic || ""}</div>
-                  <div class="text-sm font-bold text-slate-700 mt-1">${v.meaning}</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-lg font-black text-slate-900">${escapeHtml(v.word)}</h2>
+                    ${audioSrc ? `<button type="button" data-play="${escapeHtml(audioSrc)}" class="play-audio-btn px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold shrink-0">🔊 Nghe</button>` : ""}
+                  </div>
+                  <div class="text-xs font-bold text-indigo-600">${escapeHtml(v.phonetic || "")}</div>
+                  <div class="text-sm font-extrabold text-slate-700">${escapeHtml(v.meaning)}</div>
                 </div>
-                <button type="button" data-flag-id="${v.id}" data-word="${v.word}" data-meaning="${v.meaning}" data-image="${v.image || ""}" data-grade="${grade}" data-unit="${unitTitle}"
-                  class="flag-toggle-btn w-full py-2 rounded-xl font-extrabold text-xs border transition ${
-                    isFlagged
-                      ? "bg-rose-600 text-white border-rose-700"
-                      : "bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border-slate-200"
-                  }">
-                  ${isFlagged ? "✓ Đã đánh dấu cần đổi ảnh" : "Đánh dấu cần đổi ảnh"}
-                </button>
+
+                <div class="flex items-center gap-3">
+                  ${
+                    hasImg
+                      ? `<img src="${escapeHtml(curImgSrc)}" alt="${escapeHtml(v.word)}" class="w-40 aspect-[4/3] rounded-xl object-cover bg-slate-100 border border-slate-200 shadow-sm shrink-0" />`
+                      : `<div class="w-40 aspect-[4/3] rounded-xl bg-gradient-to-br from-indigo-50 to-sky-50 border-2 border-dashed border-indigo-300 flex flex-col items-center justify-center p-2 text-center shrink-0">
+                           <span class="font-black text-sm text-indigo-900 leading-tight">${escapeHtml(v.word)}</span>
+                           <span class="text-[10px] font-bold text-indigo-500 mt-1">Thẻ chữ (không ảnh)</span>
+                         </div>`
+                  }
+                  <button type="button" data-action="remove" data-grade="${escapeHtml(currentGrade)}" data-unit="${escapeHtml(unitId)}" data-vocab="${escapeHtml(v.id)}"
+                    ${!hasImg ? "disabled" : ""}
+                    class="remove-img-btn flex-1 px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:bg-slate-200 disabled:text-slate-400 text-white font-black text-xs shadow-sm transition">
+                    Bỏ ảnh
+                  </button>
+                </div>
+              </div>
+
+              <!-- Cột Phải: Tìm từ khóa khác + Ảnh ứng viên Pixabay (1 chạm chọn ngay) -->
+              <div class="flex-1 space-y-3 min-w-0">
+                <form class="row-search-form flex flex-wrap sm:flex-nowrap items-center gap-2" data-vocab="${escapeHtml(v.id)}">
+                  <input type="text" class="row-search-input flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 focus:border-indigo-500 text-sm font-bold outline-none"
+                    value="${escapeHtml(queryVal)}" placeholder="Tìm từ khóa khác (vd: pencil eraser stationery)..." />
+                  <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm shrink-0 shadow-sm">
+                    Tìm thêm 6 ảnh
+                  </button>
+                </form>
+
+                <div class="text-xs font-bold text-slate-500">
+                  ${customSearch ? `Kết quả tìm kiếm cho "<strong>${escapeHtml(customSearch.query)}</strong>" (bấm 1 ảnh để lưu ngay):` : "4 ảnh ứng viên từ Pixabay (bấm vào ảnh bất kỳ để dùng ngay):"}
+                </div>
+
+                ${
+                  displayHits.length
+                    ? `<div class="grid grid-cols-2 sm:grid-cols-3 ${customSearch ? "md:grid-cols-6" : "md:grid-cols-4"} gap-2.5">
+                        ${displayHits.map((hit, idx) => `
+                          <button type="button"
+                            data-grade="${escapeHtml(currentGrade)}"
+                            data-unit="${escapeHtml(unitId)}"
+                            data-vocab="${escapeHtml(v.id)}"
+                            data-url="${escapeHtml(hit.webformatURL || hit.previewURL)}"
+                            data-preview="${escapeHtml(hit.previewURL || hit.webformatURL)}"
+                            data-hit-id="${escapeHtml(hit.id || "")}"
+                            data-tags="${escapeHtml(hit.tags || "")}"
+                            data-query="${escapeHtml(queryVal)}"
+                            title="${escapeHtml(hit.tags || "Chọn ảnh này")}"
+                            class="cand-pick-btn group relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border-2 border-slate-200 hover:border-indigo-500 hover:ring-2 hover:ring-indigo-200 transition">
+                            <img src="${escapeHtml(hit.previewURL || hit.webformatURL)}" alt="Ứng viên ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-black">#${idx + 1}</span>
+                          </button>
+                        `).join("")}
+                      </div>`
+                    : `<div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs font-bold text-slate-500">
+                         Chưa có ảnh ứng viên sẵn — nhập từ khóa tiếng Anh vào ô trên và bấm <strong>Tìm thêm 6 ảnh</strong>.
+                       </div>`
+                }
               </div>
             </article>
           `;
         }).join("");
 
-        grid.querySelectorAll(".play-audio-btn").forEach((btn) => {
+        bindRowEvents(container);
+      }
+
+      function bindRowEvents(container) {
+        container.querySelectorAll(".play-audio-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            player.pause();
-            player = new Audio(btn.dataset.play);
-            player.play().catch(() => {});
+            audioPlayer.pause();
+            audioPlayer = new Audio(btn.dataset.play);
+            audioPlayer.play().catch(() => {});
           });
         });
 
-        grid.querySelectorAll(".flag-toggle-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const flagsNow = loadFlags();
-            const id = btn.dataset.flagId;
-            if (flagsNow[id]) {
-              delete flagsNow[id];
-            } else {
-              flagsNow[id] = {
-                id,
-                grade: btn.dataset.grade,
-                unit: btn.dataset.unit,
-                word: btn.dataset.word,
-                meaning: btn.dataset.meaning,
-                image: btn.dataset.image
-              };
+        container.querySelectorAll(".row-search-form").forEach((form) => {
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const vocabId = form.dataset.vocab;
+            const input = form.querySelector(".row-search-input");
+            const q = String(input?.value || "").trim();
+            if (!q) return;
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn) {
+              btn.disabled = true;
+              btn.textContent = "Đang tìm...";
             }
-            saveFlags(flagsNow);
-            renderGrid();
+            try {
+              const resp = await fetch("/api/search", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ query: q, perPage: 6 })
+              });
+              const res = await resp.json();
+              if (!resp.ok || !res.ok) throw new Error(res.error || "Search failed");
+              customSearchResults[vocabId] = { query: q, hits: res.hits || [] };
+              renderRows();
+              showToast(`Đã tìm thấy ${(res.hits || []).length} ảnh cho "${q}"`);
+            } catch (err) {
+              showToast("Lỗi tìm kiếm: " + err.message, true);
+              if (btn) {
+                btn.disabled = false;
+                btn.textContent = "Tìm thêm 6 ảnh";
+              }
+            }
+          });
+        });
+
+        container.querySelectorAll(".cand-pick-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const { grade, unit, vocab, url, preview, hitId, tags, query } = btn.dataset;
+            btn.disabled = true;
+            btn.classList.add("opacity-60");
+            showToast("Đang tải & nén WebP...");
+            try {
+              const resp = await fetch("/api/select-image", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  grade,
+                  unitId: unit,
+                  vocabId: vocab,
+                  url,
+                  previewURL: preview,
+                  hitId,
+                  tags,
+                  query
+                })
+              });
+              const res = await resp.json();
+              if (!resp.ok || !res.ok) throw new Error(res.error || "Select failed");
+
+              // Update local payload immediately
+              const gUnits = appPayload.grades[grade]?.units || [];
+              gUnits.forEach((u) => {
+                (u.vocab || []).forEach((item) => {
+                  if (item.id === vocab) {
+                    item.image = res.image;
+                    item.visualDirect = true;
+                  }
+                });
+              });
+              if (!appPayload.candidates) appPayload.candidates = {};
+              appPayload.candidates[vocab] = {
+                ...(appPayload.candidates[vocab] || {}),
+                query,
+                candidates: res.candidates || []
+              };
+              cacheBustMap[vocab] = res.cacheBust || Date.now();
+              updateGlobalStats();
+              populateUnits();
+              renderRows();
+              showToast(`Đã lưu ${res.image} vào data-${grade}.js!`);
+            } catch (err) {
+              showToast("Lỗi lưu ảnh: " + err.message, true);
+              btn.disabled = false;
+              btn.classList.remove("opacity-60");
+            }
+          });
+        });
+
+        container.querySelectorAll(".remove-img-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const { grade, unit, vocab } = btn.dataset;
+            btn.disabled = true;
+            try {
+              const resp = await fetch("/api/remove-image", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ grade, unitId: unit, vocabId: vocab })
+              });
+              const res = await resp.json();
+              if (!resp.ok || !res.ok) throw new Error(res.error || "Remove failed");
+
+              const gUnits = appPayload.grades[grade]?.units || [];
+              gUnits.forEach((u) => {
+                (u.vocab || []).forEach((item) => {
+                  if (item.id === vocab) {
+                    item.image = "";
+                    item.visualDirect = false;
+                  }
+                });
+              });
+              updateGlobalStats();
+              populateUnits();
+              renderRows();
+              showToast(`Đã bỏ ảnh & cập nhật data-${grade}.js!`);
+            } catch (err) {
+              showToast("Lỗi bỏ ảnh: " + err.message, true);
+              btn.disabled = false;
+            }
           });
         });
       }
@@ -219,53 +419,31 @@
           currentUnitId = "";
           populateUnits();
           renderControls();
-          renderGrid();
+          renderRows();
         });
       });
 
       document.getElementById("unit-select").addEventListener("change", (e) => {
         currentUnitId = e.target.value;
-        renderGrid();
+        renderRows();
       });
 
       document.getElementById("search-input").addEventListener("input", (e) => {
-        searchQuery = e.target.value;
-        renderGrid();
+        searchText = e.target.value;
+        renderRows();
       });
 
       document.querySelectorAll(".filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentFilter = btn.dataset.filter;
           renderControls();
-          renderGrid();
+          renderRows();
         });
       });
 
-      document.getElementById("btn-copy-flags").addEventListener("click", async () => {
-        const json = JSON.stringify(Object.values(loadFlags()), null, 2);
-        await navigator.clipboard.writeText(json);
-        alert("Đã sao chép JSON danh sách từ cần đổi ảnh!");
-      });
+      document.getElementById("btn-reload-data").addEventListener("click", fetchData);
 
-      document.getElementById("btn-download-flags").addEventListener("click", () => {
-        const json = JSON.stringify(Object.values(loadFlags()), null, 2);
-        const blob = new Blob([json], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "vga-flagged-images.json";
-        a.click();
-      });
-
-      document.getElementById("btn-clear-flags").addEventListener("click", () => {
-        if (!confirm("Xóa toàn bộ danh sách đánh dấu ảnh?")) return;
-        saveFlags({});
-        renderGrid();
-      });
-
-      updateFlagBadge();
-      populateUnits();
-      renderControls();
-      renderGrid();
+      fetchData();
     })();
   </script>
 </body>

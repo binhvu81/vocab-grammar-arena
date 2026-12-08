@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v6.0 — FLASHCARD TYPOGRAPHY CARD + GIỌNG NEURAL MP3
+ * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH v6.3 — FLASHCARD ACTIVE RECALL + NEURAL MP3
  * Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình
  * ============================================================================
  */
@@ -40,6 +40,8 @@
         null;
       return {
         id: v.id || `fc-${idx + 1}`,
+        raw: v,
+        _requeueCount: 0,
         word: v.word,
         phonetic: v.phonetic || "",
         meaning: v.meaning,
@@ -48,6 +50,13 @@
         audio: v.audio || ""
       };
     });
+  }
+
+  function updateRatingBarVisibility() {
+    const bar = getEl("fc-rating-bar");
+    if (bar) {
+      bar.classList.toggle("hidden", !isFlipped);
+    }
   }
 
   function setSpeakingUI(isSpeaking) {
@@ -87,6 +96,7 @@
     const nextBtn = getEl("btn-fc-next");
 
     setSpeakingUI(false);
+    updateRatingBarVisibility();
     if (cardInner) cardInner.classList.toggle("is-flipped", isFlipped);
     if (wordEl) wordEl.textContent = card.word;
     if (phonEl) {
@@ -126,6 +136,7 @@
     if (ctx?.sound) ctx.sound.playClick();
     const cardInner = getEl("fc-card-inner");
     if (cardInner) cardInner.classList.toggle("is-flipped", isFlipped);
+    updateRatingBarVisibility();
     if (!isFlipped) {
       speakCurrentWord({ immediate: true });
     } else if (ctx?.speech) {
@@ -148,6 +159,50 @@
     const flipBtn = getEl("btn-fc-flip");
     const shuffleBtn = getEl("btn-fc-shuffle");
     const startArenaBtn = getEl("btn-fc-start-arena");
+    const forgotBtn = getEl("btn-fc-forgot");
+    const rememberedBtn = getEl("btn-fc-remembered");
+
+    if (forgotBtn) {
+      forgotBtn.addEventListener("click", () => {
+        forgotBtn.blur();
+        const card = cards[currentIndex];
+        if (!card || !isFlipped) return;
+        if (typeof ctx?.onRateCard === "function") {
+          ctx.onRateCard(card, currentGrade, false, { isRequeued: (card._requeueCount || 0) > 0 });
+        }
+        const curRequeues = card._requeueCount || 0;
+        if (curRequeues < 2) {
+          cards.push({ ...card, _requeueCount: curRequeues + 1 });
+        }
+        if (ctx?.sound) ctx.sound.playClick();
+        if (currentIndex + 1 < cards.length) {
+          goToCard(currentIndex + 1);
+        } else {
+          isFlipped = false;
+          renderCard({ autoSpeak: false });
+          if (ctx?.showToast) ctx.showToast("🎉 Con đã xem hết bộ thẻ từ!");
+        }
+      });
+    }
+
+    if (rememberedBtn) {
+      rememberedBtn.addEventListener("click", () => {
+        rememberedBtn.blur();
+        const card = cards[currentIndex];
+        if (!card || !isFlipped) return;
+        if (typeof ctx?.onRateCard === "function") {
+          ctx.onRateCard(card, currentGrade, true, { isRequeued: (card._requeueCount || 0) > 0 });
+        }
+        if (ctx?.sound?.playCorrect) ctx.sound.playCorrect(1);
+        if (currentIndex + 1 < cards.length) {
+          goToCard(currentIndex + 1);
+        } else {
+          isFlipped = false;
+          renderCard({ autoSpeak: false });
+          if (ctx?.showToast) ctx.showToast("🎉 Tuyệt vời! Con đã hoàn thành bộ thẻ từ!");
+        }
+      });
+    }
 
     if (closeBtn) closeBtn.addEventListener("click", close);
     if (modal) {
@@ -315,6 +370,7 @@
     if (ctx?.speech) ctx.speech.stop();
     const modal = getEl("modal-flashcards");
     if (modal) modal.classList.add("hidden");
+    if (typeof ctx?.onClose === "function") ctx.onClose();
   }
 
   function isOpen() {

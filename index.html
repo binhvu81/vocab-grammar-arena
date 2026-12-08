@@ -486,15 +486,31 @@
           </div>
         </div>
 
-        <!-- NÚT ÔN SỔ TAY LỖI SAI CÁ NHÂN (TỰ ẨN KHI = 0) -->
-        <button id="btn-open-mistake-bank" type="button"
-          class="hidden btn-game w-full px-4 py-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-orange-50 to-rose-100 hover:from-amber-200 hover:to-rose-200 text-rose-900 border-2 border-amber-300 border-b-4 font-black text-sm sm:text-base flex items-center justify-between gap-2 shadow-sm transition">
-          <span class="flex items-center gap-2 min-w-0">
-            <span class="text-lg leading-none shrink-0" aria-hidden="true">📒</span>
-            <span class="truncate">Ôn lại <span id="mistake-bank-count">0</span> lỗi sai của con</span>
-          </span>
-          <span class="px-2.5 py-1 rounded-xl bg-white/80 text-rose-700 text-xs font-black shrink-0">Luyện ngay →</span>
-        </button>
+        <!-- ÔN TẬP THÔNG MINH HÔM NAY (SRS LEITNER 5 BẬC) -->
+        <div id="smart-review-wrap" class="hidden">
+          <button id="btn-open-smart-review" type="button"
+            class="hidden btn-game w-full px-4 py-3.5 rounded-2xl bg-gradient-to-r from-violet-100 via-fuchsia-50 to-amber-50 hover:from-violet-200 hover:to-amber-100 text-indigo-950 border-2 border-violet-300 border-b-4 font-black text-sm sm:text-base flex items-center justify-between gap-2 shadow-sm transition">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="text-lg leading-none shrink-0" aria-hidden="true">🧠</span>
+              <span class="truncate">Ôn tập thông minh hôm nay</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-xs font-black shrink-0">
+                <span id="smart-review-due-count">0</span> mục đến hạn
+              </span>
+            </span>
+            <span class="px-2.5 py-1 rounded-xl bg-white/90 text-violet-700 text-xs font-black shrink-0">Ôn ngay →</span>
+          </button>
+
+          <div id="smart-review-done-banner"
+            class="hidden w-full px-4 py-2.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-black text-xs sm:text-sm flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2">
+              <span aria-hidden="true">🧠</span>
+              <span>Ôn tập thông minh hôm nay</span>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black whitespace-nowrap">
+              ✅ Hôm nay đã ôn xong hết!
+            </span>
+          </div>
+        </div>
 
         <!-- BƯỚC 1: NHẬP HỌ TÊN & LỚP -->
         <div class="card-base bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-3">
@@ -590,6 +606,17 @@
               class="w-full min-h-[52px] px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none bg-slate-50 text-base sm:text-lg font-extrabold text-slate-800 cursor-pointer transition">
               <!-- Render động từ app.js -->
             </select>
+
+            <!-- Thanh Tiến độ Trí nhớ (Unit Mastery) -->
+            <div id="unit-mastery-wrap" class="hidden mt-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+                <span id="unit-mastery-text" class="text-slate-700">Độ thuộc bài: 0/0 từ (0%) • Thành thạo: 0</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden relative">
+                <div id="unit-mastery-bar-learning" class="absolute inset-y-0 left-0 bg-indigo-400 transition-all duration-300" style="width: 0%"></div>
+                <div id="unit-mastery-bar-mastered" class="absolute inset-y-0 left-0 bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1267,18 +1294,18 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL SỔ TAY LỖI SAI CÁ NHÂN (MISTAKE BANK) ===================== -->
-  <div id="modal-mistake-bank" class="hidden modal-backdrop fixed inset-0 z-[54] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65 backdrop-blur-sm">
+  <!-- ===================== MODAL ÔN TẬP THÔNG MINH HÔM NAY (SMART REVIEW HUB) ===================== -->
+  <div id="modal-smart-review" class="hidden modal-backdrop fixed inset-0 z-[54] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65 backdrop-blur-sm">
     <div class="card-base bg-white rounded-3xl w-full max-w-md shadow-2xl border-2 border-slate-100 overflow-hidden animate-pop">
-      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white flex items-center justify-between gap-2">
+      <div class="px-5 py-4 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 text-white flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="text-xl leading-none shrink-0" aria-hidden="true">📒</span>
+          <span class="text-xl leading-none shrink-0" aria-hidden="true">🧠</span>
           <div class="min-w-0">
-            <h3 class="font-black text-base sm:text-lg leading-tight truncate">Sổ tay Lỗi sai cá nhân</h3>
-            <p id="mb-grade-subtitle" class="text-xs font-bold text-amber-50 truncate">Khối 6 • Tự động xóa khi làm đúng lần đầu</p>
+            <h3 class="font-black text-base sm:text-lg leading-tight truncate">Ôn tập thông minh hôm nay</h3>
+            <p id="sr-grade-subtitle" class="text-xs font-bold text-violet-100 truncate">Khối 6 • Tối đa 12 mục ưu tiên/phiên</p>
           </div>
         </div>
-        <button id="btn-close-mistake-bank" type="button" aria-label="Đóng sổ tay lỗi sai"
+        <button id="btn-close-smart-review" type="button" aria-label="Đóng ôn tập thông minh"
           class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -1287,39 +1314,34 @@
       <div class="p-4 sm:p-5 space-y-4">
         <div class="p-3.5 rounded-2xl bg-fuchsia-50/70 border-2 border-fuchsia-200 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-black text-sm text-slate-900">Từ vựng cần ôn lại</span>
-            <span id="mb-vocab-count" class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 text-xs font-black">0 từ</span>
+            <span class="font-black text-sm text-slate-900">Từ vựng đến hạn</span>
+            <span id="sr-vocab-due-badge" class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 text-xs font-black">0 từ</span>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-mb-audio-spelling" type="button"
-              class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-fuchsia-100 text-fuchsia-800 border-2 border-fuchsia-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
-              Nghe &amp; Ghép từ
-            </button>
-            <button id="btn-mb-speed-match" type="button"
-              class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
-              Speed Match
-            </button>
-          </div>
+          <p class="text-[11px] font-bold text-slate-600">Box 0–1: Chạm ghép chữ • Box 2+: Tự gõ &amp; Che từ ví dụ</p>
+          <button id="btn-sr-vocab" type="button"
+            class="btn-game w-full py-2.5 px-3 rounded-xl bg-white hover:bg-fuchsia-100 text-fuchsia-800 border-2 border-fuchsia-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+            🧠 Ôn Từ vựng đến hạn
+          </button>
         </div>
 
         <div class="p-3.5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-black text-sm text-slate-900">Ngữ pháp &amp; Ghép câu cần ôn</span>
+            <span class="font-black text-sm text-slate-900">Ngữ pháp &amp; Câu đến hạn</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button id="btn-mb-grammar-ninja" type="button"
+            <button id="btn-sr-grammar" type="button"
               class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-indigo-100 text-indigo-800 border-2 border-indigo-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
-              Grammar (<span id="mb-grammar-count">0</span>)
+              Grammar (<span id="sr-grammar-count">0</span>)
             </button>
-            <button id="btn-mb-sentence-builder" type="button"
+            <button id="btn-sr-sentence" type="button"
               class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border-2 border-amber-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
-              Ghép câu (<span id="mb-sentence-count">0</span>)
+              Ghép câu (<span id="sr-sentence-count">0</span>)
             </button>
           </div>
         </div>
 
         <p class="text-xs font-bold text-slate-500 text-center">
-          Mỗi câu/từ tự làm đúng ngay lần đầu trong phiên ôn sẽ được tự động gạch khỏi Sổ tay Lỗi sai!
+          Hoàn thành phiên ôn vẫn tính vào Nhiệm vụ 5 phút &amp; Chuỗi ngày học!
         </p>
       </div>
     </div>
@@ -1390,6 +1412,18 @@
           </div>
         </div>
 
+        <!-- Tự đánh giá Active Recall (chỉ hiện khi lật mặt sau) -->
+        <div id="fc-rating-bar" class="hidden grid grid-cols-2 gap-2.5">
+          <button id="btn-fc-forgot" type="button"
+            class="btn-game min-h-[48px] px-3 py-2.5 rounded-2xl bg-amber-50 hover:bg-rose-50 text-rose-700 border-2 border-rose-300 border-b-4 font-black text-sm sm:text-base flex items-center justify-center gap-1.5 transition">
+            <span>😅 Chưa nhớ</span>
+          </button>
+          <button id="btn-fc-remembered" type="button"
+            class="btn-game min-h-[48px] px-3 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white border-2 border-emerald-600 border-b-4 font-black text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-sm transition">
+            <span>✅ Đã nhớ</span>
+          </button>
+        </div>
+
         <!-- Điều hướng thẻ -->
         <div class="grid grid-cols-4 gap-2 items-stretch">
           <button id="btn-fc-prev" type="button"
@@ -1420,9 +1454,9 @@
 
           <!-- Nút Vào thi đấu ngay -->
           <button id="btn-fc-start-arena" type="button"
-            class="btn-game flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-4 font-black text-base sm:text-lg shadow-md whitespace-nowrap transition-all">
-            <i data-lucide="play" class="w-5 h-5 fill-current shrink-0"></i>
-            <span id="fc-start-label">Chọn trò chơi ở Bước 3</span>
+            class="btn-game flex-1 min-w-0 min-h-[48px] inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-4 font-black text-sm sm:text-base shadow-md transition-all">
+            <i data-lucide="play" class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0"></i>
+            <span id="fc-start-label" class="truncate">Chọn trò chơi ở Bước 3</span>
           </button>
         </div>
       </div>

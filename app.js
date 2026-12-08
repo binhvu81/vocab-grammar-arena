@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH — v6.2
+ * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH — v6.3
  * ============================================================================
  * Phân hệ:
  *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
@@ -26,12 +26,15 @@
     DAILY_QUEST: "vga_daily_quest_v1",
     STREAK: "vga_streak_v1",
     MISTAKE_BANK: "vga_mistake_bank_v1",
+    SRS: "vga_srs_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
   };
 
   const GRAMMAR_NINJA_ROUND_LIMIT = 15;
   const SENTENCE_BUILDER_ROUND_LIMIT = 15;
   const COMPREHENSIVE_ROUND_LIMIT = 20;
+  const SRS_BOX_INTERVALS = [1, 3, 7, 14, 30];
+  const MAX_SMART_REVIEW_ITEMS = 12;
 
   const COMPREHENSIVE_REVIEW_SPECS = [
     { suffix: "mid1", title: "🎯 Tổng ôn Giữa HK1 (Unit 1–3)", unitNums: [1, 2, 3] },
@@ -1103,19 +1106,23 @@
   const teacherAuth = new TeacherAuthStore();
   const leaderboard = new LeaderboardStore();
 
-  class MistakeBankStore {
+  class SRSStore {
     _readAll() {
       try {
-        const raw = safeStorageGet(STORAGE_KEYS.MISTAKE_BANK);
+        const raw = safeStorageGet(STORAGE_KEYS.SRS);
         const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === "object" ? parsed : {};
+        return {
+          version: 1,
+          migratedMistakeBank: Boolean(parsed.migratedMistakeBank),
+          grades: parsed.grades && typeof parsed.grades === "object" ? parsed.grades : {}
+        };
       } catch {
-        return {};
+        return { version: 1, migratedMistakeBank: false, grades: {} };
       }
     }
 
     _writeAll(data) {
-      return safeStorageSet(STORAGE_KEYS.MISTAKE_BANK, JSON.stringify(data));
+      return safeStorageSet(STORAGE_KEYS.SRS, JSON.stringify(data));
     }
 
     _entityKey(bucket, obj) {
@@ -1126,60 +1133,225 @@
       return `s:${String(obj.sentence || "").trim().toLowerCase()}`;
     }
 
-    getGradeBucket(grade) {
-      const all = this._readAll();
-      const g = all[String(grade)] || {};
-      return {
-        vocab: Array.isArray(g.vocab) ? g.vocab : [],
-        grammar: Array.isArray(g.grammar) ? g.grammar : [],
-        sentences: Array.isArray(g.sentences) ? g.sentences : []
+    _ensureBucket(data, grade, bucket) {
+      const gKey = String(grade);
+      if (!data.grades[gKey] || typeof data.grades[gKey] !== "object") {
+        data.grades[gKey] = { vocab: {}, grammar: {}, sentences: {} };
+      }
+      if (!data.grades[gKey][bucket] || typeof data.grades[gKey][bucket] !== "object") {
+        data.grades[gKey][bucket] = {};
+      }
+      return data.grades[gKey][bucket];
+    }
+
+    migrateFromMistakeBankIfNeeded() {
+      const data = this._readAll();
+      if (data.migratedMistakeBank) return false;
+      const todayKey = getVietnamDateKey();
+      let migratedAny = false;
+      try {
+        const rawMb = safeStorageGet(STORAGE_KEYS.MISTAKE_BANK);
+        const mb = rawMb ? JSON.parse(rawMb) : null;
+        if (mb && typeof mb === "object") {
+          Object.keys(mb).forEach((gKey) => {
+            const gBucket = mb[gKey];
+            if (!gBucket || typeof gBucket !== "object") return;
+            ["vocab", "grammar", "sentences"].forEach((bucket) => {
+              const arr = Array.isArray(gBucket[bucket]) ? gBucket[bucket] : [];
+              if (!arr.length) return;
+              const target = this._ensureBucket(data, gKey, bucket);
+              arr.forEach((item) => {
+                const k = this._entityKey(bucket, item);
+                if (!k || target[k]) return;
+                target[k] = {
+                  box: 0,
+                  nextReview: todayKey,
+                  lastReviewed: "",
+                  promotedDate: "",
+                  lapses: 1
+                };
+                migratedAny = true;
+              });
+            });
+          });
+        }
+      } catch {
+        // ignore migration parse error
+      }
+      data.migratedMistakeBank = true;
+      this._writeAll(data);
+      return migratedAny;
+    }
+
+    getRecord(grade, bucket, objOrKey) {
+      const key = typeof objOrKey === "string" ? objOrKey : this._entityKey(bucket, objOrKey);
+      if (!key) return null;
+      const data = this._readAll();
+      const map = data.grades?.[String(grade)]?.[bucket];
+      return map && map[key] ? map[key] : null;
+    }
+
+    recordCorrect(grade, bucket, obj, { isRetry = false, isSmartReview = false, wasMissedInSession = false } = {}) {
+      if (!grade || !bucket || !obj) return null;
+      const key = this._entityKey(bucket, obj);
+      if (!key) return null;
+
+      const todayKey = getVietnamDateKey();
+      const data = this._readAll();
+      const map = this._ensureBucket(data, grade, bucket);
+      const rec = map[key] || null;
+
+      if (isRetry || wasMissedInSession) {
+        if (isSmartReview && rec) {
+          rec.nextReview = addDaysToDateKey(todayKey, 1);
+          rec.lastReviewed = todayKey;
+          map[key] = rec;
+          this._writeAll(data);
+        }
+        return rec;
+      }
+
+      if (rec && rec.promotedDate === todayKey) {
+        rec.lastReviewed = todayKey;
+        map[key] = rec;
+        this._writeAll(data);
+        return rec;
+      }
+
+      const nextBox = rec ? Math.min(4, Number(rec.box || 0) + 1) : 1;
+      const days = SRS_BOX_INTERVALS[nextBox] || 1;
+      const nextRec = {
+        box: nextBox,
+        nextReview: addDaysToDateKey(todayKey, days),
+        lastReviewed: todayKey,
+        promotedDate: todayKey,
+        lapses: rec ? Number(rec.lapses || 0) : 0
       };
+      map[key] = nextRec;
+      this._writeAll(data);
+      return nextRec;
     }
 
-    getTotalCount(grade) {
-      const b = this.getGradeBucket(grade);
-      return b.vocab.length + b.grammar.length + b.sentences.length;
-    }
-
-    addMistake(grade, bucket, obj) {
-      if (!grade || !bucket || !obj) return;
-      const gKey = String(grade);
-      const all = this._readAll();
-      const cur = this.getGradeBucket(gKey);
-      const list = cur[bucket];
-      if (!Array.isArray(list)) return;
-
+    recordWrong(grade, bucket, obj) {
+      if (!grade || !bucket || !obj) return null;
       const key = this._entityKey(bucket, obj);
-      if (!key) return;
-      if (list.some((item) => this._entityKey(bucket, item) === key)) return;
+      if (!key) return null;
 
-      const cleanCopy = { ...obj };
-      delete cleanCopy.isRetry;
-      list.push(cleanCopy);
-      all[gKey] = cur;
-      this._writeAll(all);
+      const todayKey = getVietnamDateKey();
+      const data = this._readAll();
+      const map = this._ensureBucket(data, grade, bucket);
+      const prev = map[key] || null;
+      const nextRec = {
+        box: 0,
+        nextReview: todayKey,
+        lastReviewed: todayKey,
+        promotedDate: "",
+        lapses: (prev ? Number(prev.lapses || 0) : 0) + 1
+      };
+      map[key] = nextRec;
+      this._writeAll(data);
+      return nextRec;
     }
 
-    removeMistake(grade, bucket, obj) {
-      if (!grade || !bucket || !obj) return false;
-      const gKey = String(grade);
-      const all = this._readAll();
-      const cur = this.getGradeBucket(gKey);
-      const list = cur[bucket];
-      if (!Array.isArray(list) || !list.length) return false;
+    resolveCanonicalMap(grade, bucket) {
+      const units = window.APP_DATA?.grades?.[String(grade)]?.units || [];
+      const map = new Map();
+      units.forEach((u) => {
+        const list = Array.isArray(u?.[bucket]) ? u[bucket] : [];
+        list.forEach((item) => {
+          const k = this._entityKey(bucket, item);
+          if (k && !map.has(k)) map.set(k, item);
+        });
+      });
+      return map;
+    }
 
-      const key = this._entityKey(bucket, obj);
-      const next = list.filter((item) => this._entityKey(bucket, item) !== key);
-      if (next.length === list.length) return false;
+    getDueItems(grade, bucket, cap = MAX_SMART_REVIEW_ITEMS) {
+      const todayKey = getVietnamDateKey();
+      const data = this._readAll();
+      const recMap = data.grades?.[String(grade)]?.[bucket] || {};
+      const canonical = this.resolveCanonicalMap(grade, bucket);
+      const due = [];
 
-      cur[bucket] = next;
-      all[gKey] = cur;
-      this._writeAll(all);
-      return true;
+      Object.keys(recMap).forEach((k) => {
+        const rec = recMap[k];
+        if (!rec || !rec.nextReview || rec.nextReview > todayKey) return;
+        const item = canonical.get(k);
+        if (!item) return;
+        due.push({ item, rec });
+      });
+
+      due.sort((a, b) => {
+        const boxA = Number(a.rec.box || 0);
+        const boxB = Number(b.rec.box || 0);
+        if (boxA !== boxB) return boxA - boxB;
+        if (a.rec.nextReview !== b.rec.nextReview) {
+          return a.rec.nextReview < b.rec.nextReview ? -1 : 1;
+        }
+        return Number(b.rec.lapses || 0) - Number(a.rec.lapses || 0);
+      });
+
+      const items = due.slice(0, cap).map((entry) => ({
+        ...entry.item,
+        srsBox: Number(entry.rec.box || 0)
+      }));
+
+      return { totalDue: due.length, items };
+    }
+
+    getGradeOverview(grade) {
+      const todayKey = getVietnamDateKey();
+      const data = this._readAll();
+      const g = data.grades?.[String(grade)] || {};
+      const counts = { totalTracked: 0, vocabDue: 0, grammarDue: 0, sentencesDue: 0, totalDue: 0 };
+
+      [["vocab", "vocabDue"], ["grammar", "grammarDue"], ["sentences", "sentencesDue"]].forEach(([bucket, dueKey]) => {
+        const recMap = g[bucket] || {};
+        const canonical = this.resolveCanonicalMap(grade, bucket);
+        Object.keys(recMap).forEach((k) => {
+          if (!canonical.has(k)) return;
+          counts.totalTracked += 1;
+          const rec = recMap[k];
+          if (rec && rec.nextReview && rec.nextReview <= todayKey) {
+            counts[dueKey] += 1;
+            counts.totalDue += 1;
+          }
+        });
+      });
+
+      return counts;
+    }
+
+    getUnitVocabMastery(grade, unit) {
+      const vocab = Array.isArray(unit?.vocab) ? unit.vocab : [];
+      const total = vocab.length;
+      if (total === 0) return { total: 0, learningCount: 0, masteredCount: 0, pct: 0, masteredPct: 0 };
+
+      const data = this._readAll();
+      const recMap = data.grades?.[String(grade)]?.vocab || {};
+      let learningCount = 0;
+      let masteredCount = 0;
+
+      vocab.forEach((v) => {
+        const k = this._entityKey("vocab", v);
+        const rec = recMap[k];
+        if (!rec) return;
+        const box = Number(rec.box || 0);
+        if (box >= 1) learningCount += 1;
+        if (box >= 3) masteredCount += 1;
+      });
+
+      return {
+        total,
+        learningCount,
+        masteredCount,
+        pct: Math.round((learningCount / total) * 100),
+        masteredPct: Math.round((masteredCount / total) * 100)
+      };
     }
   }
 
-  const mistakeBank = new MistakeBankStore();
+  const srs = new SRSStore();
   const savedAvatar = safeStorageGet(STORAGE_KEYS.PLAYER_AVATAR);
   const initialPlayerName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
 
@@ -1251,18 +1423,24 @@
     dqProgressBar: document.getElementById("dq-progress-bar"),
     dqCompleteBanner: document.getElementById("dq-complete-banner"),
 
-    btnOpenMistakeBank: document.getElementById("btn-open-mistake-bank"),
-    mistakeBankCount: document.getElementById("mistake-bank-count"),
-    modalMistakeBank: document.getElementById("modal-mistake-bank"),
-    btnCloseMistakeBank: document.getElementById("btn-close-mistake-bank"),
-    mbGradeSubtitle: document.getElementById("mb-grade-subtitle"),
-    mbVocabCount: document.getElementById("mb-vocab-count"),
-    mbGrammarCount: document.getElementById("mb-grammar-count"),
-    mbSentenceCount: document.getElementById("mb-sentence-count"),
-    btnMbAudioSpelling: document.getElementById("btn-mb-audio-spelling"),
-    btnMbSpeedMatch: document.getElementById("btn-mb-speed-match"),
-    btnMbGrammarNinja: document.getElementById("btn-mb-grammar-ninja"),
-    btnMbSentenceBuilder: document.getElementById("btn-mb-sentence-builder"),
+    smartReviewWrap: document.getElementById("smart-review-wrap"),
+    btnOpenSmartReview: document.getElementById("btn-open-smart-review"),
+    smartReviewDueCount: document.getElementById("smart-review-due-count"),
+    smartReviewDoneBanner: document.getElementById("smart-review-done-banner"),
+    modalSmartReview: document.getElementById("modal-smart-review"),
+    btnCloseSmartReview: document.getElementById("btn-close-smart-review"),
+    srGradeSubtitle: document.getElementById("sr-grade-subtitle"),
+    srVocabDueBadge: document.getElementById("sr-vocab-due-badge"),
+    btnSrVocab: document.getElementById("btn-sr-vocab"),
+    btnSrGrammar: document.getElementById("btn-sr-grammar"),
+    srGrammarCount: document.getElementById("sr-grammar-count"),
+    btnSrSentence: document.getElementById("btn-sr-sentence"),
+    srSentenceCount: document.getElementById("sr-sentence-count"),
+
+    unitMasteryWrap: document.getElementById("unit-mastery-wrap"),
+    unitMasteryText: document.getElementById("unit-mastery-text"),
+    unitMasteryBarLearning: document.getElementById("unit-mastery-bar-learning"),
+    unitMasteryBarMastered: document.getElementById("unit-mastery-bar-mastered"),
 
     soloNameLockedCard: document.getElementById("solo-name-locked-card"),
     soloLockedAvatar: document.getElementById("solo-locked-avatar"),
@@ -1647,7 +1825,7 @@
       !dom.modalTeacherPin.classList.contains("hidden") ||
       !dom.modalTeacherPanel.classList.contains("hidden") ||
       !dom.modalConfirm.classList.contains("hidden") ||
-      Boolean(dom.modalMistakeBank && !dom.modalMistakeBank.classList.contains("hidden")) ||
+      Boolean(dom.modalSmartReview && !dom.modalSmartReview.classList.contains("hidden")) ||
       Boolean(window.VGAFlashcards && window.VGAFlashcards.isOpen()) ||
       Boolean(window.VGAGrammarGuide && window.VGAGrammarGuide.isOpen())
     );
@@ -1660,7 +1838,8 @@
     dom.screenResult.classList.toggle("hidden", target !== "result");
     if (target === "lobby") {
       renderDailyQuestAndStreak();
-      renderMistakeBankButton();
+      renderSmartReviewCard();
+      renderUnitMasteryBar();
       renderPlayerNameUI();
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1838,7 +2017,8 @@
         renderGradeSelector();
         renderUnitSelector();
         renderModeCards();
-        renderMistakeBankButton();
+        renderSmartReviewCard();
+        renderUnitMasteryBar();
       });
     });
   }
@@ -1859,6 +2039,13 @@
       const d = String(date.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
     }
+  }
+
+  function addDaysToDateKey(dateKey, days) {
+    const [y, m, d] = String(dateKey || "").split("-").map(Number);
+    if (!y || !m || !d) return dateKey;
+    const dt = new Date(Date.UTC(y, m - 1, d + Number(days || 0)));
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
   }
 
   function diffDateKeys(fromKey, toKey) {
@@ -2047,65 +2234,96 @@
     }
   }
 
-  function renderMistakeBankButton() {
-    const count = mistakeBank.getTotalCount(state.selectedGrade);
-    if (dom.mistakeBankCount) dom.mistakeBankCount.textContent = String(count);
-    if (dom.btnOpenMistakeBank) {
-      dom.btnOpenMistakeBank.classList.toggle("hidden", count === 0);
+  function renderSmartReviewCard() {
+    const ov = srs.getGradeOverview(state.selectedGrade);
+    if (!dom.smartReviewWrap) return;
+
+    if (ov.totalTracked === 0) {
+      dom.smartReviewWrap.classList.add("hidden");
+      return;
     }
+    dom.smartReviewWrap.classList.remove("hidden");
+
+    const hasDue = ov.totalDue > 0;
+    if (dom.btnOpenSmartReview) dom.btnOpenSmartReview.classList.toggle("hidden", !hasDue);
+    if (dom.smartReviewDoneBanner) dom.smartReviewDoneBanner.classList.toggle("hidden", hasDue);
+    if (dom.smartReviewDueCount) dom.smartReviewDueCount.textContent = String(ov.totalDue);
   }
 
-  function openMistakeBankModal() {
-    const bucket = mistakeBank.getGradeBucket(state.selectedGrade);
-    const total = bucket.vocab.length + bucket.grammar.length + bucket.sentences.length;
-    if (total === 0) {
-      showGlobalToast("Con chưa có lỗi sai nào cần ôn ở khối này!");
-      renderMistakeBankButton();
+  function renderUnitMasteryBar() {
+    if (!dom.unitMasteryWrap) return;
+    const unit = getSelectedUnit();
+    if (!unit || unit.isComprehensiveReview || !Array.isArray(unit.vocab) || unit.vocab.length === 0) {
+      dom.unitMasteryWrap.classList.add("hidden");
+      return;
+    }
+    const m = srs.getUnitVocabMastery(state.selectedGrade, unit);
+    dom.unitMasteryWrap.classList.remove("hidden");
+    if (dom.unitMasteryText) {
+      dom.unitMasteryText.textContent = `Độ thuộc bài: ${m.learningCount}/${m.total} từ (${m.pct}%) • Thành thạo: ${m.masteredCount}`;
+    }
+    if (dom.unitMasteryBarLearning) dom.unitMasteryBarLearning.style.width = `${m.pct}%`;
+    if (dom.unitMasteryBarMastered) dom.unitMasteryBarMastered.style.width = `${m.masteredPct}%`;
+  }
+
+  function openSmartReviewModal() {
+    const ov = srs.getGradeOverview(state.selectedGrade);
+    if (ov.totalDue === 0) {
+      showGlobalToast("Hôm nay đã ôn xong hết! 🎉");
+      renderSmartReviewCard();
       return;
     }
     sound.playClick();
-    if (dom.mbGradeSubtitle) {
-      dom.mbGradeSubtitle.textContent = `Khối ${state.selectedGrade} • Tự động xóa khi làm đúng lần đầu`;
+    const vocabCap = Math.min(MAX_SMART_REVIEW_ITEMS, ov.vocabDue);
+    const grammarCap = Math.min(MAX_SMART_REVIEW_ITEMS, ov.grammarDue);
+    const sentenceCap = Math.min(MAX_SMART_REVIEW_ITEMS, ov.sentencesDue);
+
+    if (dom.srGradeSubtitle) {
+      dom.srGradeSubtitle.textContent = `Khối ${state.selectedGrade} • Tối đa ${MAX_SMART_REVIEW_ITEMS} mục ưu tiên/phiên`;
     }
-    if (dom.mbVocabCount) dom.mbVocabCount.textContent = `${bucket.vocab.length} từ`;
-    if (dom.mbGrammarCount) dom.mbGrammarCount.textContent = String(bucket.grammar.length);
-    if (dom.mbSentenceCount) dom.mbSentenceCount.textContent = String(bucket.sentences.length);
+    if (dom.srVocabDueBadge) {
+      dom.srVocabDueBadge.textContent = ov.vocabDue > vocabCap ? `${vocabCap}/${ov.vocabDue} từ` : `${vocabCap} từ`;
+    }
+    if (dom.srGrammarCount) dom.srGrammarCount.textContent = String(grammarCap);
+    if (dom.srSentenceCount) dom.srSentenceCount.textContent = String(sentenceCap);
 
-    if (dom.btnMbAudioSpelling) dom.btnMbAudioSpelling.disabled = bucket.vocab.length < 1;
-    if (dom.btnMbSpeedMatch) dom.btnMbSpeedMatch.disabled = bucket.vocab.length < 2;
-    if (dom.btnMbGrammarNinja) dom.btnMbGrammarNinja.disabled = bucket.grammar.length < 1;
-    if (dom.btnMbSentenceBuilder) dom.btnMbSentenceBuilder.disabled = bucket.sentences.length < 1;
+    if (dom.btnSrVocab) dom.btnSrVocab.disabled = ov.vocabDue < 1;
+    if (dom.btnSrGrammar) dom.btnSrGrammar.disabled = ov.grammarDue < 1;
+    if (dom.btnSrSentence) dom.btnSrSentence.disabled = ov.sentencesDue < 1;
 
-    if (dom.modalMistakeBank) {
-      dom.modalMistakeBank.classList.remove("hidden");
-      renderIcons(dom.modalMistakeBank);
+    if (dom.modalSmartReview) {
+      dom.modalSmartReview.classList.remove("hidden");
+      renderIcons(dom.modalSmartReview);
     }
   }
 
-  function closeMistakeBankModal() {
-    if (dom.modalMistakeBank) dom.modalMistakeBank.classList.add("hidden");
+  function closeSmartReviewModal() {
+    if (dom.modalSmartReview) dom.modalSmartReview.classList.add("hidden");
   }
 
-  function startMistakeBankMode(mode) {
-    const bucket = mistakeBank.getGradeBucket(state.selectedGrade);
-    const unit = {
-      id: `g${state.selectedGrade}-mistake-bank`,
-      title: `Sổ tay Lỗi sai (Khối ${state.selectedGrade})`,
-      topic: "Ôn lại các lỗi sai cá nhân",
-      vocab: bucket.vocab,
-      grammar: bucket.grammar,
-      sentences: bucket.sentences
-    };
-    if (!isUnitPlayableForMode(unit, mode)) {
-      showGlobalToast("Chưa đủ lỗi sai cho chế độ này!");
+  function startSmartReviewMode(mode) {
+    const gStr = String(state.selectedGrade);
+    const bucket = mode === "audio-spelling" ? "vocab" : mode === "grammar-ninja" ? "grammar" : "sentences";
+    const { items } = srs.getDueItems(gStr, bucket, MAX_SMART_REVIEW_ITEMS);
+    if (!items.length) {
+      showGlobalToast("Không còn mục nào đến hạn cho chế độ này!");
+      renderSmartReviewCard();
       return;
     }
-    closeMistakeBankModal();
+    const unit = {
+      id: `g${gStr}-smart-review`,
+      title: `Ôn tập thông minh (Khối ${gStr})`,
+      topic: "Spaced Repetition (Leitner 5 bậc)",
+      vocab: bucket === "vocab" ? items : [],
+      grammar: bucket === "grammar" ? items : [],
+      sentences: bucket === "sentences" ? items : []
+    };
+    closeSmartReviewModal();
     startGame({
-      grade: state.selectedGrade,
+      grade: gStr,
       mode,
       unit,
-      isMistakeBank: true
+      isSmartReview: true
     });
   }
 
@@ -2285,7 +2503,7 @@
 
   function startGame(practiceConfig = null, { skipGrammarGuide = false } = {}) {
     const isMistakeLoop = Boolean(practiceConfig);
-    const isMistakeBank = Boolean(practiceConfig?.isMistakeBank);
+    const isSmartReview = Boolean(practiceConfig?.isSmartReview);
     const isTeamMode = !isMistakeLoop && state.matchType === "team";
 
     const grade = isMistakeLoop ? practiceConfig.grade : state.selectedGrade;
@@ -2371,9 +2589,8 @@
 
     state.game = {
       isMistakeLoop,
-      isMistakeBank,
-      bankMissedIds: new Set(),
-      bankClearedCount: 0,
+      isSmartReview,
+      sessionMissedKeys: new Set(),
       isPractice: isMistakeLoop,
       isTeamMode,
       pace, // "timed" | "practice"
@@ -2583,12 +2800,9 @@
     }
 
     if (!g.isTeamMode && sourceBucket && sourceObj) {
-      if (g.isMistakeBank) {
-        g.bankMissedIds.add(mistakeBank._entityKey(sourceBucket, sourceObj));
-      } else {
-        mistakeBank.addMistake(g.grade, sourceBucket, sourceObj);
-        renderMistakeBankButton();
-      }
+      const srsKey = srs._entityKey(sourceBucket, sourceObj);
+      if (srsKey) g.sessionMissedKeys.add(srsKey);
+      srs.recordWrong(g.grade, sourceBucket, sourceObj);
     }
 
     sound.playWrong();
@@ -2923,6 +3137,38 @@
     return /[\p{L}\p{N}]/u.test(String(ch || ""));
   }
 
+  function buildClozeExample(example, word) {
+    const cleanEx = String(example || "").trim();
+    const cleanWord = String(word || "").trim();
+    if (!cleanEx || !cleanWord) return { matched: false, html: "" };
+
+    const escaped = escapeRegExp(cleanWord);
+    const re = new RegExp(`(^|[^A-Za-z0-9])(${escaped})(?=$|[^A-Za-z0-9])`, "i");
+    if (!re.test(cleanEx)) return { matched: false, html: "" };
+
+    const m = re.exec(cleanEx);
+    const prefix = m ? m[1] : "";
+    const before = cleanEx.slice(0, m.index) + prefix;
+    const after = cleanEx.slice(m.index + m[0].length);
+    return {
+      matched: true,
+      html: `${escapeHtml(before)}<span class="inline-block px-2.5 py-0.5 mx-0.5 rounded-lg bg-indigo-100 text-indigo-800 border border-indigo-300 font-black tracking-wider">_______</span>${escapeHtml(after)}`
+    };
+  }
+
+  function buildWordLengthPattern(word) {
+    return String(word || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((tok) =>
+        Array.from(tok)
+          .map((ch) => (isFillableSpellingChar(ch) ? "_" : ch))
+          .join(" ")
+      )
+      .join("   ");
+  }
+
   function buildAudioSpellingModel(item, idSuffix = "", isRetry = false) {
     const rawWord = String(item?.word || "").trim();
     const rawTokens = rawWord.split(/\s+/).filter(Boolean);
@@ -2965,6 +3211,7 @@
       audio: item?.audio || "",
       tokens,
       tokenStates,
+      srsBox: Number.isFinite(Number(item?.srsBox)) ? Number(item.srsBox) : 0,
       isRetry: Boolean(isRetry || item?.isRetry)
     };
   }
@@ -2977,11 +3224,12 @@
     const items = sourceList.map((v, idx) =>
       buildAudioSpellingModel(v, `-i${idx}`, Boolean(v?.isRetry))
     );
+    const firstBox = items[0]?.srsBox || 0;
 
     g.modeData = {
       items,
       currentIndex: 0,
-      inputMode: "tap", // "tap" | "type"
+      inputMode: g.isSmartReview && firstBox >= 2 ? "type" : "tap", // Progressive Recall
       activeTokenIndex: 0,
       typedValue: "",
       solvedCorrectly: false,
@@ -3113,6 +3361,13 @@
                   </span>`
                 : ""
             }
+            ${
+              g.isSmartReview
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-violet-100 text-violet-800 border border-violet-200 font-black text-xs">
+                    🧠 Box ${item.srsBox}${item.srsBox >= 2 ? " • Active Recall" : ""}
+                  </span>`
+                : ""
+            }
           </div>
 
           <button type="button" id="btn-as-mode-toggle"
@@ -3213,7 +3468,24 @@
           </div>
         `
             : `
-          <!-- Chế độ tự gõ phím -->
+          <!-- Chế độ tự gõ phím (hỗ trợ Cloze khi ôn Box >= 2) -->
+          ${(() => {
+            if (!g.isSmartReview || item.srsBox < 2) return "";
+            const cloze = buildClozeExample(item.example, item.word);
+            if (cloze.matched) {
+              return `
+                <div class="p-3.5 rounded-2xl bg-white/95 border-2 border-indigo-200 text-center max-w-xl mx-auto space-y-1">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Điền từ vào câu ví dụ</div>
+                  <div class="text-sm sm:text-base font-bold text-slate-800 leading-relaxed">${cloze.html}</div>
+                </div>
+              `;
+            }
+            return `
+              <div class="text-center font-mono text-base sm:text-lg font-black tracking-wider text-indigo-700 bg-white/90 px-4 py-2 rounded-xl border border-indigo-200 max-w-md mx-auto">
+                ${escapeHtml(buildWordLengthPattern(item.word))}
+              </div>
+            `;
+          })()}
           <form id="as-type-form" class="space-y-3 max-w-md mx-auto">
             <input id="as-input" type="text"
               value="${escapeHtml(md.typedValue)}"
@@ -3358,6 +3630,10 @@
       updateHUD();
     }
     if (md.currentIndex < md.items.length) {
+      if (g.isSmartReview) {
+        const nextBox = md.items[md.currentIndex]?.srsBox || 0;
+        md.inputMode = nextBox >= 2 ? "type" : "tap";
+      }
       renderAudioSpelling({ autoSpeak: true });
     } else {
       finishGame(true);
@@ -3370,8 +3646,13 @@
     md.solvedCorrectly = true;
     g.locked = true;
     registerCorrect({ isRetry: Boolean(item.isRetry) });
-    if (g.isMistakeBank && !item.isRetry && !g.bankMissedIds.has(mistakeBank._entityKey("vocab", item.raw))) {
-      if (mistakeBank.removeMistake(g.grade, "vocab", item.raw)) g.bankClearedCount += 1;
+    if (!g.isTeamMode && item.raw) {
+      const k = srs._entityKey("vocab", item.raw);
+      srs.recordCorrect(g.grade, "vocab", item.raw, {
+        isRetry: Boolean(item.isRetry),
+        isSmartReview: g.isSmartReview,
+        wasMissedInSession: g.sessionMissedKeys.has(k)
+      });
     }
 
     const winTitle = md.stealActive
@@ -3922,8 +4203,13 @@
         g.completedCount = Math.min(g.totalTarget, md.masteredIds.size);
         updateHUD();
       }
-      if (g.isMistakeBank && matchedItem && !isFiller && !isRetryWord && !g.bankMissedIds.has(mistakeBank._entityKey("vocab", matchedItem))) {
-        if (mistakeBank.removeMistake(g.grade, "vocab", matchedItem)) g.bankClearedCount += 1;
+      if (!g.isTeamMode && matchedItem && !isFiller) {
+        const k = srs._entityKey("vocab", matchedItem);
+        srs.recordCorrect(g.grade, "vocab", matchedItem, {
+          isRetry: Boolean(isRetryWord),
+          isSmartReview: g.isSmartReview,
+          wasMissedInSession: g.sessionMissedKeys.has(k)
+        });
       }
 
       if (g.isTeamMode) {
@@ -4394,8 +4680,13 @@
         "gn-option btn-game w-full p-3.5 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 bg-emerald-500 text-white border-emerald-600 animate-pop";
 
       registerCorrect({ isRetry: Boolean(q.isRetry) });
-      if (g.isMistakeBank && !q.isRetry && !g.bankMissedIds.has(mistakeBank._entityKey("grammar", q))) {
-        if (mistakeBank.removeMistake(g.grade, "grammar", q)) g.bankClearedCount += 1;
+      if (!g.isTeamMode) {
+        const k = srs._entityKey("grammar", q);
+        srs.recordCorrect(g.grade, "grammar", q, {
+          isRetry: Boolean(q.isRetry),
+          isSmartReview: g.isSmartReview,
+          wasMissedInSession: g.sessionMissedKeys.has(k)
+        });
       }
       const winTitle = md.stealActive
         ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
@@ -4810,8 +5101,13 @@
         zone.classList.add("!bg-emerald-50", "!border-emerald-400", "animate-pop");
       }
       registerCorrect({ isRetry: Boolean(item.isRetry) });
-      if (g.isMistakeBank && !item.isRetry && !g.bankMissedIds.has(mistakeBank._entityKey("sentences", item))) {
-        if (mistakeBank.removeMistake(g.grade, "sentences", item)) g.bankClearedCount += 1;
+      if (!g.isTeamMode) {
+        const k = srs._entityKey("sentences", item);
+        srs.recordCorrect(g.grade, "sentences", item, {
+          isRetry: Boolean(item.isRetry),
+          isSmartReview: g.isSmartReview,
+          wasMissedInSession: g.sessionMissedKeys.has(k)
+        });
       }
 
       const winTitle = md.stealActive
@@ -4944,8 +5240,8 @@
     }
 
     if (g.isMistakeLoop) {
-      dom.resLbNote.textContent = g.isMistakeBank
-        ? `Phiên ôn Sổ tay Lỗi sai không ghi vào BXH điểm (đã gạch ${g.bankClearedCount} lỗi sai làm đúng lần đầu!).`
+      dom.resLbNote.textContent = g.isSmartReview
+        ? "Hoàn thành phiên Ôn tập thông minh! Tiến độ trí nhớ (SRS) & Chuỗi ngày đã được cập nhật."
         : "Phiên Luyện lại câu sai không ghi đè vào Bảng Xếp Hạng Lớp.";
       dom.resLbNote.classList.remove("hidden");
     } else if (g.isTeamMode) {
@@ -6237,27 +6533,27 @@
       }
     });
 
-    if (dom.btnOpenMistakeBank) {
-      dom.btnOpenMistakeBank.addEventListener("click", openMistakeBankModal);
+    if (dom.btnOpenSmartReview) {
+      dom.btnOpenSmartReview.addEventListener("click", openSmartReviewModal);
     }
-    if (dom.btnCloseMistakeBank) {
-      dom.btnCloseMistakeBank.addEventListener("click", closeMistakeBankModal);
+    if (dom.btnCloseSmartReview) {
+      dom.btnCloseSmartReview.addEventListener("click", closeSmartReviewModal);
     }
-    if (dom.modalMistakeBank) {
-      dom.modalMistakeBank.addEventListener("click", (e) => {
-        if (e.target === dom.modalMistakeBank) closeMistakeBankModal();
+    if (dom.modalSmartReview) {
+      dom.modalSmartReview.addEventListener("click", (e) => {
+        if (e.target === dom.modalSmartReview) closeSmartReviewModal();
       });
     }
-    if (dom.btnMbAudioSpelling) dom.btnMbAudioSpelling.addEventListener("click", () => startMistakeBankMode("audio-spelling"));
-    if (dom.btnMbSpeedMatch) dom.btnMbSpeedMatch.addEventListener("click", () => startMistakeBankMode("speed-match"));
-    if (dom.btnMbGrammarNinja) dom.btnMbGrammarNinja.addEventListener("click", () => startMistakeBankMode("grammar-ninja"));
-    if (dom.btnMbSentenceBuilder) dom.btnMbSentenceBuilder.addEventListener("click", () => startMistakeBankMode("sentence-builder"));
+    if (dom.btnSrVocab) dom.btnSrVocab.addEventListener("click", () => startSmartReviewMode("audio-spelling"));
+    if (dom.btnSrGrammar) dom.btnSrGrammar.addEventListener("click", () => startSmartReviewMode("grammar-ninja"));
+    if (dom.btnSrSentence) dom.btnSrSentence.addEventListener("click", () => startSmartReviewMode("sentence-builder"));
 
     dom.selectUnit.addEventListener("change", () => {
       sound.playClick();
       state.selectedUnitId = dom.selectUnit.value;
       syncLobbyActionAvailability();
       renderModeCards();
+      renderUnitMasteryBar();
     });
 
     dom.modeCards.forEach((card) => {
@@ -6867,17 +7163,21 @@
 
   function init() {
     normalizeBuiltinAppData();
+    srs.migrateFromMistakeBankIfNeeded();
     applyUrlParams();
     renderMatchTypeUI();
     renderPlayerNameUI();
     renderDailyQuestAndStreak();
-    renderMistakeBankButton();
+    renderSmartReviewCard();
     renderAvatarSelector();
     renderGradeSelector();
     renderUnitSelector();
+    renderUnitMasteryBar();
     renderModeCards();
     bindEvents();
     initInAppBrowserRescue();
+
+    window.__VGA_SRS__ = { srs, buildClozeExample, addDaysToDateKey, getVietnamDateKey };
 
     if (window.VGAFlashcards && typeof window.VGAFlashcards.init === "function") {
       window.VGAFlashcards.init({
@@ -6885,6 +7185,24 @@
         speech,
         renderIcons,
         showToast: showGlobalToast,
+        onRateCard: (card, grade, remembered, { isRequeued = false } = {}) => {
+          const rawObj = card?.raw || card;
+          if (!rawObj) return;
+          if (remembered) {
+            srs.recordCorrect(grade, "vocab", rawObj, {
+              isRetry: Boolean(isRequeued),
+              isSmartReview: Boolean(isRequeued)
+            });
+          } else {
+            srs.recordWrong(grade, "vocab", rawObj);
+          }
+          renderUnitMasteryBar();
+          renderSmartReviewCard();
+        },
+        onClose: () => {
+          renderUnitMasteryBar();
+          renderSmartReviewCard();
+        },
         onStartFromFlashcards: () => {
           if (dom.step3Card) {
             dom.step3Card.scrollIntoView({ behavior: "smooth", block: "center" });

@@ -1,5 +1,5 @@
 /* ============================================================================
- * Luyện tập Tiếng Anh cùng thầy Bình — Supabase & Google Sheets Sync Module (v6.2)
+ * Luyện tập Tiếng Anh cùng thầy Bình — Supabase & Google Sheets Sync Module (v6.4)
  * Thương hiệu: by Tiếng Anh cùng thầy Bình
  * Cung cấp window.VGASupabase cho Bảng Xếp Hạng Lớp (tối đa 1000 bản ghi),
  * lấy danh sách gốc cho Giáo viên, xóa từng bản ghi theo id và dự phòng localStorage.
@@ -330,7 +330,7 @@
     }
   }
 
-  async function fetchLeaderboard({ grade, unit = "all", mode = "all", limit = null } = {}) {
+  async function fetchLeaderboard({ grade, unit = "all", mode = "all", limit = null, sinceIso = null } = {}) {
     const client = getClient();
     if (!client) {
       return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", entries: [] };
@@ -349,6 +349,9 @@
       }
       if (mode && mode !== "all") {
         query = query.eq("mode", String(mode));
+      }
+      if (sinceIso && String(sinceIso).trim()) {
+        query = query.gte("created_at", String(sinceIso).trim());
       }
 
       const { data, error } = await query
@@ -372,7 +375,7 @@
     }
   }
 
-  async function fetchRawLeaderboard({ grade = "all", unit = "all", mode = "all" } = {}) {
+  async function fetchRawLeaderboard({ grade = "all", unit = "all", mode = "all", sinceIso = null } = {}) {
     const client = getClient();
     if (!client) {
       return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", entries: [] };
@@ -391,6 +394,9 @@
       }
       if (mode && mode !== "all") {
         query = query.eq("mode", String(mode));
+      }
+      if (sinceIso && String(sinceIso).trim()) {
+        query = query.gte("created_at", String(sinceIso).trim());
       }
 
       const { data, error } = await query
@@ -606,6 +612,52 @@
     }
   }
 
+  async function fetchStudentStreakSingle({ student_name, grade } = {}) {
+    const cleanName = normalizeStudentNameDisplay(student_name).slice(0, 60);
+    const cleanGrade = String(grade || "").trim();
+    if (!cleanName || !cleanGrade) {
+      return { ok: true, entry: null };
+    }
+
+    const client = getClient();
+    if (!client) {
+      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng.", entry: null };
+    }
+
+    try {
+      const { data, error } = await client
+        .from("student_streaks")
+        .select("student_name, grade, avatar, current_streak, best_streak, last_active_date")
+        .eq("student_name", cleanName)
+        .eq("grade", cleanGrade)
+        .limit(1);
+
+      if (error) {
+        return { ok: false, reason: classifyError(error), error: error.message || String(error), entry: null };
+      }
+
+      const row = Array.isArray(data) && data.length > 0 ? data[0] : null;
+      if (!row) {
+        return { ok: true, entry: null };
+      }
+
+      return {
+        ok: true,
+        entry: {
+          name: normalizeStudentNameDisplay(row.student_name) || cleanName,
+          grade: String(row.grade || cleanGrade),
+          avatar: normalizeAvatar(row.avatar, "🎓"),
+          current_streak: Math.max(0, Math.round(Number(row.current_streak) || 0)),
+          best_streak: Math.max(0, Math.round(Number(row.best_streak) || 0)),
+          last_active_date: String(row.last_active_date || "")
+        },
+        source: "cloud"
+      };
+    } catch (err) {
+      return { ok: false, reason: classifyError(err), error: err?.message || String(err), entry: null };
+    }
+  }
+
   async function pushRecordToGoogleSheets(record) {
     if (!GOOGLE_SHEETS_WEBHOOK_URL || !record) {
       return { ok: false, error: "Thiếu cấu hình Webhook Google Sheets." };
@@ -670,6 +722,7 @@
     pushRecordToGoogleSheets,
     syncRowsToGoogleSheets,
     upsertStudentStreak,
-    fetchStudentStreaks
+    fetchStudentStreaks,
+    fetchStudentStreakSingle
   };
 })();

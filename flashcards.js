@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH v6.3 — FLASHCARD ACTIVE RECALL + NEURAL MP3
+ * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH v6.4 — FLASHCARD ACTIVE RECALL + NEURAL MP3
  * Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình
  * ============================================================================
  */
@@ -14,6 +14,27 @@
   let currentGrade = "";
   let currentUnit = null;
   let eventsBound = false;
+  let initialCardCount = 0;
+  let interactedCardIds = new Set();
+  let completionFired = false;
+
+  function checkAndFireCompletion() {
+    if (completionFired || initialCardCount <= 0 || !currentUnit) return;
+    const threshold = Math.min(10, initialCardCount);
+    if (currentIndex >= initialCardCount - 1 || interactedCardIds.size >= threshold) {
+      completionFired = true;
+      if (typeof ctx?.onComplete === "function") {
+        ctx.onComplete(currentUnit, currentGrade);
+      }
+    }
+  }
+
+  function markCardInteracted(card) {
+    if (card && card.id) {
+      interactedCardIds.add(String(card.id));
+    }
+    checkAndFireCompletion();
+  }
 
   function shuffleArray(arr) {
     const copy = [...arr];
@@ -128,6 +149,9 @@
     isFlipped = false;
     if (ctx?.sound) ctx.sound.playClick();
     renderCard({ autoSpeak: true });
+    if (nextIdx >= initialCardCount - 1) {
+      checkAndFireCompletion();
+    }
   }
 
   function flipCard() {
@@ -139,9 +163,12 @@
     updateRatingBarVisibility();
     if (!isFlipped) {
       speakCurrentWord({ immediate: true });
-    } else if (ctx?.speech) {
-      ctx.speech.stop();
-      setSpeakingUI(false);
+    } else {
+      markCardInteracted(cards[currentIndex]);
+      if (ctx?.speech) {
+        ctx.speech.stop();
+        setSpeakingUI(false);
+      }
     }
   }
 
@@ -170,6 +197,7 @@
         if (typeof ctx?.onRateCard === "function") {
           ctx.onRateCard(card, currentGrade, false, { isRequeued: (card._requeueCount || 0) > 0 });
         }
+        markCardInteracted(card);
         const curRequeues = card._requeueCount || 0;
         if (curRequeues < 2) {
           cards.push({ ...card, _requeueCount: curRequeues + 1 });
@@ -193,6 +221,7 @@
         if (typeof ctx?.onRateCard === "function") {
           ctx.onRateCard(card, currentGrade, true, { isRequeued: (card._requeueCount || 0) > 0 });
         }
+        markCardInteracted(card);
         if (ctx?.sound?.playCorrect) ctx.sound.playCorrect(1);
         if (currentIndex + 1 < cards.length) {
           goToCard(currentIndex + 1);
@@ -346,6 +375,9 @@
     cards = list;
     currentIndex = 0;
     isFlipped = false;
+    initialCardCount = list.length;
+    interactedCardIds = new Set();
+    completionFired = false;
 
     const metaEl = getEl("fc-unit-meta");
     if (metaEl) {

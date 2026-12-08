@@ -439,6 +439,63 @@
       <!-- Luồng thao tác tối giản 3 Bước (Mobile-first & Chống bối rối) -->
       <div class="max-w-3xl mx-auto space-y-4">
 
+        <!-- NHIỆM VỤ 5 PHÚT HÔM NAY + CHUỖI NGÀY HỌC (STREAK & KHIÊN BẢO VỆ) -->
+        <div id="daily-quest-card" class="card-base bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-game border-2 border-indigo-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="target" class="w-4 h-4"></i>
+              </span>
+              <div class="min-w-0">
+                <div class="font-black text-sm sm:text-base text-slate-900 leading-tight">Nhiệm vụ 5 phút hôm nay</div>
+                <div id="dq-subtitle" class="text-xs font-bold text-slate-500">1 lượt Từ vựng + 1 lượt Ngữ pháp/Câu</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="dq-streak-badge" title="Chuỗi ngày học liên tiếp"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-black whitespace-nowrap">
+                🔥 0 ngày
+              </span>
+              <span id="dq-shield-badge" title="Khiên bảo vệ chuỗi (nhận khi học đủ 5 ngày/tuần, tối đa 2)"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-black whitespace-nowrap">
+                🛡️ 0/2
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="dq-chip-vocab" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                  Từ vựng (0/1)
+                </span>
+                <span id="dq-chip-grammar" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                  Ngữ pháp/Câu (0/1)
+                </span>
+              </div>
+              <span id="dq-progress-text" class="text-indigo-600 font-black tabular-nums">0/2</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
+              <div id="dq-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="dq-complete-banner" class="hidden px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-black text-xs sm:text-sm text-center">
+            Hoàn thành mục tiêu hôm nay! 🔥
+          </div>
+        </div>
+
+        <!-- NÚT ÔN SỔ TAY LỖI SAI CÁ NHÂN (TỰ ẨN KHI = 0) -->
+        <button id="btn-open-mistake-bank" type="button"
+          class="hidden btn-game w-full px-4 py-3.5 rounded-2xl bg-gradient-to-r from-amber-100 via-orange-50 to-rose-100 hover:from-amber-200 hover:to-rose-200 text-rose-900 border-2 border-amber-300 border-b-4 font-black text-sm sm:text-base flex items-center justify-between gap-2 shadow-sm transition">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="text-lg leading-none shrink-0" aria-hidden="true">📒</span>
+            <span class="truncate">Ôn lại <span id="mistake-bank-count">0</span> lỗi sai của con</span>
+          </span>
+          <span class="px-2.5 py-1 rounded-xl bg-white/80 text-rose-700 text-xs font-black shrink-0">Luyện ngay →</span>
+        </button>
+
         <!-- BƯỚC 1: NHẬP HỌ TÊN & LỚP -->
         <div class="card-base bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -453,10 +510,32 @@
 
           <!-- Nhập tên học sinh & lớp (Cá nhân - Mặc định) -->
           <div id="solo-name-wrap">
-            <label for="input-player-name" class="sr-only">Họ tên học sinh &amp; Tên lớp</label>
-            <input id="input-player-name" type="text" maxlength="48" autocomplete="off"
-              placeholder="Ví dụ: Nguyễn Văn An - Lớp 8A1"
-              class="w-full min-h-[52px] px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-base sm:text-lg font-bold text-slate-800 placeholder:text-slate-400 transition" />
+            <!-- Thẻ Xin chào gọn đẹp khi đã lưu tên -->
+            <div id="solo-name-locked-card" class="hidden p-3.5 sm:p-4 rounded-2xl bg-indigo-50/80 border-2 border-indigo-200 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span id="solo-locked-avatar" class="text-2xl sm:text-3xl leading-none shrink-0">🦁</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-indigo-600">Xin chào,</div>
+                  <div id="solo-locked-name" class="font-black text-base sm:text-lg text-slate-900 truncate">Học sinh</div>
+                </div>
+              </div>
+              <button id="btn-change-player-name" type="button"
+                class="btn-game shrink-0 px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 text-indigo-700 border-2 border-indigo-200 border-b-4 font-extrabold text-xs sm:text-sm whitespace-nowrap">
+                Đổi tên
+              </button>
+            </div>
+
+            <!-- Ô nhập tên (hiện lần đầu hoặc khi bấm Đổi tên) -->
+            <div id="solo-name-edit-wrap" class="flex items-stretch gap-2">
+              <label for="input-player-name" class="sr-only">Họ tên học sinh &amp; Tên lớp</label>
+              <input id="input-player-name" type="text" maxlength="48" autocomplete="off"
+                placeholder="Ví dụ: Nguyễn Văn An 8A1"
+                class="flex-1 min-w-0 min-h-[52px] px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-base sm:text-lg font-bold text-slate-800 placeholder:text-slate-400 transition" />
+              <button id="btn-save-player-name" type="button"
+                class="btn-game shrink-0 min-h-[52px] px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-sm sm:text-base whitespace-nowrap">
+                Lưu
+              </button>
+            </div>
             <p id="name-error" class="hidden text-rose-600 text-sm font-bold mt-2 flex items-center gap-1.5 leading-snug">
               <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
               <span>Con nhập Họ tên &amp; Lớp ở Bước 1 trước nhé!</span>
@@ -866,7 +945,19 @@
         </button>
       </div>
 
-      <div class="px-5 sm:px-6 pt-4 pb-3 border-b border-slate-100 space-y-2.5">
+      <div class="px-5 sm:px-6 pt-3.5 pb-3 border-b border-slate-100 space-y-2.5">
+        <!-- 2 Tab chuyển nhanh: Bảng Điểm | Bảng Chăm Chỉ -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-lb-tab-score" type="button"
+            class="btn-game py-2 px-3 rounded-xl border-2 font-black text-xs sm:text-sm bg-amber-100 text-amber-900 border-amber-400">
+            🏆 Bảng Điểm
+          </button>
+          <button id="btn-lb-tab-streak" type="button"
+            class="btn-game py-2 px-3 rounded-xl border-2 font-black text-xs sm:text-sm bg-slate-50 text-slate-600 border-slate-200 hover:bg-orange-50">
+            🔥 Bảng Chăm Chỉ
+          </button>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="lb-grade-tabs" class="flex items-center gap-2 flex-wrap">
             <!-- Render động từ app.js -->
@@ -885,7 +976,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+        <div id="lb-score-filters" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
           <select id="lb-filter-unit" aria-label="Lọc bảng xếp hạng theo Unit"
             class="sm:col-span-5 px-3 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs text-slate-800 outline-none focus:border-indigo-500">
             <option value="all">Tất cả các Unit</option>
@@ -1172,6 +1263,64 @@
             Đồng ý
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL SỔ TAY LỖI SAI CÁ NHÂN (MISTAKE BANK) ===================== -->
+  <div id="modal-mistake-bank" class="hidden modal-backdrop fixed inset-0 z-[54] flex items-center justify-center p-3 sm:p-5 bg-slate-900/65 backdrop-blur-sm">
+    <div class="card-base bg-white rounded-3xl w-full max-w-md shadow-2xl border-2 border-slate-100 overflow-hidden animate-pop">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl leading-none shrink-0" aria-hidden="true">📒</span>
+          <div class="min-w-0">
+            <h3 class="font-black text-base sm:text-lg leading-tight truncate">Sổ tay Lỗi sai cá nhân</h3>
+            <p id="mb-grade-subtitle" class="text-xs font-bold text-amber-50 truncate">Khối 6 • Tự động xóa khi làm đúng lần đầu</p>
+          </div>
+        </div>
+        <button id="btn-close-mistake-bank" type="button" aria-label="Đóng sổ tay lỗi sai"
+          class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-fuchsia-50/70 border-2 border-fuchsia-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-black text-sm text-slate-900">Từ vựng cần ôn lại</span>
+            <span id="mb-vocab-count" class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 text-xs font-black">0 từ</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-mb-audio-spelling" type="button"
+              class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-fuchsia-100 text-fuchsia-800 border-2 border-fuchsia-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              Nghe &amp; Ghép từ
+            </button>
+            <button id="btn-mb-speed-match" type="button"
+              class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              Speed Match
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-black text-sm text-slate-900">Ngữ pháp &amp; Ghép câu cần ôn</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-mb-grammar-ninja" type="button"
+              class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-indigo-100 text-indigo-800 border-2 border-indigo-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              Grammar (<span id="mb-grammar-count">0</span>)
+            </button>
+            <button id="btn-mb-sentence-builder" type="button"
+              class="btn-game py-2.5 px-3 rounded-xl bg-white hover:bg-amber-100 text-amber-800 border-2 border-amber-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed">
+              Ghép câu (<span id="mb-sentence-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs font-bold text-slate-500 text-center">
+          Mỗi câu/từ tự làm đúng ngay lần đầu trong phiên ôn sẽ được tự động gạch khỏi Sổ tay Lỗi sai!
+        </p>
       </div>
     </div>
   </div>

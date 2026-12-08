@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH — v6.1
+ * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH — v6.2
  * ============================================================================
  * Phân hệ:
  *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
@@ -23,8 +23,22 @@
     LEADERBOARD: "vga_leaderboard_v1",
     PLAYER_NAME: "vga_player_name_v1",
     PLAYER_AVATAR: "vga_player_avatar_v1",
+    DAILY_QUEST: "vga_daily_quest_v1",
+    STREAK: "vga_streak_v1",
+    MISTAKE_BANK: "vga_mistake_bank_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
   };
+
+  const GRAMMAR_NINJA_ROUND_LIMIT = 15;
+  const SENTENCE_BUILDER_ROUND_LIMIT = 15;
+  const COMPREHENSIVE_ROUND_LIMIT = 20;
+
+  const COMPREHENSIVE_REVIEW_SPECS = [
+    { suffix: "mid1", title: "🎯 Tổng ôn Giữa HK1 (Unit 1–3)", unitNums: [1, 2, 3] },
+    { suffix: "fin1", title: "🎯 Tổng ôn Cuối HK1 (Unit 1–6)", unitNums: [1, 2, 3, 4, 5, 6] },
+    { suffix: "mid2", title: "🎯 Tổng ôn Giữa HK2 (Unit 7–9)", unitNums: [7, 8, 9] },
+    { suffix: "fin2", title: "🎯 Tổng ôn Cuối HK2 (Unit 7–12)", unitNums: [7, 8, 9, 10, 11, 12] }
+  ];
 
   const AVATAR_CHOICES = ["🦁", "🦊", "🐼", "🐯", "🐱", "🐶", "🐸", "🦄", "🦖", "🦉", "🚀", "⭐"];
   const DEFAULT_AVATAR = "🦁";
@@ -90,8 +104,25 @@
     return (h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0");
   }
 
-  // Mã PIN Giáo viên cố định (lưu dưới dạng hash)
-  const FIXED_PIN_HASH = hashString("pin:" + [49, 55, 48, 53, 57, 55].map((c) => String.fromCharCode(c)).join(""));
+  function normalizeStudentName(raw) {
+    const collapsed = String(raw || "").trim().replace(/\s+/g, " ");
+    if (!collapsed) return "";
+    return collapsed
+      .split(" ")
+      .map((tok) => {
+        if (/\d/.test(tok)) {
+          return tok.toLocaleUpperCase("vi-VN");
+        }
+        return tok
+          .split("-")
+          .map((seg) => {
+            if (!seg) return "";
+            return seg.charAt(0).toLocaleUpperCase("vi-VN") + seg.slice(1).toLocaleLowerCase("vi-VN");
+          })
+          .join("-");
+      })
+      .join(" ");
+  }
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -789,34 +820,23 @@
       return diff > 0 ? Math.ceil(diff / 1000) : 0;
     }
 
-    verify(pin) {
+    resetFailures() {
+      this._write({ failCount: 0, lockUntil: 0 });
+    }
+
+    recordFailure() {
       const auth = this._read();
       const now = Date.now();
-      if (auth.lockUntil > now) {
-        return {
-          ok: false,
-          locked: true,
-          remainingSec: Math.ceil((auth.lockUntil - now) / 1000)
-        };
-      }
-
-      const candidateHash = hashString("pin:" + String(pin || "").trim());
-      if (candidateHash === FIXED_PIN_HASH) {
-        this._write({ failCount: 0, lockUntil: 0 });
-        return { ok: true };
-      }
-
       const nextFail = auth.failCount + 1;
       let lockUntil = 0;
       if (nextFail >= MAX_PIN_ATTEMPTS) {
         lockUntil = now + PIN_LOCKOUT_MS;
       }
       this._write({ failCount: nextFail, lockUntil });
-
       if (lockUntil > 0) {
-        return { ok: false, locked: true, remainingSec: Math.ceil(PIN_LOCKOUT_MS / 1000) };
+        return { locked: true, remainingSec: Math.ceil(PIN_LOCKOUT_MS / 1000) };
       }
-      return { ok: false, locked: false, attemptsLeft: MAX_PIN_ATTEMPTS - nextFail };
+      return { locked: false, attemptsLeft: MAX_PIN_ATTEMPTS - nextFail };
     }
   }
 
@@ -1083,12 +1103,92 @@
   const teacherAuth = new TeacherAuthStore();
   const leaderboard = new LeaderboardStore();
 
+  class MistakeBankStore {
+    _readAll() {
+      try {
+        const raw = safeStorageGet(STORAGE_KEYS.MISTAKE_BANK);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    _writeAll(data) {
+      return safeStorageSet(STORAGE_KEYS.MISTAKE_BANK, JSON.stringify(data));
+    }
+
+    _entityKey(bucket, obj) {
+      if (!obj) return "";
+      if (obj.id) return String(obj.id);
+      if (bucket === "vocab") return `w:${String(obj.word || "").trim().toLowerCase()}`;
+      if (bucket === "grammar") return `g:${String(obj.question || "").trim().toLowerCase()}`;
+      return `s:${String(obj.sentence || "").trim().toLowerCase()}`;
+    }
+
+    getGradeBucket(grade) {
+      const all = this._readAll();
+      const g = all[String(grade)] || {};
+      return {
+        vocab: Array.isArray(g.vocab) ? g.vocab : [],
+        grammar: Array.isArray(g.grammar) ? g.grammar : [],
+        sentences: Array.isArray(g.sentences) ? g.sentences : []
+      };
+    }
+
+    getTotalCount(grade) {
+      const b = this.getGradeBucket(grade);
+      return b.vocab.length + b.grammar.length + b.sentences.length;
+    }
+
+    addMistake(grade, bucket, obj) {
+      if (!grade || !bucket || !obj) return;
+      const gKey = String(grade);
+      const all = this._readAll();
+      const cur = this.getGradeBucket(gKey);
+      const list = cur[bucket];
+      if (!Array.isArray(list)) return;
+
+      const key = this._entityKey(bucket, obj);
+      if (!key) return;
+      if (list.some((item) => this._entityKey(bucket, item) === key)) return;
+
+      const cleanCopy = { ...obj };
+      delete cleanCopy.isRetry;
+      list.push(cleanCopy);
+      all[gKey] = cur;
+      this._writeAll(all);
+    }
+
+    removeMistake(grade, bucket, obj) {
+      if (!grade || !bucket || !obj) return false;
+      const gKey = String(grade);
+      const all = this._readAll();
+      const cur = this.getGradeBucket(gKey);
+      const list = cur[bucket];
+      if (!Array.isArray(list) || !list.length) return false;
+
+      const key = this._entityKey(bucket, obj);
+      const next = list.filter((item) => this._entityKey(bucket, item) !== key);
+      if (next.length === list.length) return false;
+
+      cur[bucket] = next;
+      all[gKey] = cur;
+      this._writeAll(all);
+      return true;
+    }
+  }
+
+  const mistakeBank = new MistakeBankStore();
   const savedAvatar = safeStorageGet(STORAGE_KEYS.PLAYER_AVATAR);
+  const initialPlayerName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
 
   const state = {
     screen: "lobby", // lobby | arena | result
-    playerName: safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "",
+    playerName: initialPlayerName,
+    isEditingName: !initialPlayerName,
     playerAvatar: AVATAR_CHOICES.includes(savedAvatar) ? savedAvatar : DEFAULT_AVATAR,
+    modalLbTab: "score", // "score" | "streak"
     matchType: "solo", // solo | team
     teamAName: "Đội A",
     teamBName: "Đội B",
@@ -1143,7 +1243,34 @@
     lobbyTeamBannerText: document.getElementById("lobby-team-banner-text"),
     btnExitTeamMode: document.getElementById("btn-exit-team-mode"),
     teamNamesWrap: document.getElementById("team-names-wrap"),
+    dqStreakBadge: document.getElementById("dq-streak-badge"),
+    dqShieldBadge: document.getElementById("dq-shield-badge"),
+    dqChipVocab: document.getElementById("dq-chip-vocab"),
+    dqChipGrammar: document.getElementById("dq-chip-grammar"),
+    dqProgressText: document.getElementById("dq-progress-text"),
+    dqProgressBar: document.getElementById("dq-progress-bar"),
+    dqCompleteBanner: document.getElementById("dq-complete-banner"),
+
+    btnOpenMistakeBank: document.getElementById("btn-open-mistake-bank"),
+    mistakeBankCount: document.getElementById("mistake-bank-count"),
+    modalMistakeBank: document.getElementById("modal-mistake-bank"),
+    btnCloseMistakeBank: document.getElementById("btn-close-mistake-bank"),
+    mbGradeSubtitle: document.getElementById("mb-grade-subtitle"),
+    mbVocabCount: document.getElementById("mb-vocab-count"),
+    mbGrammarCount: document.getElementById("mb-grammar-count"),
+    mbSentenceCount: document.getElementById("mb-sentence-count"),
+    btnMbAudioSpelling: document.getElementById("btn-mb-audio-spelling"),
+    btnMbSpeedMatch: document.getElementById("btn-mb-speed-match"),
+    btnMbGrammarNinja: document.getElementById("btn-mb-grammar-ninja"),
+    btnMbSentenceBuilder: document.getElementById("btn-mb-sentence-builder"),
+
+    soloNameLockedCard: document.getElementById("solo-name-locked-card"),
+    soloLockedAvatar: document.getElementById("solo-locked-avatar"),
+    soloLockedName: document.getElementById("solo-locked-name"),
+    btnChangePlayerName: document.getElementById("btn-change-player-name"),
+    soloNameEditWrap: document.getElementById("solo-name-edit-wrap"),
     inputPlayerName: document.getElementById("input-player-name"),
+    btnSavePlayerName: document.getElementById("btn-save-player-name"),
     avatarSelector: document.getElementById("avatar-selector"),
     selectedAvatarPreview: document.getElementById("selected-avatar-preview"),
     inputTeamA: document.getElementById("input-team-a"),
@@ -1210,6 +1337,9 @@
 
     modalLeaderboard: document.getElementById("modal-leaderboard"),
     btnCloseLeaderboard: document.getElementById("btn-close-leaderboard"),
+    btnLbTabScore: document.getElementById("btn-lb-tab-score"),
+    btnLbTabStreak: document.getElementById("btn-lb-tab-streak"),
+    lbScoreFilters: document.getElementById("lb-score-filters"),
     lbTotalCount: document.getElementById("lb-total-count"),
     lbGradeTabs: document.getElementById("lb-grade-tabs"),
     lbFilterUnit: document.getElementById("lb-filter-unit"),
@@ -1517,6 +1647,7 @@
       !dom.modalTeacherPin.classList.contains("hidden") ||
       !dom.modalTeacherPanel.classList.contains("hidden") ||
       !dom.modalConfirm.classList.contains("hidden") ||
+      Boolean(dom.modalMistakeBank && !dom.modalMistakeBank.classList.contains("hidden")) ||
       Boolean(window.VGAFlashcards && window.VGAFlashcards.isOpen()) ||
       Boolean(window.VGAGrammarGuide && window.VGAGrammarGuide.isOpen())
     );
@@ -1527,12 +1658,106 @@
     dom.screenLobby.classList.toggle("hidden", target !== "lobby");
     dom.screenArena.classList.toggle("hidden", target !== "arena");
     dom.screenResult.classList.toggle("hidden", target !== "result");
+    if (target === "lobby") {
+      renderDailyQuestAndStreak();
+      renderMistakeBankButton();
+      renderPlayerNameUI();
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getComprehensiveReviewListForGrade(grade) {
+    const gStr = String(grade || "");
+    return COMPREHENSIVE_REVIEW_SPECS.map((spec) => ({
+      id: `g${gStr}-${spec.suffix}`,
+      title: spec.title,
+      unitNums: spec.unitNums
+    }));
+  }
+
+  function buildComprehensiveReviewUnit(grade, reviewId) {
+    const gStr = String(grade || "");
+    const spec = COMPREHENSIVE_REVIEW_SPECS.find((s) => `g${gStr}-${s.suffix}` === String(reviewId));
+    if (!spec) return null;
+    const units = window.APP_DATA?.grades?.[gStr]?.units || [];
+    const targetIds = new Set(spec.unitNums.map((n) => `g${gStr}-u${n}`));
+
+    const vocab = [];
+    const grammar = [];
+    const sentences = [];
+    const seenV = new Set();
+    const seenG = new Set();
+    const seenS = new Set();
+
+    units.forEach((u) => {
+      if (!targetIds.has(String(u.id))) return;
+      (u.vocab || []).forEach((v) => {
+        const k = String(v.word || "").trim().toLowerCase();
+        if (!k || seenV.has(k)) return;
+        seenV.add(k);
+        vocab.push({ ...v, _srcUnitId: u.id });
+      });
+      (u.grammar || []).forEach((gq) => {
+        const k = String(gq.question || "").trim().toLowerCase();
+        if (!k || seenG.has(k)) return;
+        seenG.add(k);
+        grammar.push({ ...gq, _srcUnitId: u.id });
+      });
+      (u.sentences || []).forEach((s) => {
+        const k = String(s.sentence || "").trim().toLowerCase();
+        if (!k || seenS.has(k)) return;
+        seenS.add(k);
+        sentences.push({ ...s, _srcUnitId: u.id });
+      });
+    });
+
+    return {
+      id: `g${gStr}-${spec.suffix}`,
+      title: spec.title,
+      topic: spec.title,
+      isComprehensiveReview: true,
+      vocab,
+      grammar,
+      sentences
+    };
+  }
+
+  function sampleBalancedItems(items, limit) {
+    const list = Array.isArray(items) ? items : [];
+    if (list.length <= limit) return shuffleArray(list);
+
+    const groups = new Map();
+    list.forEach((item) => {
+      const k = item._srcUnitId || "__all__";
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(item);
+    });
+    if (groups.size <= 1) {
+      return shuffleArray(list).slice(0, limit);
+    }
+
+    const buckets = shuffleArray(Array.from(groups.values())).map((arr) => shuffleArray(arr));
+    const picked = [];
+    let cursor = 0;
+    while (picked.length < limit) {
+      let addedInPass = false;
+      for (let i = 0; i < buckets.length && picked.length < limit; i += 1) {
+        if (cursor < buckets[i].length) {
+          picked.push(buckets[i][cursor]);
+          addedInPass = true;
+        }
+      }
+      if (!addedInPass) break;
+      cursor += 1;
+    }
+    return shuffleArray(picked);
   }
 
   function getSelectedUnit() {
     const gradeData = window.APP_DATA.grades[state.selectedGrade];
     if (!gradeData) return null;
+    const compUnit = buildComprehensiveReviewUnit(state.selectedGrade, state.selectedUnitId);
+    if (compUnit) return compUnit;
     return gradeData.units.find((u) => u.id === state.selectedUnitId) || gradeData.units[0] || null;
   }
 
@@ -1613,7 +1838,274 @@
         renderGradeSelector();
         renderUnitSelector();
         renderModeCards();
+        renderMistakeBankButton();
       });
+    });
+  }
+
+  function getVietnamDateKey(date = new Date()) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(date);
+      const get = (t) => parts.find((x) => x.type === t)?.value || "00";
+      return `${get("year")}-${get("month")}-${get("day")}`;
+    } catch {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+  }
+
+  function diffDateKeys(fromKey, toKey) {
+    if (!fromKey || !toKey) return null;
+    const [fy, fm, fd] = fromKey.split("-").map(Number);
+    const [ty, tm, td] = toKey.split("-").map(Number);
+    if (!fy || !fm || !fd || !ty || !tm || !td) return null;
+    const fromUtc = Date.UTC(fy, fm - 1, fd);
+    const toUtc = Date.UTC(ty, tm - 1, td);
+    return Math.round((toUtc - fromUtc) / 86400000);
+  }
+
+  function getVietnamWeekKey(dateKey) {
+    const [y, m, d] = String(dateKey || "").split("-").map(Number);
+    if (!y || !m || !d) return dateKey;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const day = dt.getUTCDay();
+    const diffToMon = (day + 6) % 7;
+    dt.setUTCDate(dt.getUTCDate() - diffToMon);
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+  }
+
+  function loadDailyQuest() {
+    const todayKey = getVietnamDateKey();
+    try {
+      const parsed = JSON.parse(safeStorageGet(STORAGE_KEYS.DAILY_QUEST) || "{}");
+      if (parsed && parsed.date === todayKey) {
+        return {
+          date: todayKey,
+          vocabDone: Boolean(parsed.vocabDone),
+          grammarDone: Boolean(parsed.grammarDone)
+        };
+      }
+    } catch {
+      // ignore
+    }
+    return { date: todayKey, vocabDone: false, grammarDone: false };
+  }
+
+  function saveDailyQuest(dq) {
+    safeStorageSet(STORAGE_KEYS.DAILY_QUEST, JSON.stringify(dq));
+  }
+
+  function loadStreakState() {
+    const todayKey = getVietnamDateKey();
+    const curWeekKey = getVietnamWeekKey(todayKey);
+    try {
+      const parsed = JSON.parse(safeStorageGet(STORAGE_KEYS.STREAK) || "{}");
+      const weekKey = parsed.week_key || curWeekKey;
+      const sameWeek = weekKey === curWeekKey;
+      return {
+        current_streak: Number.isFinite(Number(parsed.current_streak)) ? Math.max(0, Number(parsed.current_streak)) : 0,
+        best_streak: Number.isFinite(Number(parsed.best_streak)) ? Math.max(0, Number(parsed.best_streak)) : 0,
+        last_active_date: String(parsed.last_active_date || ""),
+        shields: Number.isFinite(Number(parsed.shields)) ? Math.max(0, Math.min(2, Number(parsed.shields))) : 0,
+        weekly_days: sameWeek && Array.isArray(parsed.weekly_days) ? parsed.weekly_days : [],
+        week_key: curWeekKey,
+        shield_earned_for_week: sameWeek ? Boolean(parsed.shield_earned_for_week) : false
+      };
+    } catch {
+      return {
+        current_streak: 0,
+        best_streak: 0,
+        last_active_date: "",
+        shields: 0,
+        weekly_days: [],
+        week_key: curWeekKey,
+        shield_earned_for_week: false
+      };
+    }
+  }
+
+  function saveStreakState(st) {
+    safeStorageSet(STORAGE_KEYS.STREAK, JSON.stringify(st));
+  }
+
+  function renderDailyQuestAndStreak() {
+    const dq = loadDailyQuest();
+    const st = loadStreakState();
+    const doneCount = (dq.vocabDone ? 1 : 0) + (dq.grammarDone ? 1 : 0);
+
+    if (dom.dqStreakBadge) dom.dqStreakBadge.textContent = `🔥 ${st.current_streak} ngày`;
+    if (dom.dqShieldBadge) dom.dqShieldBadge.textContent = `🛡️ ${st.shields}/2`;
+    if (dom.dqProgressText) dom.dqProgressText.textContent = `${doneCount}/2`;
+    if (dom.dqProgressBar) dom.dqProgressBar.style.width = `${doneCount * 50}%`;
+
+    if (dom.dqChipVocab) {
+      dom.dqChipVocab.textContent = dq.vocabDone ? "✓ Từ vựng (1/1)" : "Từ vựng (0/1)";
+      dom.dqChipVocab.className = dq.vocabDone
+        ? "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"
+        : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+    }
+    if (dom.dqChipGrammar) {
+      dom.dqChipGrammar.textContent = dq.grammarDone ? "✓ Ngữ pháp/Câu (1/1)" : "Ngữ pháp/Câu (0/1)";
+      dom.dqChipGrammar.className = dq.grammarDone
+        ? "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"
+        : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+    }
+    if (dom.dqCompleteBanner) {
+      dom.dqCompleteBanner.classList.toggle("hidden", doneCount < 2);
+    }
+  }
+
+  function recordGameCompletionProgress({ mode, grade }) {
+    const todayKey = getVietnamDateKey();
+    const dq = loadDailyQuest();
+    const wasAllDone = dq.vocabDone && dq.grammarDone;
+
+    if (mode === "speed-match" || mode === "audio-spelling") {
+      dq.vocabDone = true;
+    } else if (mode === "grammar-ninja" || mode === "sentence-builder") {
+      dq.grammarDone = true;
+    }
+    saveDailyQuest(dq);
+
+    const isNowAllDone = dq.vocabDone && dq.grammarDone;
+    if (!wasAllDone && isNowAllDone) {
+      setTimeout(() => showGlobalToast("Hoàn thành mục tiêu hôm nay! 🔥"), 500);
+    }
+
+    const st = loadStreakState();
+    const curWeekKey = getVietnamWeekKey(todayKey);
+    if (st.week_key !== curWeekKey) {
+      st.week_key = curWeekKey;
+      st.weekly_days = [];
+      st.shield_earned_for_week = false;
+    }
+
+    if (st.last_active_date !== todayKey) {
+      const gap = st.last_active_date ? diffDateKeys(st.last_active_date, todayKey) : null;
+      if (gap === 1) {
+        st.current_streak += 1;
+      } else if (gap === 2 && st.shields > 0) {
+        st.shields -= 1;
+        st.current_streak += 1;
+        setTimeout(
+          () => showGlobalToast(`🛡️ Đã tự dùng 1 Khiên bảo vệ để giữ chuỗi ${st.current_streak} ngày!`),
+          700
+        );
+      } else {
+        st.current_streak = 1;
+      }
+      st.best_streak = Math.max(st.best_streak, st.current_streak);
+      st.last_active_date = todayKey;
+    }
+
+    if (!st.weekly_days.includes(todayKey)) {
+      st.weekly_days.push(todayKey);
+    }
+    if (st.weekly_days.length >= 5 && !st.shield_earned_for_week) {
+      st.shield_earned_for_week = true;
+      if (st.shields < 2) {
+        st.shields += 1;
+        setTimeout(() => showGlobalToast("🛡️ Học đủ 5 ngày trong tuần! Nhận +1 Khiên bảo vệ!"), 950);
+      }
+    }
+
+    saveStreakState(st);
+    renderDailyQuestAndStreak();
+
+    const cleanName = normalizeStudentName(state.playerName);
+    if (cleanName && window.VGASupabase && typeof window.VGASupabase.upsertStudentStreak === "function") {
+      window.VGASupabase
+        .upsertStudentStreak({
+          student_name: cleanName,
+          grade: String(grade || state.selectedGrade),
+          avatar: state.playerAvatar,
+          current_streak: st.current_streak,
+          best_streak: st.best_streak,
+          last_active_date: todayKey
+        })
+        .catch(() => {});
+    }
+  }
+
+  function renderPlayerNameUI() {
+    const hasLocked = Boolean(state.playerName) && !state.isEditingName;
+    if (dom.soloNameLockedCard) dom.soloNameLockedCard.classList.toggle("hidden", !hasLocked);
+    if (dom.soloNameEditWrap) dom.soloNameEditWrap.classList.toggle("hidden", hasLocked);
+    if (hasLocked) {
+      if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
+      if (dom.soloLockedName) dom.soloLockedName.textContent = state.playerName;
+      if (dom.nameError) dom.nameError.classList.add("hidden");
+    } else if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
+      dom.inputPlayerName.value = state.playerName;
+    }
+  }
+
+  function renderMistakeBankButton() {
+    const count = mistakeBank.getTotalCount(state.selectedGrade);
+    if (dom.mistakeBankCount) dom.mistakeBankCount.textContent = String(count);
+    if (dom.btnOpenMistakeBank) {
+      dom.btnOpenMistakeBank.classList.toggle("hidden", count === 0);
+    }
+  }
+
+  function openMistakeBankModal() {
+    const bucket = mistakeBank.getGradeBucket(state.selectedGrade);
+    const total = bucket.vocab.length + bucket.grammar.length + bucket.sentences.length;
+    if (total === 0) {
+      showGlobalToast("Con chưa có lỗi sai nào cần ôn ở khối này!");
+      renderMistakeBankButton();
+      return;
+    }
+    sound.playClick();
+    if (dom.mbGradeSubtitle) {
+      dom.mbGradeSubtitle.textContent = `Khối ${state.selectedGrade} • Tự động xóa khi làm đúng lần đầu`;
+    }
+    if (dom.mbVocabCount) dom.mbVocabCount.textContent = `${bucket.vocab.length} từ`;
+    if (dom.mbGrammarCount) dom.mbGrammarCount.textContent = String(bucket.grammar.length);
+    if (dom.mbSentenceCount) dom.mbSentenceCount.textContent = String(bucket.sentences.length);
+
+    if (dom.btnMbAudioSpelling) dom.btnMbAudioSpelling.disabled = bucket.vocab.length < 1;
+    if (dom.btnMbSpeedMatch) dom.btnMbSpeedMatch.disabled = bucket.vocab.length < 2;
+    if (dom.btnMbGrammarNinja) dom.btnMbGrammarNinja.disabled = bucket.grammar.length < 1;
+    if (dom.btnMbSentenceBuilder) dom.btnMbSentenceBuilder.disabled = bucket.sentences.length < 1;
+
+    if (dom.modalMistakeBank) {
+      dom.modalMistakeBank.classList.remove("hidden");
+      renderIcons(dom.modalMistakeBank);
+    }
+  }
+
+  function closeMistakeBankModal() {
+    if (dom.modalMistakeBank) dom.modalMistakeBank.classList.add("hidden");
+  }
+
+  function startMistakeBankMode(mode) {
+    const bucket = mistakeBank.getGradeBucket(state.selectedGrade);
+    const unit = {
+      id: `g${state.selectedGrade}-mistake-bank`,
+      title: `Sổ tay Lỗi sai (Khối ${state.selectedGrade})`,
+      topic: "Ôn lại các lỗi sai cá nhân",
+      vocab: bucket.vocab,
+      grammar: bucket.grammar,
+      sentences: bucket.sentences
+    };
+    if (!isUnitPlayableForMode(unit, mode)) {
+      showGlobalToast("Chưa đủ lỗi sai cho chế độ này!");
+      return;
+    }
+    closeMistakeBankModal();
+    startGame({
+      grade: state.selectedGrade,
+      mode,
+      unit,
+      isMistakeBank: true
     });
   }
 
@@ -1646,13 +2138,14 @@
         state.playerAvatar = picked;
         safeStorageSet(STORAGE_KEYS.PLAYER_AVATAR, picked);
         renderAvatarSelector();
+        renderPlayerNameUI();
       });
     });
   }
 
   function renderUnitSelector() {
     const gradeData = window.APP_DATA.grades[state.selectedGrade];
-    dom.selectUnit.innerHTML = gradeData.units
+    const unitOptions = gradeData.units
       .map((u) => {
         const vocabLen = Array.isArray(u.vocab) ? u.vocab.length : 0;
         const gramLen = Array.isArray(u.grammar) ? u.grammar.length : 0;
@@ -1661,6 +2154,15 @@
         return `<option value="${escapeHtml(u.id)}" ${u.id === state.selectedUnitId ? "selected" : ""}>${escapeHtml(u.title + suffix)}</option>`;
       })
       .join("");
+
+    const compOptions = getComprehensiveReviewListForGrade(state.selectedGrade)
+      .map((c) => `<option value="${escapeHtml(c.id)}" ${c.id === state.selectedUnitId ? "selected" : ""}>${escapeHtml(c.title)}</option>`)
+      .join("");
+
+    dom.selectUnit.innerHTML = `
+      <optgroup label="Các bài học (Unit &amp; Review)">${unitOptions}</optgroup>
+      <optgroup label="🎯 Tổng ôn Học kỳ (Trộn 20 câu)">${compOptions}</optgroup>
+    `;
 
     syncLobbyActionAvailability();
   }
@@ -1783,6 +2285,7 @@
 
   function startGame(practiceConfig = null, { skipGrammarGuide = false } = {}) {
     const isMistakeLoop = Boolean(practiceConfig);
+    const isMistakeBank = Boolean(practiceConfig?.isMistakeBank);
     const isTeamMode = !isMistakeLoop && state.matchType === "team";
 
     const grade = isMistakeLoop ? practiceConfig.grade : state.selectedGrade;
@@ -1794,8 +2297,11 @@
 
     let playerLabel = state.playerName;
     if (!isMistakeLoop && !isTeamMode) {
-      const name = dom.inputPlayerName.value.trim();
+      const rawInput = state.isEditingName ? dom.inputPlayerName.value : (state.playerName || dom.inputPlayerName.value);
+      const name = normalizeStudentName(rawInput);
       if (!name) {
+        state.isEditingName = true;
+        renderPlayerNameUI();
         dom.nameError.classList.remove("hidden");
         dom.inputPlayerName.classList.add("animate-shake", "border-rose-500", "ring-4", "ring-rose-100");
         dom.inputPlayerName.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1807,8 +2313,11 @@
       }
       dom.nameError.classList.add("hidden");
       dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
+      dom.inputPlayerName.value = name;
       state.playerName = name;
+      state.isEditingName = false;
       safeStorageSet(STORAGE_KEYS.PLAYER_NAME, name);
+      renderPlayerNameUI();
       playerLabel = name;
     } else if (isTeamMode) {
       state.teamAName = (dom.inputTeamA.value || "").trim() || "Đội A";
@@ -1821,6 +2330,7 @@
     // Pop-up tự động 'Bí kíp Ngữ pháp Siêu tốc' trước khi bắt đầu đếm giờ Grammar Ninja
     if (
       !isMistakeLoop &&
+      !unit.isComprehensiveReview &&
       mode === "grammar-ninja" &&
       !skipGrammarGuide &&
       window.VGAGrammarGuide &&
@@ -1845,6 +2355,10 @@
       mode === "audio-spelling" ? selectAudioSpellingVocab(unit, isMistakeLoop) : null;
     const speedMatchSelection =
       mode === "speed-match" ? selectSpeedMatchVocab(unit, isMistakeLoop) : null;
+    const grammarSelection =
+      mode === "grammar-ninja" ? selectGrammarNinjaItems(unit, isMistakeLoop) : null;
+    const sentenceSelection =
+      mode === "sentence-builder" ? selectSentenceBuilderItems(unit, isMistakeLoop) : null;
 
     const totalTarget =
       mode === "audio-spelling"
@@ -1852,11 +2366,14 @@
         : mode === "speed-match"
         ? speedMatchSelection.length
         : mode === "grammar-ninja"
-        ? unit.grammar.length
-        : unit.sentences.length;
+        ? grammarSelection.length
+        : sentenceSelection.length;
 
     state.game = {
       isMistakeLoop,
+      isMistakeBank,
+      bankMissedIds: new Set(),
+      bankClearedCount: 0,
       isPractice: isMistakeLoop,
       isTeamMode,
       pace, // "timed" | "practice"
@@ -1919,9 +2436,9 @@
     } else if (mode === "speed-match") {
       initSpeedMatch(speedMatchSelection);
     } else if (mode === "grammar-ninja") {
-      initGrammarNinja();
+      initGrammarNinja(grammarSelection);
     } else if (mode === "sentence-builder") {
-      initSentenceBuilder();
+      initSentenceBuilder(sentenceSelection);
     }
 
     updateHUD();
@@ -2063,6 +2580,15 @@
 
     if (sourceBucket && sourceObj && g.rawWrongEntities[sourceBucket]) {
       g.rawWrongEntities[sourceBucket].set(sourceObj.id, sourceObj);
+    }
+
+    if (!g.isTeamMode && sourceBucket && sourceObj) {
+      if (g.isMistakeBank) {
+        g.bankMissedIds.add(mistakeBank._entityKey(sourceBucket, sourceObj));
+      } else {
+        mistakeBank.addMistake(g.grade, sourceBucket, sourceObj);
+        renderMistakeBankButton();
+      }
     }
 
     sound.playWrong();
@@ -2368,10 +2894,10 @@
 
   function selectAudioSpellingVocab(unit, isMistakeLoop = false) {
     const allVocab = Array.isArray(unit?.vocab) ? unit.vocab : [];
-    if (isMistakeLoop || allVocab.length <= AUDIO_SPELLING_ROUND_LIMIT) {
-      return shuffleArray(allVocab);
-    }
-    return shuffleArray(allVocab).slice(0, AUDIO_SPELLING_ROUND_LIMIT);
+    if (isMistakeLoop) return shuffleArray(allVocab);
+    const limit = unit?.isComprehensiveReview ? COMPREHENSIVE_ROUND_LIMIT : AUDIO_SPELLING_ROUND_LIMIT;
+    if (allVocab.length <= limit) return shuffleArray(allVocab);
+    return unit?.isComprehensiveReview ? sampleBalancedItems(allVocab, limit) : shuffleArray(allVocab).slice(0, limit);
   }
 
   function normalizeSpellingChar(ch) {
@@ -2844,6 +3370,9 @@
     md.solvedCorrectly = true;
     g.locked = true;
     registerCorrect({ isRetry: Boolean(item.isRetry) });
+    if (g.isMistakeBank && !item.isRetry && !g.bankMissedIds.has(mistakeBank._entityKey("vocab", item.raw))) {
+      if (mistakeBank.removeMistake(g.grade, "vocab", item.raw)) g.bankClearedCount += 1;
+    }
 
     const winTitle = md.stealActive
       ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
@@ -3168,10 +3697,10 @@
 
   function selectSpeedMatchVocab(unit, isMistakeLoop = false) {
     const allVocab = Array.isArray(unit?.vocab) ? unit.vocab : [];
-    if (isMistakeLoop || allVocab.length <= SPEED_MATCH_ROUND_LIMIT) {
-      return shuffleArray(allVocab);
-    }
-    return shuffleArray(allVocab).slice(0, SPEED_MATCH_ROUND_LIMIT);
+    if (isMistakeLoop) return shuffleArray(allVocab);
+    const limit = unit?.isComprehensiveReview ? COMPREHENSIVE_ROUND_LIMIT : SPEED_MATCH_ROUND_LIMIT;
+    if (allVocab.length <= limit) return shuffleArray(allVocab);
+    return unit?.isComprehensiveReview ? sampleBalancedItems(allVocab, limit) : shuffleArray(allVocab).slice(0, limit);
   }
 
   function initSpeedMatch(
@@ -3393,6 +3922,9 @@
         g.completedCount = Math.min(g.totalTarget, md.masteredIds.size);
         updateHUD();
       }
+      if (g.isMistakeBank && matchedItem && !isFiller && !isRetryWord && !g.bankMissedIds.has(mistakeBank._entityKey("vocab", matchedItem))) {
+        if (mistakeBank.removeMistake(g.grade, "vocab", matchedItem)) g.bankClearedCount += 1;
+      }
 
       if (g.isTeamMode) {
         g.activeTeam = 1 - g.activeTeam;
@@ -3518,8 +4050,17 @@
     };
   }
 
-  function initGrammarNinja() {
-    const questions = shuffleArray(state.game.unit.grammar).map(buildShuffledGrammarQuestion);
+  function selectGrammarNinjaItems(unit, isMistakeLoop = false) {
+    const allGrammar = Array.isArray(unit?.grammar) ? unit.grammar : [];
+    if (isMistakeLoop) return shuffleArray(allGrammar);
+    const limit = unit?.isComprehensiveReview ? COMPREHENSIVE_ROUND_LIMIT : GRAMMAR_NINJA_ROUND_LIMIT;
+    if (allGrammar.length <= limit) return shuffleArray(allGrammar);
+    return unit?.isComprehensiveReview ? sampleBalancedItems(allGrammar, limit) : shuffleArray(allGrammar).slice(0, limit);
+  }
+
+  function initGrammarNinja(grammarOverride = null) {
+    const source = Array.isArray(grammarOverride) ? grammarOverride : selectGrammarNinjaItems(state.game.unit, state.game.isMistakeLoop);
+    const questions = source.map(buildShuffledGrammarQuestion);
     state.game.modeData = {
       questions,
       currentIndex: 0,
@@ -3853,6 +4394,9 @@
         "gn-option btn-game w-full p-3.5 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 bg-emerald-500 text-white border-emerald-600 animate-pop";
 
       registerCorrect({ isRetry: Boolean(q.isRetry) });
+      if (g.isMistakeBank && !q.isRetry && !g.bankMissedIds.has(mistakeBank._entityKey("grammar", q))) {
+        if (mistakeBank.removeMistake(g.grade, "grammar", q)) g.bankClearedCount += 1;
+      }
       const winTitle = md.stealActive
         ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
         : (state.lastReactionText || pickTrendyReactionMessage("happy"));
@@ -3923,8 +4467,17 @@
     };
   }
 
-  function initSentenceBuilder() {
-    const items = shuffleArray(state.game.unit.sentences).map((s) => buildSentenceItem(s));
+  function selectSentenceBuilderItems(unit, isMistakeLoop = false) {
+    const allSentences = Array.isArray(unit?.sentences) ? unit.sentences : [];
+    if (isMistakeLoop) return shuffleArray(allSentences);
+    const limit = unit?.isComprehensiveReview ? COMPREHENSIVE_ROUND_LIMIT : SENTENCE_BUILDER_ROUND_LIMIT;
+    if (allSentences.length <= limit) return shuffleArray(allSentences);
+    return unit?.isComprehensiveReview ? sampleBalancedItems(allSentences, limit) : shuffleArray(allSentences).slice(0, limit);
+  }
+
+  function initSentenceBuilder(sentenceOverride = null) {
+    const source = Array.isArray(sentenceOverride) ? sentenceOverride : selectSentenceBuilderItems(state.game.unit, state.game.isMistakeLoop);
+    const items = source.map((s) => buildSentenceItem(s));
     state.game.modeData = {
       items,
       currentIndex: 0,
@@ -4257,6 +4810,9 @@
         zone.classList.add("!bg-emerald-50", "!border-emerald-400", "animate-pop");
       }
       registerCorrect({ isRetry: Boolean(item.isRetry) });
+      if (g.isMistakeBank && !item.isRetry && !g.bankMissedIds.has(mistakeBank._entityKey("sentences", item))) {
+        if (mistakeBank.removeMistake(g.grade, "sentences", item)) g.bankClearedCount += 1;
+      }
 
       const winTitle = md.stealActive
         ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
@@ -4383,8 +4939,14 @@
     let shouldSubmitCloud = false;
     dom.resLbNote.classList.add("hidden");
 
+    if (completedAll && !g.isTeamMode) {
+      recordGameCompletionProgress({ mode: g.mode, grade: g.grade });
+    }
+
     if (g.isMistakeLoop) {
-      dom.resLbNote.textContent = "Phiên Luyện lại câu sai không ghi đè vào Bảng Xếp Hạng Lớp.";
+      dom.resLbNote.textContent = g.isMistakeBank
+        ? `Phiên ôn Sổ tay Lỗi sai không ghi vào BXH điểm (đã gạch ${g.bankClearedCount} lỗi sai làm đúng lần đầu!).`
+        : "Phiên Luyện lại câu sai không ghi đè vào Bảng Xếp Hạng Lớp.";
       dom.resLbNote.classList.remove("hidden");
     } else if (g.isTeamMode) {
       dom.resLbNote.textContent = "Chế độ Thi đấu Nhóm hiển thị bảng tỷ số Đội A vs Đội B riêng.";
@@ -4647,9 +5209,12 @@
 
   function resolveUnitShortTitle(grade, unitId) {
     if (!unitId) return "";
-    const units = window.APP_DATA?.grades?.[String(grade)]?.units || [];
+    const gStr = String(grade || "");
+    const units = window.APP_DATA?.grades?.[gStr]?.units || [];
     const found = units.find((u) => String(u.id) === String(unitId));
-    return found ? found.title : unitId;
+    if (found) return found.title;
+    const comp = getComprehensiveReviewListForGrade(gStr).find((c) => String(c.id) === String(unitId));
+    return comp ? comp.title : unitId;
   }
 
   function buildSheetRowPayload({
@@ -4846,12 +5411,19 @@
   function populateLbUnitDropdown() {
     if (!dom.lbFilterUnit) return;
     const units = window.APP_DATA?.grades?.[state.modalLbGrade]?.units || [];
+    const compList = getComprehensiveReviewListForGrade(state.modalLbGrade);
     const options = [`<option value="all">Tất cả các Unit (${units.length})</option>`];
     units.forEach((u) => {
       options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
     });
+    compList.forEach((c) => {
+      options.push(`<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`);
+    });
     dom.lbFilterUnit.innerHTML = options.join("");
-    if (units.some((u) => String(u.id) === String(state.modalLbUnit))) {
+    if (
+      units.some((u) => String(u.id) === String(state.modalLbUnit)) ||
+      compList.some((c) => String(c.id) === String(state.modalLbUnit))
+    ) {
       dom.lbFilterUnit.value = state.modalLbUnit;
     } else {
       state.modalLbUnit = "all";
@@ -4873,7 +5445,74 @@
       dom.lbFilterMode.value = state.modalLbMode;
     }
     dom.modalLeaderboard.classList.remove("hidden");
+    switchLeaderboardTab(state.modalLbTab || "score");
+  }
+
+  function switchLeaderboardTab(tab = "score") {
+    state.modalLbTab = tab === "streak" ? "streak" : "score";
+    const isStreak = state.modalLbTab === "streak";
+
+    if (dom.btnLbTabScore) {
+      dom.btnLbTabScore.className = `btn-game py-2 px-3 rounded-xl border-2 font-black text-xs sm:text-sm transition ${
+        !isStreak
+          ? "bg-amber-100 text-amber-900 border-amber-400"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50"
+      }`;
+    }
+    if (dom.btnLbTabStreak) {
+      dom.btnLbTabStreak.className = `btn-game py-2 px-3 rounded-xl border-2 font-black text-xs sm:text-sm transition ${
+        isStreak
+          ? "bg-orange-100 text-orange-900 border-orange-400"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-orange-50"
+      }`;
+    }
+    if (dom.lbScoreFilters) dom.lbScoreFilters.classList.toggle("hidden", isStreak);
+    if (dom.btnClearGradeLb) dom.btnClearGradeLb.classList.toggle("hidden", isStreak);
+
     renderModalLeaderboard();
+  }
+
+  function renderStreakList(container, entries) {
+    if (!entries || entries.length === 0) {
+      container.innerHTML = `
+        <div class="p-8 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-200 text-center space-y-2">
+          <div class="text-3xl">🔥</div>
+          <div class="font-extrabold text-slate-500">Chưa có học sinh nào ghi nhận chuỗi ngày học ở Khối này</div>
+          <p class="text-xs font-bold text-slate-400">Hoàn thành ít nhất 1 ván game mỗi ngày để lên Bảng Chăm Chỉ!</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = entries
+      .map((entry, index) => {
+        const rank = index + 1;
+        let rankBadge = `<span class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 font-black text-sm flex items-center justify-center shrink-0">${rank}</span>`;
+        if (rank === 1) rankBadge = `<span class="w-8 h-8 rounded-xl bg-amber-400 text-amber-950 font-black text-sm flex items-center justify-center shrink-0 shadow-sm">1</span>`;
+        else if (rank === 2) rankBadge = `<span class="w-8 h-8 rounded-xl bg-slate-300 text-slate-800 font-black text-sm flex items-center justify-center shrink-0">2</span>`;
+        else if (rank === 3) rankBadge = `<span class="w-8 h-8 rounded-xl bg-orange-300 text-orange-950 font-black text-sm flex items-center justify-center shrink-0">3</span>`;
+
+        return `
+          <div class="p-3 rounded-2xl border-2 bg-slate-50/80 border-slate-100 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${rankBadge}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-lg sm:text-xl leading-none shrink-0" aria-hidden="true">${escapeHtml(entry.avatar || "🎓")}</span>
+                  <span class="font-black text-slate-900 text-sm sm:text-base truncate">${escapeHtml(entry.name)}</span>
+                </div>
+                <div class="text-[11px] font-bold text-slate-500 mt-0.5">
+                  Kỷ lục: ${entry.best_streak} ngày${entry.last_active_date ? ` • Gần nhất: ${escapeHtml(entry.last_active_date)}` : ""}
+                </div>
+              </div>
+            </div>
+            <div class="shrink-0 px-3 py-1 rounded-xl bg-orange-100 text-orange-800 border border-orange-200 font-black text-xs sm:text-sm whitespace-nowrap">
+              🔥 ${entry.current_streak} ngày
+            </div>
+          </div>
+        `;
+      })
+      .join("");
   }
 
   function closeLeaderboardModal() {
@@ -4906,6 +5545,27 @@
         renderModalLeaderboard();
       });
     });
+
+    if (state.modalLbTab === "streak") {
+      if (dom.lbTotalCount) dom.lbTotalCount.textContent = "Đang tải...";
+      dom.modalLeaderboardBody.innerHTML = `<div class="p-6 text-center text-sm font-bold text-slate-500">Đang tải Bảng Chăm Chỉ từ Supabase...</div>`;
+      const seq = ++state.lbFetchSeq;
+      const sb = window.VGASupabase;
+      if (!sb || typeof sb.fetchStudentStreaks !== "function") {
+        dom.modalLeaderboardBody.innerHTML = `<div class="p-6 text-center text-sm font-bold text-amber-700">Chưa sẵn sàng kết nối Supabase.</div>`;
+        return;
+      }
+      const res = await sb.fetchStudentStreaks({ grade: state.modalLbGrade });
+      if (seq !== state.lbFetchSeq) return;
+      if (res && res.ok) {
+        if (dom.lbTotalCount) dom.lbTotalCount.textContent = `Tổng: ${res.entries.length} học sinh`;
+        renderStreakList(dom.modalLeaderboardBody, res.entries);
+      } else {
+        if (dom.lbTotalCount) dom.lbTotalCount.textContent = "Tổng: 0 học sinh";
+        dom.modalLeaderboardBody.innerHTML = `<div class="p-6 text-center text-sm font-bold text-rose-600">Không tải được Bảng Chăm Chỉ (kiểm tra mạng).</div>`;
+      }
+      return;
+    }
 
     populateLbUnitDropdown();
     if (dom.lbFilterMode) {
@@ -5010,13 +5670,37 @@
     state.pinAction = null;
   }
 
-  function verifyTeacherPin() {
+  async function verifyTeacherPin() {
     if (updatePinLockUI()) return;
 
     const pin = dom.inputTeacherPin.value.trim();
-    const res = teacherAuth.verify(pin);
+    if (!pin) {
+      dom.teacherPinError.textContent = "Vui lòng nhập mã PIN Giáo viên.";
+      dom.teacherPinError.classList.remove("hidden");
+      dom.inputTeacherPin.focus();
+      return;
+    }
 
-    if (res.ok) {
+    const sb = window.VGASupabase;
+    if (!sb || typeof sb.verifyTeacherPin !== "function") {
+      dom.teacherPinError.textContent = "Chưa kết nối được máy chủ xác thực Supabase.";
+      dom.teacherPinError.classList.remove("hidden");
+      return;
+    }
+
+    const prevText = dom.btnSubmitPin.textContent;
+    dom.btnSubmitPin.disabled = true;
+    dom.btnSubmitPin.textContent = "Đang kiểm tra...";
+    let res;
+    try {
+      res = await sb.verifyTeacherPin(pin);
+    } finally {
+      dom.btnSubmitPin.disabled = false;
+      dom.btnSubmitPin.textContent = prevText;
+    }
+
+    if (res && res.ok) {
+      teacherAuth.resetFailures();
       sound.playCorrect(2);
       const callback = state.pinAction?.onSuccess;
       closePinModal();
@@ -5025,22 +5709,29 @@
     }
 
     sound.playWrong();
-    if (res.locked) {
-      updatePinLockUI();
-      stopPinLockCountdown();
-      state.pinLockTimer = setInterval(() => {
-        if (!updatePinLockUI()) {
-          dom.teacherPinError.classList.add("hidden");
-          dom.inputTeacherPin.focus();
-        }
-      }, 1000);
-    } else {
-      dom.teacherPinError.textContent = `Mã PIN không đúng! Còn ${res.attemptsLeft} lần thử trước khi tạm khóa 30s.`;
-      dom.teacherPinError.classList.remove("hidden");
-      dom.inputTeacherPin.classList.add("border-rose-400", "animate-shake");
-      setTimeout(() => dom.inputTeacherPin.classList.remove("animate-shake"), 380);
-      dom.inputTeacherPin.select();
+    if (res && res.invalidPin) {
+      const failState = teacherAuth.recordFailure();
+      if (failState.locked) {
+        updatePinLockUI();
+        stopPinLockCountdown();
+        state.pinLockTimer = setInterval(() => {
+          if (!updatePinLockUI()) {
+            dom.teacherPinError.classList.add("hidden");
+            dom.inputTeacherPin.focus();
+          }
+        }, 1000);
+      } else {
+        dom.teacherPinError.textContent = `Mã PIN không đúng! Còn ${failState.attemptsLeft} lần thử trước khi tạm khóa 30s.`;
+        dom.teacherPinError.classList.remove("hidden");
+        dom.inputTeacherPin.classList.add("border-rose-400", "animate-shake");
+        setTimeout(() => dom.inputTeacherPin.classList.remove("animate-shake"), 380);
+        dom.inputTeacherPin.select();
+      }
+      return;
     }
+
+    dom.teacherPinError.textContent = res?.error || "Không thể xác thực mã PIN trên Supabase (kiểm tra mạng).";
+    dom.teacherPinError.classList.remove("hidden");
   }
 
   function normalizeTeacherStudentKey(name) {
@@ -5056,11 +5747,18 @@
     const options = [`<option value="all">Tất cả các Unit</option>`];
     if (grade !== "all" && window.APP_DATA?.grades?.[grade]?.units) {
       const units = window.APP_DATA.grades[grade].units;
+      const compList = getComprehensiveReviewListForGrade(grade);
       units.forEach((u) => {
         options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
       });
+      compList.forEach((c) => {
+        options.push(`<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`);
+      });
       dom.tcLbFilterUnit.innerHTML = options.join("");
-      if (units.some((u) => String(u.id) === String(state.tcLbUnit))) {
+      if (
+        units.some((u) => String(u.id) === String(state.tcLbUnit)) ||
+        compList.some((c) => String(c.id) === String(state.tcLbUnit))
+      ) {
         dom.tcLbFilterUnit.value = state.tcLbUnit;
       } else {
         state.tcLbUnit = "all";
@@ -5345,8 +6043,13 @@
         state.selectedGrade = qGrade;
         const units = window.APP_DATA.grades[qGrade].units;
         if (qUnit) {
+          const compMatch = getComprehensiveReviewListForGrade(state.selectedGrade).find(
+            (c) => c.id === qUnit || c.id.toLowerCase() === String(qUnit).toLowerCase()
+          );
           const found = units.find((u) => u.id === qUnit);
-          if (found) {
+          if (compMatch) {
+            state.selectedUnitId = compMatch.id;
+          } else if (found) {
             state.selectedUnitId = found.id;
           } else {
             state.selectedUnitId = units.find((u) => u.vocab.length > 0 || u.grammar.length > 0)?.id || units[0]?.id || "";
@@ -5490,14 +6193,65 @@
         dom.inputPlayerName.classList.remove("ring-4", "ring-rose-100");
       }
     });
+    const commitNameInput = () => {
+      const norm = normalizeStudentName(dom.inputPlayerName.value);
+      if (!norm) {
+        dom.nameError.classList.remove("hidden");
+        dom.inputPlayerName.classList.add("animate-shake", "border-rose-500", "ring-4", "ring-rose-100");
+        setTimeout(() => dom.inputPlayerName.classList.remove("animate-shake"), 450);
+        sound.playWrong();
+        dom.inputPlayerName.focus();
+        return;
+      }
+      sound.playClick();
+      dom.nameError.classList.add("hidden");
+      dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
+      dom.inputPlayerName.value = norm;
+      state.playerName = norm;
+      state.isEditingName = false;
+      safeStorageSet(STORAGE_KEYS.PLAYER_NAME, norm);
+      renderPlayerNameUI();
+    };
+
+    if (dom.btnSavePlayerName) {
+      dom.btnSavePlayerName.addEventListener("click", commitNameInput);
+    }
+    if (dom.btnChangePlayerName) {
+      dom.btnChangePlayerName.addEventListener("click", () => {
+        sound.playClick();
+        state.isEditingName = true;
+        renderPlayerNameUI();
+        if (dom.inputPlayerName) {
+          dom.inputPlayerName.value = state.playerName;
+          setTimeout(() => {
+            dom.inputPlayerName.focus();
+            dom.inputPlayerName.select();
+          }, 30);
+        }
+      });
+    }
     dom.inputPlayerName.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !isAnyModalOpen()) {
-        dom.inputPlayerName.blur();
-        if (dom.step3Card) {
-          dom.step3Card.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        e.preventDefault();
+        commitNameInput();
       }
     });
+
+    if (dom.btnOpenMistakeBank) {
+      dom.btnOpenMistakeBank.addEventListener("click", openMistakeBankModal);
+    }
+    if (dom.btnCloseMistakeBank) {
+      dom.btnCloseMistakeBank.addEventListener("click", closeMistakeBankModal);
+    }
+    if (dom.modalMistakeBank) {
+      dom.modalMistakeBank.addEventListener("click", (e) => {
+        if (e.target === dom.modalMistakeBank) closeMistakeBankModal();
+      });
+    }
+    if (dom.btnMbAudioSpelling) dom.btnMbAudioSpelling.addEventListener("click", () => startMistakeBankMode("audio-spelling"));
+    if (dom.btnMbSpeedMatch) dom.btnMbSpeedMatch.addEventListener("click", () => startMistakeBankMode("speed-match"));
+    if (dom.btnMbGrammarNinja) dom.btnMbGrammarNinja.addEventListener("click", () => startMistakeBankMode("grammar-ninja"));
+    if (dom.btnMbSentenceBuilder) dom.btnMbSentenceBuilder.addEventListener("click", () => startMistakeBankMode("sentence-builder"));
 
     dom.selectUnit.addEventListener("change", () => {
       sound.playClick();
@@ -5580,6 +6334,18 @@
     });
 
     // Modal Leaderboard
+    if (dom.btnLbTabScore) {
+      dom.btnLbTabScore.addEventListener("click", () => {
+        sound.playClick();
+        switchLeaderboardTab("score");
+      });
+    }
+    if (dom.btnLbTabStreak) {
+      dom.btnLbTabStreak.addEventListener("click", () => {
+        sound.playClick();
+        switchLeaderboardTab("streak");
+      });
+    }
     dom.btnCloseLeaderboard.addEventListener("click", closeLeaderboardModal);
     dom.modalLeaderboard.addEventListener("click", (e) => {
       if (e.target === dom.modalLeaderboard) closeLeaderboardModal();
@@ -5651,7 +6417,7 @@
           showGlobalToast(
             cloudOk
               ? `Đã xóa Bảng xếp hạng (${scopeDesc}) trên Supabase & cục bộ.`
-              : `Đã xóa BXH cục bộ (${scopeDesc}). Supabase chưa cấp quyền xóa anon.`
+              : `Đã xóa BXH cục bộ (${scopeDesc}). Vui lòng xác thực lại mã PIN Giáo viên.`
           );
         }
       });
@@ -5667,6 +6433,10 @@
 
     // Teacher Mode: PIN Gate
     dom.btnOpenTeacher.addEventListener("click", () => {
+      if (window.VGASupabase?.getSessionTeacherPin?.()) {
+        openTeacherPanel();
+        return;
+      }
       requestTeacherAuth({
         title: "Chế độ Giáo viên",
         desc: "Nhập mã PIN Giáo viên để bật Đấu Đội hoặc quản lý Bảng xếp hạng.",
@@ -6099,6 +6869,9 @@
     normalizeBuiltinAppData();
     applyUrlParams();
     renderMatchTypeUI();
+    renderPlayerNameUI();
+    renderDailyQuestAndStreak();
+    renderMistakeBankButton();
     renderAvatarSelector();
     renderGradeSelector();
     renderUnitSelector();

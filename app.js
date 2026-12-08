@@ -50,8 +50,8 @@
 
   const MODE_META = {
     "mixed-lesson": {
-      name: "Bài học 5 phút",
-      shortName: "Trộn 12 câu",
+      name: "Kiểm tra Unit",
+      shortName: "KT Unit",
       badgeClass: "bg-teal-100 text-teal-800"
     },
     "speed-match": {
@@ -2271,14 +2271,14 @@
     const lines = [`🔥 ĐIỂM DANH LUYỆN TẬP HÔM NAY (${ddmm}) — ${scopeLabel}:`];
     if (filtered.length === 0) {
       lines.push("(Chưa có học sinh nào hoàn thành luyện tập hôm nay)");
-      lines.push("⏰ Các bạn tranh thủ vào làm bài 5 phút hôm nay để giữ chuỗi nhé!");
+      lines.push("⏰ Các bạn tranh thủ vào làm bài luyện tập hôm nay để giữ chuỗi nhé!");
     } else {
       filtered.forEach((e, idx) => {
         const gradeSuffix = isAll && e.grade ? ` (K${e.grade})` : "";
         const avatar = e.avatar || "🦁";
         lines.push(`${idx + 1}. ${avatar} ${e.name}${gradeSuffix} — ${Number(e.current_streak || 0)} ngày liên tiếp`);
       });
-      lines.push("⏰ Các bạn chưa hoàn thành bài 5 phút hôm nay tranh thủ vào làm để giữ chuỗi nhé!");
+      lines.push("⏰ Các bạn chưa hoàn thành bài luyện tập hôm nay tranh thủ vào làm để giữ chuỗi nhé!");
     }
 
     return { text: lines.join("\n"), count: filtered.length };
@@ -2498,7 +2498,7 @@
       { key: "vocab", num: 1, label: "Nạp từ", done: progress.vocab },
       { key: "spelling", num: 2, label: "Nghe & Viết", done: progress.spelling },
       { key: "grammar", num: 3, label: "Ngữ pháp", done: progress.grammar },
-      { key: "mixed", num: 4, label: "Vượt ải 5p", done: progress.mixed }
+      { key: "mixed", num: 4, label: "Kiểm tra Unit", done: progress.mixed }
     ];
     const doneCount = stages.filter((s) => s.done).length;
     dom.unitPathWrap.classList.remove("hidden");
@@ -2567,7 +2567,7 @@
         }
         if (stage === "mixed") {
           if (state.matchType === "team") {
-            showGlobalToast("Chuyển về chế độ Cá nhân để làm Bài học 5 phút!");
+            showGlobalToast("Chuyển về chế độ Cá nhân để làm Kiểm tra Unit!");
             return;
           }
           state.selectedMode = "mixed-lesson";
@@ -3452,6 +3452,26 @@
     return out.replace(/\s+/g, " ").trim();
   }
 
+  function isSpellingTokenMatch(builtToken, targetWordText) {
+    const attempt = String(builtToken || "").trim();
+    const target = String(targetWordText || "").trim();
+    if (!attempt || !target) return false;
+    return (
+      normalizeSpellingPhrase(attempt, false) === normalizeSpellingPhrase(target, false) ||
+      normalizeSpellingPhrase(attempt, true) === normalizeSpellingPhrase(target, true)
+    );
+  }
+
+  function isSpellingPhraseMatch(attempt, targetPhrase) {
+    const raw = String(attempt || "").trim();
+    const target = String(targetPhrase || "").trim();
+    if (!raw || !target) return false;
+    return (
+      normalizeSpellingPhrase(raw, false) === normalizeSpellingPhrase(target, false) ||
+      normalizeSpellingPhrase(raw, true) === normalizeSpellingPhrase(target, true)
+    );
+  }
+
   function isFillableSpellingChar(ch) {
     return /[\p{L}\p{N}]/u.test(String(ch || ""));
   }
@@ -4043,7 +4063,7 @@
       })
       .join("");
 
-    const isTokenMatch = normalizeSpellingPhrase(builtWord) === normalizeSpellingPhrase(tok.wordText);
+    const isTokenMatch = isSpellingTokenMatch(builtWord, tok.wordText);
 
     if (isTokenMatch) {
       if (md.activeTokenIndex + 1 < item.tokens.length) {
@@ -4185,7 +4205,7 @@
           return tObj ? tObj.char : "";
         })
         .join("");
-      if (normalizeSpellingPhrase(builtWord) === normalizeSpellingPhrase(tok.wordText)) {
+      if (isSpellingTokenMatch(builtWord, tok.wordText)) {
         if (md.activeTokenIndex + 1 < item.tokens.length) {
           md.activeTokenIndex += 1;
           renderAudioSpelling({ autoSpeak: false });
@@ -4214,9 +4234,7 @@
       return;
     }
 
-    const isExact =
-      normalizeSpellingPhrase(rawAttempt, false) === normalizeSpellingPhrase(item.word, false) ||
-      normalizeSpellingPhrase(rawAttempt, true) === normalizeSpellingPhrase(item.word, true);
+    const isExact = isSpellingPhraseMatch(rawAttempt, item.word);
 
     if (isExact) {
       completeAudioSpellingSuccess(item);
@@ -5874,7 +5892,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 font-extrabold text-xs sm:text-sm">
-            <span>🚀 ${escapeHtml(item.stageLabel)}</span>
+            <span>🎯 ${escapeHtml(item.stageLabel)}</span>
           </span>
           ${
             item.isRetry
@@ -6054,6 +6072,15 @@
             item.inputMode === "tap"
               ? `
                 <div class="space-y-4">
+                  ${
+                    sp.tokens.length > 1
+                      ? `<div class="text-center">
+                          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-xs">
+                            Từ ${item.activeTokenIndex + 1}/${sp.tokens.length}
+                          </span>
+                        </div>`
+                      : ""
+                  }
                   <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">${phraseSlotsHtml}</div>
                   <div class="flex flex-wrap items-center justify-center gap-2">
                     ${(activeToken?.bank || [])
@@ -6166,20 +6193,25 @@
             const builtToken = tok.chars
               .map((c, i) => (c.fixed ? c.char : tok.bank.find((b) => b.id === st.slots[i])?.char || ""))
               .join("");
-            if (
-              normalizeSpellingPhrase(builtToken, false) === normalizeSpellingPhrase(tok.target, false) ||
-              normalizeSpellingPhrase(builtToken, true) === normalizeSpellingPhrase(tok.target, true)
-            ) {
+            if (isSpellingTokenMatch(builtToken, tok.wordText)) {
               if (item.activeTokenIndex + 1 < sp.tokens.length) {
                 item.activeTokenIndex += 1;
                 sound.playCorrect(1);
                 renderMixedLesson({ autoSpeak: false });
               } else {
                 item.solvedCorrectly = true;
+                renderMixedLesson({ autoSpeak: false });
                 handleMixedLessonCorrect(item);
               }
             } else {
-              failMixedSpelling(builtToken);
+              const fullAttempt = sp.tokens
+                .map((t, tIdx) => {
+                  if (tIdx < item.activeTokenIndex) return t.wordText;
+                  if (tIdx === item.activeTokenIndex) return builtToken;
+                  return "...";
+                })
+                .join(" ");
+              failMixedSpelling(fullAttempt);
             }
           });
         });
@@ -6203,30 +6235,56 @@
             if (g.locked) return;
             const tok = sp.tokens[item.activeTokenIndex];
             const st = sp.tokenStates[item.activeTokenIndex];
-            const emptyIdx = tok?.chars.findIndex((c, i) => !c.fixed && !st.slots[i]);
-            if (emptyIdx == null || emptyIdx < 0) return;
-            const targetChar = tok.chars[emptyIdx].char.toLowerCase();
-            const used = new Set(st.slots.filter((v) => v && v !== "__FIXED__"));
-            const tile = tok.bank.find((b) => !used.has(b.id) && b.char.toLowerCase() === targetChar);
+            if (!tok || !st) return;
+
+            let targetPos = -1;
+            for (let i = 0; i < tok.chars.length; i += 1) {
+              const c = tok.chars[i];
+              if (c.fixed) continue;
+              const curTileId = st.slots[i];
+              const curTile = curTileId ? tok.bank.find((b) => b.id === curTileId) : null;
+              if (!curTile || curTile.norm !== c.norm) {
+                targetPos = i;
+                break;
+              }
+            }
+            if (targetPos < 0) return;
+
+            const neededNorm = tok.chars[targetPos].norm;
+            const usedElsewhere = new Set();
+            st.slots.forEach((tid, idx) => {
+              if (idx !== targetPos && tid && tid !== "__FIXED__") {
+                usedElsewhere.add(tid);
+              }
+            });
+            let tile = tok.bank.find((b) => b.norm === neededNorm && !usedElsewhere.has(b.id));
+            if (!tile) {
+              tile = tok.bank.find((b) => b.norm === neededNorm);
+              if (tile) {
+                const oldIdx = st.slots.indexOf(tile.id);
+                if (oldIdx !== -1 && !st.hintedPositions.has(oldIdx)) {
+                  st.slots[oldIdx] = null;
+                }
+              }
+            }
             if (!tile) return;
+
             sound.playClick();
             applyHintPenalty(HINT_WORD_COST);
-            st.slots[emptyIdx] = tile.id;
-            st.hintedPositions.add(emptyIdx);
+            st.slots[targetPos] = tile.id;
+            st.hintedPositions.add(targetPos);
             const isFull = tok.chars.every((c, i) => c.fixed || Boolean(st.slots[i]));
             if (isFull) {
               const builtToken = tok.chars
                 .map((c, i) => (c.fixed ? c.char : tok.bank.find((b) => b.id === st.slots[i])?.char || ""))
                 .join("");
-              if (
-                normalizeSpellingPhrase(builtToken, false) === normalizeSpellingPhrase(tok.target, false) ||
-                normalizeSpellingPhrase(builtToken, true) === normalizeSpellingPhrase(tok.target, true)
-              ) {
+              if (isSpellingTokenMatch(builtToken, tok.wordText)) {
                 if (item.activeTokenIndex + 1 < sp.tokens.length) {
                   item.activeTokenIndex += 1;
                   renderMixedLesson({ autoSpeak: false });
                 } else {
                   item.solvedCorrectly = true;
+                  renderMixedLesson({ autoSpeak: false });
                   handleMixedLessonCorrect(item);
                 }
                 return;
@@ -6262,11 +6320,11 @@
             e.preventDefault();
             if (g.locked) return;
             const rawAttempt = String(item.typedValue || "").trim();
-            if (!rawAttempt) return;
-            const isExact =
-              normalizeSpellingPhrase(rawAttempt, false) === normalizeSpellingPhrase(sp.word, false) ||
-              normalizeSpellingPhrase(rawAttempt, true) === normalizeSpellingPhrase(sp.word, true);
-            if (isExact) {
+            if (!rawAttempt) {
+              showGlobalToast("Hãy gõ từ bạn nghe được trước khi kiểm tra nhé!");
+              return;
+            }
+            if (isSpellingPhraseMatch(rawAttempt, sp.word)) {
               item.solvedCorrectly = true;
               handleMixedLessonCorrect(item);
             } else {
@@ -7885,13 +7943,13 @@
     if (dom.btnStartMixedLesson) {
       dom.btnStartMixedLesson.addEventListener("click", () => {
         if (state.matchType === "team") {
-          showGlobalToast("Chuyển về chế độ Cá nhân để làm Bài học 5 phút!");
+          showGlobalToast("Chuyển về chế độ Cá nhân để làm Kiểm tra Unit!");
           return;
         }
         const unit = getSelectedUnit();
         if (!isUnitPlayableForMode(unit, "mixed-lesson")) {
           sound.playWrong();
-          showGlobalToast("Bài học này chưa có dữ liệu cho Bài học 5 phút!");
+          showGlobalToast("Bài học này chưa có dữ liệu cho Kiểm tra Unit!");
           return;
         }
         state.selectedMode = "mixed-lesson";
@@ -8547,8 +8605,9 @@
       }
 
       if (isAnyModalOpen()) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      const isEditableTarget = (el) =>
+        Boolean(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/i.test(el.tagName || "")));
+      if (isEditableTarget(e.target) || isEditableTarget(document.activeElement)) return;
       if (state.screen !== "arena" || !state.game || state.game.finished) return;
 
       const g = state.game;
@@ -8625,7 +8684,12 @@
     window.__VGA_SRS__ = {
       srs,
       unitPath,
+      MODE_META,
       buildClozeExample,
+      buildAudioSpellingModel,
+      normalizeSpellingPhrase,
+      isSpellingTokenMatch,
+      isSpellingPhraseMatch,
       addDaysToDateKey,
       getVietnamDateKey,
       getVietnamWeekStartIso,

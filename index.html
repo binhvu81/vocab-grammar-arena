@@ -640,23 +640,6 @@
             </div>
           </div>
 
-          <!-- Nút chính nổi bật nhất: Bài học 5 phút (Chỉ hiện ở chế độ Cá nhân) -->
-          <div id="mixed-lesson-cta-wrap">
-            <button id="btn-start-mixed-lesson" type="button"
-              class="btn-game w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-b-[5px] bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 border-emerald-700 text-white shadow-md transition flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/20 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">🚀</div>
-                <div class="min-w-0">
-                  <div class="font-black text-base sm:text-lg leading-snug">Bài học 5 phút (Trộn 12 câu)</div>
-                  <div class="text-xs sm:text-sm font-bold text-emerald-50 leading-snug">Nghe từ • Ghép/Gõ từ • Ngữ pháp • Sắp xếp câu • Xong 2/2 nhiệm vụ!</div>
-                </div>
-              </div>
-              <span class="shrink-0 w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center" aria-hidden="true">
-                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-              </span>
-            </button>
-          </div>
-
           <!-- 5 Hoạt động tối giản: Icon + Số thứ tự + Tên hoạt động -->
           <div id="mode-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <button id="btn-open-flashcards" type="button"
@@ -697,6 +680,23 @@
                 <i data-lucide="puzzle" class="w-5 h-5"></i>
               </div>
               <div class="font-black text-base sm:text-lg text-slate-900 leading-snug">5. Sentence Builder</div>
+            </button>
+          </div>
+
+          <!-- Kiểm tra Unit: đặt ở dưới cùng Bước 3 (Chỉ hiện ở chế độ Cá nhân) -->
+          <div id="mixed-lesson-cta-wrap">
+            <button id="btn-start-mixed-lesson" type="button"
+              class="btn-game w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-b-[5px] bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 border-emerald-700 text-white shadow-md transition flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/20 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">🎯</div>
+                <div class="min-w-0">
+                  <div class="font-black text-base sm:text-lg leading-snug">6. 🎯 Kiểm tra Unit (Trộn 12 câu)</div>
+                  <div class="text-xs sm:text-sm font-bold text-emerald-50 leading-snug">Trộn Nghe • Ghép/Gõ từ • Ngữ pháp • Sắp xếp câu</div>
+                </div>
+              </div>
+              <span class="shrink-0 w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center" aria-hidden="true">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              </span>
             </button>
           </div>
 
@@ -1052,7 +1052,7 @@
           <select id="lb-filter-mode" aria-label="Lọc bảng xếp hạng theo Chế độ"
             class="sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-sm text-slate-800 outline-none focus:border-indigo-500">
             <option value="all">Tất cả Chế độ</option>
-            <option value="mixed-lesson">Bài học 5 phút</option>
+            <option value="mixed-lesson">Kiểm tra Unit</option>
             <option value="speed-match">Speed Match</option>
             <option value="audio-spelling">Nghe &amp; Ghép từ</option>
             <option value="grammar-ninja">Grammar Ninja</option>
@@ -1217,7 +1217,7 @@
               <select id="tc-lb-filter-mode" aria-label="Lọc theo Chế độ"
                 class="sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-white font-extrabold text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả Chế độ</option>
-                <option value="mixed-lesson">Bài học 5 phút</option>
+                <option value="mixed-lesson">Kiểm tra Unit</option>
                 <option value="speed-match">Speed Match</option>
                 <option value="audio-spelling">Nghe &amp; Ghép từ</option>
                 <option value="grammar-ninja">Grammar Ninja</option>

@@ -329,6 +329,9 @@
 
     document.addEventListener("keydown", (e) => {
       if (!isOpen()) return;
+      if (e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/i.test(e.target.tagName || ""))) {
+        return;
+      }
       if (e.key === "Escape") {
         e.preventDefault();
         close();

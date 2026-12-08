@@ -2,5 +2,3 @@
 .env
 __pycache__/
 *.pyc
-scripts/.cache/
-scripts/image_candidates.json

@@ -21,9 +21,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈleʒə taɪm/",
           "meaning": "thời gian rảnh",
           "example": "What do you usually do in your leisure time?",
-          "visual": "⏰",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/leisure-time.mp3"
         },
         {
@@ -32,9 +29,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/friː taɪm/",
           "meaning": "giờ rảnh rỗi",
           "example": "Tom loves spending his free time with close friends.",
-          "visual": "⏳",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/free-time.mp3"
         },
         {
@@ -43,9 +37,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/duː ˌdiː aɪ ˈwaɪ/",
           "meaning": "tự làm đồ",
           "example": "Trang is keen on learning to do DIY at home.",
-          "visual": "🛠️",
-          "visualDirect": true,
-          "image": "assets/img/do-diy.webp",
           "audio": "assets/audio/do-diy.mp3"
         },
         {
@@ -54,9 +45,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/duː ˈpʌzlz/",
           "meaning": "giải câu đố",
           "example": "Mai loves to do puzzles online for thirty minutes daily.",
-          "visual": "🧩",
-          "visualDirect": true,
-          "image": "assets/img/do-puzzles.webp",
           "audio": "assets/audio/do-puzzles.mp3"
         },
         {
@@ -65,9 +53,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/sɜːf ðə net/",
           "meaning": "lướt mạng",
           "example": "My brother spends lots of time trying to surf the net.",
-          "visual": "🌐",
-          "visualDirect": true,
-          "image": "assets/img/surf-the-net.webp",
           "audio": "assets/audio/surf-the-net.mp3"
         },
         {
@@ -76,9 +61,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈmesɪdʒ frendz/",
           "meaning": "nhắn tin bạn bè",
           "example": "Teens often message friends every evening to keep in touch.",
-          "visual": "💬",
-          "visualDirect": true,
-          "image": "assets/img/message-friends.webp",
           "audio": "assets/audio/message-friends.mp3"
         },
         {
@@ -87,9 +69,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/hæŋ aʊt/",
           "meaning": "đi chơi",
           "example": "I usually hang out with my friends at the park.",
-          "visual": "🧋",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/hang-out.mp3"
         },
         {
@@ -98,9 +77,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pleɪ spɔːt/",
           "meaning": "chơi thể thao",
           "example": "We often play sport together after school to stay healthy.",
-          "visual": "⚽",
-          "visualDirect": true,
-          "image": "assets/img/play-sport.webp",
           "audio": "assets/audio/play-sport.mp3"
         },
         {
@@ -109,9 +85,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈnɪtɪŋ kɪt/",
           "meaning": "bộ dụng cụ đan",
           "example": "Trang is looking for a new knitting kit at shops.",
-          "visual": "🧶",
-          "visualDirect": true,
-          "image": "assets/img/knitting-kit.webp",
           "audio": "assets/audio/knitting-kit.mp3"
         },
         {
@@ -120,9 +93,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/nɪt/",
           "meaning": "đan len",
           "example": "My grandmother loves to knit warm wool gloves every winter.",
-          "visual": "🧣",
-          "visualDirect": true,
-          "image": "assets/img/knit.webp",
           "audio": "assets/audio/knit.mp3"
         },
         {
@@ -131,9 +101,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/fəʊld ˈpeɪpə/",
           "meaning": "gấp giấy",
           "example": "Children can fold paper to create flowers, birds, or fans.",
-          "visual": "📄",
-          "visualDirect": true,
-          "image": "assets/img/fold-paper.webp",
           "audio": "assets/audio/fold-paper.mp3"
         },
         {
@@ -142,9 +109,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɒrɪˈɡɑːmi/",
           "meaning": "nghệ thuật gấp giấy",
           "example": "Doing origami on her own helps Sakura relax after school.",
-          "visual": "🦢",
-          "visualDirect": true,
-          "image": "assets/img/origami.webp",
           "audio": "assets/audio/origami.mp3"
         },
         {
@@ -153,9 +117,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbreɪslət/",
           "meaning": "vòng đeo tay",
           "example": "I can make a colourful bracelet for my best friend.",
-          "visual": "📿",
-          "visualDirect": true,
-          "image": "assets/img/bracelet.webp",
           "audio": "assets/audio/bracelet.mp3"
         },
         {
@@ -164,9 +125,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpeɪpə ˈflaʊə/",
           "meaning": "hoa giấy",
           "example": "Would you like to make a paper flower with me?",
-          "visual": "🌸",
-          "visualDirect": true,
-          "image": "assets/img/paper-flower.webp",
           "audio": "assets/audio/paper-flower.mp3"
         },
         {
@@ -175,9 +133,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdɒlhaʊs/",
           "meaning": "nhà búp bê",
           "example": "Trang builds a wooden dollhouse in her spare time weekly.",
-          "visual": "🏠",
-          "visualDirect": true,
-          "image": "assets/img/dollhouse.webp",
           "audio": "assets/audio/dollhouse.mp3"
         },
         {
@@ -186,9 +141,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsnəʊbɔːdɪŋ/",
           "meaning": "trượt ván tuyết",
           "example": "Eric goes snowboarding with his parents at weekends in winter.",
-          "visual": "🏂",
-          "visualDirect": true,
-          "image": "assets/img/snowboarding.webp",
           "audio": "assets/audio/snowboarding.mp3"
         },
         {
@@ -197,9 +149,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/skiː rɪˈzɔːt/",
           "meaning": "khu trượt tuyết",
           "example": "My hometown has a famous ski resort in the mountains.",
-          "visual": "😊",
-          "visualDirect": true,
-          "image": "assets/img/ski-resort.webp",
           "audio": "assets/audio/ski-resort.mp3"
         },
         {
@@ -208,9 +157,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbæləns/",
           "meaning": "sự cân bằng",
           "example": "Snowboarding at weekends helps improve my overall health and balance.",
-          "visual": "😎",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/balance.mp3"
         },
         {
@@ -219,9 +165,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈmʌsl streŋθ/",
           "meaning": "sức mạnh cơ bắp",
           "example": "Playing badminton every afternoon improves my muscle strength very well.",
-          "visual": "🤗",
-          "visualDirect": true,
-          "image": "assets/img/muscle-strength.webp",
           "audio": "assets/audio/muscle-strength.mp3"
         },
         {
@@ -230,9 +173,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bi fɒnd əv/",
           "meaning": "thích",
           "example": "I want to be fond of taking photos of nature.",
-          "visual": "🥳",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/be-fond-of.mp3"
         },
         {
@@ -241,9 +181,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bi kiːn ɒn/",
           "meaning": "say mê",
           "example": "My sister seems to be keen on cooking nice meals.",
-          "visual": "🤩",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/be-keen-on.mp3"
         },
         {
@@ -252,9 +189,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bi ˈɪntrəstɪd ɪn/",
           "meaning": "quan tâm đến",
           "example": "Students should be interested in learning about our local history.",
-          "visual": "🧠",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/be-interested-in.mp3"
         },
         {
@@ -263,9 +197,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bi ˈkreɪzi əˈbaʊt/",
           "meaning": "mê mẩn",
           "example": "Many boys seem to be crazy about playing computer games.",
-          "visual": "💡",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/be-crazy-about.mp3"
         },
         {
@@ -274,9 +205,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bi ˈɪntuː/",
           "meaning": "thích thú",
           "example": "You might be into snowboarding if you love cold winter.",
-          "visual": "❤️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/be-into.mp3"
         },
         {
@@ -285,9 +213,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/dɪˈtest/",
           "meaning": "căm ghét",
           "example": "I detest hunting wild animals because it is very cruel.",
-          "visual": "✏️",
-          "visualDirect": true,
-          "image": "assets/img/detest.webp",
           "audio": "assets/audio/detest.mp3"
         },
         {
@@ -296,9 +221,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əˈdɔː/",
           "meaning": "rất yêu thích",
           "example": "Ann and her friends adore riding horses at the club.",
-          "visual": "💛",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/adore.mp3"
         },
         {
@@ -307,9 +229,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfænsi/",
           "meaning": "thích",
           "example": "Do you fancy going to the cinema this Sunday morning?",
-          "visual": "🤝",
-          "visualDirect": true,
-          "image": "assets/img/fancy.webp",
           "audio": "assets/audio/fancy.mp3"
         },
         {
@@ -318,9 +237,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/steɪ ɪn ʃeɪp/",
           "meaning": "giữ dáng",
           "example": "Mark plays volleyball with his friends to stay in shape.",
-          "visual": "👋",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/stay-in-shape.mp3"
         },
         {
@@ -329,9 +245,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kəˈnekt wɪð/",
           "meaning": "gắn kết với",
           "example": "Spending time with family is a great way to connect with them.",
-          "visual": "👍",
-          "visualDirect": true,
-          "image": "assets/img/connect-with.webp",
           "audio": "assets/audio/connect-with.mp3"
         },
         {
@@ -340,9 +253,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈresəpi/",
           "meaning": "công thức nấu ăn",
           "example": "My brother always looks for an easy recipe before cooking.",
-          "visual": "🍽️",
-          "visualDirect": true,
-          "image": "assets/img/recipe.webp",
           "audio": "assets/audio/recipe.mp3"
         },
         {
@@ -351,9 +261,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪnˈɡriːdiənt/",
           "meaning": "nguyên liệu",
           "example": "First, we prepare every fresh ingredient and then start cooking.",
-          "visual": "💪",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/ingredient.mp3"
         },
         {
@@ -362,9 +269,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkruːəl/",
           "meaning": "độc ác",
           "example": "Harming innocent animals in the forest is a cruel action.",
-          "visual": "👀",
-          "visualDirect": true,
-          "image": "assets/img/cruel.webp",
           "audio": "assets/audio/cruel.mp3"
         },
         {
@@ -373,9 +277,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌaʊtˈdɔːz/",
           "meaning": "ngoài trời",
           "example": "I go to quiet villages to enjoy the fresh outdoors.",
-          "visual": "🗣️",
-          "visualDirect": true,
-          "image": "assets/img/outdoors.webp",
           "audio": "assets/audio/outdoors.mp3"
         },
         {
@@ -384,9 +285,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈlæks/",
           "meaning": "thư giãn",
           "example": "Listening to soft music helps teenagers relax after long days.",
-          "visual": "😌",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/relax.mp3"
         },
         {
@@ -395,9 +293,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɒstjuːm ˈkɒntest/",
           "meaning": "cuộc thi trang phục",
           "example": "Once Trang won first prize in a school costume contest.",
-          "visual": "🎭",
-          "visualDirect": true,
-          "image": "assets/img/costume-contest.webp",
           "audio": "assets/audio/costume-contest.mp3"
         }
       ],
@@ -1116,9 +1011,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkʌntrisaɪd/",
           "meaning": "vùng nông thôn",
           "example": "People in the countryside seem to have a healthier life.",
-          "visual": "🌾",
-          "visualDirect": true,
-          "image": "assets/img/countryside.webp",
           "audio": "assets/audio/countryside.mp3"
         },
         {
@@ -1127,9 +1019,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpædi fiːld/",
           "meaning": "ruộng lúa",
           "example": "The village children took me to the wide paddy field.",
-          "visual": "💧",
-          "visualDirect": true,
-          "image": "assets/img/paddy-field.webp",
           "audio": "assets/audio/paddy-field.mp3"
         },
         {
@@ -1138,9 +1027,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɒmbaɪn ˈhɑːvɪstə/",
           "meaning": "máy gặt đập liên hợp",
           "example": "Farmers use a combine harvester to cut rice much faster.",
-          "visual": "🚜",
-          "visualDirect": true,
-          "image": "assets/img/combine-harvester.webp",
           "audio": "assets/audio/combine-harvester.mp3"
         },
         {
@@ -1149,9 +1035,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhɑːvɪst taɪm/",
           "meaning": "mùa gặt",
           "example": "At harvest time, villagers are very busy collecting their crops.",
-          "visual": "🧺",
-          "visualDirect": true,
-          "image": "assets/img/harvest-time.webp",
           "audio": "assets/audio/harvest-time.mp3"
         },
         {
@@ -1160,9 +1043,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ləʊd/",
           "meaning": "chất hàng lên",
           "example": "It took the farmers an hour to load the truck.",
-          "visual": "🏙️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/load.mp3"
         },
         {
@@ -1171,9 +1051,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌʌnˈləʊd/",
           "meaning": "dỡ hàng xuống",
           "example": "After arriving home, we helped unload rice from the truck.",
-          "visual": "🥤",
-          "visualDirect": true,
-          "image": "assets/img/unload.webp",
           "audio": "assets/audio/unload.mp3"
         },
         {
@@ -1182,9 +1059,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/draɪ raɪs/",
           "meaning": "phơi lúa",
           "example": "Villagers spread grains in the sunny yard to dry rice.",
-          "visual": "🍚",
-          "visualDirect": true,
-          "image": "assets/img/dry-rice.webp",
           "audio": "assets/audio/dry-rice.mp3"
         },
         {
@@ -1193,9 +1067,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/plaʊ fiːldz/",
           "meaning": "cày ruộng",
           "example": "Farmers wake up early in the morning to plough fields.",
-          "visual": "🐂",
-          "visualDirect": true,
-          "image": "assets/img/plough-fields.webp",
           "audio": "assets/audio/plough-fields.mp3"
         },
         {
@@ -1204,9 +1075,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/hɜːd ˈkætl/",
           "meaning": "chăn gia súc",
           "example": "Sometimes village children help their parents herd cattle on hills.",
-          "visual": "🐄",
-          "visualDirect": true,
-          "image": "assets/img/herd-cattle.webp",
           "audio": "assets/audio/herd-cattle.mp3"
         },
         {
@@ -1215,9 +1083,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/mɪlk kaʊz/",
           "meaning": "vắt sữa bò",
           "example": "Workers on the dairy farm have to milk cows daily.",
-          "visual": "🥛",
-          "visualDirect": true,
-          "image": "assets/img/milk-cows.webp",
           "audio": "assets/audio/milk-cows.mp3"
         },
         {
@@ -1226,9 +1091,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/fiːd pɪɡz/",
           "meaning": "cho lợn ăn",
           "example": "My grandmother goes to the farmyard early to feed pigs.",
-          "visual": "🐷",
-          "visualDirect": true,
-          "image": "assets/img/feed-pigs.webp",
           "audio": "assets/audio/feed-pigs.mp3"
         },
         {
@@ -1237,9 +1099,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kætʃ fɪʃ/",
           "meaning": "đánh bắt cá",
           "example": "Many families in southern villages live to catch fish daily.",
-          "visual": "🎣",
-          "visualDirect": true,
-          "image": "assets/img/catch-fish.webp",
           "audio": "assets/audio/catch-fish.mp3"
         },
         {
@@ -1248,9 +1107,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkʌltɪveɪt/",
           "meaning": "trồng trọt",
           "example": "Villagers work very hard to grow vegetables and cultivate rice.",
-          "visual": "🏘️",
-          "visualDirect": true,
-          "image": "assets/img/cultivate.webp",
           "audio": "assets/audio/cultivate.mp3"
         },
         {
@@ -1259,9 +1115,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɔːtʃəd/",
           "meaning": "vườn cây ăn quả",
           "example": "Children are helping their parents pick fruit in the orchard.",
-          "visual": "🍊",
-          "visualDirect": true,
-          "image": "assets/img/orchard.webp",
           "audio": "assets/audio/orchard.mp3"
         },
         {
@@ -1270,9 +1123,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pɪk fruːt/",
           "meaning": "hái quả",
           "example": "Visitors love going to the garden to pick fruit together.",
-          "visual": "🍓",
-          "visualDirect": true,
-          "image": "assets/img/pick-fruit.webp",
           "audio": "assets/audio/pick-fruit.mp3"
         },
         {
@@ -1281,9 +1131,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kəˈnæl/",
           "meaning": "kênh đào",
           "example": "Boats travel easily along the small green canal in summer.",
-          "visual": "🛶",
-          "visualDirect": true,
-          "image": "assets/img/canal.webp",
           "audio": "assets/audio/canal.mp3"
         },
         {
@@ -1292,9 +1139,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pɒnd/",
           "meaning": "cái ao",
           "example": "There is a quiet fish pond behind my uncle's house.",
-          "visual": "🪷",
-          "visualDirect": true,
-          "image": "assets/img/pond.webp",
           "audio": "assets/audio/pond.mp3"
         },
         {
@@ -1303,9 +1147,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/vɑːst/",
           "meaning": "rộng lớn",
           "example": "The Sahara is a vast desert covering eleven African countries.",
-          "visual": "🏛️",
-          "visualDirect": true,
-          "image": "assets/img/vast.webp",
           "audio": "assets/audio/vast.mp3"
         },
         {
@@ -1314,9 +1155,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌpɪktʃəˈresk/",
           "meaning": "đẹp như tranh",
           "example": "Tourists always stop to take photos of the picturesque scenery.",
-          "visual": "🖼️",
-          "visualDirect": true,
-          "image": "assets/img/picturesque.webp",
           "audio": "assets/audio/picturesque.mp3"
         },
         {
@@ -1325,9 +1163,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhɒspɪtəbl/",
           "meaning": "hiếu khách",
           "example": "The local people in my village are kind and hospitable.",
-          "visual": "🫖",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/hospitable.mp3"
         },
         {
@@ -1336,9 +1171,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌwel ˈtreɪnd/",
           "meaning": "được đào tạo tốt",
           "example": "Our big factory needs a lot of well-trained young workers.",
-          "visual": "🚆",
-          "visualDirect": true,
-          "image": "assets/img/well-trained.webp",
           "audio": "assets/audio/well-trained.mp3"
         },
         {
@@ -1347,9 +1179,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/səˈraʊndɪd baɪ/",
           "meaning": "được bao quanh bởi",
           "example": "The peaceful lake is surrounded by many tall green trees.",
-          "visual": "🗼",
-          "visualDirect": true,
-          "image": "assets/img/surrounded-by.webp",
           "audio": "assets/audio/surrounded-by.mp3"
         },
         {
@@ -1358,9 +1187,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/stretʃ/",
           "meaning": "trải dài",
           "example": "Golden rice fields stretch as far as the eye sees.",
-          "visual": "🗽",
-          "visualDirect": true,
-          "image": "assets/img/stretch.webp",
           "audio": "assets/audio/stretch.mp3"
         },
         {
@@ -1369,9 +1195,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpɒltri/",
           "meaning": "gia cầm",
           "example": "Farmers raise chickens, ducks, and other poultry for fresh eggs.",
-          "visual": "🐓",
-          "visualDirect": true,
-          "image": "assets/img/poultry.webp",
           "audio": "assets/audio/poultry.mp3"
         },
         {
@@ -1380,9 +1203,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/krɒp/",
           "meaning": "vụ mùa",
           "example": "Farmers started harvesting their rice crop earlier than last year.",
-          "visual": "🌉",
-          "visualDirect": true,
-          "image": "assets/img/crop.webp",
           "audio": "assets/audio/crop.mp3"
         },
         {
@@ -1391,9 +1211,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈferi/",
           "meaning": "phà",
           "example": "Visitors can reach Hollum Village easily by plane or ferry.",
-          "visual": "⛴️",
-          "visualDirect": true,
-          "image": "assets/img/ferry.webp",
           "audio": "assets/audio/ferry.mp3"
         },
         {
@@ -1402,9 +1219,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlaɪthaʊs/",
           "meaning": "ngọn hải đăng",
           "example": "Hollum Village has traditional houses, a museum, and a lighthouse.",
-          "visual": "🚨",
-          "visualDirect": true,
-          "image": "assets/img/lighthouse.webp",
           "audio": "assets/audio/lighthouse.mp3"
         },
         {
@@ -1413,9 +1227,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌspeʃiˈæləti/",
           "meaning": "đặc sản",
           "example": "Che lam is a famous local speciality of Duong Lam.",
-          "visual": "🏰",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/speciality.mp3"
         },
         {
@@ -1424,9 +1235,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈeɪnʃənt ˈvɪlɪdʒ/",
           "meaning": "ngôi làng cổ",
           "example": "Duong Lam is an ancient village situated outside Ha Noi.",
-          "visual": "🏡",
-          "visualDirect": true,
-          "image": "assets/img/ancient-village.webp",
           "audio": "assets/audio/ancient-village.mp3"
         },
         {
@@ -1435,9 +1243,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌbæmˈbuː ˈdɑːnsɪŋ/",
           "meaning": "múa sạp",
           "example": "In the evening, village children played traditional games like bamboo dancing.",
-          "visual": "🎋",
-          "visualDirect": true,
-          "image": "assets/img/bamboo-dancing.webp",
           "audio": "assets/audio/bamboo-dancing.mp3"
         },
         {
@@ -1446,9 +1251,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/flaɪ kaɪts/",
           "meaning": "thả diều",
           "example": "Village children love running to open fields to fly kites.",
-          "visual": "🪁",
-          "visualDirect": true,
-          "image": "assets/img/fly-kites.webp",
           "audio": "assets/audio/fly-kites.mp3"
         },
         {
@@ -1457,9 +1259,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/sens əv kəˈmjuːnəti/",
           "meaning": "tinh thần cộng đồng",
           "example": "There is a great sense of community in my village.",
-          "visual": "🏨",
-          "visualDirect": true,
-          "image": "assets/img/sense-of-community.webp",
           "audio": "assets/audio/sense-of-community.mp3"
         },
         {
@@ -1468,9 +1267,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/səˈpɔːtɪv/",
           "meaning": "hay giúp đỡ",
           "example": "Neighbours in the countryside are very friendly, kind, and supportive.",
-          "visual": "🤝",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/supportive.mp3"
         },
         {
@@ -1479,9 +1275,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kɒst əv ˈlɪvɪŋ/",
           "meaning": "chi phí sinh hoạt",
           "example": "The cost of living in the countryside is rather low.",
-          "visual": "🏬",
-          "visualDirect": true,
-          "image": "assets/img/cost-of-living.webp",
           "audio": "assets/audio/cost-of-living.mp3"
         },
         {
@@ -1490,9 +1283,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpiːsfl/",
           "meaning": "yên bình",
           "example": "I feel lucky to live in a very peaceful village.",
-          "visual": "🕊️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/peaceful.mp3"
         }
       ],
@@ -2213,9 +2003,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtiːneɪdʒə/",
           "meaning": "thanh thiếu niên",
           "example": "Every teenager needs supportive friends and tolerant teachers at school.",
-          "visual": "💼",
-          "visualDirect": true,
-          "image": "assets/img/teenager.webp",
           "audio": "assets/audio/teenager.mp3"
         },
         {
@@ -2224,9 +2011,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/skuːl klʌb/",
           "meaning": "câu lạc bộ trường",
           "example": "Which school club do you want to join this year?",
-          "visual": "🎭",
-          "visualDirect": true,
-          "image": "assets/img/school-club.webp",
           "audio": "assets/audio/school-club.mp3"
         },
         {
@@ -2235,9 +2019,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɑːts ənd krɑːfts/",
           "meaning": "mỹ thuật thủ công",
           "example": "Mai wants to join the new arts and crafts club.",
-          "visual": "🎨",
-          "visualDirect": true,
-          "image": "assets/img/arts-and-crafts.webp",
           "audio": "assets/audio/arts-and-crafts.mp3"
         },
         {
@@ -2246,9 +2027,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tʃes klʌb/",
           "meaning": "câu lạc bộ cờ vua",
           "example": "Tom joined the chess club because it helps him focus.",
-          "visual": "♟️",
-          "visualDirect": true,
-          "image": "assets/img/chess-club.webp",
           "audio": "assets/audio/chess-club.mp3"
         },
         {
@@ -2257,9 +2035,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlæŋɡwɪdʒ klʌb/",
           "meaning": "câu lạc bộ ngoại ngữ",
           "example": "We share our English stories inside our school language club.",
-          "visual": "🗣️",
-          "visualDirect": true,
-          "image": "assets/img/language-club.webp",
           "audio": "assets/audio/language-club.mp3"
         },
         {
@@ -2268,9 +2043,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/spɔːts klʌb/",
           "meaning": "câu lạc bộ thể thao",
           "example": "The coach of our sports club tells us to hydrate.",
-          "visual": "⚽",
-          "visualDirect": true,
-          "image": "assets/img/sports-club.webp",
           "audio": "assets/audio/sports-club.mp3"
         },
         {
@@ -2279,9 +2051,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfɔːrəm/",
           "meaning": "diễn đàn",
           "example": "Our class uses Facebook for our online homework discussion forum.",
-          "visual": "🎓",
-          "visualDirect": true,
-          "image": "assets/img/forum.webp",
           "audio": "assets/audio/forum.mp3"
         },
         {
@@ -2290,9 +2059,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌsəʊʃl ˈmiːdiə/",
           "meaning": "mạng xã hội",
           "example": "What types of social media do teenagers use most often?",
-          "visual": "📱",
-          "visualDirect": true,
-          "image": "assets/img/social-media.webp",
           "audio": "assets/audio/social-media.mp3"
         },
         {
@@ -2301,9 +2067,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌʌpˈləʊd/",
           "meaning": "tải lên",
           "example": "Students can upload pictures and videos about class club activities.",
-          "visual": "⬆️",
-          "visualDirect": true,
-          "image": "assets/img/upload.webp",
           "audio": "assets/audio/upload.mp3"
         },
         {
@@ -2312,9 +2075,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/braʊz ə ˈwebsaɪt/",
           "meaning": "lướt trang web",
           "example": "I often browse a website to find pictures of school.",
-          "visual": "📜",
-          "visualDirect": true,
-          "image": "assets/img/browse-a-website.webp",
           "audio": "assets/audio/browse-a-website.mp3"
         },
         {
@@ -2323,9 +2083,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tʃek ˌnəʊtɪfɪˈkeɪʃnz/",
           "meaning": "kiểm tra thông báo",
           "example": "Trang loves Instagram and likes to check notifications very often.",
-          "visual": "👕",
-          "visualDirect": true,
-          "image": "assets/img/check-notifications.webp",
           "audio": "assets/audio/check-notifications.mp3"
         },
         {
@@ -2334,9 +2091,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/lɒɡ ɒn tuː/",
           "meaning": "đăng nhập vào",
           "example": "Ann likes to log on to YouTube every single day.",
-          "visual": "🍽️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/log-on-to.mp3"
         },
         {
@@ -2345,9 +2099,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌjuːzə ˈfrendli/",
           "meaning": "dễ sử dụng",
           "example": "Students chose Facebook for their forum because it is user-friendly.",
-          "visual": "🧑‍🤝‍🧑",
-          "visualDirect": true,
-          "image": "assets/img/user-friendly.webp",
           "audio": "assets/audio/user-friendly.mp3"
         },
         {
@@ -2356,9 +2107,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpreʃə/",
           "meaning": "áp lực",
           "example": "She feels tired because of all the pressure from schoolwork.",
-          "visual": "📋",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/pressure.mp3"
         },
         {
@@ -2367,9 +2115,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pɪə ˈpreʃə/",
           "meaning": "áp lực đồng trang lứa",
           "example": "Peer pressure is one common cause of serious teen stress.",
-          "visual": "📝",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/peer-pressure.mp3"
         },
         {
@@ -2378,9 +2123,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pəˈrentl ˈpreʃə/",
           "meaning": "áp lực từ bố mẹ",
           "example": "Minh has parental pressure because his parents expect high marks.",
-          "visual": "👨‍👩‍👧",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/parental-pressure.mp3"
         },
         {
@@ -2389,9 +2131,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈstresfl/",
           "meaning": "căng thẳng",
           "example": "Preparing for important midterm tests can be really stressful sometimes.",
-          "visual": "😫",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/stressful.mp3"
         },
         {
@@ -2400,9 +2139,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌekspekˈteɪʃn/",
           "meaning": "sự kỳ vọng",
           "example": "It is hard to meet every high expectation of parents.",
-          "visual": "💻",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/expectation.mp3"
         },
         {
@@ -2411,9 +2147,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɒnsntreɪt ɒn/",
           "meaning": "tập trung vào",
           "example": "She was chatting, so she couldn't concentrate on the lesson.",
-          "visual": "🛠️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/concentrate-on.mp3"
         },
         {
@@ -2422,9 +2155,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfəʊkəs ɒn/",
           "meaning": "chú tâm vào",
           "example": "In my school, we can focus on study and play.",
-          "visual": "🔧",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/focus-on.mp3"
         },
         {
@@ -2433,9 +2163,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbʊli/",
           "meaning": "kẻ bắt nạt",
           "example": "A big bully uses strength to frighten weaker school classmates.",
-          "visual": "⚙️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/bully.mp3"
         },
         {
@@ -2444,9 +2171,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kəʊtʃ/",
           "meaning": "huấn luyện viên",
           "example": "Mr Quang is a professional guitarist and our club coach.",
-          "visual": "🩺",
-          "visualDirect": true,
-          "image": "assets/img/coach.webp",
           "audio": "assets/audio/coach.mp3"
         },
         {
@@ -2455,9 +2179,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pɑːˈtɪsɪpeɪt ɪn/",
           "meaning": "tham gia vào",
           "example": "Mike is active and likes to participate in many clubs.",
-          "visual": "👨‍⚕️",
-          "visualDirect": true,
-          "image": "assets/img/participate-in.webp",
           "audio": "assets/audio/participate-in.mp3"
         },
         {
@@ -2466,9 +2187,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtiːmwɜːk skɪl/",
           "meaning": "kỹ năng làm việc nhóm",
           "example": "Joining club projects helps students improve every useful teamwork skill.",
-          "visual": "🧠",
-          "visualDirect": true,
-          "image": "assets/img/teamwork-skill.webp",
           "audio": "assets/audio/teamwork-skill.mp3"
         },
         {
@@ -2477,9 +2195,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpræktɪkl skɪl/",
           "meaning": "kỹ năng thực tế",
           "example": "Arts clubs help members develop creativity and every practical skill.",
-          "visual": "🎯",
-          "visualDirect": true,
-          "image": "assets/img/practical-skill.webp",
           "audio": "assets/audio/practical-skill.mp3"
         },
         {
@@ -2488,9 +2203,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/məˈtʃʊə/",
           "meaning": "chín chắn",
           "example": "He is not acting very mature and starts annoying people.",
-          "visual": "🌳",
-          "visualDirect": true,
-          "image": "assets/img/mature.webp",
           "audio": "assets/audio/mature.mp3"
         },
         {
@@ -2499,9 +2211,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsensətɪv/",
           "meaning": "nhạy cảm",
           "example": "She is very sensitive, so don't tease her new hairstyle.",
-          "visual": "🥺",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/sensitive.mp3"
         },
         {
@@ -2510,9 +2219,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtɒlərənt/",
           "meaning": "bao dung",
           "example": "Teens need understanding friends and tolerant teachers at secondary school.",
-          "visual": "🕊️",
-          "visualDirect": true,
-          "image": "assets/img/tolerant.webp",
           "audio": "assets/audio/tolerant.mp3"
         },
         {
@@ -2521,9 +2227,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ʃəʊ ɒf/",
           "meaning": "khoe khoang",
           "example": "My friend likes to show off her new expensive clothes.",
-          "visual": "🌸",
-          "visualDirect": true,
-          "image": "assets/img/show-off.webp",
           "audio": "assets/audio/show-off.mp3"
         },
         {
@@ -2532,9 +2235,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tʃiːt ɒn ɪɡˈzæmz/",
           "meaning": "gian lận thi cử",
           "example": "We never cheat on exams because it is completely wrong.",
-          "visual": "💯",
-          "visualDirect": true,
-          "image": "assets/img/cheat-on-exams.webp",
           "audio": "assets/audio/cheat-on-exams.mp3"
         },
         {
@@ -2543,9 +2243,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/set ˈlɪmɪts/",
           "meaning": "đặt giới hạn",
           "example": "Parents should give teens freedom, but also set limits clearly.",
-          "visual": "🧑‍🏫",
-          "visualDirect": true,
-          "image": "assets/img/set-limits.webp",
           "audio": "assets/audio/set-limits.mp3"
         },
         {
@@ -2554,9 +2251,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/steɪ kɑːm/",
           "meaning": "giữ bình tĩnh",
           "example": "Before difficult school exams, remember to stay calm and breathe.",
-          "visual": "🧑‍🚒",
-          "visualDirect": true,
-          "image": "assets/img/stay-calm.webp",
           "audio": "assets/audio/stay-calm.mp3"
         },
         {
@@ -2565,9 +2259,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡet ɒn wɪð/",
           "meaning": "hòa thuận với",
           "example": "Mi feels sad because she doesn't get on with sister.",
-          "visual": "👮",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/get-on-with.mp3"
         },
         {
@@ -2576,9 +2267,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/diːl wɪð/",
           "meaning": "đối phó, giải quyết",
           "example": "Students discuss how to deal with stress on their forum.",
-          "visual": "🧑‍🌾",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/deal-with.mp3"
         },
         {
@@ -2587,9 +2275,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tɜːn ɒf/",
           "meaning": "tắt đi",
           "example": "You should turn off smartphones when studying for upcoming exams.",
-          "visual": "🧑‍🍳",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/turn-off.mp3"
         }
       ],
@@ -3307,9 +2992,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kiːp ɪn tʌtʃ/",
           "meaning": "giữ liên lạc",
           "example": "Messaging online helps teenagers keep in touch with old friends.",
-          "visual": "🏫",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/keep-in-touch.mp3"
         },
         {
@@ -3318,9 +3000,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪmˈpruːv ˈmeməri/",
           "meaning": "cải thiện trí nhớ",
           "example": "Doing crossword puzzles is a great way to improve memory.",
-          "visual": "🎒",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/improve-memory.mp3"
         },
         {
@@ -3329,9 +3008,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfɪzɪkl helθ/",
           "meaning": "sức khỏe thể chất",
           "example": "Playing outdoor sports daily helps improve your overall physical health.",
-          "visual": "💚",
-          "visualDirect": true,
-          "image": "assets/img/physical-health.webp",
           "audio": "assets/audio/physical-health.mp3"
         },
         {
@@ -3340,9 +3016,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈdjuːs stres/",
           "meaning": "giảm căng thẳng",
           "example": "Spending time in green nature helps you reduce stress quickly.",
-          "visual": "😫",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/reduce-stress.mp3"
         },
         {
@@ -3351,9 +3024,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡet ɪˈnʌf sliːp/",
           "meaning": "ngủ đủ giấc",
           "example": "Teenagers need eight to ten hours to get enough sleep.",
-          "visual": "😴",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/get-enough-sleep.mp3"
         },
         {
@@ -3362,9 +3032,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈædʌlt/",
           "meaning": "người lớn",
           "example": "Talk about your school stress to a kind trusted adult.",
-          "visual": "📚",
-          "visualDirect": true,
-          "image": "assets/img/adult.webp",
           "audio": "assets/audio/adult.mp3"
         },
         {
@@ -3373,9 +3040,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/trʌst/",
           "meaning": "tin tưởng",
           "example": "You should talk to a parent or teacher you trust.",
-          "visual": "📖",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/trust.mp3"
         },
         {
@@ -3384,9 +3048,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/raɪt daʊn/",
           "meaning": "viết ra",
           "example": "You can reduce stress when you write down your problems.",
-          "visual": "✍️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/write-down.mp3"
         },
         {
@@ -3395,9 +3056,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡəʊ ˌaʊtˈsaɪd/",
           "meaning": "đi ra ngoài",
           "example": "You will feel happier when you go outside into nature.",
-          "visual": "✏️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/go-outside.mp3"
         },
         {
@@ -3406,9 +3064,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌpʌblɪk ˈtrænspɔːt/",
           "meaning": "phương tiện công cộng",
           "example": "Big cities have many means of public transport for residents.",
-          "visual": "⚽",
-          "visualDirect": true,
-          "image": "assets/img/public-transport.webp",
           "audio": "assets/audio/public-transport.mp3"
         },
         {
@@ -3417,9 +3072,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡet əˈraʊnd/",
           "meaning": "đi lại",
           "example": "It is more convenient to get around a big city.",
-          "visual": "🖊️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/get-around.mp3"
         },
         {
@@ -3428,9 +3080,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ʌnˈsəʊʃəbl/",
           "meaning": "không hòa đồng",
           "example": "People in my village are supportive, not cold or unsociable.",
-          "visual": "📏",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/unsociable.mp3"
         },
         {
@@ -3439,9 +3088,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/prɪˈvent kraɪm/",
           "meaning": "ngăn ngừa tội phạm",
           "example": "Police work hard every day to prevent crime in towns.",
-          "visual": "🍽️",
-          "visualDirect": true,
-          "image": "assets/img/prevent-crime.webp",
           "audio": "assets/audio/prevent-crime.mp3"
         },
         {
@@ -3450,9 +3096,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌentəˈteɪnmənt/",
           "meaning": "giải trí",
           "example": "Cities offer many modern places for weekend fun and entertainment.",
-          "visual": "📐",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/entertainment.mp3"
         },
         {
@@ -3461,9 +3104,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈstrætədʒi/",
           "meaning": "chiến lược, cách thức",
           "example": "Getting enough sleep is a good strategy to manage stress.",
-          "visual": "🧮",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/strategy.mp3"
         }
       ],
@@ -3918,9 +3558,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈeθnɪk ɡruːp/",
           "meaning": "dân tộc",
           "example": "The Tay is the second largest ethnic group in Viet Nam.",
-          "visual": "🎉",
-          "visualDirect": true,
-          "image": "assets/img/ethnic-group.webp",
           "audio": "assets/audio/ethnic-group.mp3"
         },
         {
@@ -3929,9 +3566,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/maɪˈnɒrəti ɡruːp/",
           "meaning": "dân tộc thiểu số",
           "example": "There are fewer Nung than Kinh; they're a minority group.",
-          "visual": "🎊",
-          "visualDirect": true,
-          "image": "assets/img/minority-group.webp",
           "audio": "assets/audio/minority-group.mp3"
         },
         {
@@ -3940,9 +3574,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/stɪlt haʊs/",
           "meaning": "nhà sàn",
           "example": "A bamboo stilt house stands on high posts above ground.",
-          "visual": "🛖",
-          "visualDirect": true,
-          "image": "assets/img/stilt-house.webp",
           "audio": "assets/audio/stilt-house.mp3"
         },
         {
@@ -3951,9 +3582,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈterəst fiːld/",
           "meaning": "ruộng bậc thang",
           "example": "Our stilt house overlooks a green terraced field in mountains.",
-          "visual": "🌾",
-          "visualDirect": true,
-          "image": "assets/img/terraced-field.webp",
           "audio": "assets/audio/terraced-field.mp3"
         },
         {
@@ -3962,9 +3590,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kəˈmjuːnl haʊs/",
           "meaning": "nhà sinh hoạt cộng đồng",
           "example": "A communal house is used for village meetings and events.",
-          "visual": "🏛️",
-          "visualDirect": true,
-          "image": "assets/img/communal-house.webp",
           "audio": "assets/audio/communal-house.mp3"
         },
         {
@@ -3973,9 +3598,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɒŋ haʊs/",
           "meaning": "nhà rông",
           "example": "The Rong house is the tallest building in Ede villages.",
-          "visual": "⛰️",
-          "visualDirect": true,
-          "image": "assets/img/rong-house.webp",
           "audio": "assets/audio/rong-house.mp3"
         },
         {
@@ -3984,9 +3606,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌbæmˈbuː fluːt/",
           "meaning": "sáo trúc",
           "example": "Playing the bamboo flute produces sweet traditional mountain music daily.",
-          "visual": "🪈",
-          "visualDirect": true,
-          "image": "assets/img/bamboo-flute.webp",
           "audio": "assets/audio/bamboo-flute.mp3"
         },
         {
@@ -3995,9 +3614,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡɒŋ/",
           "meaning": "cồng chiêng",
           "example": "The gong is a famous traditional instrument in Central Highlands.",
-          "visual": "🥁",
-          "visualDirect": true,
-          "image": "assets/img/gong.webp",
           "audio": "assets/audio/gong.mp3"
         },
         {
@@ -4006,9 +3622,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈmjuːzɪkl ˈɪnstrəmənt/",
           "meaning": "nhạc cụ",
           "example": "Dan tinh is a popular traditional musical instrument of Tay.",
-          "visual": "🎵",
-          "visualDirect": true,
-          "image": "assets/img/musical-instrument.webp",
           "audio": "assets/audio/musical-instrument.mp3"
         },
         {
@@ -4017,9 +3630,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfəʊk dɑːns/",
           "meaning": "múa dân gian",
           "example": "Mua sap is a very popular folk dance of Thai.",
-          "visual": "💃",
-          "visualDirect": true,
-          "image": "assets/img/folk-dance-c5a5.webp",
           "audio": "assets/audio/folk-dance.mp3"
         },
         {
@@ -4028,9 +3638,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/trəˈdɪʃənl ɡeɪm/",
           "meaning": "trò chơi dân gian",
           "example": "Ethnic children love playing a traditional game during spring festivals.",
-          "visual": "🏮",
-          "visualDirect": true,
-          "image": "assets/img/traditional-game.webp",
           "audio": "assets/audio/traditional-game.mp3"
         },
         {
@@ -4039,9 +3646,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/faɪv ˈkʌlə ˈstɪki raɪs/",
           "meaning": "xôi ngũ sắc",
           "example": "Five-colour sticky rice is a special dish of Tay people.",
-          "visual": "🍚",
-          "visualDirect": true,
-          "image": "assets/img/five-colour-sticky-rice.webp",
           "audio": "assets/audio/five-colour-sticky-rice.mp3"
         },
         {
@@ -4050,9 +3654,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwʊdn ˈstætʃuː/",
           "meaning": "tượng gỗ",
           "example": "Artisans carve a wooden statue to decorate traditional village homes.",
-          "visual": "🥳",
-          "visualDirect": true,
-          "image": "assets/img/wooden-statue.webp",
           "audio": "assets/audio/wooden-statue.mp3"
         },
         {
@@ -4061,9 +3662,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/wiːv ˈkləʊðɪŋ/",
           "meaning": "dệt vải quần áo",
           "example": "Most mountain girls learn how to weave clothing from mothers.",
-          "visual": "👕",
-          "visualDirect": true,
-          "image": "assets/img/weave-clothing.webp",
           "audio": "assets/audio/weave-clothing.mp3"
         },
         {
@@ -4072,9 +3670,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/reɪz ˈlaɪvstɒk/",
           "meaning": "chăn nuôi gia súc",
           "example": "Children in highlands help their parents raise livestock every day.",
-          "visual": "🍽️",
-          "visualDirect": true,
-          "image": "assets/img/raise-livestock.webp",
           "audio": "assets/audio/raise-livestock.mp3"
         },
         {
@@ -4083,9 +3678,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌəʊvəˈlʊk/",
           "meaning": "nhìn ra",
           "example": "The stilt houses of the Tay usually overlook a field.",
-          "visual": "🎆",
-          "visualDirect": true,
-          "image": "assets/img/overlook.webp",
           "audio": "assets/audio/overlook.mp3"
         },
         {
@@ -4094,9 +3686,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌəʊpən ˈfaɪə/",
           "meaning": "bếp lửa",
           "example": "Family gatherings take place by the warm open fire inside.",
-          "visual": "🔥",
-          "visualDirect": true,
-          "image": "assets/img/open-fire.webp",
           "audio": "assets/audio/open-fire.mp3"
         },
         {
@@ -4105,9 +3694,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsteəkeɪs/",
           "meaning": "cầu thang",
           "example": "People climb a wooden staircase to enter a stilt house.",
-          "visual": "🪜",
-          "visualDirect": true,
-          "image": "assets/img/staircase.webp",
           "audio": "assets/audio/staircase.mp3"
         },
         {
@@ -4116,9 +3702,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pəʊst/",
           "meaning": "cái cột",
           "example": "Every stilt house stands on strong wooden posts for safety.",
-          "visual": "🎇",
-          "visualDirect": true,
-          "image": "assets/img/post.webp",
           "audio": "assets/audio/post.mp3"
         },
         {
@@ -4127,9 +3710,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈnætʃrəl məˈtɪəriəl/",
           "meaning": "vật liệu tự nhiên",
           "example": "Villagers build houses from wood and every other natural material.",
-          "visual": "🧧",
-          "visualDirect": true,
-          "image": "assets/img/natural-material.webp",
           "audio": "assets/audio/natural-material.mp3"
         },
         {
@@ -4138,9 +3718,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/sɔɪl/",
           "meaning": "đất trồng",
           "example": "When the farming soil becomes poor, farmers move to new land.",
-          "visual": "🎁",
-          "visualDirect": true,
-          "image": "assets/img/soil.webp",
           "audio": "assets/audio/soil.mp3"
         },
         {
@@ -4149,9 +3726,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/æʃ/",
           "meaning": "tro",
           "example": "The wood ash they collect helps enrich the garden soil.",
-          "visual": "🎈",
-          "visualDirect": true,
-          "image": "assets/img/ash.webp",
           "audio": "assets/audio/ash.mp3"
         },
         {
@@ -4160,9 +3734,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪnˈrɪtʃ/",
           "meaning": "làm giàu, bón tốt",
           "example": "Natural fertilizers help enrich the soil for growing green rice.",
-          "visual": "👍",
-          "visualDirect": true,
-          "image": "assets/img/enrich.webp",
           "audio": "assets/audio/enrich.mp3"
         },
         {
@@ -4171,9 +3742,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwɔːtəwiːl/",
           "meaning": "bánh xe nước",
           "example": "There are only a few wooden waterwheels left in villages.",
-          "visual": "🎡",
-          "visualDirect": true,
-          "image": "assets/img/waterwheel.webp",
           "audio": "assets/audio/waterwheel.mp3"
         },
         {
@@ -4182,9 +3750,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɒfi plɑːnˈteɪʃn/",
           "meaning": "đồn điền cà phê",
           "example": "My uncle owns a large coffee plantation in Kon Tum.",
-          "visual": "☕",
-          "visualDirect": true,
-          "image": "assets/img/coffee-plantation.webp",
           "audio": "assets/audio/coffee-plantation.mp3"
         },
         {
@@ -4193,9 +3758,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfɑːmɪŋ tekˈniːk/",
           "meaning": "kỹ thuật canh tác",
           "example": "Some mountain farmers still use a simple traditional farming technique.",
-          "visual": "🎀",
-          "visualDirect": true,
-          "image": "assets/img/farming-technique.webp",
           "audio": "assets/audio/farming-technique.mp3"
         },
         {
@@ -4204,9 +3766,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈləʊlənd/",
           "meaning": "vùng đồng bằng",
           "example": "Children in both the lowland and mountains help their families.",
-          "visual": "🎄",
-          "visualDirect": true,
-          "image": "assets/img/lowland.webp",
           "audio": "assets/audio/lowland.mp3"
         },
         {
@@ -4215,9 +3774,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhaɪlənd/",
           "meaning": "vùng cao nguyên",
           "example": "The Jrai is the largest group in the Central Highland.",
-          "visual": "🎃",
-          "visualDirect": true,
-          "image": "assets/img/highland.webp",
           "audio": "assets/audio/highland.mp3"
         },
         {
@@ -4226,9 +3782,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈməʊt ˈeəriə/",
           "meaning": "vùng sâu vùng xa",
           "example": "Many children in a remote area walk far to school.",
-          "visual": "🐰",
-          "visualDirect": true,
-          "image": "assets/img/remote-area.webp",
           "audio": "assets/audio/remote-area.mp3"
         },
         {
@@ -4237,9 +3790,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/juˈniːk ˈfiːtʃə/",
           "meaning": "nét độc đáo",
           "example": "Every ethnic group has a unique feature in its culture.",
-          "visual": "🧥",
-          "visualDirect": true,
-          "image": "assets/img/unique-feature.webp",
           "audio": "assets/audio/unique-feature.mp3"
         },
         {
@@ -4248,9 +3798,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/trəˈdɪʃənl ˈkʌltʃə/",
           "meaning": "văn hóa truyền thống",
           "example": "Stilt houses show the rich traditional culture of their owners.",
-          "visual": "🎎",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/traditional-culture.mp3"
         },
         {
@@ -4259,9 +3806,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbɔːdɪŋ skuːl/",
           "meaning": "trường nội trú",
           "example": "Many minority students study and live at a boarding school.",
-          "visual": "🏫",
-          "visualDirect": true,
-          "image": "assets/img/boarding-school.webp",
           "audio": "assets/audio/boarding-school.mp3"
         },
         {
@@ -4270,9 +3814,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɜːn ə ˈlɪvɪŋ/",
           "meaning": "kiếm sống",
           "example": "The Khmer mostly earn a living from farming and weaving.",
-          "visual": "🥚",
-          "visualDirect": true,
-          "image": "assets/img/earn-a-living.webp",
           "audio": "assets/audio/earn-a-living.mp3"
         },
         {
@@ -4281,9 +3822,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdɒmɪnənt rəʊl/",
           "meaning": "vai trò chủ đạo",
           "example": "Women play a dominant role in every traditional Jrai family.",
-          "visual": "🦃",
-          "visualDirect": true,
-          "image": "assets/img/dominant-role.webp",
           "audio": "assets/audio/dominant-role.mp3"
         },
         {
@@ -4292,9 +3830,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/waɪld ˈænɪml/",
           "meaning": "thú hoang",
           "example": "High posts keep people safe from any dangerous wild animal.",
-          "visual": "🐾",
-          "visualDirect": true,
-          "image": "assets/img/wild-animal.webp",
           "audio": "assets/audio/wild-animal.mp3"
         }
       ],
@@ -5011,9 +4546,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkʌstəm/",
           "meaning": "phong tục",
           "example": "It is a custom to have Sunday breakfast at home.",
-          "visual": "🙏",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/custom.mp3"
         },
         {
@@ -5022,9 +4554,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/trəˈdɪʃn/",
           "meaning": "truyền thống",
           "example": "Giving lucky money is an important Vietnamese Tet holiday tradition.",
-          "visual": "🏮",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/tradition.mp3"
         },
         {
@@ -5033,9 +4562,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/breɪk wɪð trəˈdɪʃn/",
           "meaning": "phá vỡ truyền thống",
           "example": "This year we will break with tradition and travel abroad.",
-          "visual": "🎎",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/break-with-tradition.mp3"
         },
         {
@@ -5044,9 +4570,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/meɪnˈteɪn trəˈdɪʃnz/",
           "meaning": "duy trì truyền thống",
           "example": "Organising a folk club helps us maintain traditions alive daily.",
-          "visual": "🏛️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/maintain-traditions.mp3"
         },
         {
@@ -5055,9 +4578,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfæməli ˌriːˈjuːniən/",
           "meaning": "sum họp gia đình",
           "example": "We have a custom of holding a warm family reunion.",
-          "visual": "👨‍👩‍👧‍👦",
-          "visualDirect": true,
-          "image": "assets/img/family-reunion-c9fa.webp",
           "audio": "assets/audio/family-reunion.mp3"
         },
         {
@@ -5066,9 +4586,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwedɪŋ ˈserəməni/",
           "meaning": "lễ cưới",
           "example": "All relatives wear formal clothes at a traditional wedding ceremony.",
-          "visual": "💍",
-          "visualDirect": true,
-          "image": "assets/img/wedding-ceremony.webp",
           "audio": "assets/audio/wedding-ceremony.mp3"
         },
         {
@@ -5077,9 +4594,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbɪznəs ˈəʊpnɪŋ/",
           "meaning": "lễ khai trương",
           "example": "Lion dancers often perform at a new shop's business opening.",
-          "visual": "🎉",
-          "visualDirect": true,
-          "image": "assets/img/business-opening.webp",
           "audio": "assets/audio/business-opening.mp3"
         },
         {
@@ -5088,9 +4602,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/fuːd ˈɒfərɪŋ/",
           "meaning": "lễ vật đồ ăn",
           "example": "Vietnamese families prepare a food offering to honour their ancestors.",
-          "visual": "🍽️",
-          "visualDirect": true,
-          "image": "assets/img/food-offering.webp",
           "audio": "assets/audio/food-offering.mp3"
         },
         {
@@ -5099,9 +4610,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwɜːʃɪp ˈænsestəz/",
           "meaning": "thờ cúng tổ tiên",
           "example": "Families worship ancestors during Tet and on annual death anniversaries.",
-          "visual": "🚢",
-          "visualDirect": true,
-          "image": "assets/img/worship-ancestors.webp",
           "audio": "assets/audio/worship-ancestors.mp3"
         },
         {
@@ -5110,9 +4618,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkəʊstl ˈvɪlɪdʒ/",
           "meaning": "làng ven biển",
           "example": "Whale worship is very popular in every Vietnamese coastal village.",
-          "visual": "🏡",
-          "visualDirect": true,
-          "image": "assets/img/coastal-village.webp",
           "audio": "assets/audio/coastal-village.mp3"
         },
         {
@@ -5121,9 +4626,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌmɑːʃl ˈɑːts/",
           "meaning": "võ thuật",
           "example": "Unicorn dancers must practise martial arts and high jumps regularly.",
-          "visual": "🎊",
-          "visualDirect": true,
-          "image": "assets/img/martial-arts.webp",
           "audio": "assets/audio/martial-arts.mp3"
         },
         {
@@ -5132,9 +4634,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌækrəˈbætɪks/",
           "meaning": "nhào lộn",
           "example": "Shishi-mai performers in Japan are excellent at difficult acrobatics daily.",
-          "visual": "🏠",
-          "visualDirect": true,
-          "image": "assets/img/acrobatics.webp",
           "audio": "assets/audio/acrobatics.mp3"
         },
         {
@@ -5143,9 +4642,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfestɪvl ˈɡəʊə/",
           "meaning": "người đi hội",
           "example": "Every festival goer cheered loudly along the crowded village riverside.",
-          "visual": "🥁",
-          "visualDirect": true,
-          "image": "assets/img/festival-goer.webp",
           "audio": "assets/audio/festival-goer.mp3"
         },
         {
@@ -5154,9 +4650,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbluːmɪŋ ˈflaʊə/",
           "meaning": "hoa đang nở",
           "example": "Tourists visit Sa Dec to photograph each bright blooming flower.",
-          "visual": "🌺",
-          "visualDirect": true,
-          "image": "assets/img/blooming-flower.webp",
           "audio": "assets/audio/blooming-flower.mp3"
         },
         {
@@ -5165,9 +4658,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkʌmkwɒt triː/",
           "meaning": "cây quất",
           "example": "My dad bought a nice ornamental kumquat tree for Tet.",
-          "visual": "🍊",
-          "visualDirect": true,
-          "image": "assets/img/kumquat-tree.webp",
           "audio": "assets/audio/kumquat-tree.mp3"
         },
         {
@@ -5176,9 +4666,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/piːtʃ ˈblɒsəm/",
           "meaning": "hoa đào",
           "example": "Families in Ha Noi visit Nhat Tan for peach blossom.",
-          "visual": "🌸",
-          "visualDirect": true,
-          "image": "assets/img/peach-blossom.webp",
           "audio": "assets/audio/peach-blossom.mp3"
         },
         {
@@ -5187,9 +4674,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɔːnəˈmentl triː/",
           "meaning": "cây cảnh",
           "example": "At Tet, people display fresh flowers and an ornamental tree.",
-          "visual": "🪴",
-          "visualDirect": true,
-          "image": "assets/img/ornamental-tree.webp",
           "audio": "assets/audio/ornamental-tree.mp3"
         },
         {
@@ -5198,9 +4682,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌbæmˈbuː pəʊl/",
           "meaning": "cây nêu",
           "example": "Villagers place a tall bamboo pole in the yard yearly.",
-          "visual": "🎋",
-          "visualDirect": true,
-          "image": "assets/img/bamboo-pole.webp",
           "audio": "assets/audio/bamboo-pole.mp3"
         },
         {
@@ -5209,9 +4690,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdekərətɪv ˈaɪtəm/",
           "meaning": "đồ trang trí",
           "example": "They hang bells and every small decorative item on poles.",
-          "visual": "🥳",
-          "visualDirect": true,
-          "image": "assets/img/decorative-item.webp",
           "audio": "assets/audio/decorative-item.mp3"
         },
         {
@@ -5220,9 +4698,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlæntən/",
           "meaning": "đèn lồng",
           "example": "There are colourful lantern contests at the Ok Om Bok Festival.",
-          "visual": "🕯️",
-          "visualDirect": true,
-          "image": "assets/img/lantern.webp",
           "audio": "assets/audio/lantern.mp3"
         },
         {
@@ -5231,9 +4706,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tʃeɪs əˈweɪ/",
           "meaning": "xua đuổi",
           "example": "Knocking on wood is a way to chase away spirits.",
-          "visual": "🎆",
-          "visualDirect": true,
-          "image": "assets/img/chase-away.webp",
           "audio": "assets/audio/chase-away.mp3"
         },
         {
@@ -5242,9 +4714,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bæd ˈspɪrɪts/",
           "meaning": "tà ma, vận xui",
           "example": "Japanese people perform lion dances to chase away bad spirits.",
-          "visual": "🎇",
-          "visualDirect": true,
-          "image": "assets/img/bad-spirits.webp",
           "audio": "assets/audio/bad-spirits.mp3"
         },
         {
@@ -5253,9 +4722,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/preɪ fɔː/",
           "meaning": "cầu nguyện cho",
           "example": "Many Asians go to temples to pray for good luck.",
-          "visual": "🧧",
-          "visualDirect": true,
-          "image": "assets/img/pray-for.webp",
           "audio": "assets/audio/pray-for.mp3"
         },
         {
@@ -5264,9 +4730,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/lɒnˈdʒevəti/",
           "meaning": "sự trường thọ",
           "example": "We hold a party to wish our grandparents good longevity.",
-          "visual": "🏫",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/longevity.mp3"
         },
         {
@@ -5275,9 +4738,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ədˈmaɪə/",
           "meaning": "ngắm nhìn, ngưỡng mộ",
           "example": "Tom likes to climb the hill and admire the view.",
-          "visual": "🎁",
-          "visualDirect": true,
-          "image": "assets/img/admire.webp",
           "audio": "assets/audio/admire.mp3"
         },
         {
@@ -5286,9 +4746,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈteɪbl ˈmænəz/",
           "meaning": "phép tắc ăn uống",
           "example": "Could you tell me about Vietnamese table manners before dinner?",
-          "visual": "🥗",
-          "visualDirect": true,
-          "image": "assets/img/table-manners.webp",
           "audio": "assets/audio/table-manners.mp3"
         },
         {
@@ -5297,9 +4754,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/həʊst/",
           "meaning": "chủ nhà",
           "example": "At dinner, wait politely for the host to start eating.",
-          "visual": "🛋️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/host.mp3"
         },
         {
@@ -5308,9 +4762,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌrefəˈriː/",
           "meaning": "trọng tài",
           "example": "The referee releases a duck into the river for races.",
-          "visual": "🎈",
-          "visualDirect": true,
-          "image": "assets/img/referee.webp",
           "audio": "assets/audio/referee.mp3"
         },
         {
@@ -5319,9 +4770,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈliːs/",
           "meaning": "thả ra",
           "example": "Festival workers release ducks into the river for fun games.",
-          "visual": "🎀",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/release.mp3"
         },
         {
@@ -5330,9 +4778,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kənˈtestənt/",
           "meaning": "thí sinh",
           "example": "Every contestant jumped into the river to catch the duck.",
-          "visual": "📄",
-          "visualDirect": true,
-          "image": "assets/img/contestant.webp",
           "audio": "assets/audio/contestant.mp3"
         },
         {
@@ -5341,9 +4786,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/jʌŋ raɪs/",
           "meaning": "cốm",
           "example": "Never refuse sweet young rice when village elders offer it.",
-          "visual": "🌾",
-          "visualDirect": true,
-          "image": "assets/img/young-rice.webp",
           "audio": "assets/audio/young-rice.mp3"
         },
         {
@@ -5352,9 +4794,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/mʌŋk/",
           "meaning": "nhà sư",
           "example": "Keep quiet when a monk or village elder is talking.",
-          "visual": "🎄",
-          "visualDirect": true,
-          "image": "assets/img/monk.webp",
           "audio": "assets/audio/monk.mp3"
         },
         {
@@ -5363,9 +4802,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈeldə/",
           "meaning": "bô lão, người lớn tuổi",
           "example": "Always show respect to every elder in your home village.",
-          "visual": "🎃",
-          "visualDirect": true,
-          "image": "assets/img/elder.webp",
           "audio": "assets/audio/elder.mp3"
         },
         {
@@ -5374,9 +4810,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈstreŋθn bɒndz/",
           "meaning": "thắt chặt gắn kết",
           "example": "Joining family traditions helps teens strengthen bonds with parents easily.",
-          "visual": "🐰",
-          "visualDirect": true,
-          "image": "assets/img/strengthen-bonds.webp",
           "audio": "assets/audio/strengthen-bonds.mp3"
         },
         {
@@ -5385,9 +4818,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/lʊk ˈfɔːwəd tuː/",
           "meaning": "mong chờ",
           "example": "Villagers always look forward to the third day of Tet.",
-          "visual": "🥚",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/look-forward-to.mp3"
         }
       ],
@@ -6103,9 +5533,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlaɪfstaɪl/",
           "meaning": "lối sống",
           "example": "The lifestyle in Viet Nam is different from Tom's country.",
-          "visual": "🎉",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/lifestyle.mp3"
         },
         {
@@ -6114,9 +5541,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡriːt/",
           "meaning": "chào hỏi",
           "example": "Handshaking and bowing are common ways people greet each other.",
-          "visual": "🎊",
-          "visualDirect": true,
-          "image": "assets/img/greet.webp",
           "audio": "assets/audio/greet.mp3"
         },
         {
@@ -6125,9 +5549,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/baʊ/",
           "meaning": "cúi chào",
           "example": "People in Japan normally bow slightly to greet their elders.",
-          "visual": "🥳",
-          "visualDirect": true,
-          "image": "assets/img/bow.webp",
           "audio": "assets/audio/bow.mp3"
         },
         {
@@ -6136,9 +5557,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/hʌɡ/",
           "meaning": "ôm",
           "example": "Close friends in Western countries often hug when meeting again.",
-          "visual": "🏮",
-          "visualDirect": true,
-          "image": "assets/img/hug.webp",
           "audio": "assets/audio/hug.mp3"
         },
         {
@@ -6147,9 +5565,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ʃeɪk hændz/",
           "meaning": "bắt tay",
           "example": "Many business people shake hands when they meet for work.",
-          "visual": "🎆",
-          "visualDirect": true,
-          "image": "assets/img/shake-hands.webp",
           "audio": "assets/audio/shake-hands.mp3"
         },
         {
@@ -6158,9 +5573,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsɜːneɪm/",
           "meaning": "họ (tên)",
           "example": "Students in England call teachers by Mr plus their surname.",
-          "visual": "🎇",
-          "visualDirect": true,
-          "image": "assets/img/surname.webp",
           "audio": "assets/audio/surname.mp3"
         },
         {
@@ -6169,9 +5581,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈstriːt fuːd/",
           "meaning": "đồ ăn đường phố",
           "example": "Buying tasty street food for breakfast is very common here.",
-          "visual": "🍢",
-          "visualDirect": true,
-          "image": "assets/img/street-food.webp",
           "audio": "assets/audio/street-food.mp3"
         },
         {
@@ -6180,9 +5589,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪn ðə ˈhæbɪt əv/",
           "meaning": "có thói quen",
           "example": "Many adults are in the habit of eating breakfast outside.",
-          "visual": "🧧",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/in-the-habit-of.mp3"
         },
         {
@@ -6191,9 +5597,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɒmən ˈpræktɪs/",
           "meaning": "thông lệ phổ biến",
           "example": "Eating breakfast outside has become a common practice in cities.",
-          "visual": "🎁",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/common-practice.mp3"
         },
         {
@@ -6202,9 +5605,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈleʒəli/",
           "meaning": "thong thả",
           "example": "If they aren't hurried, they enjoy a leisurely morning coffee.",
-          "visual": "🎈",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/leisurely.mp3"
         },
         {
@@ -6213,9 +5613,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/sɜːv/",
           "meaning": "phục vụ",
           "example": "Waiters and waitresses serve hot food inside that busy restaurant.",
-          "visual": "🎀",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/serve.mp3"
         },
         {
@@ -6224,9 +5621,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdɒɡsled/",
           "meaning": "xe trượt tuyết chó kéo",
           "example": "The dogsled is still used for racing in snowy Alaska.",
-          "visual": "🛷",
-          "visualDirect": true,
-          "image": "assets/img/dogsled.webp",
           "audio": "assets/audio/dogsled.mp3"
         },
         {
@@ -6235,9 +5629,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɑːvɪŋ/",
           "meaning": "nghề chạm khắc",
           "example": "Various native Alaskan groups have their own styles of carving.",
-          "visual": "💼",
-          "visualDirect": true,
-          "image": "assets/img/carving.webp",
           "audio": "assets/audio/carving.mp3"
         },
         {
@@ -6246,9 +5637,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdrʌmɪŋ/",
           "meaning": "đánh trống",
           "example": "Visitors enjoy watching tribal dances and listening to traditional drumming.",
-          "visual": "🎄",
-          "visualDirect": true,
-          "image": "assets/img/drumming.webp",
           "audio": "assets/audio/drumming.mp3"
         },
         {
@@ -6257,9 +5645,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈneɪtɪv ɑːt/",
           "meaning": "nghệ thuật bản địa",
           "example": "The city gallery displays an excellent collection of native art.",
-          "visual": "🎨",
-          "visualDirect": true,
-          "image": "assets/img/native-art.webp",
           "audio": "assets/audio/native-art.mp3"
         },
         {
@@ -6268,9 +5653,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtraɪbl dɑːns/",
           "meaning": "điệu múa bộ lạc",
           "example": "We joined an exciting tribal dance at the mountain festival.",
-          "visual": "💃",
-          "visualDirect": true,
-          "image": "assets/img/tribal-dance.webp",
           "audio": "assets/audio/tribal-dance.mp3"
         },
         {
@@ -6279,9 +5661,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɪɡluː/",
           "meaning": "lều tuyết",
           "example": "Will they stay inside an ice igloo when visiting Alaska?",
-          "visual": "🧊",
-          "visualDirect": true,
-          "image": "assets/img/igloo.webp",
           "audio": "assets/audio/igloo.mp3"
         },
         {
@@ -6290,9 +5669,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kɪlt/",
           "meaning": "váy nam Scotland",
           "example": "Will Dan wear a traditional kilt if he visits Scotland?",
-          "visual": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
-          "visualDirect": true,
-          "image": "assets/img/kilt.webp",
           "audio": "assets/audio/kilt.mp3"
         },
         {
@@ -6301,9 +5677,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsteɪpl fuːd/",
           "meaning": "lương thực chính",
           "example": "White rice is the staple food eaten with most meals.",
-          "visual": "🍽️",
-          "visualDirect": true,
-          "image": "assets/img/staple-food.webp",
           "audio": "assets/audio/staple-food.mp3"
         },
         {
@@ -6312,9 +5685,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kwɪˈziːn/",
           "meaning": "ẩm thực",
           "example": "India is well-known for its vast range of spicy cuisine.",
-          "visual": "🎃",
-          "visualDirect": true,
-          "image": "assets/img/cuisine.webp",
           "audio": "assets/audio/cuisine.mp3"
         },
         {
@@ -6323,9 +5693,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌvedʒəˈteəriən/",
           "meaning": "ăn chay",
           "example": "People in some areas of India prefer healthy vegetarian food.",
-          "visual": "🥗",
-          "visualDirect": true,
-          "image": "assets/img/vegetarian.webp",
           "audio": "assets/audio/vegetarian.mp3"
         },
         {
@@ -6334,9 +5701,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkʌri/",
           "meaning": "món cà ri",
           "example": "Spicy curry is a common dish served with Indian rice.",
-          "visual": "🍛",
-          "visualDirect": true,
-          "image": "assets/img/curry.webp",
           "audio": "assets/audio/curry.mp3"
         },
         {
@@ -6345,9 +5709,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɒnlaɪn ˈlɜːnɪŋ/",
           "meaning": "học trực tuyến",
           "example": "My brother says online learning helps improve our IT skills.",
-          "visual": "🧠",
-          "visualDirect": true,
-          "image": "assets/img/online-learning.webp",
           "audio": "assets/audio/online-learning.mp3"
         },
         {
@@ -6356,9 +5717,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɒfˈlaɪn ˈlesn/",
           "meaning": "bài học trực tiếp",
           "example": "I think online lessons aren't as fun as an offline lesson.",
-          "visual": "📚",
-          "visualDirect": true,
-          "image": "assets/img/offline-lesson.webp",
           "audio": "assets/audio/offline-lesson.mp3"
         },
         {
@@ -6367,9 +5725,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɪntərˈækt wɪð/",
           "meaning": "tương tác với",
           "example": "Mai goes to school to interact with teachers and friends.",
-          "visual": "🐰",
-          "visualDirect": true,
-          "image": "assets/img/interact-with.webp",
           "audio": "assets/audio/interact-with.mp3"
         },
         {
@@ -6378,9 +5733,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɪmpækt ɒn/",
           "meaning": "tác động lên",
           "example": "Modern technology has a huge impact on our daily lifestyles.",
-          "visual": "🥚",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/impact-on.mp3"
         },
         {
@@ -6389,9 +5741,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kənˈviːniənt/",
           "meaning": "thuận tiện",
           "example": "Chris likes studying online at home because it is convenient.",
-          "visual": "👌",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/convenient.mp3"
         },
         {
@@ -6400,9 +5749,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɪndɪˈpendənt/",
           "meaning": "độc lập",
           "example": "Online learning helps teenagers become much more independent in study.",
-          "visual": "🦃",
-          "visualDirect": true,
-          "image": "assets/img/independent.webp",
           "audio": "assets/audio/independent.mp3"
         },
         {
@@ -6411,9 +5757,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈvaɪv/",
           "meaning": "hồi sinh",
           "example": "She works with tribal groups to help revive their culture.",
-          "visual": "🥮",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/revive.mp3"
         },
         {
@@ -6422,9 +5765,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪkˈspɪəriəns/",
           "meaning": "trải nghiệm",
           "example": "Visitors to Alaska can experience native life in local villages.",
-          "visual": "🎂",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/experience.mp3"
         },
         {
@@ -6433,9 +5773,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhɑːmfl tuː/",
           "meaning": "có hại cho",
           "example": "Staring at computer screens too long is harmful to eyes.",
-          "visual": "🍰",
-          "visualDirect": true,
-          "image": "assets/img/harmful-to.webp",
           "audio": "assets/audio/harmful-to.mp3"
         },
         {
@@ -6444,9 +5781,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌbælənst ˈdaɪət/",
           "meaning": "chế độ ăn cân bằng",
           "example": "A balanced diet and exercise are key for healthy living.",
-          "visual": "🥩",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/balanced-diet.mp3"
         },
         {
@@ -6455,9 +5789,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əˈdɒpt/",
           "meaning": "áp dụng, theo",
           "example": "Many young people try to adopt a healthy lifestyle today.",
-          "visual": "🎵",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/adopt.mp3"
         },
         {
@@ -6466,9 +5797,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈældʒɪbrə/",
           "meaning": "môn đại số",
           "example": "He spent much time preparing for his hard algebra test.",
-          "visual": "📐",
-          "visualDirect": true,
-          "image": "assets/img/algebra.webp",
           "audio": "assets/audio/algebra.mp3"
         },
         {
@@ -6477,9 +5805,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhʌri ʌp/",
           "meaning": "nhanh lên",
           "example": "If you do not hurry up, you will be late.",
-          "visual": "⚡",
-          "visualDirect": true,
-          "image": "assets/img/hurry-up.webp",
           "audio": "assets/audio/hurry-up.mp3"
         }
       ],
@@ -7195,9 +6520,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpɒtəri/",
           "meaning": "đồ gốm",
           "example": "Bat Trang is famous for its traditional craft of pottery.",
-          "visual": "🏺",
-          "visualDirect": true,
-          "image": "assets/img/pottery.webp",
           "audio": "assets/audio/pottery.mp3"
         },
         {
@@ -7206,9 +6528,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɑːtɪzæn/",
           "meaning": "nghệ nhân",
           "example": "Local artisans from Bau Truc teach visitors how to shape clay.",
-          "visual": "🛠️",
-          "visualDirect": true,
-          "image": "assets/img/artisan.webp",
           "audio": "assets/audio/artisan.mp3"
         },
         {
@@ -7217,9 +6536,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈspekt fər ˈeldəz/",
           "meaning": "kính trọng người lớn",
           "example": "Many Vietnamese families teach children respect for elders early.",
-          "visual": "🏫",
-          "visualDirect": true,
-          "image": "assets/img/respect-for-elders.webp",
           "audio": "assets/audio/respect-for-elders.mp3"
         },
         {
@@ -7228,9 +6544,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tɔːk bæk/",
           "meaning": "cãi lại",
           "example": "Polite children always listen carefully and never talk back loudly.",
-          "visual": "💬",
-          "visualDirect": true,
-          "image": "assets/img/talk-back.webp",
           "audio": "assets/audio/talk-back.mp3"
         },
         {
@@ -7239,9 +6552,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡɪv ʌp ə siːt/",
           "meaning": "nhường ghế",
           "example": "Students should give up a seat for old people on buses.",
-          "visual": "🎒",
-          "visualDirect": true,
-          "image": "assets/img/give-up-a-seat.webp",
           "audio": "assets/audio/give-up-a-seat.mp3"
         },
         {
@@ -7250,9 +6560,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌwel ˈpeɪd dʒɒb/",
           "meaning": "công việc lương cao",
           "example": "Many villagers move to cities looking for a well-paid job.",
-          "visual": "💼",
-          "visualDirect": true,
-          "image": "assets/img/well-paid-job.webp",
           "audio": "assets/audio/well-paid-job.mp3"
         },
         {
@@ -7261,9 +6568,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/fɑːm ˈprɒdʌkt/",
           "meaning": "nông sản",
           "example": "Mai visits ethnic markets to learn about each local farm product.",
-          "visual": "📚",
-          "visualDirect": true,
-          "image": "assets/img/farm-product.webp",
           "audio": "assets/audio/farm-product.mp3"
         },
         {
@@ -7272,9 +6576,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhændikrɑːft/",
           "meaning": "đồ thủ công",
           "example": "Children can make a traditional handicraft with help from artisans.",
-          "visual": "📖",
-          "visualDirect": true,
-          "image": "assets/img/handicraft.webp",
           "audio": "assets/audio/handicraft.mp3"
         },
         {
@@ -7283,9 +6584,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡɪv ə ˌpreznˈteɪʃn/",
           "meaning": "thuyết trình",
           "example": "If I am free, I will give a presentation today.",
-          "visual": "✏️",
-          "visualDirect": true,
-          "image": "assets/img/give-a-presentation.webp",
           "audio": "assets/audio/give-a-presentation.mp3"
         },
         {
@@ -7294,9 +6592,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/dəʊˈneɪt tə ˈtʃærəti/",
           "meaning": "quyên góp từ thiện",
           "example": "If I win money, I will donate to charity half.",
-          "visual": "🖊️",
-          "visualDirect": true,
-          "image": "assets/img/donate-to-charity.webp",
           "audio": "assets/audio/donate-to-charity.mp3"
         },
         {
@@ -7305,9 +6600,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kiːp tə ðə left/",
           "meaning": "đi bên trái",
           "example": "Drivers must keep to the left when driving in Singapore.",
-          "visual": "📏",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/keep-to-the-left.mp3"
         },
         {
@@ -7316,9 +6608,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/sɔːr aɪz/",
           "meaning": "đau mắt",
           "example": "Playing computer games too long will give you sore eyes.",
-          "visual": "👁️",
-          "visualDirect": true,
-          "image": "assets/img/sore-eyes.webp",
           "audio": "assets/audio/sore-eyes.mp3"
         },
         {
@@ -7327,9 +6616,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡet ˈɪntuː ˈtrʌbl/",
           "meaning": "gặp rắc rối",
           "example": "Obey school rules and you will never get into trouble.",
-          "visual": "📐",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/get-into-trouble.mp3"
         },
         {
@@ -7338,9 +6624,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfjʊəriəs/",
           "meaning": "tức giận",
           "example": "Our teacher will be furious if we skip our homework.",
-          "visual": "🧮",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/furious.mp3"
         },
         {
@@ -7349,9 +6632,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/nəʊˈmædɪk/",
           "meaning": "du mục",
           "example": "Our group is making a poster about nomadic Mongolian life.",
-          "visual": "📓",
-          "visualDirect": true,
-          "image": "assets/img/nomadic.webp",
           "audio": "assets/audio/nomadic.mp3"
         }
       ],
@@ -7809,9 +7089,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪnˌvaɪrənˈmentl prəˈtekʃn/",
           "meaning": "bảo vệ môi trường",
           "example": "Today our club is discussing practical environmental protection measures.",
-          "visual": "🛡️",
-          "visualDirect": true,
-          "image": "assets/img/environmental-protection.webp",
           "audio": "assets/audio/environmental-protection.mp3"
         },
         {
@@ -7820,9 +7097,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwɔːtə pəˈluːʃn/",
           "meaning": "ô nhiễm nước",
           "example": "Dumping factory waste into rivers causes serious water pollution.",
-          "visual": "🏭",
-          "visualDirect": true,
-          "image": "assets/img/water-pollution.webp",
           "audio": "assets/audio/water-pollution.mp3"
         },
         {
@@ -7831,9 +7105,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/nɔɪz pəˈluːʃn/",
           "meaning": "ô nhiễm tiếng ồn",
           "example": "Heavy city traffic creates air and noise pollution daily.",
-          "visual": "📢",
-          "visualDirect": true,
-          "image": "assets/img/noise-pollution.webp",
           "audio": "assets/audio/noise-pollution.mp3"
         },
         {
@@ -7842,9 +7113,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhæbɪtæt lɒs/",
           "meaning": "mất môi trường sống",
           "example": "Pollution and habitat loss are serious environmental problems today.",
-          "visual": "🏫",
-          "visualDirect": true,
-          "image": "assets/img/habitat-loss.webp",
           "audio": "assets/audio/habitat-loss.mp3"
         },
         {
@@ -7853,9 +7121,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɡləʊbl ˈwɔːmɪŋ/",
           "meaning": "nóng lên toàn cầu",
           "example": "Planting more trees helps slow down dangerous global warming.",
-          "visual": "🌡️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/global-warming.mp3"
         },
         {
@@ -7864,9 +7129,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪnˈdeɪndʒəd ˈspiːʃiːz/",
           "meaning": "loài có nguy cơ tuyệt chủng",
           "example": "National parks play a key role saving endangered species.",
-          "visual": "🌟",
-          "visualDirect": true,
-          "image": "assets/img/endangered-species.webp",
           "audio": "assets/audio/endangered-species.mp3"
         },
         {
@@ -7875,9 +7137,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɑːbən ˈfʊtprɪnt/",
           "meaning": "dấu chân các-bon",
           "example": "Walk or cycle whenever you can to lower carbon footprint.",
-          "visual": "👣",
-          "visualDirect": true,
-          "image": "assets/img/carbon-footprint.webp",
           "audio": "assets/audio/carbon-footprint.mp3"
         },
         {
@@ -7886,9 +7145,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌkɑːbən daɪˈɒksaɪd/",
           "meaning": "khí các-bon đi-ô-xít",
           "example": "Green forests absorb harmful carbon dioxide from the air.",
-          "visual": "💨",
-          "visualDirect": true,
-          "image": "assets/img/carbon-dioxide.webp",
           "audio": "assets/audio/carbon-dioxide.mp3"
         },
         {
@@ -7897,9 +7153,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɒksɪdʒən/",
           "meaning": "khí ô-xy",
           "example": "Plants and trees produce fresh oxygen for all living things.",
-          "visual": "🌍",
-          "visualDirect": true,
-          "image": "assets/img/oxygen.webp",
           "audio": "assets/audio/oxygen.mp3"
         },
         {
@@ -7908,9 +7161,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əbˈzɔːb/",
           "meaning": "hấp thụ",
           "example": "Trees help absorb dirty gases and cool our cities down.",
-          "visual": "🌱",
-          "visualDirect": true,
-          "image": "assets/img/absorb.webp",
           "audio": "assets/audio/absorb.mp3"
         },
         {
@@ -7919,9 +7169,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡɪv ɒf/",
           "meaning": "thải ra, nhả ra",
           "example": "Old factories give off dark smoke into the blue sky.",
-          "visual": "🌿",
-          "visualDirect": true,
-          "image": "assets/img/give-off.webp",
           "audio": "assets/audio/give-off.mp3"
         },
         {
@@ -7930,9 +7177,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌsɪŋɡl ˈjuːs ˈprɒdʌkt/",
           "meaning": "sản phẩm dùng một lần",
           "example": "Avoid buying a single-use product like a plastic water bottle.",
-          "visual": "🌳",
-          "visualDirect": true,
-          "image": "assets/img/single-use-product.webp",
           "audio": "assets/audio/single-use-product.mp3"
         },
         {
@@ -7941,9 +7185,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈplæstɪk ˈrʌbɪʃ/",
           "meaning": "rác thải nhựa",
           "example": "Volunteers pick up plastic rubbish along the sandy beach.",
-          "visual": "🗑️",
-          "visualDirect": true,
-          "image": "assets/img/plastic-rubbish.webp",
           "audio": "assets/audio/plastic-rubbish.mp3"
         },
         {
@@ -7952,9 +7193,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bɪld ə ˈkæmpfaɪə/",
           "meaning": "đốt lửa trại",
           "example": "You must get a permit before you build a campfire.",
-          "visual": "⛺",
-          "visualDirect": true,
-          "image": "assets/img/build-a-campfire.webp",
           "audio": "assets/audio/build-a-campfire.mp3"
         },
         {
@@ -7963,9 +7201,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kʌt daʊn triːz/",
           "meaning": "chặt phá cây",
           "example": "People must stop trying to cut down trees in forests.",
-          "visual": "🪓",
-          "visualDirect": true,
-          "image": "assets/img/cut-down-trees.webp",
           "audio": "assets/audio/cut-down-trees.mp3"
         },
         {
@@ -7974,9 +7209,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pɪk ʌp ˈrʌbɪʃ/",
           "meaning": "nhặt rác",
           "example": "On Earth Day, students pick up rubbish around their school.",
-          "visual": "🧹",
-          "visualDirect": true,
-          "image": "assets/img/pick-up-rubbish.webp",
           "audio": "assets/audio/pick-up-rubbish.mp3"
         },
         {
@@ -7985,9 +7217,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/seɪv ˈwɔːtə/",
           "meaning": "tiết kiệm nước",
           "example": "Take shorter showers every evening to help save water well.",
-          "visual": "💧",
-          "visualDirect": true,
-          "image": "assets/img/save-water.webp",
           "audio": "assets/audio/save-water.mp3"
         },
         {
@@ -7996,9 +7225,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈiːkəʊsɪstəm/",
           "meaning": "hệ sinh thái",
           "example": "The marine ecosystem in Con Dao is extremely rich today.",
-          "visual": "🌲",
-          "visualDirect": true,
-          "image": "assets/img/ecosystem.webp",
           "audio": "assets/audio/ecosystem.mp3"
         },
         {
@@ -8007,9 +7233,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/daɪˈvɜːs/",
           "meaning": "đa dạng",
           "example": "Con Dao National Park has a very diverse natural ecosystem.",
-          "visual": "🌴",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/diverse.mp3"
         },
         {
@@ -8018,9 +7241,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/məˈriːn laɪf/",
           "meaning": "sinh vật biển",
           "example": "Coral reefs provide food and shelter for colourful marine life.",
-          "visual": "🏖️",
-          "visualDirect": true,
-          "image": "assets/img/marine-life.webp",
           "audio": "assets/audio/marine-life.mp3"
         },
         {
@@ -8029,9 +7249,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɒrəl/",
           "meaning": "san hô",
           "example": "Many rare species of coral live in Con Dao waters.",
-          "visual": "🪸",
-          "visualDirect": true,
-          "image": "assets/img/coral.webp",
           "audio": "assets/audio/coral.mp3"
         },
         {
@@ -8040,9 +7257,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/siː ˈtɜːtl/",
           "meaning": "rùa biển",
           "example": "Endangered sea turtles come to Con Dao beaches every year.",
-          "visual": "🐢",
-          "visualDirect": true,
-          "image": "assets/img/sea-turtle.webp",
           "audio": "assets/audio/sea-turtle.mp3"
         },
         {
@@ -8051,9 +7265,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈduːɡɒŋ/",
           "meaning": "bò biển",
           "example": "The dugong is a rare animal living in Con Dao.",
-          "visual": "🦭",
-          "visualDirect": true,
-          "image": "assets/img/dugong.webp",
           "audio": "assets/audio/dugong.mp3"
         },
         {
@@ -8062,9 +7273,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/məˈdɪsɪnl plɑːnt/",
           "meaning": "cây thuốc",
           "example": "Vu Quang National Park has valuable woods and medicinal plants.",
-          "visual": "🍵",
-          "visualDirect": true,
-          "image": "assets/img/medicinal-plant.webp",
           "audio": "assets/audio/medicinal-plant.mp3"
         },
         {
@@ -8073,9 +7281,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌnæʃnəl pɑːk/",
           "meaning": "vườn quốc gia",
           "example": "A national park is a special area protecting wild nature.",
-          "visual": "🏞️",
-          "visualDirect": true,
-          "image": "assets/img/national-park.webp",
           "audio": "assets/audio/national-park.mp3"
         },
         {
@@ -8084,9 +7289,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwaɪldlaɪf/",
           "meaning": "động vật hoang dã",
           "example": "I learned a lot about wildlife at Cuc Phuong Park.",
-          "visual": "🦌",
-          "visualDirect": true,
-          "image": "assets/img/wildlife.webp",
           "audio": "assets/audio/wildlife.mp3"
         },
         {
@@ -8095,9 +7297,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪkˈstɪŋkʃn/",
           "meaning": "sự tuyệt chủng",
           "example": "Endangered animals face a very high risk of complete extinction.",
-          "visual": "🤩",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/extinction.mp3"
         },
         {
@@ -8106,9 +7305,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪn ðə waɪld/",
           "meaning": "trong tự nhiên",
           "example": "Wild animals should live freely in the wild, not zoos.",
-          "visual": "🌸",
-          "visualDirect": true,
-          "image": "assets/img/in-the-wild.webp",
           "audio": "assets/audio/in-the-wild.mp3"
         },
         {
@@ -8117,9 +7313,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtɒksɪk ˈsʌbstəns/",
           "meaning": "chất độc hại",
           "example": "Factories must not dump any toxic substance into local rivers.",
-          "visual": "🌺",
-          "visualDirect": true,
-          "image": "assets/img/toxic-substance.webp",
           "audio": "assets/audio/toxic-substance.mp3"
         },
         {
@@ -8128,9 +7321,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/dʌmp weɪst/",
           "meaning": "xả rác thải",
           "example": "We should avoid letting factories dump waste into clean lakes.",
-          "visual": "♻️",
-          "visualDirect": true,
-          "image": "assets/img/dump-waste.webp",
           "audio": "assets/audio/dump-waste.mp3"
         },
         {
@@ -8139,9 +7329,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpɜːmɪt/",
           "meaning": "giấy phép",
           "example": "Visitors need an official permit to camp inside national parks.",
-          "visual": "🌻",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/permit.mp3"
         },
         {
@@ -8150,9 +7337,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/bʊʃ faɪə/",
           "meaning": "cháy rừng",
           "example": "We called the guards immediately when seeing a bush fire.",
-          "visual": "🔥",
-          "visualDirect": true,
-          "image": "assets/img/bush-fire.webp",
           "audio": "assets/audio/bush-fire.mp3"
         },
         {
@@ -8161,9 +7345,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈləʊkl ˈrezɪdənt/",
           "meaning": "cư dân địa phương",
           "example": "National parks raise awareness of every local resident about nature.",
-          "visual": "⛰️",
-          "visualDirect": true,
-          "image": "assets/img/local-resident.webp",
           "audio": "assets/audio/local-resident.mp3"
         },
         {
@@ -8172,9 +7353,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/reɪz əˈweənəs/",
           "meaning": "nâng cao nhận thức",
           "example": "Earth Day activities help raise awareness about saving our planet.",
-          "visual": "🏔️",
-          "visualDirect": true,
-          "image": "assets/img/raise-awareness.webp",
           "audio": "assets/audio/raise-awareness.mp3"
         },
         {
@@ -8183,9 +7361,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪnˌvaɪrənˈmentl kənˈsɜːn/",
           "meaning": "mối lo môi trường",
           "example": "Cutting down forests is a very serious environmental concern today.",
-          "visual": "🎒",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/environmental-concern.mp3"
         }
       ],
@@ -8901,9 +8076,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈʃɒpɪŋ ˈsentə/",
           "meaning": "trung tâm mua sắm",
           "example": "A big shopping centre attracts lots of customers at weekends.",
-          "visual": "🏬",
-          "visualDirect": true,
-          "image": "assets/img/shopping-centre.webp",
           "audio": "assets/audio/shopping-centre.mp3"
         },
         {
@@ -8912,9 +8084,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌəʊpən ˈeə ˈmɑːkɪt/",
           "meaning": "chợ ngoài trời",
           "example": "Bac Ha Fair is a famous open-air market in Lao Cai.",
-          "visual": "🧺",
-          "visualDirect": true,
-          "image": "assets/img/open-air-market.webp",
           "audio": "assets/audio/open-air-market.mp3"
         },
         {
@@ -8923,9 +8092,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfɑːməz ˈmɑːkɪt/",
           "meaning": "chợ nông sản",
           "example": "My mother loves buying fresh food at the farmers' market.",
-          "visual": "🌽",
-          "visualDirect": true,
-          "image": "assets/img/farmers-market.webp",
           "audio": "assets/audio/farmers-market.mp3"
         },
         {
@@ -8934,9 +8100,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsuːpəmɑːkɪt/",
           "meaning": "siêu thị",
           "example": "I prefer shopping at the supermarket because prices are fixed.",
-          "visual": "🛒",
-          "visualDirect": true,
-          "image": "assets/img/supermarket.webp",
           "audio": "assets/audio/supermarket.mp3"
         },
         {
@@ -8945,9 +8108,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kənˈviːniəns stɔː/",
           "meaning": "cửa hàng tiện lợi",
           "example": "A convenience store is small and usually open twenty-four seven.",
-          "visual": "🏪",
-          "visualDirect": true,
-          "image": "assets/img/convenience-store.webp",
           "audio": "assets/audio/convenience-store.mp3"
         },
         {
@@ -8956,9 +8116,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdɪskaʊnt ʃɒp/",
           "meaning": "cửa hàng giảm giá",
           "example": "A discount shop offers lower prices on all its goods.",
-          "visual": "🏷️",
-          "visualDirect": true,
-          "image": "assets/img/discount-shop.webp",
           "audio": "assets/audio/discount-shop.mp3"
         },
         {
@@ -8967,9 +8124,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌspeʃiˈæləti ʃɒp/",
           "meaning": "cửa hàng chuyên doanh",
           "example": "A speciality shop sells only one or two product types.",
-          "visual": "🛍️",
-          "visualDirect": true,
-          "image": "assets/img/speciality-shop.webp",
           "audio": "assets/audio/speciality-shop.mp3"
         },
         {
@@ -8978,9 +8132,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɒnˈlaɪn ˈʃɒpɪŋ/",
           "meaning": "mua sắm trực tuyến",
           "example": "Online shopping saves you time and effort when buying things.",
-          "visual": "📱",
-          "visualDirect": true,
-          "image": "assets/img/online-shopping.webp",
           "audio": "assets/audio/online-shopping.mp3"
         },
         {
@@ -8989,9 +8140,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdɒlə stɔː/",
           "meaning": "cửa hàng đồng giá",
           "example": "My father never goes to the dollar store near home.",
-          "visual": "💲",
-          "visualDirect": true,
-          "image": "assets/img/dollar-store.webp",
           "audio": "assets/audio/dollar-store.mp3"
         },
         {
@@ -9000,9 +8148,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpraɪs tæɡ/",
           "meaning": "nhãn giá",
           "example": "How much is this shirt? I cannot see its price tag.",
-          "visual": "💵",
-          "visualDirect": true,
-          "image": "assets/img/price-tag.webp",
           "audio": "assets/audio/price-tag.mp3"
         },
         {
@@ -9011,9 +8156,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/fɪkst praɪs/",
           "meaning": "giá cố định",
           "example": "Every item in a supermarket has a clear fixed price.",
-          "visual": "🍚",
-          "visualDirect": true,
-          "image": "assets/img/fixed-price.webp",
           "audio": "assets/audio/fixed-price.mp3"
         },
         {
@@ -9022,9 +8164,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbɑːɡɪn/",
           "meaning": "mặc cả",
           "example": "Alice does not know how to bargain at local markets.",
-          "visual": "💼",
-          "visualDirect": true,
-          "image": "assets/img/bargain.webp",
           "audio": "assets/audio/bargain.mp3"
         },
         {
@@ -9033,9 +8172,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɒn seɪl/",
           "meaning": "đang giảm giá",
           "example": "Look! Those nice sports shoes are on sale thirty percent.",
-          "visual": "🧾",
-          "visualDirect": true,
-          "image": "assets/img/on-sale.webp",
           "audio": "assets/audio/on-sale.mp3"
         },
         {
@@ -9044,9 +8180,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdjʊərɪŋ seɪlz/",
           "meaning": "trong đợt giảm giá",
           "example": "Shopping malls attract huge crowds of buyers during sales yearly.",
-          "visual": "🎓",
-          "visualDirect": true,
-          "image": "assets/img/during-sales.webp",
           "audio": "assets/audio/during-sales.mp3"
         },
         {
@@ -9055,9 +8188,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/waɪd reɪndʒ əv/",
           "meaning": "đa dạng các loại",
           "example": "Both online and offline shops offer a wide range of goods.",
-          "visual": "📜",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/wide-range-of.mp3"
         },
         {
@@ -9066,9 +8196,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɒn dɪˈspleɪ/",
           "meaning": "được trưng bày",
           "example": "Shoppers enjoy walking around looking at bright clothes on display.",
-          "visual": "⚽",
-          "visualDirect": true,
-          "image": "assets/img/on-display-4a9b.webp",
           "audio": "assets/audio/on-display.mp3"
         },
         {
@@ -9077,9 +8204,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌʃɒpəˈhɒlɪk/",
           "meaning": "người nghiện mua sắm",
           "example": "Buying online too easily can turn you into a shopaholic.",
-          "visual": "💳",
-          "visualDirect": true,
-          "image": "assets/img/shopaholic.webp",
           "audio": "assets/audio/shopaholic.mp3"
         },
         {
@@ -9088,9 +8212,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɪntənet ˈækses/",
           "meaning": "truy cập Internet",
           "example": "You need good Internet access and smartphones for online shopping.",
-          "visual": "🌐",
-          "visualDirect": true,
-          "image": "assets/img/internet-access.webp",
           "audio": "assets/audio/internet-access.mp3"
         },
         {
@@ -9099,9 +8220,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌhəʊm ˈɡrəʊn/",
           "meaning": "tự trồng",
           "example": "This fresh salad is made of healthy home-grown garden vegetables.",
-          "visual": "🏡",
-          "visualDirect": true,
-          "image": "assets/img/home-grown.webp",
           "audio": "assets/audio/home-grown.mp3"
         },
         {
@@ -9110,9 +8228,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌhəʊm ˈmeɪd/",
           "meaning": "tự làm",
           "example": "Try our delicious home-made bread baked by my mother today.",
-          "visual": "🏠",
-          "visualDirect": true,
-          "image": "assets/img/home-made.webp",
           "audio": "assets/audio/home-made.mp3"
         },
         {
@@ -9121,9 +8236,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkʌstəmə/",
           "meaning": "khách hàng",
           "example": "Customers can touch clothes and try them on inside malls.",
-          "visual": "🙂",
-          "visualDirect": true,
-          "image": "assets/img/customer.webp",
           "audio": "assets/audio/customer.mp3"
         },
         {
@@ -9132,9 +8244,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ʃɒp ˈəʊnə/",
           "meaning": "chủ cửa hàng",
           "example": "The friendly shop owner treats every customer with great respect.",
-          "visual": "📋",
-          "visualDirect": true,
-          "image": "assets/img/shop-owner.webp",
           "audio": "assets/audio/shop-owner.mp3"
         },
         {
@@ -9143,9 +8252,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əˈsɪstənt/",
           "meaning": "nhân viên bán hàng",
           "example": "The helpful assistant at her shop gives us special attention.",
-          "visual": "📝",
-          "visualDirect": true,
-          "image": "assets/img/assistant.webp",
           "audio": "assets/audio/assistant.mp3"
         },
         {
@@ -9154,9 +8260,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/meɪk ə kəmˈpleɪnt/",
           "meaning": "khiếu nại",
           "example": "Tom called the store to make a complaint about bags.",
-          "visual": "💻",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/make-a-complaint.mp3"
         },
         {
@@ -9165,9 +8268,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈædvətaɪz/",
           "meaning": "quảng cáo",
           "example": "Shops advertise big discounts online to attract more young buyers.",
-          "visual": "👕",
-          "visualDirect": true,
-          "image": "assets/img/advertise.webp",
           "audio": "assets/audio/advertise.mp3"
         },
         {
@@ -9176,9 +8276,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/traɪ ɒn/",
           "meaning": "mặc thử",
           "example": "Shopping centres allow customers to try on clothes and shoes.",
-          "visual": "🛠️",
-          "visualDirect": true,
-          "image": "assets/img/try-on.webp",
           "audio": "assets/audio/try-on.mp3"
         },
         {
@@ -9187,9 +8284,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwɒndə/",
           "meaning": "đi dạo quanh",
           "example": "Friends love chatting while they wander through big shopping malls.",
-          "visual": "🔧",
-          "visualDirect": true,
-          "image": "assets/img/wander.webp",
           "audio": "assets/audio/wander.mp3"
         },
         {
@@ -9198,9 +8292,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌwel ˈlɪt/",
           "meaning": "đủ ánh sáng",
           "example": "Older people enjoy walking for exercise in clean well-lit areas.",
-          "visual": "⚙️",
-          "visualDirect": true,
-          "image": "assets/img/well-lit.webp",
           "audio": "assets/audio/well-lit.mp3"
         },
         {
@@ -9209,9 +8300,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈeə kəndɪʃnɪŋ/",
           "meaning": "điều hòa không khí",
           "example": "Shopping centres offer free air conditioning on hot summer days.",
-          "visual": "🩺",
-          "visualDirect": true,
-          "image": "assets/img/air-conditioning.webp",
           "audio": "assets/audio/air-conditioning.mp3"
         },
         {
@@ -9220,9 +8308,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhiːtɪŋ/",
           "meaning": "hệ thống sưởi",
           "example": "People visit malls in winter to enjoy free warm heating.",
-          "visual": "👨‍⚕️",
-          "visualDirect": true,
-          "image": "assets/img/heating.webp",
           "audio": "assets/audio/heating.mp3"
         },
         {
@@ -9231,9 +8316,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌjɪə ˈraʊnd/",
           "meaning": "quanh năm",
           "example": "Malls often provide year-round free music shows for all ages.",
-          "visual": "🧑‍🏫",
-          "visualDirect": true,
-          "image": "assets/img/year-round.webp",
           "audio": "assets/audio/year-round.mp3"
         },
         {
@@ -9242,9 +8324,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkredɪt kɑːd/",
           "meaning": "thẻ tín dụng",
           "example": "You can pay for online orders using a credit card.",
-          "visual": "🧑‍🚒",
-          "visualDirect": true,
-          "image": "assets/img/credit-card.webp",
           "audio": "assets/audio/credit-card.mp3"
         },
         {
@@ -9253,9 +8332,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈtɜːn ə ˈprɒdʌkt/",
           "meaning": "trả lại hàng",
           "example": "If you return a product, you still pay shipping fees.",
-          "visual": "👮",
-          "visualDirect": true,
-          "image": "assets/img/return-a-product.webp",
           "audio": "assets/audio/return-a-product.mp3"
         },
         {
@@ -9264,9 +8340,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈvaʊtʃə/",
           "meaning": "phiếu giảm giá",
           "example": "We can use this shopping voucher for our next visit.",
-          "visual": "🎟️",
-          "visualDirect": true,
-          "image": "assets/img/voucher.webp",
           "audio": "assets/audio/voucher.mp3"
         },
         {
@@ -9275,9 +8348,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈʃʌtl bʌs/",
           "meaning": "xe buýt đưa đón",
           "example": "The free shuttle bus leaves every fifteen minutes for parking.",
-          "visual": "🚐",
-          "visualDirect": true,
-          "image": "assets/img/shuttle-bus.webp",
           "audio": "assets/audio/shuttle-bus.mp3"
         }
       ],
@@ -9997,9 +9067,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌnætʃrəl dɪˈzɑːstə/",
           "meaning": "thiên tai",
           "example": "Are there any natural disasters in your hometown in America?",
-          "visual": "🌪️",
-          "visualDirect": true,
-          "image": "assets/img/natural-disaster.webp",
           "audio": "assets/audio/natural-disaster.mp3"
         },
         {
@@ -10008,9 +9075,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/flʌd/",
           "meaning": "lũ lụt",
           "example": "Our quiet hometown has been affected by a serious flood.",
-          "visual": "🌊",
-          "visualDirect": true,
-          "image": "assets/img/flood.webp",
           "audio": "assets/audio/flood.mp3"
         },
         {
@@ -10019,9 +9083,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/stɔːm/",
           "meaning": "cơn bão",
           "example": "Every year more than ten big storms hit our country.",
-          "visual": "⛈️",
-          "visualDirect": true,
-          "image": "assets/img/storm.webp",
           "audio": "assets/audio/storm.mp3"
         },
         {
@@ -10030,9 +9091,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tɔːˈneɪdəʊ/",
           "meaning": "lốc xoáy",
           "example": "A tornado is a violent storm moving in a circle.",
-          "visual": "💨",
-          "visualDirect": true,
-          "image": "assets/img/tornado.webp",
           "audio": "assets/audio/tornado.mp3"
         },
         {
@@ -10041,9 +9099,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɜːθkweɪk/",
           "meaning": "động đất",
           "example": "Suddenly the house is shaking; we are having an earthquake!",
-          "visual": "🫨",
-          "visualDirect": true,
-          "image": "assets/img/earthquake.webp",
           "audio": "assets/audio/earthquake.mp3"
         },
         {
@@ -10052,9 +9107,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/vɒlˈkænɪk ɪˈrʌpʃn/",
           "meaning": "phun trào núi lửa",
           "example": "A volcanic eruption sent ash and gas high into air.",
-          "visual": "🌋",
-          "visualDirect": true,
-          "image": "assets/img/volcanic-eruption.webp",
           "audio": "assets/audio/volcanic-eruption.mp3"
         },
         {
@@ -10063,9 +9115,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlændslaɪd/",
           "meaning": "sạt lở đất",
           "example": "Big rocks and mud came down mountains in the landslide.",
-          "visual": "🪨",
-          "visualDirect": true,
-          "image": "assets/img/landslide.webp",
           "audio": "assets/audio/landslide.mp3"
         },
         {
@@ -10074,9 +9123,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tsuːˈnɑːmi/",
           "meaning": "sóng thần",
           "example": "The underwater eruption caused a big tsunami flooding Tonga's capital.",
-          "visual": "🏝️",
-          "visualDirect": true,
-          "image": "assets/img/tsunami.webp",
           "audio": "assets/audio/tsunami.mp3"
         },
         {
@@ -10085,9 +9131,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈθʌndəstɔːm/",
           "meaning": "bão có sấm sét",
           "example": "Most violent tornadoes form from a very strong summer thunderstorm.",
-          "visual": "⚡",
-          "visualDirect": true,
-          "image": "assets/img/thunderstorm.webp",
           "audio": "assets/audio/thunderstorm.mp3"
         },
         {
@@ -10096,9 +9139,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈvaɪələnt/",
           "meaning": "dữ dội",
           "example": "A violent storm pulled up trees and damaged house roofs.",
-          "visual": "🎉",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/violent.mp3"
         },
         {
@@ -10107,9 +9147,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfʌnl/",
           "meaning": "hình phễu",
           "example": "We saw a huge funnel of wind moving towards us.",
-          "visual": "🎊",
-          "visualDirect": true,
-          "image": "assets/img/funnel.webp",
           "audio": "assets/audio/funnel.mp3"
         },
         {
@@ -10118,9 +9155,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pʊl ʌp/",
           "meaning": "nhổ bật gốc",
           "example": "Strong tornado winds can pull up large trees in yards.",
-          "visual": "🥳",
-          "visualDirect": true,
-          "image": "assets/img/pull-up.webp",
           "audio": "assets/audio/pull-up.mp3"
         },
         {
@@ -10129,9 +9163,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ʃeɪk/",
           "meaning": "rung lắc",
           "example": "Everything in our living room began to shake during earthquakes.",
-          "visual": "🏮",
-          "visualDirect": true,
-          "image": "assets/img/shake.webp",
           "audio": "assets/audio/shake.mp3"
         },
         {
@@ -10140,9 +9171,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtrembl/",
           "meaning": "rung chuyển",
           "example": "Residents felt their tall building tremble for about thirty seconds.",
-          "visual": "🎆",
-          "visualDirect": true,
-          "image": "assets/img/tremble.webp",
           "audio": "assets/audio/tremble.mp3"
         },
         {
@@ -10151,9 +9179,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/pɔːr aʊt/",
           "meaning": "tuôn trào ra",
           "example": "Hot gases and liquid rock pour out from a volcano.",
-          "visual": "🎇",
-          "visualDirect": true,
-          "image": "assets/img/pour-out.webp",
           "audio": "assets/audio/pour-out.mp3"
         },
         {
@@ -10162,9 +9187,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlɪkwɪd rɒk/",
           "meaning": "nham thạch, đá lỏng",
           "example": "Dangerous hot liquid rock flows down sides of erupting mountains.",
-          "visual": "🧧",
-          "visualDirect": true,
-          "image": "assets/img/liquid-rock.webp",
           "audio": "assets/audio/liquid-rock.mp3"
         },
         {
@@ -10173,9 +9195,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/æʃ/",
           "meaning": "tro bụi",
           "example": "A thick grey layer of ash covered the entire island.",
-          "visual": "🎁",
-          "visualDirect": true,
-          "image": "assets/img/ash-7f19.webp",
           "audio": "assets/audio/ash.mp3"
         },
         {
@@ -10184,9 +9203,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/mʌd/",
           "meaning": "bùn đất",
           "example": "Heavy rain washed wet mud and stones onto mountain roads.",
-          "visual": "🎈",
-          "visualDirect": true,
-          "image": "assets/img/mud.webp",
           "audio": "assets/audio/mud.mp3"
         },
         {
@@ -10195,9 +9211,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdæmɪdʒ/",
           "meaning": "gây thiệt hại",
           "example": "Natural disasters can cause serious damage to human life yearly.",
-          "visual": "🎀",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/damage.mp3"
         },
         {
@@ -10206,9 +9219,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/dɪˈstrɔɪ/",
           "meaning": "phá hủy",
           "example": "Strong earthquakes can easily destroy hundreds of old brick homes.",
-          "visual": "🎄",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/destroy.mp3"
         },
         {
@@ -10217,9 +9227,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwɔːnɪŋ/",
           "meaning": "lời cảnh báo",
           "example": "Local authorities gave a flood warning so residents moved safely.",
-          "visual": "📸",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/warning.mp3"
         },
         {
@@ -10228,9 +9235,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/prɪˈdɪkt/",
           "meaning": "dự đoán",
           "example": "Scientists still cannot accurately predict when an earthquake will happen.",
-          "visual": "🎃",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/predict.mp3"
         },
         {
@@ -10239,9 +9243,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪˈmɜːdʒənsi kɪt/",
           "meaning": "bộ đồ khẩn cấp",
           "example": "Prepare a complete emergency kit before a big storm hits.",
-          "visual": "🧰",
-          "visualDirect": true,
-          "image": "assets/img/emergency-kit.webp",
           "audio": "assets/audio/emergency-kit.mp3"
         },
         {
@@ -10250,9 +9251,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈreskjuː ˈwɜːkə/",
           "meaning": "nhân viên cứu hộ",
           "example": "Brave rescue workers try hard to save people in floods.",
-          "visual": "🧑‍🚒",
-          "visualDirect": true,
-          "image": "assets/img/rescue-worker.webp",
           "audio": "assets/audio/rescue-worker.mp3"
         },
         {
@@ -10261,9 +9259,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwɪsl/",
           "meaning": "cái còi",
           "example": "Keep a loud whistle in your kit to call rescuers.",
-          "visual": "📢",
-          "visualDirect": true,
-          "image": "assets/img/whistle.webp",
           "audio": "assets/audio/whistle.mp3"
         },
         {
@@ -10272,9 +9267,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈvɪktɪm/",
           "meaning": "nạn nhân",
           "example": "Volunteers are donating food and clothes to help flood victims.",
-          "visual": "🐰",
-          "visualDirect": true,
-          "image": "assets/img/victim.webp",
           "audio": "assets/audio/victim.mp3"
         },
         {
@@ -10283,9 +9275,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈprɒpəti/",
           "meaning": "tài sản",
           "example": "Many families lost all of their property after the eruption.",
-          "visual": "🥚",
-          "visualDirect": true,
-          "image": "assets/img/property.webp",
           "audio": "assets/audio/property.mp3"
         },
         {
@@ -10294,9 +9283,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈmɪsɪŋ/",
           "meaning": "mất tích",
           "example": "Rescue workers looked carefully for five missing villagers after floods.",
-          "visual": "🦃",
-          "visualDirect": true,
-          "image": "assets/img/missing.webp",
           "audio": "assets/audio/missing.mp3"
         },
         {
@@ -10305,9 +9291,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/fɪə/",
           "meaning": "nỗi sợ hãi",
           "example": "People living in tall buildings ran outside in sudden fear.",
-          "visual": "😨",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/fear.mp3"
         },
         {
@@ -10316,9 +9299,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɔːˈθɒrəti/",
           "meaning": "chính quyền",
           "example": "Listen carefully to every instruction given by your local authority.",
-          "visual": "🥮",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/authority.mp3"
         },
         {
@@ -10327,9 +9307,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtrɒpɪkl stɔːm/",
           "meaning": "bão nhiệt đới",
           "example": "Every year a strong tropical storm hits central coastal areas.",
-          "visual": "🌀",
-          "visualDirect": true,
-          "image": "assets/img/tropical-storm.webp",
           "audio": "assets/audio/tropical-storm.mp3"
         },
         {
@@ -10338,9 +9315,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈstreŋθn/",
           "meaning": "gia cố, làm chắc",
           "example": "People should strengthen their roofs and windows before storms arrive.",
-          "visual": "🎂",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/strengthen.mp3"
         },
         {
@@ -10349,9 +9323,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kiːp əˈweɪ frɒm/",
           "meaning": "tránh xa",
           "example": "During a flood, keep away from fast moving deep water.",
-          "visual": "🍰",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/keep-away-from.mp3"
         },
         {
@@ -10360,9 +9331,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/haɪd ˈʌndə/",
           "meaning": "trốn dưới",
           "example": "During an earthquake, quickly hide under a strong wooden table.",
-          "visual": "🎵",
-          "visualDirect": true,
-          "image": "assets/img/hide-under.webp",
           "audio": "assets/audio/hide-under.mp3"
         },
         {
@@ -10371,9 +9339,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/seɪf pleɪs/",
           "meaning": "nơi an toàn",
           "example": "Move your whole family to a safe place before floods.",
-          "visual": "🎶",
-          "visualDirect": true,
-          "image": "assets/img/safe-place.webp",
           "audio": "assets/audio/safe-place.mp3"
         }
       ],
@@ -11091,9 +10056,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪɡˈzɔːst fjuːmz/",
           "meaning": "khí thải xe cộ",
           "example": "Exhaust fumes from vehicles are the main cause of pollution.",
-          "visual": "🏫",
-          "visualDirect": true,
-          "image": "assets/img/exhaust-fumes.webp",
           "audio": "assets/audio/exhaust-fumes.mp3"
         },
         {
@@ -11102,9 +10064,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpʌblɪk ˈʃeltə/",
           "meaning": "nơi trú ẩn công cộng",
           "example": "Go to a public shelter if home feels unsafe now.",
-          "visual": "🎒",
-          "visualDirect": true,
-          "image": "assets/img/public-shelter.webp",
           "audio": "assets/audio/public-shelter.mp3"
         },
         {
@@ -11113,9 +10072,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/steɪ ˈkɔːʃəs/",
           "meaning": "luôn cảnh giác",
           "example": "Remember to stay cautious until the violent storm is over.",
-          "visual": "📸",
-          "visualDirect": true,
-          "image": "assets/img/stay-cautious.webp",
           "audio": "assets/audio/stay-cautious.mp3"
         },
         {
@@ -11124,9 +10080,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkliːn ʌp/",
           "meaning": "việc dọn dẹp",
           "example": "Do not start the clean-up until the heavy storm ends.",
-          "visual": "📚",
-          "visualDirect": true,
-          "image": "assets/img/clean-up.webp",
           "audio": "assets/audio/clean-up.mp3"
         },
         {
@@ -11135,9 +10088,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əˈdɪktɪv/",
           "meaning": "gây nghiện",
           "example": "Addictive shopping makes buyers spend money on things not needed.",
-          "visual": "📖",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/addictive.mp3"
         },
         {
@@ -11146,9 +10096,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪnˈstrʌkʃn/",
           "meaning": "chỉ dẫn",
           "example": "During disasters, we must listen to every official safety instruction.",
-          "visual": "✏️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/instruction.mp3"
         },
         {
@@ -11157,9 +10104,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/swiːp əˈweɪ/",
           "meaning": "cuốn trôi",
           "example": "Massive tsunami waves can sweep away coastal houses in minutes.",
-          "visual": "🖊️",
-          "visualDirect": true,
-          "image": "assets/img/sweep-away.webp",
           "audio": "assets/audio/sweep-away.mp3"
         },
         {
@@ -11168,9 +10112,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌdɪsədˈvɑːntɪdʒ/",
           "meaning": "nhược điểm",
           "example": "One disadvantage of online shopping is not seeing real items.",
-          "visual": "📏",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/disadvantage.mp3"
         },
         {
@@ -11179,9 +10120,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪkˈspaɪə/",
           "meaning": "hết hạn",
           "example": "Always check dates so you don't buy food to expire.",
-          "visual": "📐",
-          "visualDirect": true,
-          "image": "assets/img/expire.webp",
           "audio": "assets/audio/expire.mp3"
         },
         {
@@ -11190,9 +10128,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈʃɪpɪŋ fiː/",
           "meaning": "phí vận chuyển",
           "example": "Online buyers sometimes pay an extra shipping fee for delivery.",
-          "visual": "🚢",
-          "visualDirect": true,
-          "image": "assets/img/shipping-fee.webp",
           "audio": "assets/audio/shipping-fee.mp3"
         },
         {
@@ -11201,9 +10136,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/seɪv taɪm/",
           "meaning": "tiết kiệm thời gian",
           "example": "Shopping at a nearby convenience store helps busy people save time.",
-          "visual": "🛟",
-          "visualDirect": true,
-          "image": "assets/img/save-time.webp",
           "audio": "assets/audio/save-time.mp3"
         },
         {
@@ -11212,9 +10144,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhevi reɪn/",
           "meaning": "mưa lớn",
           "example": "Days of heavy rain can cause dangerous landslides in mountains.",
-          "visual": "🌧️",
-          "visualDirect": true,
-          "image": "assets/img/heavy-rain.webp",
           "audio": "assets/audio/heavy-rain.mp3"
         },
         {
@@ -11223,9 +10152,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlaɪtnɪŋ/",
           "meaning": "tia sét",
           "example": "Stay inside your house when you see bright sky lightning.",
-          "visual": "⚡",
-          "visualDirect": true,
-          "image": "assets/img/lightning.webp",
           "audio": "assets/audio/lightning.mp3"
         },
         {
@@ -11234,9 +10160,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈmeʒə/",
           "meaning": "đo lường",
           "example": "Scientists use the Richter scale to measure strong earthquakes accurately.",
-          "visual": "🧮",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/measure.mp3"
         },
         {
@@ -11245,9 +10168,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈrɪktə skeɪl/",
           "meaning": "thang độ Richter",
           "example": "The Richter scale shows how powerful an earthquake really was.",
-          "visual": "📓",
-          "visualDirect": true,
-          "image": "assets/img/richter-scale.webp",
           "audio": "assets/audio/richter-scale.mp3"
         }
       ],
@@ -11703,9 +10623,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈvɪdiəʊ ˈkɒnfərəns/",
           "meaning": "hội nghị truyền hình",
           "example": "We are having a video conference with Japan next Thursday.",
-          "visual": "💻",
-          "visualDirect": true,
-          "image": "assets/img/video-conference.webp",
           "audio": "assets/audio/video-conference.mp3"
         },
         {
@@ -11714,9 +10631,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈvɪdiəʊ kɔːl/",
           "meaning": "cuộc gọi video",
           "example": "Let's do a quick practice video call on tablets now.",
-          "visual": "📹",
-          "visualDirect": true,
-          "image": "assets/img/video-call.webp",
           "audio": "assets/audio/video-call.mp3"
         },
         {
@@ -11725,9 +10639,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈvɔɪs ˈmesɪdʒ/",
           "meaning": "tin nhắn thoại",
           "example": "I send a voice message when I dislike typing texts.",
-          "visual": "🎙️",
-          "visualDirect": true,
-          "image": "assets/img/voice-message.webp",
           "audio": "assets/audio/voice-message.mp3"
         },
         {
@@ -11736,9 +10647,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɡruːp kɔːl/",
           "meaning": "cuộc gọi nhóm",
           "example": "In a group call, people in different places can talk.",
-          "visual": "👥",
-          "visualDirect": true,
-          "image": "assets/img/group-call.webp",
           "audio": "assets/audio/group-call.mp3"
         },
         {
@@ -11747,9 +10655,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsəʊʃl ˈnetwɜːk/",
           "meaning": "mạng xã hội",
           "example": "Many teens prefer meeting on a social network every day.",
-          "visual": "🌐",
-          "visualDirect": true,
-          "image": "assets/img/social-network.webp",
           "audio": "assets/audio/social-network.mp3"
         },
         {
@@ -11758,9 +10663,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtæblət/",
           "meaning": "máy tính bảng",
           "example": "Mark connects with Trang using one of his new tablets.",
-          "visual": "📱",
-          "visualDirect": true,
-          "image": "assets/img/tablet.webp",
           "audio": "assets/audio/tablet.mp3"
         },
         {
@@ -11769,9 +10671,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈwebkæm/",
           "meaning": "camera máy tính",
           "example": "Use this small button to adjust your computer webcam clearly.",
-          "visual": "📷",
-          "visualDirect": true,
-          "image": "assets/img/webcam.webp",
           "audio": "assets/audio/webcam.mp3"
         },
         {
@@ -11780,9 +10679,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsmɑːtfəʊn/",
           "meaning": "điện thoại thông minh",
           "example": "Every future smartphone will become much thinner and even smarter.",
-          "visual": "💬",
-          "visualDirect": true,
-          "image": "assets/img/smartphone.webp",
           "audio": "assets/audio/smartphone.mp3"
         },
         {
@@ -11791,9 +10687,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsmɑːtwɒtʃ/",
           "meaning": "đồng hồ thông minh",
           "example": "She looked under the table and found her lost smartwatch.",
-          "visual": "⌚",
-          "visualDirect": true,
-          "image": "assets/img/smartwatch.webp",
           "audio": "assets/audio/smartwatch.mp3"
         },
         {
@@ -11802,9 +10695,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɪntənet kəˈnekʃn/",
           "meaning": "kết nối mạng",
           "example": "We need a fast Internet connection to make video calls.",
-          "visual": "📶",
-          "visualDirect": true,
-          "image": "assets/img/internet-connection.webp",
           "audio": "assets/audio/internet-connection.mp3"
         },
         {
@@ -11813,9 +10703,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌhaɪ ˈspiːd/",
           "meaning": "tốc độ cao",
           "example": "Our technology club has a great high-speed network connection here.",
-          "visual": "🖥️",
-          "visualDirect": true,
-          "image": "assets/img/high-speed.webp",
           "audio": "assets/audio/high-speed.mp3"
         },
         {
@@ -11824,9 +10711,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/zuːm ɪn/",
           "meaning": "phóng to",
           "example": "I cannot read this text; please zoom in on it.",
-          "visual": "🔎",
-          "visualDirect": true,
-          "image": "assets/img/zoom-in.webp",
           "audio": "assets/audio/zoom-in.mp3"
         },
         {
@@ -11835,9 +10719,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əˈdʒʌst/",
           "meaning": "điều chỉnh",
           "example": "How can I adjust this webcam so it fits nicely?",
-          "visual": "⌨️",
-          "visualDirect": true,
-          "image": "assets/img/adjust.webp",
           "audio": "assets/audio/adjust.mp3"
         },
         {
@@ -11846,9 +10727,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪˈməʊdʒi/",
           "meaning": "biểu tượng cảm xúc",
           "example": "People add a smiley emoji to text messages expressing feelings.",
-          "visual": "😄",
-          "visualDirect": true,
-          "image": "assets/img/emoji.webp",
           "audio": "assets/audio/emoji.mp3"
         },
         {
@@ -11857,9 +10735,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/hɒˈlɒɡrəfi/",
           "meaning": "công nghệ ảnh 3D",
           "example": "By using holography, you attend meetings with a 3D image.",
-          "visual": "📸",
-          "visualDirect": true,
-          "image": "assets/img/holography.webp",
           "audio": "assets/audio/holography.mp3"
         },
         {
@@ -11868,9 +10743,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪn ˈpɜːsn/",
           "meaning": "trực tiếp",
           "example": "You can attend meetings remotely instead of being there in person.",
-          "visual": "🖱️",
-          "visualDirect": true,
-          "image": "assets/img/in-person.webp",
           "audio": "assets/audio/in-person.mp3"
         },
         {
@@ -11879,9 +10751,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlæŋɡwɪdʒ ˈbæriə/",
           "meaning": "rào cản ngôn ngữ",
           "example": "Learning English helps you overcome the language barrier when abroad.",
-          "visual": "🗣️",
-          "visualDirect": true,
-          "image": "assets/img/language-barrier.webp",
           "audio": "assets/audio/language-barrier.mp3"
         },
         {
@@ -11890,9 +10759,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌəʊvəˈkʌm/",
           "meaning": "vượt qua",
           "example": "New apps help travellers easily overcome difficulties in foreign countries.",
-          "visual": "🎧",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/overcome.mp3"
         },
         {
@@ -11901,9 +10767,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪəl taɪm/",
           "meaning": "thời gian thực",
           "example": "Modern telephones help people communicate together instantly in real time.",
-          "visual": "⏰",
-          "visualDirect": true,
-          "image": "assets/img/real-time.webp",
           "audio": "assets/audio/real-time.mp3"
         },
         {
@@ -11912,9 +10775,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/trænzˈleɪʃn məˈʃiːn/",
           "meaning": "máy dịch thuật",
           "example": "Will translators lose jobs when a translation machine gets popular?",
-          "visual": "📺",
-          "visualDirect": true,
-          "image": "assets/img/translation-machine.webp",
           "audio": "assets/audio/translation-machine.mp3"
         },
         {
@@ -11923,9 +10783,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɪnstəntli/",
           "meaning": "ngay lập tức",
           "example": "Many young people reply to friends' text messages very instantly.",
-          "visual": "🔋",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/instantly.mp3"
         },
         {
@@ -11934,9 +10791,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈspɒnd/",
           "meaning": "phản hồi",
           "example": "Some people answer fast while others take long to respond.",
-          "visual": "🔌",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/respond.mp3"
         },
         {
@@ -11945,9 +10799,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈpraɪvət ˈmesɪdʒ/",
           "meaning": "tin nhắn riêng tư",
           "example": "Do you often send a private message to close friends?",
-          "visual": "⚡",
-          "visualDirect": true,
-          "image": "assets/img/private-message.webp",
           "audio": "assets/audio/private-message.mp3"
         },
         {
@@ -11956,9 +10807,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/təˈlepəθi/",
           "meaning": "thần giao cách cảm",
           "example": "In twenty years, people might communicate by telepathy without words.",
-          "visual": "💡",
-          "visualDirect": true,
-          "image": "assets/img/telepathy.webp",
           "audio": "assets/audio/telepathy.mp3"
         },
         {
@@ -11967,9 +10815,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/trænzˈmɪt/",
           "meaning": "truyền tải",
           "example": "Telepathy devices could transmit human thoughts directly to another brain.",
-          "visual": "🤖",
-          "visualDirect": true,
-          "image": "assets/img/transmit.webp",
           "audio": "assets/audio/transmit.mp3"
         },
         {
@@ -11978,9 +10823,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/tʃɑːdʒ ˈbætəri/",
           "meaning": "sạc pin",
           "example": "Future smartphones will charge battery automatically when we stay home.",
-          "visual": "🦾",
-          "visualDirect": true,
-          "image": "assets/img/charge-battery.webp",
           "audio": "assets/audio/charge-battery.mp3"
         },
         {
@@ -11989,9 +10831,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɔːtəˈmætɪkli/",
           "meaning": "tự động",
           "example": "Smart lights turn on automatically when you enter dark rooms.",
-          "visual": "🚀",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/automatically.mp3"
         },
         {
@@ -12000,9 +10839,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtelɪfəʊn/",
           "meaning": "điện thoại bàn",
           "example": "The first practical telephone appeared in the nineteenth century worldwide.",
-          "visual": "☎️",
-          "visualDirect": true,
-          "image": "assets/img/telephone.webp",
           "audio": "assets/audio/telephone.mp3"
         },
         {
@@ -12011,9 +10847,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌməʊbaɪl ˈfəʊn/",
           "meaning": "điện thoại di động",
           "example": "The first handheld mobile phone was made in year 1973.",
-          "visual": "📞",
-          "visualDirect": true,
-          "image": "assets/img/mobile-phone.webp",
           "audio": "assets/audio/mobile-phone.mp3"
         },
         {
@@ -12022,9 +10855,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ə piːs əv keɪk/",
           "meaning": "dễ như ăn bánh",
           "example": "Our English exam was a piece of cake for me.",
-          "visual": "🍰",
-          "visualDirect": true,
-          "image": "assets/img/a-piece-of-cake.webp",
           "audio": "assets/audio/a-piece-of-cake.mp3"
         },
         {
@@ -12033,9 +10863,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/həʊld ɒn/",
           "meaning": "đợi chút",
           "example": "Hold on! Can you repeat those webcam steps again, please?",
-          "visual": "🛸",
-          "visualDirect": true,
-          "image": "assets/img/hold-on.webp",
           "audio": "assets/audio/hold-on.mp3"
         },
         {
@@ -12044,9 +10871,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɪntəˈrʌpt/",
           "meaning": "ngắt lời",
           "example": "Say \"Sorry\" politely whenever you need to interrupt a speaker.",
-          "visual": "🛰️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/interrupt.mp3"
         },
         {
@@ -12055,9 +10879,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/θɔːt/",
           "meaning": "suy nghĩ",
           "example": "Scientists study how machines can read a simple human thought.",
-          "visual": "🪐",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/thought.mp3"
         },
         {
@@ -12066,9 +10887,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kəˈmjuːnɪkeɪt/",
           "meaning": "giao tiếp",
           "example": "Emojis help people communicate emotions regardless of their native language.",
-          "visual": "🌍",
-          "visualDirect": true,
-          "image": "assets/img/communicate.webp",
           "audio": "assets/audio/communicate.mp3"
         },
         {
@@ -12077,9 +10895,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsmuːðli/",
           "meaning": "suôn sẻ",
           "example": "I hope our international video conference goes very smoothly tomorrow.",
-          "visual": "🌕",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/smoothly.mp3"
         }
       ],
@@ -12799,9 +11614,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsaɪəns ənd tekˈnɒlədʒi/",
           "meaning": "khoa học công nghệ",
           "example": "Modern science and technology make our daily life much easier.",
-          "visual": "📚",
-          "visualDirect": true,
-          "image": "assets/img/science-and-technology.webp",
           "audio": "assets/audio/science-and-technology.mp3"
         },
         {
@@ -12810,9 +11622,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪnˈvenʃn/",
           "meaning": "phát minh",
           "example": "The Internet is one of the greatest human inventions ever.",
-          "visual": "📱",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/invention.mp3"
         },
         {
@@ -12821,9 +11630,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/dɪˈskʌvə/",
           "meaning": "khám phá, phát hiện",
           "example": "Scientists work hard to discover new cures for serious diseases.",
-          "visual": "💻",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/discover.mp3"
         },
         {
@@ -12832,9 +11638,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪkˈsperɪmənt/",
           "meaning": "thí nghiệm",
           "example": "Students do an interesting science experiment in school labs weekly.",
-          "visual": "🖥️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/experiment.mp3"
         },
         {
@@ -12843,9 +11646,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ləˈbɒrətri/",
           "meaning": "phòng thí nghiệm",
           "example": "Our school built a modern science laboratory for grade eight.",
-          "visual": "🔬",
-          "visualDirect": true,
-          "image": "assets/img/laboratory.webp",
           "audio": "assets/audio/laboratory.mp3"
         },
         {
@@ -12854,9 +11654,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈrəʊbɒt ˈtiːtʃə/",
           "meaning": "giáo viên người máy",
           "example": "Will a smart robot teacher replace human teachers at school?",
-          "visual": "🤖",
-          "visualDirect": true,
-          "image": "assets/img/robot-teacher.webp",
           "audio": "assets/audio/robot-teacher.mp3"
         },
         {
@@ -12865,9 +11662,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdɪdʒɪtl/",
           "meaning": "kỹ thuật số",
           "example": "Modern schools have digital classrooms with interactive boards and tablets.",
-          "visual": "🔢",
-          "visualDirect": true,
-          "image": "assets/img/digital.webp",
           "audio": "assets/audio/digital.mp3"
         },
         {
@@ -12876,9 +11670,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌfeɪs tə ˈfeɪs/",
           "meaning": "trực tiếp",
           "example": "Many students prefer face-to-face classes to studying alone online.",
-          "visual": "⌨️",
-          "visualDirect": true,
-          "image": "assets/img/face-to-face.webp",
           "audio": "assets/audio/face-to-face.mp3"
         },
         {
@@ -12887,9 +11678,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbreɪkaʊt ruːm/",
           "meaning": "phòng thảo luận nhóm",
           "example": "Teachers put students into a breakout room during online lessons.",
-          "visual": "🚪",
-          "visualDirect": true,
-          "image": "assets/img/breakout-room.webp",
           "audio": "assets/audio/breakout-room.mp3"
         },
         {
@@ -12898,9 +11686,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈplætfɔːm/",
           "meaning": "nền tảng",
           "example": "Zoom is a very popular online learning platform for schools.",
-          "visual": "🖱️",
-          "visualDirect": true,
-          "image": "assets/img/platform.webp",
           "audio": "assets/audio/platform.mp3"
         },
         {
@@ -12909,9 +11694,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkɒntækt lenz/",
           "meaning": "kính áp tròng",
           "example": "Scientists created a smart contact lens that takes clear photos.",
-          "visual": "🎧",
-          "visualDirect": true,
-          "image": "assets/img/contact-lens.webp",
           "audio": "assets/audio/contact-lens.mp3"
         },
         {
@@ -12920,9 +11702,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfɪŋɡəprɪnt/",
           "meaning": "dấu vân tay",
           "example": "Every person has a unique fingerprint to unlock their smartphone.",
-          "visual": "👆",
-          "visualDirect": true,
-          "image": "assets/img/fingerprint.webp",
           "audio": "assets/audio/fingerprint.mp3"
         },
         {
@@ -12931,9 +11710,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈskænə/",
           "meaning": "máy quét",
           "example": "Put your thumb on the scanner to open the door.",
-          "visual": "📠",
-          "visualDirect": true,
-          "image": "assets/img/scanner.webp",
           "audio": "assets/audio/scanner.mp3"
         },
         {
@@ -12942,9 +11718,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌbaɪəʊˈmetrɪk/",
           "meaning": "sinh trắc học",
           "example": "Biometric technology uses eyes or fingerprints to check school attendance.",
-          "visual": "📝",
-          "visualDirect": true,
-          "image": "assets/img/biometric.webp",
           "audio": "assets/audio/biometric.mp3"
         },
         {
@@ -12953,9 +11726,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/feɪs ˌrekəɡˈnɪʃn/",
           "meaning": "nhận diện khuôn mặt",
           "example": "Our school installed face recognition cameras at the main gate.",
-          "visual": "👤",
-          "visualDirect": true,
-          "image": "assets/img/face-recognition.webp",
           "audio": "assets/audio/face-recognition.mp3"
         },
         {
@@ -12964,9 +11734,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈaɪ trækɪŋ/",
           "meaning": "theo dõi mắt",
           "example": "Eye-tracking software helps teachers know if students focus on screens.",
-          "visual": "📷",
-          "visualDirect": true,
-          "image": "assets/img/eye-tracking.webp",
           "audio": "assets/audio/eye-tracking.mp3"
         },
         {
@@ -12975,9 +11742,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əˈtendəns/",
           "meaning": "sự điểm danh",
           "example": "Biometric systems check daily student attendance quickly and very accurately.",
-          "visual": "💃",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/attendance.mp3"
         },
         {
@@ -12986,9 +11750,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtruːənsi/",
           "meaning": "trốn học",
           "example": "Checking attendance automatically helps schools reduce student truancy very well.",
-          "visual": "🎓",
-          "visualDirect": true,
-          "image": "assets/img/truancy.webp",
           "audio": "assets/audio/truancy.mp3"
         },
         {
@@ -12997,9 +11758,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtʃiːtɪŋ/",
           "meaning": "sự gian lận",
           "example": "New eye-tracking apps help stop student cheating during online exams.",
-          "visual": "📹",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/cheating.mp3"
         },
         {
@@ -13008,9 +11766,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈfiːdbæk/",
           "meaning": "phản hồi",
           "example": "Smart computers can mark tests and give instant feedback immediately.",
-          "visual": "📺",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/feedback.mp3"
         },
         {
@@ -13019,9 +11774,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/skriːn/",
           "meaning": "màn hình",
           "example": "Looking at a bright computer screen too long hurts eyes.",
-          "visual": "👁️",
-          "visualDirect": true,
-          "image": "assets/img/screen.webp",
           "audio": "assets/audio/screen.mp3"
         },
         {
@@ -13030,9 +11782,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌepɪˈdemɪk/",
           "meaning": "dịch bệnh",
           "example": "During the epidemic, every student had to study at home.",
-          "visual": "🤒",
-          "visualDirect": true,
-          "image": "assets/img/epidemic.webp",
           "audio": "assets/audio/epidemic.mp3"
         },
         {
@@ -13041,9 +11790,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/səˈluːʃn/",
           "meaning": "giải pháp",
           "example": "Online learning was a helpful solution during the school lockdown.",
-          "visual": "⌚",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/solution.mp3"
         },
         {
@@ -13052,9 +11798,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kəmˈpleɪn/",
           "meaning": "phàn nàn",
           "example": "Some students complain that online lessons hurt their tired eyes.",
-          "visual": "🔋",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/complain.mp3"
         },
         {
@@ -13063,9 +11806,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/mɑːk ˈhəʊmwɜːk/",
           "meaning": "chấm bài tập",
           "example": "A robot teacher can mark homework faster than human teachers.",
-          "visual": "🏡",
-          "visualDirect": true,
-          "image": "assets/img/mark-homework.webp",
           "audio": "assets/audio/mark-homework.mp3"
         },
         {
@@ -13074,9 +11814,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪˈpleɪs/",
           "meaning": "thay thế",
           "example": "Robots cannot completely replace kind human teachers in our schools.",
-          "visual": "🔌",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/replace.mp3"
         },
         {
@@ -13085,9 +11822,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪˈfektɪv/",
           "meaning": "hiệu quả",
           "example": "Video conferencing is an effective way to hold global meetings.",
-          "visual": "⚡",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/effective.mp3"
         },
         {
@@ -13096,9 +11830,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈækjərət/",
           "meaning": "chính xác",
           "example": "Biometric scanners give fast and accurate results for school attendance.",
-          "visual": "💡",
-          "visualDirect": true,
-          "image": "assets/img/accurate.webp",
           "audio": "assets/audio/accurate.mp3"
         },
         {
@@ -13107,9 +11838,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈteknɪkl ˈprɒbləm/",
           "meaning": "lỗi kỹ thuật",
           "example": "Online lessons sometimes stop because of a sudden technical problem.",
-          "visual": "🦾",
-          "visualDirect": true,
-          "image": "assets/img/technical-problem.webp",
           "audio": "assets/audio/technical-problem.mp3"
         },
         {
@@ -13118,9 +11846,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌæplɪˈkeɪʃn/",
           "meaning": "ứng dụng",
           "example": "Students download a useful study application onto their mobile phones.",
-          "visual": "🚀",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/application.mp3"
         },
         {
@@ -13129,9 +11854,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsɒftweə/",
           "meaning": "phần mềm",
           "example": "Remember to update your computer software regularly for better speed.",
-          "visual": "🛸",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/software.mp3"
         },
         {
@@ -13140,9 +11862,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/dɪˈvaɪs/",
           "meaning": "thiết bị",
           "example": "Every student uses an electronic device for online English classes.",
-          "visual": "🛰️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/device.mp3"
         },
         {
@@ -13151,9 +11870,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/dɪˈveləp/",
           "meaning": "phát triển",
           "example": "Tech companies develop smarter machines to help doctors and teachers.",
-          "visual": "🪐",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/develop.mp3"
         },
         {
@@ -13162,9 +11878,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌθriː diː ˈprɪntɪŋ/",
           "meaning": "in 3D",
           "example": "Scientists use modern 3D printing to create new medical tools.",
-          "visual": "🖨️",
-          "visualDirect": true,
-          "image": "assets/img/3d-printing.webp",
           "audio": "assets/audio/3d-printing.mp3"
         },
         {
@@ -13173,9 +11886,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌnænəʊˈlɜːnɪŋ/",
           "meaning": "học siêu ngắn",
           "example": "Nanolearning uses short lessons to help students remember facts quickly.",
-          "visual": "🧠",
-          "visualDirect": true,
-          "image": "assets/img/nanolearning.webp",
           "audio": "assets/audio/nanolearning.mp3"
         }
       ],
@@ -13891,9 +12601,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌaʊtə ˈspeɪs/",
           "meaning": "ngoài vũ trụ",
           "example": "Astronauts travel far into outer space using powerful giant rockets.",
-          "visual": "🚀",
-          "visualDirect": true,
-          "image": "assets/img/outer-space.webp",
           "audio": "assets/audio/outer-space.mp3"
         },
         {
@@ -13902,9 +12609,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈplænɪt/",
           "meaning": "hành tinh",
           "example": "Earth is the only planet we know supporting human life.",
-          "visual": "🪐",
-          "visualDirect": true,
-          "image": "assets/img/planet.webp",
           "audio": "assets/audio/planet.mp3"
         },
         {
@@ -13913,9 +12617,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsəʊlə ˈsɪstəm/",
           "meaning": "hệ mặt trời",
           "example": "There are eight major planets orbiting in our solar system.",
-          "visual": "☀️",
-          "visualDirect": true,
-          "image": "assets/img/solar-system.webp",
           "audio": "assets/audio/solar-system.mp3"
         },
         {
@@ -13924,9 +12625,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɡæləksi/",
           "meaning": "thiên hà",
           "example": "Our solar system is a tiny part of our galaxy.",
-          "visual": "🌌",
-          "visualDirect": true,
-          "image": "assets/img/galaxy.webp",
           "audio": "assets/audio/galaxy.mp3"
         },
         {
@@ -13935,9 +12633,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈmɜːkjəri/",
           "meaning": "sao Thủy",
           "example": "Mercury is the smallest planet and closest to the Sun.",
-          "visual": "🪨",
-          "visualDirect": true,
-          "image": "assets/img/mercury.webp",
           "audio": "assets/audio/mercury.mp3"
         },
         {
@@ -13946,9 +12641,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈviːnəs/",
           "meaning": "sao Kim",
           "example": "Venus is the hottest planet covered in thick gas clouds.",
-          "visual": "🟡",
-          "visualDirect": true,
-          "image": "assets/img/venus.webp",
           "audio": "assets/audio/venus.mp3"
         },
         {
@@ -13957,9 +12649,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/mɑːz/",
           "meaning": "sao Hỏa",
           "example": "Mars is called the Red Planet because of red dust.",
-          "visual": "🔴",
-          "visualDirect": true,
-          "image": "assets/img/mars.webp",
           "audio": "assets/audio/mars.mp3"
         },
         {
@@ -13968,9 +12657,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈdʒuːpɪtə/",
           "meaning": "sao Mộc",
           "example": "Jupiter is by far the largest planet in our system.",
-          "visual": "🟠",
-          "visualDirect": true,
-          "image": "assets/img/jupiter.webp",
           "audio": "assets/audio/jupiter.mp3"
         },
         {
@@ -13979,9 +12665,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsætɜːn/",
           "meaning": "sao Thổ",
           "example": "Saturn is well-known for the bright rings circling around it.",
-          "visual": "💍",
-          "visualDirect": true,
-          "image": "assets/img/saturn.webp",
           "audio": "assets/audio/saturn.mp3"
         },
         {
@@ -13990,9 +12673,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈjʊərənəs/",
           "meaning": "sao Thiên Vương",
           "example": "Uranus is a freezing blue-green ice giant planet in space.",
-          "visual": "🔵",
-          "visualDirect": true,
-          "image": "assets/img/uranus.webp",
           "audio": "assets/audio/uranus.mp3"
         },
         {
@@ -14001,9 +12681,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈneptjuːn/",
           "meaning": "sao Hải Vương",
           "example": "Neptune is a very cold windy planet far from Sun.",
-          "visual": "💨",
-          "visualDirect": true,
-          "image": "assets/img/neptune.webp",
           "audio": "assets/audio/neptune.mp3"
         },
         {
@@ -14012,9 +12689,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈeɪliən/",
           "meaning": "người ngoài hành tinh",
           "example": "Do you believe an alien lives somewhere in our galaxy?",
-          "visual": "👽",
-          "visualDirect": true,
-          "image": "assets/img/alien.webp",
           "audio": "assets/audio/alien.mp3"
         },
         {
@@ -14023,9 +12697,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkriːtʃə/",
           "meaning": "sinh vật",
           "example": "What might a strange creature on another planet look like?",
-          "visual": "📱",
-          "visualDirect": true,
-          "image": "assets/img/creature.webp",
           "audio": "assets/audio/creature.mp3"
         },
         {
@@ -14034,9 +12705,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌjuː ef ˈəʊ/",
           "meaning": "vật thể bay lạ",
           "example": "Some people say they saw a bright UFO last night.",
-          "visual": "🛸",
-          "visualDirect": true,
-          "image": "assets/img/ufo-bb01.webp",
           "audio": "assets/audio/ufo.mp3"
         },
         {
@@ -14045,9 +12713,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈspeɪsʃɪp/",
           "meaning": "tàu vũ trụ",
           "example": "A spaceship can carry astronauts safely to the space station.",
-          "visual": "👨‍🚀",
-          "visualDirect": true,
-          "image": "assets/img/spaceship.webp",
           "audio": "assets/audio/spaceship.mp3"
         },
         {
@@ -14056,9 +12721,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈrɒkɪt/",
           "meaning": "tên lửa",
           "example": "A giant rocket launched the crew into outer space yesterday.",
-          "visual": "🔥",
-          "visualDirect": true,
-          "image": "assets/img/rocket.webp",
           "audio": "assets/audio/rocket.mp3"
         },
         {
@@ -14067,9 +12729,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈæstrənɔːt/",
           "meaning": "phi hành gia",
           "example": "Every astronaut wears a special protective suit outside the ship.",
-          "visual": "🌕",
-          "visualDirect": true,
-          "image": "assets/img/astronaut.webp",
           "audio": "assets/audio/astronaut.mp3"
         },
         {
@@ -14078,9 +12737,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/kəˈmɑːndə/",
           "meaning": "người chỉ huy",
           "example": "The ship commander ordered the crew to land on Mars.",
-          "visual": "💻",
-          "visualDirect": true,
-          "image": "assets/img/commander.webp",
           "audio": "assets/audio/commander.mp3"
         },
         {
@@ -14089,9 +12745,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtelɪskəʊp/",
           "meaning": "kính thiên văn",
           "example": "You can view distant stars clearly with a strong telescope.",
-          "visual": "🔭",
-          "visualDirect": true,
-          "image": "assets/img/telescope.webp",
           "audio": "assets/audio/telescope.mp3"
         },
         {
@@ -14100,9 +12753,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈkreɪtə/",
           "meaning": "hố trên hành tinh",
           "example": "Through telescopes, we see many deep craters on the Moon.",
-          "visual": "🌑",
-          "visualDirect": true,
-          "image": "assets/img/crater.webp",
           "audio": "assets/audio/crater.mp3"
         },
         {
@@ -14111,9 +12761,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɡrævəti/",
           "meaning": "trọng lực",
           "example": "Without gravity, astronauts float freely inside their orbiting space station.",
-          "visual": "🖥️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/gravity.mp3"
         },
         {
@@ -14122,9 +12769,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈhæbɪtəbl/",
           "meaning": "có thể ở được",
           "example": "Scientists search outer space for a habitable planet with water.",
-          "visual": "⌨️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/habitable.mp3"
         },
         {
@@ -14133,9 +12777,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈprɒmɪsɪŋ/",
           "meaning": "đầy hứa hẹn",
           "example": "Astronomers discovered a promising planet with oceans outside our system.",
-          "visual": "🖱️",
-          "visualDirect": true,
-          "image": "assets/img/promising.webp",
           "audio": "assets/audio/promising.mp3"
         },
         {
@@ -14144,9 +12785,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/treɪs/",
           "meaning": "dấu vết",
           "example": "Rovers on Mars search for any trace of ancient water.",
-          "visual": "🎧",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/trace.mp3"
         },
         {
@@ -14155,9 +12793,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌpɒsəˈbɪləti/",
           "meaning": "khả năng",
           "example": "Students are discussing the possibility of life on distant planets.",
-          "visual": "🍽️",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/possibility.mp3"
         },
         {
@@ -14166,9 +12801,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/əˈpəʊz/",
           "meaning": "phản đối",
           "example": "Some scientists oppose the idea of sending humans to Mars.",
-          "visual": "📷",
-          "visualDirect": true,
-          "image": "assets/img/oppose.webp",
           "audio": "assets/audio/oppose.mp3"
         },
         {
@@ -14177,9 +12809,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/səˈpɔːt ˈhjuːmən laɪf/",
           "meaning": "duy trì sự sống",
           "example": "A planet needs air and liquid water to support human life.",
-          "visual": "📹",
-          "visualDirect": true,
-          "image": "assets/img/support-human-life.webp",
           "audio": "assets/audio/support-human-life.mp3"
         },
         {
@@ -14188,9 +12817,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈætməsfɪə/",
           "meaning": "bầu khí quyển",
           "example": "Mars has a very thin atmosphere without enough breathable air.",
-          "visual": "📺",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/atmosphere.mp3"
         },
         {
@@ -14199,9 +12825,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈlɪkwɪd ˈwɔːtə/",
           "meaning": "nước lỏng",
           "example": "Planets must have liquid water for living things to survive.",
-          "visual": "💧",
-          "visualDirect": true,
-          "image": "assets/img/liquid-water.webp",
           "audio": "assets/audio/liquid-water.mp3"
         },
         {
@@ -14210,9 +12833,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsɜːfɪs/",
           "meaning": "bề mặt",
           "example": "The rocky surface of Mars is covered with red dust.",
-          "visual": "⌚",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/surface.mp3"
         },
         {
@@ -14221,9 +12841,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈtemprətʃə/",
           "meaning": "nhiệt độ",
           "example": "Venus has an extremely high surface temperature all year round.",
-          "visual": "🔋",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/temperature.mp3"
         },
         {
@@ -14232,9 +12849,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/rɪŋ/",
           "meaning": "vành đai",
           "example": "You can see Saturn's icy ring through a good telescope.",
-          "visual": "🔌",
-          "visualDirect": true,
-          "image": "assets/img/ring.webp",
           "audio": "assets/audio/ring.mp3"
         },
         {
@@ -14243,9 +12857,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈɔːbɪt/",
           "meaning": "quay quanh",
           "example": "Eight planets orbit smoothly around the bright Sun every year.",
-          "visual": "⚡",
-          "visualDirect": true,
-          "image": "assets/img/orbit.webp",
           "audio": "assets/audio/orbit.mp3"
         },
         {
@@ -14254,9 +12865,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/lænd ɒn/",
           "meaning": "hạ cánh xuống",
           "example": "Astronauts want to land on Mars in the coming decades.",
-          "visual": "🥤",
-          "visualDirect": true,
-          "image": "assets/img/land-on.webp",
           "audio": "assets/audio/land-on.mp3"
         },
         {
@@ -14265,9 +12873,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/fləʊt/",
           "meaning": "trôi nổi",
           "example": "Pencils and water drops float in the air in space.",
-          "visual": "💡",
-          "visualDirect": true,
-          "image": "assets/img/float-03a2.webp",
           "audio": "assets/audio/float.mp3"
         }
       ],
@@ -14983,9 +13588,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsɪɡnəl/",
           "meaning": "tín hiệu",
           "example": "Satellites send a strong signal for global mobile phone calls.",
-          "visual": "🏫",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/signal.mp3"
         },
         {
@@ -14994,9 +13596,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈsætəlaɪt/",
           "meaning": "vệ tinh",
           "example": "A weather satellite orbits Earth to watch storms from space.",
-          "visual": "🛰️",
-          "visualDirect": true,
-          "image": "assets/img/satellite.webp",
           "audio": "assets/audio/satellite.mp3"
         },
         {
@@ -15005,9 +13604,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/send tekst/",
           "meaning": "gửi tin nhắn",
           "example": "Teenagers often prefer to send text instead of making calls.",
-          "visual": "💬",
-          "visualDirect": true,
-          "image": "assets/img/send-text.webp",
           "audio": "assets/audio/send-text.mp3"
         },
         {
@@ -15016,9 +13612,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/vɔɪs ˌrekəɡˈnɪʃn/",
           "meaning": "nhận diện giọng nói",
           "example": "Smart speakers use voice recognition to play your favourite songs.",
-          "visual": "🎙️",
-          "visualDirect": true,
-          "image": "assets/img/voice-recognition.webp",
           "audio": "assets/audio/voice-recognition.mp3"
         },
         {
@@ -15027,9 +13620,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌɒnˈlaɪn kɔːs/",
           "meaning": "khóa học trực tuyến",
           "example": "My sister took an online course to learn web design.",
-          "visual": "🌐",
-          "visualDirect": true,
-          "image": "assets/img/online-course.webp",
           "audio": "assets/audio/online-course.mp3"
         },
         {
@@ -15038,9 +13628,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌvɜːtʃuəl riˈæləti/",
           "meaning": "thực tế ảo",
           "example": "Virtual reality headsets let students explore Mars inside their classrooms.",
-          "visual": "🥽",
-          "visualDirect": true,
-          "image": "assets/img/virtual-reality.webp",
           "audio": "assets/audio/virtual-reality.mp3"
         },
         {
@@ -15049,9 +13636,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈbætəri laɪf/",
           "meaning": "thời lượng pin",
           "example": "This new tablet has a very long battery life today.",
-          "visual": "🔋",
-          "visualDirect": true,
-          "image": "assets/img/battery-life.webp",
           "audio": "assets/audio/battery-life.mp3"
         },
         {
@@ -15060,9 +13644,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈspeɪs steɪʃn/",
           "meaning": "trạm vũ trụ",
           "example": "Astronauts live and do experiments inside the international space station.",
-          "visual": "🚀",
-          "visualDirect": true,
-          "image": "assets/img/space-station.webp",
           "audio": "assets/audio/space-station.mp3"
         },
         {
@@ -15071,9 +13652,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɪkˈsplɔː speɪs/",
           "meaning": "khám phá vũ trụ",
           "example": "Scientists build modern rockets to explore space and distant planets.",
-          "visual": "🌌",
-          "visualDirect": true,
-          "image": "assets/img/explore-space.webp",
           "audio": "assets/audio/explore-space.mp3"
         },
         {
@@ -15082,9 +13660,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˌsaɪəns ˈfɪkʃn/",
           "meaning": "khoa học viễn tưởng",
           "example": "Many teenagers love reading exciting science fiction stories about aliens.",
-          "visual": "🤖",
-          "visualDirect": true,
-          "image": "assets/img/science-fiction.webp",
           "audio": "assets/audio/science-fiction.mp3"
         },
         {
@@ -15093,9 +13668,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈjuːnɪvɜːs/",
           "meaning": "vũ trụ",
           "example": "There are billions of stars and galaxies across the universe.",
-          "visual": "🪐",
-          "visualDirect": false,
-          "image": "",
           "audio": "assets/audio/universe.mp3"
         },
         {
@@ -15104,9 +13676,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/stɑː/",
           "meaning": "ngôi sao",
           "example": "The Sun is a bright star giving Earth warm light.",
-          "visual": "⭐",
-          "visualDirect": true,
-          "image": "assets/img/star-88a6.webp",
           "audio": "assets/audio/star.mp3"
         },
         {
@@ -15115,9 +13684,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ðə muːn/",
           "meaning": "Mặt Trăng",
           "example": "Astronauts walked on the Moon for the first time in 1969.",
-          "visual": "🌕",
-          "visualDirect": true,
-          "image": "assets/img/the-moon.webp",
           "audio": "assets/audio/the-moon.mp3"
         },
         {
@@ -15126,9 +13692,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ɜːθ/",
           "meaning": "Trái Đất",
           "example": "Earth is the third planet orbiting around our warm Sun.",
-          "visual": "🌍",
-          "visualDirect": true,
-          "image": "assets/img/earth.webp",
           "audio": "assets/audio/earth.mp3"
         },
         {
@@ -15137,9 +13700,6 @@ window.APP_DATA.grades["8"] = {
           "phonetic": "/ˈmiːtiəraɪt/",
           "meaning": "thiên thạch",
           "example": "A huge falling meteorite created that deep crater on Mars.",
-          "visual": "☄️",
-          "visualDirect": true,
-          "image": "assets/img/meteorite.webp",
           "audio": "assets/audio/meteorite.mp3"
         }
       ],

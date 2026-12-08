@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v5.2 — ÔN TẬP TRƯỚC GIỜ G (FLASHCARDS ẢNH THẬT / THẺ CHỮ TẬP TRUNG + NEURAL MP3)
+ * VOCAB & GRAMMAR ARENA v6.0 — FLASHCARD TYPOGRAPHY CARD + GIỌNG NEURAL MP3
  * Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình
  * ============================================================================
  */
@@ -28,12 +28,6 @@
     return document.getElementById(id);
   }
 
-  function buildEmojiFallbackSvg(emoji) {
-    const glyph = String(emoji || "📘").trim() || "📘";
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#eef2ff"/><text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" font-size="68">${glyph}</text></svg>`;
-    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  }
-
   function buildCardsFromUnit(unit) {
     const vocab = Array.isArray(unit?.vocab) ? unit.vocab : [];
     const sentences = Array.isArray(unit?.sentences) ? unit.sentences : [];
@@ -51,12 +45,18 @@
         meaning: v.meaning,
         example: ex,
         exampleVi: matchedSentence ? matchedSentence.meaning : "",
-        visual: v.visual || "📘",
-        image: v.image || "",
-        audio: v.audio || "",
-        visualDirect: Boolean(v.visualDirect)
+        audio: v.audio || ""
       };
     });
+  }
+
+  function setSpeakingUI(isSpeaking) {
+    const btn = getEl("btn-fc-speak-word");
+    const icon = getEl("fc-speak-icon");
+    const badge = getEl("fc-speaking-badge");
+    if (btn) btn.classList.toggle("is-speaking", Boolean(isSpeaking));
+    if (icon) icon.classList.toggle("speaking-pulse", Boolean(isSpeaking));
+    if (badge) badge.classList.toggle("hidden", !isSpeaking);
   }
 
   function speakCurrentWord({ immediate = true } = {}) {
@@ -65,21 +65,10 @@
     ctx.speech.speak(card.word, {
       audioUrl: card.audio || "",
       userInitiated: true,
-      immediate
+      immediate,
+      onStart: () => setSpeakingUI(true),
+      onEnd: () => setSpeakingUI(false)
     });
-  }
-
-  function applyCardImage(imgEl, card) {
-    if (!imgEl || !card) return;
-    const fallbackSrc = buildEmojiFallbackSvg(card.visual);
-    imgEl.dataset.fallbackApplied = "";
-    imgEl.onerror = () => {
-      if (imgEl.dataset.fallbackApplied === "1") return;
-      imgEl.dataset.fallbackApplied = "1";
-      imgEl.src = fallbackSrc;
-    };
-    imgEl.alt = card.word || "Từ vựng minh họa";
-    imgEl.src = card.image || fallbackSrc;
   }
 
   function renderCard({ autoSpeak = false } = {}) {
@@ -87,9 +76,6 @@
     if (!card) return;
 
     const cardInner = getEl("fc-card-inner");
-    const frontFace = getEl("fc-front-face");
-    const photoWrap = getEl("fc-photo-wrap");
-    const imgEl = getEl("fc-image");
     const wordEl = getEl("fc-word");
     const phonEl = getEl("fc-phonetic");
     const meaningEl = getEl("fc-meaning");
@@ -100,27 +86,9 @@
     const prevBtn = getEl("btn-fc-prev");
     const nextBtn = getEl("btn-fc-next");
 
-    const hasImage = Boolean(String(card.image || "").trim());
-
+    setSpeakingUI(false);
     if (cardInner) cardInner.classList.toggle("is-flipped", isFlipped);
-    if (frontFace) frontFace.classList.toggle("fc-typography-mode", !hasImage);
-    if (photoWrap) photoWrap.classList.toggle("hidden", !hasImage);
-
-    if (hasImage) {
-      applyCardImage(imgEl, card);
-    } else if (imgEl) {
-      imgEl.onerror = null;
-      imgEl.dataset.fallbackApplied = "";
-      imgEl.removeAttribute("src");
-      imgEl.alt = "";
-    }
-
-    if (wordEl) {
-      wordEl.textContent = card.word;
-      wordEl.className = hasImage
-        ? "text-2xl sm:text-4xl font-black text-slate-900 break-words leading-tight text-balance"
-        : "text-3xl sm:text-4xl font-black text-slate-900 break-words leading-tight text-balance";
-    }
+    if (wordEl) wordEl.textContent = card.word;
     if (phonEl) {
       phonEl.textContent = card.phonetic || "";
       phonEl.classList.toggle("hidden", !card.phonetic);
@@ -160,6 +128,9 @@
     if (cardInner) cardInner.classList.toggle("is-flipped", isFlipped);
     if (!isFlipped) {
       speakCurrentWord({ immediate: true });
+    } else if (ctx?.speech) {
+      ctx.speech.stop();
+      setSpeakingUI(false);
     }
   }
 
@@ -240,7 +211,6 @@
       });
     }
 
-    // Hỗ trợ vuốt trái / phải trên điện thoại để chuyển thẻ và tự đọc từ mới
     if (sceneEl) {
       let touchStartX = 0;
       let touchStartY = 0;
@@ -341,6 +311,7 @@
   }
 
   function close() {
+    setSpeakingUI(false);
     if (ctx?.speech) ctx.speech.stop();
     const modal = getEl("modal-flashcards");
     if (modal) modal.classList.add("hidden");

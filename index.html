@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vocab &amp; Grammar Arena — by Tiếng Anh cùng thầy Bình</title>
+  <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
 
   <!-- Google Fonts: Nunito (hỗ trợ tiếng Việt tròn trịa, thân thiện) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -257,10 +257,6 @@
       font-size: clamp(1.75rem, 4.5vw, 2.25rem);
       line-height: 1.18;
     }
-    body.dark-mode .fc-face-front.fc-typography-mode {
-      background: linear-gradient(145deg, #1e1b4b 0%, #1e293b 62%, #0f172a 100%) !important;
-      border-color: #818cf8 !important;
-    }
     @keyframes speakingPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.16); opacity: 0.78; }
@@ -319,322 +315,6 @@
       animation: warmupGlow 1.15s ease-in-out infinite;
     }
 
-    /* ==================== DARK MODE v3.1 (ĐỘ TƯƠNG PHẢN CAO #F8FAFC / #E2E8F0) ==================== */
-    body.dark-mode {
-      background: radial-gradient(circle at 15% 10%, rgba(79, 70, 229, 0.22) 0%, transparent 45%),
-                  radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
-                  #0f172a;
-      color: #f8fafc;
-    }
-    body.dark-mode header {
-      background: rgba(15, 23, 42, 0.94) !important;
-      border-color: #334155 !important;
-    }
-    body.dark-mode footer {
-      background: rgba(15, 23, 42, 0.90) !important;
-      border-color: #334155 !important;
-    }
-    body.dark-mode .card-base {
-      background: #1e293b !important;
-      border-color: #334155 !important;
-      color: #f8fafc !important;
-    }
-
-    /* Chữ sáng tương phản cao trên nền tối */
-    body.dark-mode .text-slate-900,
-    body.dark-mode .text-slate-800,
-    body.dark-mode .text-sky-950,
-    body.dark-mode .text-violet-950,
-    body.dark-mode .text-amber-950,
-    body.dark-mode .text-emerald-950,
-    body.dark-mode .text-indigo-950,
-    body.dark-mode .text-rose-950 {
-      color: #f8fafc !important;
-    }
-    body.dark-mode .text-slate-700,
-    body.dark-mode .text-slate-600 {
-      color: #e2e8f0 !important;
-    }
-    body.dark-mode .text-slate-500,
-    body.dark-mode .text-slate-400 {
-      color: #cbd5e1 !important;
-    }
-    body.dark-mode .text-indigo-900,
-    body.dark-mode .text-indigo-800,
-    body.dark-mode .text-indigo-700,
-    body.dark-mode .text-indigo-600,
-    body.dark-mode .text-indigo-500 {
-      color: #c7d2fe !important;
-    }
-    body.dark-mode .text-sky-900,
-    body.dark-mode .text-sky-800,
-    body.dark-mode .text-sky-700,
-    body.dark-mode .text-sky-600 {
-      color: #bae6fd !important;
-    }
-    body.dark-mode .text-emerald-900,
-    body.dark-mode .text-emerald-800,
-    body.dark-mode .text-emerald-700,
-    body.dark-mode .text-emerald-600,
-    body.dark-mode .text-emerald-500 {
-      color: #a7f3d0 !important;
-    }
-    body.dark-mode .text-amber-900,
-    body.dark-mode .text-amber-800,
-    body.dark-mode .text-amber-700,
-    body.dark-mode .text-amber-600 {
-      color: #fde68a !important;
-    }
-    body.dark-mode .text-rose-900,
-    body.dark-mode .text-rose-800,
-    body.dark-mode .text-rose-700,
-    body.dark-mode .text-rose-600,
-    body.dark-mode .text-rose-500 {
-      color: #fecdd3 !important;
-    }
-    body.dark-mode .text-violet-900,
-    body.dark-mode .text-violet-800,
-    body.dark-mode .text-violet-700 {
-      color: #ddd6fe !important;
-    }
-
-    /* Nền tối đồng bộ thay cho các nền sáng nhạt */
-    body.dark-mode .bg-slate-50,
-    body.dark-mode .bg-slate-50\/80,
-    body.dark-mode .bg-slate-50\/90,
-    body.dark-mode .bg-slate-50\/60,
-    body.dark-mode .bg-slate-50\/70 {
-      background-color: #0f172a !important;
-    }
-    body.dark-mode .bg-slate-100 {
-      background-color: #334155 !important;
-    }
-    body.dark-mode .bg-slate-200,
-    body.dark-mode .bg-slate-200\/70 {
-      background-color: #475569 !important;
-    }
-    body.dark-mode .bg-white,
-    body.dark-mode .bg-white\/85,
-    body.dark-mode .bg-white\/75,
-    body.dark-mode .bg-white\/90 {
-      background-color: #1e293b !important;
-    }
-    body.dark-mode .border-slate-100,
-    body.dark-mode .border-slate-200,
-    body.dark-mode .border-slate-200\/80,
-    body.dark-mode .border-slate-300 {
-      border-color: #475569 !important;
-    }
-
-    /* Form inputs & code */
-    body.dark-mode input,
-    body.dark-mode select,
-    body.dark-mode textarea {
-      background-color: #0f172a !important;
-      color: #f8fafc !important;
-      border-color: #475569 !important;
-    }
-    body.dark-mode input::placeholder,
-    body.dark-mode textarea::placeholder {
-      color: #94a3b8 !important;
-    }
-    body.dark-mode code {
-      background-color: #334155 !important;
-      color: #f8fafc !important;
-    }
-
-    /* Tinted cards & option buttons */
-    body.dark-mode .bg-indigo-50,
-    body.dark-mode .bg-indigo-50\/80,
-    body.dark-mode .bg-indigo-50\/90,
-    body.dark-mode .bg-indigo-50\/70,
-    body.dark-mode .bg-indigo-50\/30,
-    body.dark-mode .bg-indigo-100 {
-      background-color: rgba(79, 70, 229, 0.24) !important;
-      border-color: rgba(129, 140, 248, 0.45) !important;
-    }
-    body.dark-mode .bg-emerald-50,
-    body.dark-mode .bg-emerald-50\/90,
-    body.dark-mode .bg-emerald-50\/70,
-    body.dark-mode .bg-emerald-100 {
-      background-color: rgba(16, 185, 129, 0.20) !important;
-      border-color: rgba(52, 211, 153, 0.45) !important;
-    }
-    body.dark-mode .bg-amber-50,
-    body.dark-mode .bg-amber-50\/90,
-    body.dark-mode .bg-amber-100 {
-      background-color: rgba(245, 158, 11, 0.20) !important;
-      border-color: rgba(251, 191, 36, 0.45) !important;
-    }
-    body.dark-mode .bg-sky-50,
-    body.dark-mode .bg-sky-50\/90,
-    body.dark-mode .bg-sky-50\/70,
-    body.dark-mode .bg-sky-100 {
-      background-color: rgba(14, 165, 233, 0.20) !important;
-      border-color: rgba(56, 189, 248, 0.45) !important;
-    }
-    body.dark-mode .bg-violet-50,
-    body.dark-mode .bg-violet-100 {
-      background-color: rgba(139, 92, 246, 0.22) !important;
-      border-color: rgba(167, 139, 250, 0.45) !important;
-    }
-    body.dark-mode .bg-rose-50,
-    body.dark-mode .bg-rose-50\/70,
-    body.dark-mode .bg-rose-100 {
-      background-color: rgba(244, 63, 94, 0.22) !important;
-      border-color: rgba(251, 113, 133, 0.45) !important;
-    }
-
-    body.dark-mode .sm-card:hover:not(.pointer-events-none),
-    body.dark-mode .gn-option:hover:not(:disabled),
-    body.dark-mode .sb-bank-chunk:hover:not(:disabled) {
-      background-color: #334155 !important;
-    }
-    body.dark-mode .sb-bank-chunk:disabled {
-      background-color: #0f172a !important;
-      color: #475569 !important;
-      border-color: #334155 !important;
-    }
-    body.dark-mode .gn-question-text span {
-      background: rgba(99, 102, 241, 0.35) !important;
-      color: #e0e7ff !important;
-      border-color: #818cf8 !important;
-    }
-
-    /* Ngoại lệ: Giữ chữ tối sắc nét trên các huy hiệu/nút nền sáng đặc (vàng, bạc, xanh ngọc nhạt) */
-    body.dark-mode .bg-amber-400,
-    body.dark-mode .bg-amber-300,
-    body.dark-mode .bg-emerald-400,
-    body.dark-mode .bg-emerald-300,
-    body.dark-mode .bg-emerald-200,
-    body.dark-mode .bg-sky-200,
-    body.dark-mode .bg-orange-300,
-    body.dark-mode .bg-slate-300 {
-      color: #0f172a !important;
-    }
-    body.dark-mode .bg-amber-400 *,
-    body.dark-mode .bg-amber-300 *,
-    body.dark-mode .bg-emerald-400 *,
-    body.dark-mode .bg-emerald-300 *,
-    body.dark-mode .bg-emerald-200 *,
-    body.dark-mode .bg-sky-200 *,
-    body.dark-mode .bg-orange-300 *,
-    body.dark-mode .bg-slate-300 * {
-      color: #0f172a !important;
-    }
-
-    /* Ngoại lệ: Giữ chữ trắng trên các nút bấm đặc màu đậm & banner gradient */
-    body.dark-mode .bg-indigo-600,
-    body.dark-mode .bg-emerald-500,
-    body.dark-mode .bg-emerald-600,
-    body.dark-mode .bg-rose-500,
-    body.dark-mode .bg-rose-600,
-    body.dark-mode .bg-sky-500,
-    body.dark-mode .bg-violet-500,
-    body.dark-mode .bg-amber-500,
-    body.dark-mode .bg-gradient-to-r,
-    body.dark-mode .bg-gradient-to-br {
-      color: #ffffff !important;
-    }
-    body.dark-mode .bg-indigo-600 *,
-    body.dark-mode .bg-emerald-500 *,
-    body.dark-mode .bg-emerald-600 *,
-    body.dark-mode .bg-rose-500 *,
-    body.dark-mode .bg-rose-600 * {
-      color: #ffffff !important;
-    }
-
-    /* Ngăn kéo phản hồi & Flashcards ở Dark Mode */
-    body.dark-mode #feedback-drawer.drawer-correct {
-      background: #064e3b;
-      border-top-color: #34d399;
-      color: #f8fafc;
-    }
-    body.dark-mode #feedback-drawer.drawer-wrong {
-      background: #4c0519;
-      border-top-color: #fb7185;
-      color: #f8fafc;
-    }
-    body.dark-mode #feedback-drawer .drawer-subtext {
-      color: #e2e8f0 !important;
-    }
-    body.dark-mode #feedback-drawer .drawer-answer-pill {
-      background: rgba(15, 23, 42, 0.72) !important;
-      color: #f8fafc !important;
-      border-color: rgba(255, 255, 255, 0.25) !important;
-    }
-    body.dark-mode #feedback-drawer .drawer-example-box {
-      background: rgba(15, 23, 42, 0.48) !important;
-      color: #e2e8f0 !important;
-      border-color: rgba(255, 255, 255, 0.16) !important;
-    }
-    body.dark-mode .fc-face-front {
-      background: linear-gradient(145deg, #1e293b, #0f172a) !important;
-      border-color: #64748b !important;
-      color: #f8fafc !important;
-    }
-    body.dark-mode .fc-face-back {
-      background: linear-gradient(145deg, #1e1b4b, #0f172a) !important;
-      border-color: #818cf8 !important;
-      color: #f8fafc !important;
-    }
-    body.dark-mode .fc-face-front .text-slate-900,
-    body.dark-mode .fc-face-back .text-slate-800 {
-      color: #f8fafc !important;
-    }
-    body.dark-mode .fc-face-back .text-emerald-700 {
-      color: #6ee7b7 !important;
-    }
-    body.dark-mode .bg-fuchsia-50,
-    body.dark-mode .bg-fuchsia-50\/90,
-    body.dark-mode .bg-fuchsia-100 {
-      background-color: rgba(217, 70, 239, 0.20) !important;
-      border-color: rgba(232, 121, 249, 0.45) !important;
-    }
-    body.dark-mode .text-fuchsia-800,
-    body.dark-mode .text-fuchsia-700,
-    body.dark-mode .text-fuchsia-600 {
-      color: #f5d0fe !important;
-    }
-    body.dark-mode .as-stage {
-      background-image: none !important;
-      background-color: #1e293b !important;
-      border-color: rgba(232, 121, 249, 0.45) !important;
-    }
-    body.dark-mode .as-slot {
-      background-color: #0f172a !important;
-      border-color: #475569 !important;
-      color: #94a3b8 !important;
-    }
-    body.dark-mode .as-slot-filled {
-      background-color: rgba(99, 102, 241, 0.28) !important;
-      border-color: #818cf8 !important;
-      color: #f8fafc !important;
-    }
-    body.dark-mode .as-slot-locked {
-      background-color: rgba(16, 185, 129, 0.24) !important;
-      border-color: #34d399 !important;
-      color: #d1fae5 !important;
-    }
-    body.dark-mode .as-tile {
-      background-color: #0f172a !important;
-      border-color: #64748b !important;
-      color: #f8fafc !important;
-    }
-    body.dark-mode .as-tile:hover:not(:disabled) {
-      background-color: #312e81 !important;
-      border-color: #818cf8 !important;
-    }
-    body.dark-mode .reaction-badge-happy {
-      background-color: rgba(6, 78, 59, 0.96) !important;
-      border-color: #34d399 !important;
-      color: #ecfdf5 !important;
-    }
-    body.dark-mode .reaction-badge-sad {
-      background-color: rgba(136, 19, 55, 0.96) !important;
-      border-color: #fb7185 !important;
-      color: #fff1f2 !important;
-    }
   </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
@@ -726,24 +406,11 @@
           <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
         <div class="leading-tight min-w-0">
-          <div class="font-black text-base sm:text-lg tracking-tight text-slate-900 whitespace-nowrap truncate">
-            Vocab &amp; Grammar <span class="text-indigo-600">Arena</span>
-          </div>
-          <div class="text-xs font-extrabold text-indigo-600 whitespace-nowrap truncate">
-            by Tiếng Anh cùng thầy Bình
-          </div>
+          <h1 class="font-black text-base sm:text-xl tracking-tight text-slate-900 truncate">
+            Luyện tập Tiếng Anh <span class="text-indigo-600">cùng thầy Bình</span>
+          </h1>
         </div>
       </button>
-
-      <!-- Điều khiển nhanh: Dark Mode / Light Mode -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btn-toggle-theme" type="button"
-          aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
-          title="Chuyển đổi Dark Mode / Light Mode"
-          class="btn-game inline-flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 border-2 border-slate-200 border-b-4">
-          <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -757,35 +424,6 @@
 
     <!-- ==================== MÀN HÌNH 1: SẢNH CHỜ (LOBBY) ==================== -->
     <section id="screen-lobby" class="space-y-4 sm:space-y-5">
-      <!-- Banner chào mừng gọn gàng (Mobile-first) -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 text-white p-5 sm:p-6 shadow-game max-w-3xl mx-auto">
-        <div class="relative z-10 flex items-center justify-between gap-3">
-          <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-extrabold whitespace-nowrap">
-              <i data-lucide="flame" class="w-4 h-4 text-amber-300 shrink-0"></i>
-              <span>Làm theo 3 bước để vào đấu trường</span>
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-snug text-balance">
-              Sẵn sàng chinh phục Đấu Trường?
-            </h1>
-            <p class="text-indigo-50 font-semibold text-base leading-relaxed">
-              Luyện từ vựng, đoán hình nhanh, phản xạ ngữ pháp và ghi tên lên BXH Lớp!
-            </p>
-          </div>
-          <div class="hidden sm:flex items-center gap-2.5 shrink-0">
-            <div class="px-3.5 py-2.5 rounded-2xl bg-white/15 backdrop-blur-sm text-center border border-white/20">
-              <div class="text-xl font-black text-amber-300 whitespace-nowrap">00:00</div>
-              <div class="text-xs font-bold text-indigo-100 whitespace-nowrap">Bấm giờ xuôi</div>
-            </div>
-            <div class="px-3.5 py-2.5 rounded-2xl bg-white/15 backdrop-blur-sm text-center border border-white/20">
-              <div class="text-xl font-black text-emerald-300 whitespace-nowrap">48+</div>
-              <div class="text-xs font-bold text-indigo-100 whitespace-nowrap">Unit lớp 6–9</div>
-            </div>
-          </div>
-        </div>
-        <div class="absolute -right-8 -bottom-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none"></div>
-      </div>
-
       <!-- Thông báo thông minh khi quét mã QR / lỗi link -->
       <div id="lobby-notice" class="hidden max-w-3xl mx-auto rounded-2xl p-4 border-2 text-base font-bold flex items-start justify-between gap-3 animate-pop">
         <div class="flex items-start gap-2.5">
@@ -821,8 +459,21 @@
               class="w-full min-h-[52px] px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-base sm:text-lg font-bold text-slate-800 placeholder:text-slate-400 transition" />
             <p id="name-error" class="hidden text-rose-600 text-sm font-bold mt-2 flex items-center gap-1.5 leading-snug">
               <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-              <span>Vui lòng nhập Họ tên học sinh &amp; Tên lớp trước khi bắt đầu!</span>
+              <span>Con nhập Họ tên &amp; Lớp ở Bước 1 trước nhé!</span>
             </p>
+
+            <!-- Chọn Avatar 1 chạm (lưu localStorage & hiển thị trên BXH) -->
+            <div class="mt-3.5 pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold text-slate-600">Chọn Avatar của con</span>
+                <span id="selected-avatar-preview" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-black">
+                  🦁 Đang chọn
+                </span>
+              </div>
+              <div id="avatar-selector" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2" role="radiogroup" aria-label="Chọn Avatar">
+                <!-- Render động từ app.js -->
+              </div>
+            </div>
           </div>
 
           <!-- Biểu ngữ khi Giáo viên bật Đấu Đội (trong Chế độ Giáo viên) -->
@@ -863,129 +514,61 @@
           </div>
         </div>
 
-        <!-- BƯỚC 3: CHỌN HOẠT ĐỘNG (TỪ DỄ ĐẾN KHÓ) & VÀO CHƠI -->
-        <div class="card-base bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-4">
+        <!-- BƯỚC 3: CHỌN HOẠT ĐỘNG & VÀO CHƠI NGAY -->
+        <div id="step-3-card" class="card-base bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-black text-base flex items-center justify-center shrink-0">3</span>
-              <h2 class="font-black text-lg sm:text-xl text-slate-900 text-balance leading-snug">Bước 3: Chọn Hoạt động</h2>
+              <h2 class="font-black text-lg sm:text-xl text-slate-900 text-balance leading-snug">Bước 3: Chạm hoạt động để vào chơi</h2>
             </div>
-            <span class="text-xs sm:text-sm font-extrabold text-slate-500 whitespace-nowrap">Từ dễ đến khó</span>
           </div>
 
-          <!-- 5 Hoạt động: 1. Lật thẻ học từ -> 2. Nhìn hình đoán từ -> 3. Speed Match -> 4. Grammar Ninja -> 5. Sentence Builder -->
-          <div id="mode-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- 1. Lật thẻ học từ -->
+          <!-- 5 Hoạt động tối giản: Icon + Số thứ tự + Tên hoạt động -->
+          <div id="mode-selector" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <button id="btn-open-flashcards" type="button"
-              class="btn-game sm:col-span-2 text-left p-4 sm:p-5 min-h-[84px] rounded-2xl border-2 border-b-4 bg-sky-50/90 hover:bg-sky-100/80 border-sky-200 transition flex flex-col justify-between gap-2.5 shadow-sm">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-                  <i data-lucide="layers" class="w-5 h-5"></i>
-                </div>
-                <span class="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-800 whitespace-nowrap">
-                  Khởi động • IPA &amp; Giọng Mỹ
-                </span>
+              class="btn-game sm:col-span-2 text-left p-3.5 sm:p-4 min-h-[64px] rounded-2xl border-2 border-b-4 bg-sky-50/90 hover:bg-sky-100 border-sky-200 transition flex items-center gap-3 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-5 h-5"></i>
               </div>
-              <div>
-                <div class="font-black text-base sm:text-lg text-slate-900 text-balance leading-snug">1. Lật thẻ học từ (Flashcards)</div>
-                <div class="text-[15px] sm:text-base font-bold text-slate-600 mt-1 leading-relaxed">
-                  Học từ vựng tập trung với phiên âm IPA &amp; tự động phát giọng đọc chuẩn US (Neural).
-                </div>
-              </div>
+              <div class="font-black text-base sm:text-lg text-slate-900 leading-snug">1. Lật thẻ học từ</div>
             </button>
 
-            <!-- 2. Speed Match (Chốt 15 từ/ván) -->
             <button type="button" data-mode="speed-match"
-              class="mode-card btn-game text-left p-4 min-h-[84px] rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 shadow-sm">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="zap" class="w-5 h-5"></i>
-                </div>
-                <span class="mode-badge text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 whitespace-nowrap">
-                  15 từ • Siêu tốc
-                </span>
+              class="mode-card btn-game text-left p-3.5 sm:p-4 min-h-[64px] rounded-2xl border-2 border-b-4 bg-white hover:bg-emerald-50/60 border-slate-200 transition flex items-center gap-3 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <i data-lucide="zap" class="w-5 h-5"></i>
               </div>
-              <div>
-                <div class="font-black text-base sm:text-lg text-slate-900 text-balance leading-snug">2. Speed Match (Nối từ)</div>
-                <div class="text-[15px] sm:text-base font-bold text-slate-600 mt-1 leading-relaxed">
-                  Nối 15 từ ngẫu nhiên trong 2–3 phút, tự đọc khi nối đúng.
-                </div>
-              </div>
+              <div class="font-black text-base sm:text-lg text-slate-900 leading-snug">2. Speed Match</div>
             </button>
 
-            <!-- 3. Nghe & Ghép từ (MỚI v6.0) -->
             <button type="button" data-mode="audio-spelling"
-              class="mode-card btn-game text-left p-4 min-h-[84px] rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 shadow-sm">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <div class="w-11 h-11 rounded-xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="headphones" class="w-5 h-5"></i>
-                </div>
-                <span class="mode-badge text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-700 whitespace-nowrap">
-                  Nghe • Đánh vần
-                </span>
+              class="mode-card btn-game text-left p-3.5 sm:p-4 min-h-[64px] rounded-2xl border-2 border-b-4 bg-white hover:bg-fuchsia-50/60 border-slate-200 transition flex items-center gap-3 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center shrink-0">
+                <i data-lucide="headphones" class="w-5 h-5"></i>
               </div>
-              <div>
-                <div class="font-black text-base sm:text-lg text-slate-900 text-balance leading-snug">3. Nghe &amp; Ghép từ</div>
-                <div class="text-[15px] sm:text-base font-bold text-slate-600 mt-1 leading-relaxed">
-                  Nghe giọng Mỹ chuẩn &amp; ghép 15 từ (chạm chữ cái hoặc tự gõ phím).
-                </div>
-              </div>
+              <div class="font-black text-base sm:text-lg text-slate-900 leading-snug">3. Nghe &amp; Ghép từ</div>
             </button>
 
-            <!-- 4. Grammar Ninja (Tự hiện Pop-up Bí kíp Ngữ pháp trước khi tính giờ) -->
             <button type="button" data-mode="grammar-ninja"
-              class="mode-card btn-game text-left p-4 min-h-[84px] rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 shadow-sm">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="brain" class="w-5 h-5"></i>
-                </div>
-                <span class="mode-badge text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 whitespace-nowrap">
-                  Ngữ pháp
-                </span>
+              class="mode-card btn-game text-left p-3.5 sm:p-4 min-h-[64px] rounded-2xl border-2 border-b-4 bg-white hover:bg-indigo-50/60 border-slate-200 transition flex items-center gap-3 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                <i data-lucide="brain" class="w-5 h-5"></i>
               </div>
-              <div>
-                <div class="font-black text-base sm:text-lg text-slate-900 text-balance leading-snug">4. Grammar Ninja (Ngữ pháp)</div>
-                <div class="text-[15px] sm:text-base font-bold text-slate-600 mt-1 leading-relaxed">
-                  Tự mở Bí kíp Ngữ pháp trước khi tính giờ, Combo x5 nhận thẻ 50/50.
-                </div>
-              </div>
+              <div class="font-black text-base sm:text-lg text-slate-900 leading-snug">4. Grammar Ninja</div>
             </button>
 
-            <!-- 5. Sentence Builder (Cụm 1-2 từ) -->
             <button type="button" data-mode="sentence-builder"
-              class="mode-card btn-game text-left p-4 min-h-[84px] rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 shadow-sm">
-              <div class="flex items-center justify-between gap-2 w-full">
-                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                  <i data-lucide="puzzle" class="w-5 h-5"></i>
-                </div>
-                <span class="mode-badge text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-700 whitespace-nowrap">
-                  Ghép câu • Nâng cao
-                </span>
+              class="mode-card btn-game text-left p-3.5 sm:p-4 min-h-[64px] rounded-2xl border-2 border-b-4 bg-white hover:bg-amber-50/60 border-slate-200 transition flex items-center gap-3 shadow-sm">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="puzzle" class="w-5 h-5"></i>
               </div>
-              <div>
-                <div class="font-black text-base sm:text-lg text-slate-900 text-balance leading-snug">5. Sentence Builder (Ghép câu)</div>
-                <div class="text-[15px] sm:text-base font-bold text-slate-600 mt-1 leading-relaxed">
-                  Sắp xếp các cụm ngắn (1–2 từ) thành câu tiếng Anh hoàn chỉnh.
-                </div>
-              </div>
+              <div class="font-black text-base sm:text-lg text-slate-900 leading-snug">5. Sentence Builder</div>
             </button>
           </div>
 
-          <p id="mode-error" class="hidden text-amber-800 bg-amber-50 border border-amber-200 px-4 py-3 rounded-2xl text-sm sm:text-base font-extrabold flex items-center gap-2 leading-snug">
-            <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 text-amber-600"></i>
-            <span>Con hãy lật thẻ học từ hoặc chọn một trò chơi ở Bước 3 trước nhé!</span>
-          </p>
-
-          <!-- Khu vực nút hành động chính (Luôn Thi đấu 00:00 & 1 nút Xem BXH duy nhất) -->
-          <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <button id="btn-start-game" type="button"
-              class="btn-game flex-1 min-h-[54px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-[5px] font-black text-base sm:text-xl shadow-lg whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
-              <i data-lucide="play" class="w-5 h-5 sm:w-6 sm:h-6 fill-current shrink-0"></i>
-              <span>BẮT ĐẦU THI ĐẤU</span>
-            </button>
-
+          <div class="pt-1">
             <button id="btn-lobby-leaderboard" type="button"
-              class="btn-game min-h-[54px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 border-b-[5px] font-extrabold text-base whitespace-nowrap">
+              class="btn-game w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 border-b-[5px] font-extrabold text-base whitespace-nowrap">
               <i data-lucide="award" class="w-5 h-5 text-amber-600 shrink-0"></i>
               <span>Bảng Xếp Hạng Lớp</span>
             </button>
@@ -1230,7 +813,7 @@
       <div class="flex justify-center pt-1">
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 font-black text-xs sm:text-sm shadow-sm">
           <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
-          <span>Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình</span>
+          <span>Hệ thống luyện tập độc quyền</span>
         </div>
       </div>
     </section>
@@ -1242,7 +825,7 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-800 font-extrabold text-xs sm:text-sm">
         <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-        <span>Hệ thống Luyện tập Độc quyền — Tiếng Anh cùng thầy Bình</span>
+        <span>Hệ thống luyện tập độc quyền</span>
       </div>
 
       <button id="btn-open-teacher" type="button"
@@ -1495,6 +1078,19 @@
                 <span>Tải lại</span>
               </button>
             </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <button id="btn-tc-sync-sheets" type="button"
+                class="btn-game inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-200 border-b-4 font-black text-xs sm:text-sm">
+                <i data-lucide="upload-cloud" class="w-4 h-4 shrink-0"></i>
+                <span>Đồng bộ sang Google Sheets</span>
+              </button>
+              <button id="btn-tc-export-csv" type="button"
+                class="btn-game inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border-2 border-sky-200 border-b-4 font-black text-xs sm:text-sm">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
+                <span>Xuất file CSV (Excel)</span>
+              </button>
+            </div>
           </div>
 
           <!-- Thanh tóm tắt & Nút Dọn tự động bản ghi trùng tên -->
@@ -1585,12 +1181,9 @@
     <div class="card-base bg-white rounded-3xl w-full max-w-xl max-h-[94vh] flex flex-col shadow-2xl border-2 border-slate-100 overflow-hidden animate-pop">
       <!-- Header Modal Flashcards -->
       <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-sky-600 via-indigo-600 to-violet-600 text-white flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="font-black text-base sm:text-lg leading-tight flex items-center gap-2">
-            <i data-lucide="layers" class="w-5 h-5 text-amber-300 shrink-0"></i>
-            <span class="truncate">Lật thẻ học nhanh trước giờ G</span>
-          </div>
-          <div id="fc-unit-meta" class="text-xs sm:text-sm font-bold text-sky-100 truncate mt-0.5">Khối 8 • Unit 1</div>
+        <div class="min-w-0 flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-amber-300 shrink-0"></i>
+          <div id="fc-unit-meta" class="font-black text-base sm:text-lg leading-tight truncate">Khối 8 • Unit 1</div>
         </div>
         <button id="btn-close-flashcards" type="button" aria-label="Đóng ôn tập thẻ từ"
           class="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0 transition">
@@ -1599,13 +1192,9 @@
       </div>
 
       <div class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
-        <!-- Thanh tiến độ tự học không giới hạn giờ -->
+        <!-- Thanh tiến độ -->
         <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 font-extrabold text-xs sm:text-sm whitespace-nowrap">
-              <i data-lucide="infinity" class="w-4 h-4 text-sky-600 shrink-0"></i>
-              <span>Tự động đọc US Nam (Neural)</span>
-            </div>
+          <div class="flex items-center justify-end">
             <span id="fc-progress-text" class="text-sm sm:text-base font-black text-indigo-600 whitespace-nowrap tabular-nums">Thẻ 1 / 20</span>
           </div>
           <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
@@ -1684,7 +1273,7 @@
           <button id="btn-fc-start-arena" type="button"
             class="btn-game flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-4 font-black text-base sm:text-lg shadow-md whitespace-nowrap transition-all">
             <i data-lucide="play" class="w-5 h-5 fill-current shrink-0"></i>
-            <span id="fc-start-label">Vào thi đấu ngay!</span>
+            <span id="fc-start-label">Chọn trò chơi ở Bước 3</span>
           </button>
         </div>
       </div>

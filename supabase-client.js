@@ -1,5 +1,5 @@
 /* ============================================================================
- * Vocab & Grammar Arena — Supabase Cloud Sync Module (v4.2)
+ * Luyện tập Tiếng Anh cùng thầy Bình — Supabase & Google Sheets Sync Module (v6.1)
  * Thương hiệu: by Tiếng Anh cùng thầy Bình
  * Cung cấp window.VGASupabase cho Bảng Xếp Hạng Lớp (tối đa 1000 bản ghi),
  * lấy danh sách gốc cho Giáo viên, xóa từng bản ghi theo id và dự phòng localStorage.
@@ -12,6 +12,8 @@
   const SUPABASE_ANON_KEY = "sb_publishable_33HILVxE_MNvszVv9NQf5Q_6_8GJcLP";
   const LOCAL_LEADERBOARD_KEY = "vga_leaderboard_v1";
   const MAX_LEADERBOARD_QUERY = 1000;
+  const GOOGLE_SHEETS_WEBHOOK_URL =
+    "https://script.google.com/macros/s/AKfycbzJmis2AUsOwdtmDYUBVGrZXent06CUyav4jJbo_8O2GQIoqVM954ruR_VbYoP6ktuApw/exec";
 
   let cachedClient = null;
   let clientInitFailed = false;
@@ -97,6 +99,37 @@
     return normalizeStudentNameDisplay(name).toLowerCase();
   }
 
+  function normalizeAvatar(avatar, fallback = "🎓") {
+    const clean = String(avatar || "").trim();
+    return clean ? clean.slice(0, 8) : fallback;
+  }
+
+  function formatDateTimeVN(isoOrMs) {
+    if (!isoOrMs) return "";
+    const d = isoOrMs instanceof Date ? isoOrMs : new Date(isoOrMs);
+    if (Number.isNaN(d.getTime())) return "";
+    try {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(d);
+      const get = (t) => parts.find((p) => p.type === t)?.value || "00";
+      return `${get("hour")}:${get("minute")} ${get("day")}/${get("month")}/${get("year")}`;
+    } catch {
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const min = String(d.getMinutes()).padStart(2, "0");
+      return `${hh}:${min} ${dd}/${mm}/${yyyy}`;
+    }
+  }
+
   function normalizeLeaderboardRow(row, idx = 0, fallbackGrade = "") {
     const score = Math.round(Number(row.score) || 0);
     const accuracy = Math.max(0, Math.min(100, Math.round(Number(row.accuracy) || 0)));
@@ -109,6 +142,7 @@
       id: row.id != null ? `sb-${row.id}` : `sb-${idx}-${createdAt}`,
       rawId: row.id ?? null,
       name: displayName,
+      avatar: normalizeAvatar(row.avatar, "🎓"),
       grade: String(row.grade || fallbackGrade || ""),
       unitId: String(row.unit || ""),
       mode: String(row.mode || ""),
@@ -144,6 +178,7 @@
       const normalized = {
         ...rawEntry,
         name: displayName,
+        avatar: normalizeAvatar(rawEntry.avatar, "🎓"),
         score: Math.round(Number(rawEntry.score) || 0),
         accuracy: Math.max(0, Math.min(100, Math.round(Number(rawEntry.accuracy) || 0))),
         durationSec: Number.isFinite(parsedDuration) ? Math.max(0, Math.round(parsedDuration)) : null
@@ -216,7 +251,7 @@
     }
   }
 
-  async function submitLeaderboardEntry({ student_name, grade, unit, mode, score, accuracy, time_seconds }) {
+  async function submitLeaderboardEntry({ student_name, avatar, grade, unit, mode, score, accuracy, time_seconds }) {
     const cleanName = String(student_name || "").trim().replace(/\s+/g, " ").slice(0, 60);
     const cleanScore = Math.round(Number(score) || 0);
     if (!cleanName || cleanScore <= 0) {
@@ -230,6 +265,7 @@
 
     const payload = {
       student_name: cleanName,
+      avatar: normalizeAvatar(avatar, "🦁"),
       grade: String(grade || ""),
       unit: String(unit || ""),
       mode: String(mode || ""),
@@ -239,11 +275,15 @@
     };
 
     try {
-      const { error } = await client.from("leaderboard").insert([payload]);
+      const { data, error } = await client
+        .from("leaderboard")
+        .insert([payload])
+        .select("id, created_at")
+        .single();
       if (error) {
         return { ok: false, reason: classifyError(error), error: error.message || String(error) };
       }
-      return { ok: true };
+      return { ok: true, id: data?.id ?? null, created_at: data?.created_at ?? null };
     } catch (err) {
       return { ok: false, reason: classifyError(err), error: err?.message || String(err) };
     }
@@ -300,7 +340,7 @@
     try {
       let query = client
         .from("leaderboard")
-        .select("id, student_name, grade, unit, mode, score, accuracy, time_seconds, created_at");
+        .select("id, student_name, avatar, grade, unit, mode, score, accuracy, time_seconds, created_at");
 
       if (grade && grade !== "all") {
         query = query.eq("grade", String(grade));
@@ -325,6 +365,7 @@
       const entries = (Array.isArray(data) ? data : []).map((row) => ({
         id: row.id,
         student_name: String(row.student_name || "").trim() || "Ẩn danh",
+        avatar: normalizeAvatar(row.avatar, "🎓"),
         grade: String(row.grade || ""),
         unit: String(row.unit || ""),
         mode: String(row.mode || ""),
@@ -435,6 +476,44 @@
     }
   }
 
+  async function pushRecordToGoogleSheets(record) {
+    if (!GOOGLE_SHEETS_WEBHOOK_URL || !record) {
+      return { ok: false, error: "Thiếu cấu hình Webhook Google Sheets." };
+    }
+    try {
+      await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(record)
+      });
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message || String(err) };
+    }
+  }
+
+  async function syncRowsToGoogleSheets(rows) {
+    const cleanRows = Array.isArray(rows) ? rows.filter(Boolean) : [];
+    if (!GOOGLE_SHEETS_WEBHOOK_URL) {
+      return { ok: false, error: "Thiếu cấu hình Webhook Google Sheets." };
+    }
+    if (cleanRows.length === 0) {
+      return { ok: true, count: 0 };
+    }
+    try {
+      await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ rows: cleanRows })
+      });
+      return { ok: true, count: cleanRows.length };
+    } catch (err) {
+      return { ok: false, error: err?.message || String(err) };
+    }
+  }
+
   window.VGASupabase = {
     isAvailable,
     getConfig,
@@ -449,6 +528,11 @@
     fetchRawLeaderboard,
     deleteLeaderboardEntry,
     deleteLeaderboardEntries,
-    clearLeaderboard
+    clearLeaderboard,
+    GOOGLE_SHEETS_WEBHOOK_URL,
+    normalizeAvatar,
+    formatDateTimeVN,
+    pushRecordToGoogleSheets,
+    syncRowsToGoogleSheets
   };
 })();

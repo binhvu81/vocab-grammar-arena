@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * VOCAB & GRAMMAR ARENA v6.0 — by Tiếng Anh cùng thầy Bình
+ * LUYỆN TẬP TIẾNG ANH CÙNG THẦY BÌNH — v6.1
  * ============================================================================
  * Phân hệ:
  *   1. Config, Utils, Hash, Tokenizer & Sanitizer (Cụm 1–2 từ)
@@ -22,9 +22,12 @@
   const STORAGE_KEYS = {
     LEADERBOARD: "vga_leaderboard_v1",
     PLAYER_NAME: "vga_player_name_v1",
-    SETTINGS: "vga_settings_v1",
+    PLAYER_AVATAR: "vga_player_avatar_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
   };
+
+  const AVATAR_CHOICES = ["🦁", "🦊", "🐼", "🐯", "🐱", "🐶", "🐸", "🦄", "🦖", "🦉", "🚀", "⭐"];
+  const DEFAULT_AVATAR = "🦁";
 
   const MODE_META = {
     "speed-match": {
@@ -294,8 +297,8 @@
     trophy: `<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>`,
     globe: `<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>`,
     monitor: `<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>`,
-    moon: `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`,
-    sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`,
+    "upload-cloud": `<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/>`,
+    "file-spreadsheet": `<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>`,
     "shield-check": `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>`,
     lock: `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`,
     play: `<polygon points="5 3 19 12 5 21 5 3"/>`,
@@ -920,6 +923,7 @@
           rawRows.push({
             id: e.id,
             student_name: this._cleanDisplayName(e.name) || "Ẩn danh",
+            avatar: String(e.avatar || "").trim() || "🎓",
             grade: String(e.grade || g),
             unit: String(e.unitId || ""),
             mode: String(e.mode || ""),
@@ -1074,25 +1078,17 @@
   /* --------------------------------------------------------------------------
    * 5. TRẠNG THÁI ỨNG DỤNG, DOM, DIALOG MANAGER & TOAST
    * -------------------------------------------------------------------------- */
-  const settings = (() => {
-    try {
-      const saved = JSON.parse(safeStorageGet(STORAGE_KEYS.SETTINGS) || "{}");
-      return {
-        darkMode: Boolean(saved.darkMode)
-      };
-    } catch {
-      return { darkMode: false };
-    }
-  })();
-
   const sound = new SoundEngine(true);
   const speech = new SpeechEngine(true);
   const teacherAuth = new TeacherAuthStore();
   const leaderboard = new LeaderboardStore();
 
+  const savedAvatar = safeStorageGet(STORAGE_KEYS.PLAYER_AVATAR);
+
   const state = {
     screen: "lobby", // lobby | arena | result
     playerName: safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "",
+    playerAvatar: AVATAR_CHOICES.includes(savedAvatar) ? savedAvatar : DEFAULT_AVATAR,
     matchType: "solo", // solo | team
     teamAName: "Đội A",
     teamBName: "Đội B",
@@ -1121,7 +1117,6 @@
 
   const dom = {
     btnHeaderHome: document.getElementById("btn-header-home"),
-    btnToggleTheme: document.getElementById("btn-toggle-theme"),
     toastGlobal: document.getElementById("toast-global"),
     answerReactionOverlay: document.getElementById("answer-reaction-overlay"),
     webviewAndroidBanner: document.getElementById("webview-android-banner"),
@@ -1149,17 +1144,18 @@
     btnExitTeamMode: document.getElementById("btn-exit-team-mode"),
     teamNamesWrap: document.getElementById("team-names-wrap"),
     inputPlayerName: document.getElementById("input-player-name"),
+    avatarSelector: document.getElementById("avatar-selector"),
+    selectedAvatarPreview: document.getElementById("selected-avatar-preview"),
     inputTeamA: document.getElementById("input-team-a"),
     inputTeamB: document.getElementById("input-team-b"),
     btnTcStartTeam: document.getElementById("btn-tc-start-team"),
     nameError: document.getElementById("name-error"),
     gradeSelector: document.getElementById("grade-selector"),
     selectUnit: document.getElementById("select-unit"),
+    step3Card: document.getElementById("step-3-card"),
     btnOpenFlashcards: document.getElementById("btn-open-flashcards"),
     modeSelector: document.getElementById("mode-selector"),
     modeCards: document.querySelectorAll(".mode-card"),
-    modeError: document.getElementById("mode-error"),
-    btnStartGame: document.getElementById("btn-start-game"),
     btnLobbyLeaderboard: document.getElementById("btn-lobby-leaderboard"),
 
     arenaTeamBar: document.getElementById("arena-team-bar"),
@@ -1245,6 +1241,8 @@
     tcLbFilterMode: document.getElementById("tc-lb-filter-mode"),
     tcLbSearch: document.getElementById("tc-lb-search"),
     btnTcLbRefresh: document.getElementById("btn-tc-lb-refresh"),
+    btnTcSyncSheets: document.getElementById("btn-tc-sync-sheets"),
+    btnTcExportCsv: document.getElementById("btn-tc-export-csv"),
     tcLbSummary: document.getElementById("tc-lb-summary"),
     tcLbCloudStatus: document.getElementById("tc-lb-cloud-status"),
     btnTcDedupeLb: document.getElementById("btn-tc-dedupe-lb"),
@@ -1524,35 +1522,11 @@
     );
   }
 
-  function saveSettings() {
-    safeStorageSet(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
-  }
-
-  function updateHeaderControls() {
-    // Dark Mode / Light Mode
-    document.body.classList.toggle("dark-mode", settings.darkMode);
-    const themeEl = document.getElementById("theme-icon") || dom.btnToggleTheme.querySelector("svg, [data-lucide]");
-    if (themeEl) {
-      const ph = document.createElement("i");
-      ph.id = "theme-icon";
-      ph.setAttribute("data-lucide", settings.darkMode ? "sun" : "moon");
-      ph.setAttribute("class", "w-5 h-5");
-      themeEl.replaceWith(ph);
-      renderIcons(dom.btnToggleTheme);
-    }
-    dom.btnToggleTheme.className = `btn-game inline-flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl border-2 border-b-4 ${
-      settings.darkMode
-        ? "bg-amber-400 text-amber-950 border-amber-500"
-        : "bg-slate-100 hover:bg-indigo-50 text-slate-700 border-slate-200"
-    }`;
-  }
-
   function switchScreen(target) {
     state.screen = target;
     dom.screenLobby.classList.toggle("hidden", target !== "lobby");
     dom.screenArena.classList.toggle("hidden", target !== "arena");
     dom.screenResult.classList.toggle("hidden", target !== "result");
-    updateHeaderControls();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1638,7 +1612,40 @@
         state.selectedUnitId = (firstReady || units[0])?.id || "";
         renderGradeSelector();
         renderUnitSelector();
-        updateStartButtonState();
+        renderModeCards();
+      });
+    });
+  }
+
+  function renderAvatarSelector() {
+    if (!dom.avatarSelector) return;
+    dom.avatarSelector.innerHTML = AVATAR_CHOICES.map((emoji) => {
+      const active = emoji === state.playerAvatar;
+      return `
+        <button type="button" data-avatar="${emoji}" role="radio" aria-checked="${active ? "true" : "false"}"
+          aria-label="Chọn avatar ${emoji}"
+          class="avatar-btn btn-game min-h-[44px] rounded-xl border-2 text-xl sm:text-2xl flex items-center justify-center transition ${
+            active
+              ? "bg-indigo-100 border-indigo-500 ring-2 ring-indigo-200 scale-105 shadow-sm"
+              : "bg-slate-50 hover:bg-indigo-50/70 border-slate-200"
+          }">
+          ${emoji}
+        </button>
+      `;
+    }).join("");
+
+    if (dom.selectedAvatarPreview) {
+      dom.selectedAvatarPreview.textContent = `${state.playerAvatar} Đang chọn`;
+    }
+
+    dom.avatarSelector.querySelectorAll(".avatar-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = btn.dataset.avatar;
+        if (!picked || !AVATAR_CHOICES.includes(picked)) return;
+        sound.playClick();
+        state.playerAvatar = picked;
+        safeStorageSet(STORAGE_KEYS.PLAYER_AVATAR, picked);
+        renderAvatarSelector();
       });
     });
   }
@@ -1667,6 +1674,7 @@
   }
 
   function renderModeCards() {
+    const unit = getSelectedUnit();
     const styleMap = {
       "speed-match": "bg-emerald-50/90 border-emerald-500 ring-2 ring-emerald-200",
       "audio-spelling": "bg-fuchsia-50/90 border-fuchsia-500 ring-2 ring-fuchsia-200",
@@ -1677,43 +1685,16 @@
     dom.modeCards.forEach((card) => {
       const mode = card.dataset.mode;
       const active = mode === state.selectedMode;
-      card.className = `mode-card btn-game text-left p-4 min-h-[84px] rounded-2xl border-2 border-b-4 transition flex flex-col justify-between gap-2.5 shadow-sm ${
-        active
+      const playable = isUnitPlayableForMode(unit, mode);
+      card.disabled = !playable;
+      card.className = `mode-card btn-game text-left p-3.5 sm:p-4 min-h-[64px] rounded-2xl border-2 border-b-4 transition flex items-center gap-3 shadow-sm ${
+        !playable
+          ? "bg-slate-100 border-slate-200 opacity-50 cursor-not-allowed"
+          : active
           ? styleMap[mode]
-          : "bg-slate-50/80 hover:bg-white border-slate-200"
+          : "bg-white hover:bg-slate-50 border-slate-200"
       }`;
     });
-  }
-
-  function showModeSelectionReminder() {
-    const reminder = "Con hãy lật thẻ học từ hoặc chọn một trò chơi ở Bước 3 trước nhé!";
-    if (dom.modeError) {
-      dom.modeError.classList.remove("hidden");
-      renderIcons(dom.modeError);
-    }
-    if (dom.modeSelector) {
-      dom.modeSelector.classList.add("animate-shake");
-      setTimeout(() => dom.modeSelector.classList.remove("animate-shake"), 400);
-      dom.modeSelector.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    showGlobalToast(reminder);
-    sound.playWrong();
-  }
-
-  function clearModeSelectionReminder() {
-    if (dom.modeError) {
-      dom.modeError.classList.add("hidden");
-    }
-  }
-
-  function updateStartButtonState() {
-    const unit = getSelectedUnit();
-    if (!state.selectedMode) {
-      dom.btnStartGame.disabled = !unit;
-      return;
-    }
-    const playable = isUnitPlayableForMode(unit, state.selectedMode);
-    dom.btnStartGame.disabled = !playable;
   }
 
   /* --------------------------------------------------------------------------
@@ -1809,25 +1790,23 @@
     const unit = isMistakeLoop ? practiceConfig.unit : getSelectedUnit();
     const pace = isMistakeLoop ? "practice" : "timed";
 
-    if (!isMistakeLoop && !mode) {
-      showModeSelectionReminder();
-      return;
-    }
-    clearModeSelectionReminder();
+    if (!isMistakeLoop && !mode) return;
 
     let playerLabel = state.playerName;
     if (!isMistakeLoop && !isTeamMode) {
       const name = dom.inputPlayerName.value.trim();
       if (!name) {
         dom.nameError.classList.remove("hidden");
-        dom.inputPlayerName.focus();
-        dom.inputPlayerName.classList.add("animate-shake", "border-rose-400");
-        setTimeout(() => dom.inputPlayerName.classList.remove("animate-shake"), 400);
+        dom.inputPlayerName.classList.add("animate-shake", "border-rose-500", "ring-4", "ring-rose-100");
+        dom.inputPlayerName.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => dom.inputPlayerName.focus(), 180);
+        setTimeout(() => dom.inputPlayerName.classList.remove("animate-shake"), 450);
+        showGlobalToast("Con nhập Họ tên & Lớp ở Bước 1 trước nhé!");
         sound.playWrong();
         return;
       }
       dom.nameError.classList.add("hidden");
-      dom.inputPlayerName.classList.remove("border-rose-400");
+      dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
       state.playerName = name;
       safeStorageSet(STORAGE_KEYS.PLAYER_NAME, name);
       playerLabel = name;
@@ -2262,7 +2241,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5">
         <div class="space-y-1.5 flex-1 min-w-0">
           <div class="flex items-center gap-2 font-black text-base sm:text-xl ${
-            isCorrect ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"
+            isCorrect ? "text-emerald-700" : "text-rose-700"
           }">
             <i data-lucide="${isCorrect ? "check-circle-2" : "alert-circle"}" class="w-6 h-6 shrink-0"></i>
             <span>${escapeHtml(title)}</span>
@@ -4400,6 +4379,7 @@
       mode: g.mode
     });
     let highlightEntryId = null;
+    let localEntryId = null;
     let shouldSubmitCloud = false;
     dom.resLbNote.classList.add("hidden");
 
@@ -4414,9 +4394,11 @@
       dom.resLbNote.classList.remove("hidden");
     } else {
       const entryId = `entry-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      localEntryId = entryId;
       const lbResult = leaderboard.addEntry({
         id: entryId,
         name: state.playerName,
+        avatar: state.playerAvatar,
         grade: g.grade,
         unitId: g.unit.id,
         unitTitle: g.unit.title,
@@ -4488,8 +4470,8 @@
     } else {
       dom.resultTeamBanner.classList.add("hidden");
       dom.resultPlayerTitle.textContent = g.isMistakeLoop
-        ? `Hoàn thành ôn lỗi sai, ${state.playerName}!`
-        : `Chúc mừng ${state.playerName}!`;
+        ? `${state.playerAvatar} Hoàn thành ôn lỗi sai, ${state.playerName}!`
+        : `${state.playerAvatar} Chúc mừng ${state.playerName}!`;
     }
 
     dom.resultMetaSubtitle.textContent = `Khối ${g.grade} • ${g.unit.title} • ${MODE_META[g.mode].name}${
@@ -4597,7 +4579,7 @@
     switchScreen("result");
     renderIcons(dom.screenResult);
 
-    syncResultLeaderboard(g, accuracy, shouldSubmitCloud);
+    syncResultLeaderboard(g, accuracy, shouldSubmitCloud, localEntryId);
   }
 
   function canBuildPracticeFromGame(g) {
@@ -4670,7 +4652,39 @@
     return found ? found.title : unitId;
   }
 
-  async function syncResultLeaderboard(g, accuracy, shouldSubmitCloud) {
+  function buildSheetRowPayload({
+    id,
+    createdAt,
+    student_name,
+    avatar,
+    grade,
+    unit,
+    mode,
+    score,
+    accuracy,
+    time_seconds
+  }) {
+    const sb = window.VGASupabase;
+    const formattedTime =
+      sb && typeof sb.formatDateTimeVN === "function"
+        ? sb.formatDateTimeVN(createdAt || Date.now())
+        : "";
+    return {
+      id: String(id || ""),
+      created_at_vn: formattedTime,
+      student_name: String(student_name || "").trim() || "Ẩn danh",
+      avatar: String(avatar || "").trim() || "🎓",
+      grade: String(grade || ""),
+      unit: String(unit || ""),
+      mode: String(mode || ""),
+      mode_label: MODE_META[mode]?.name || String(mode || ""),
+      score: Math.round(Number(score) || 0),
+      accuracy: Math.max(0, Math.min(100, Math.round(Number(accuracy) || 0))),
+      time_seconds: Math.max(0, Math.round(Number(time_seconds) || 0))
+    };
+  }
+
+  async function syncResultLeaderboard(g, accuracy, shouldSubmitCloud, localEntryId = null) {
     const seq = ++state.resLbFetchSeq;
     const sb = window.VGASupabase;
 
@@ -4689,6 +4703,7 @@
     if (shouldSubmitCloud) {
       const submitRes = await sb.submitLeaderboardEntry({
         student_name: state.playerName,
+        avatar: state.playerAvatar,
         grade: String(g.grade),
         unit: String(g.unit.id),
         mode: String(g.mode),
@@ -4698,6 +4713,23 @@
       });
       if (submitRes && !submitRes.ok) {
         submitFailedRes = submitRes;
+      }
+
+      // Đẩy ngầm 1 bản ghi sang Google Sheets (không chặn giao diện)
+      if (typeof sb.pushRecordToGoogleSheets === "function") {
+        const sheetRow = buildSheetRowPayload({
+          id: submitRes?.id || localEntryId || `local-${Date.now()}`,
+          createdAt: submitRes?.created_at || Date.now(),
+          student_name: state.playerName,
+          avatar: state.playerAvatar,
+          grade: String(g.grade),
+          unit: String(g.unit.id),
+          mode: String(g.mode),
+          score: g.score,
+          accuracy,
+          time_seconds: g.elapsedSec
+        });
+        sb.pushRecordToGoogleSheets(sheetRow).catch(() => {});
       }
     }
 
@@ -4771,6 +4803,7 @@
               ${rankBadgeHtml}
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
+                  <span class="text-lg sm:text-xl leading-none shrink-0" aria-hidden="true">${escapeHtml(entry.avatar || "🎓")}</span>
                   <span class="font-black text-slate-900 text-sm sm:text-base truncate">${escapeHtml(entry.name)}</span>
                   ${
                     isHighlight
@@ -5152,6 +5185,7 @@
               </span>
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-base sm:text-lg leading-none shrink-0" aria-hidden="true">${escapeHtml(entry.avatar || "🎓")}</span>
                   <span class="font-black text-sm sm:text-base text-slate-900 break-words">${escapeHtml(entry.student_name)}</span>
                   ${
                     entry._isDuplicate
@@ -5369,13 +5403,7 @@
       switchScreen("lobby");
     });
 
-    dom.btnToggleTheme.addEventListener("click", () => {
-      settings.darkMode = !settings.darkMode;
-      saveSettings();
-      updateHeaderControls();
-      sound.playClick();
-      showGlobalToast(settings.darkMode ? "Đã bật Dark Mode dịu mắt" : "Đã chuyển về Light Mode");
-    });
+
 
     dom.btnLobbyLeaderboard.addEventListener("click", () =>
       openLeaderboardModal(state.selectedGrade, state.selectedUnitId || "all", state.selectedMode || "all")
@@ -5429,10 +5457,10 @@
         state.matchType = "team";
         renderMatchTypeUI();
         closeTeacherPanel();
-        if (state.screen === "lobby" && state.selectedMode && !dom.btnStartGame.disabled) {
+        if (state.screen === "lobby" && state.selectedMode && isUnitPlayableForMode(getSelectedUnit(), state.selectedMode)) {
           startGame();
         } else {
-          showGlobalToast("Đã bật chế độ Đấu Đội! Hãy chọn một trò chơi ở Bước 3 để bắt đầu.");
+          showGlobalToast("Đã bật chế độ Đấu Đội! Chạm trực tiếp một trò chơi ở Bước 3 để bắt đầu.");
         }
       });
     }
@@ -5457,9 +5485,17 @@
         dom.inputPlayerName.classList.remove("border-rose-400");
       }
     });
+    dom.inputPlayerName.addEventListener("input", () => {
+      if (dom.inputPlayerName.value.trim()) {
+        dom.inputPlayerName.classList.remove("ring-4", "ring-rose-100");
+      }
+    });
     dom.inputPlayerName.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !dom.btnStartGame.disabled && !isAnyModalOpen()) {
-        startGame();
+      if (e.key === "Enter" && !isAnyModalOpen()) {
+        dom.inputPlayerName.blur();
+        if (dom.step3Card) {
+          dom.step3Card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
       }
     });
 
@@ -5467,21 +5503,24 @@
       sound.playClick();
       state.selectedUnitId = dom.selectUnit.value;
       syncLobbyActionAvailability();
-      updateStartButtonState();
+      renderModeCards();
     });
 
     dom.modeCards.forEach((card) => {
       card.addEventListener("click", () => {
-        sound.playClick();
-        state.selectedMode = card.dataset.mode;
-        clearModeSelectionReminder();
+        const mode = card.dataset.mode;
+        const unit = getSelectedUnit();
+        if (!isUnitPlayableForMode(unit, mode)) {
+          sound.playWrong();
+          showGlobalToast("Bài học này chưa có dữ liệu cho hoạt động này!");
+          return;
+        }
+        state.selectedMode = mode;
         renderModeCards();
         syncLobbyActionAvailability();
-        updateStartButtonState();
+        startGame();
       });
     });
-
-    dom.btnStartGame.addEventListener("click", () => startGame());
 
     // Arena controls
     dom.btnTeamSwap.addEventListener("click", () => {
@@ -5692,6 +5731,137 @@
       dom.btnTcLbRefresh.addEventListener("click", () => {
         sound.playClick();
         loadTeacherLeaderboard();
+      });
+    }
+
+    if (dom.btnTcSyncSheets) {
+      dom.btnTcSyncSheets.addEventListener("click", async () => {
+        const rawList = Array.isArray(state.tcLbRawEntries) ? state.tcLbRawEntries : [];
+        const searchKey = normalizeTeacherStudentKey(state.tcLbSearch);
+        const filteredRows = searchKey
+          ? rawList.filter((entry) => normalizeTeacherStudentKey(entry.student_name).includes(searchKey))
+          : rawList;
+
+        if (!filteredRows.length) {
+          showGlobalToast("Không có bản ghi nào để đồng bộ sang Google Sheets.");
+          return;
+        }
+        const sb = window.VGASupabase;
+        if (!sb || typeof sb.syncRowsToGoogleSheets !== "function") {
+          showGlobalToast("Chức năng đồng bộ Google Sheets chưa sẵn sàng.");
+          return;
+        }
+
+        sound.playClick();
+        const prevHtml = dom.btnTcSyncSheets.innerHTML;
+        dom.btnTcSyncSheets.disabled = true;
+        dom.btnTcSyncSheets.textContent = `Đang đồng bộ (${filteredRows.length})...`;
+        try {
+          const payloadRows = filteredRows.map((entry) =>
+            buildSheetRowPayload({
+              id: entry.id,
+              createdAt: entry.created_at,
+              student_name: entry.student_name,
+              avatar: entry.avatar,
+              grade: entry.grade,
+              unit: entry.unit,
+              mode: entry.mode,
+              score: entry.score,
+              accuracy: entry.accuracy,
+              time_seconds: entry.time_seconds
+            })
+          );
+          const res = await sb.syncRowsToGoogleSheets(payloadRows);
+          if (res && res.ok) {
+            showGlobalToast(`Đã gửi ${payloadRows.length} bản ghi sang Google Sheets!`);
+          } else {
+            showGlobalToast("Không thể gửi sang Google Sheets (kiểm tra mạng).");
+          }
+        } finally {
+          dom.btnTcSyncSheets.disabled = false;
+          dom.btnTcSyncSheets.innerHTML = prevHtml;
+          renderIcons(dom.btnTcSyncSheets);
+        }
+      });
+    }
+
+    if (dom.btnTcExportCsv) {
+      dom.btnTcExportCsv.addEventListener("click", () => {
+        const rawList = Array.isArray(state.tcLbRawEntries) ? state.tcLbRawEntries : [];
+        const searchKey = normalizeTeacherStudentKey(state.tcLbSearch);
+        const filteredRows = searchKey
+          ? rawList.filter((entry) => normalizeTeacherStudentKey(entry.student_name).includes(searchKey))
+          : rawList;
+
+        if (!filteredRows.length) {
+          showGlobalToast("Không có bản ghi nào để xuất file CSV.");
+          return;
+        }
+
+        sound.playClick();
+        const escCsv = (val) => {
+          const s = String(val ?? "");
+          return `"${s.replace(/"/g, '""')}"`;
+        };
+        const headers = [
+          "STT",
+          "Mã bản ghi",
+          "Thời gian",
+          "Avatar",
+          "Họ tên & Lớp",
+          "Khối",
+          "Unit",
+          "Chế độ",
+          "Điểm",
+          "Chính xác (%)",
+          "Thời gian (giây)"
+        ];
+        const lines = [headers.map(escCsv).join(",")];
+        filteredRows.forEach((entry, idx) => {
+          const row = buildSheetRowPayload({
+            id: entry.id,
+            createdAt: entry.created_at,
+            student_name: entry.student_name,
+            avatar: entry.avatar,
+            grade: entry.grade,
+            unit: entry.unit,
+            mode: entry.mode,
+            score: entry.score,
+            accuracy: entry.accuracy,
+            time_seconds: entry.time_seconds
+          });
+          lines.push(
+            [
+              idx + 1,
+              row.id,
+              row.created_at_vn,
+              row.avatar,
+              row.student_name,
+              row.grade,
+              row.unit,
+              row.mode_label,
+              row.score,
+              row.accuracy,
+              row.time_seconds
+            ]
+              .map(escCsv)
+              .join(",")
+          );
+        });
+
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const now = new Date();
+        const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `bang-xep-hang-vga-${stamp}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showGlobalToast(`Đã tải file CSV (${filteredRows.length} dòng)!`);
       });
     }
 
@@ -5928,12 +6098,11 @@
   function init() {
     normalizeBuiltinAppData();
     applyUrlParams();
-    updateHeaderControls();
     renderMatchTypeUI();
+    renderAvatarSelector();
     renderGradeSelector();
     renderUnitSelector();
     renderModeCards();
-    updateStartButtonState();
     bindEvents();
     initInAppBrowserRescue();
 
@@ -5943,7 +6112,11 @@
         speech,
         renderIcons,
         showToast: showGlobalToast,
-        onStartFromFlashcards: () => startGame()
+        onStartFromFlashcards: () => {
+          if (dom.step3Card) {
+            dom.step3Card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
       });
     }
 

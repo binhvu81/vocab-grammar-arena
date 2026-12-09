@@ -577,18 +577,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Biểu ngữ khi Giáo viên bật Đấu Đội (trong Chế độ Giáo viên) -->
-          <div id="lobby-team-banner" class="hidden p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 text-indigo-900 font-extrabold text-sm sm:text-base">
-              <i data-lucide="swords" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-              <span id="lobby-team-banner-text">Đang bật Đấu Đội: Đội A vs Đội B</span>
-            </div>
-            <button id="btn-exit-team-mode" type="button"
-              class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-extrabold text-sm whitespace-nowrap transition">
-              Chuyển về Cá nhân
-            </button>
-          </div>
         </div>
 
         <!-- BƯỚC 2: CHỌN BÀI HỌC (KHỐI 6-9 VÀ UNIT) -->
@@ -800,26 +788,8 @@
         </div>
       </div>
 
-      <!-- Cụm trung tâm thi đấu: Bảng tỷ số Đấu Đội nằm sát ngay trên khung câu hỏi -->
+      <!-- Khu vực thi đấu chính -->
       <div id="arena-play-cluster" class="space-y-1.5 sm:space-y-2">
-        <!-- Bảng điểm Đối đầu 2 Đội (Baamboozle Style - chỉ hiện khi Đấu Đội) -->
-        <div id="arena-team-bar" class="hidden grid grid-cols-11 gap-2 sm:gap-3 items-stretch">
-          <div id="team-a-card" class="col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 border-sky-300 transition-all">
-            <!-- Render động từ app.js -->
-          </div>
-          <div class="col-span-1 flex flex-col items-center justify-center gap-1">
-            <span class="text-xs sm:text-base lg:text-lg font-black text-slate-500">VS</span>
-            <button id="btn-team-swap" type="button" title="Đổi lượt đội đang trả lời"
-              class="btn-game w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-700 border border-slate-300 flex items-center justify-center">
-              <i data-lucide="repeat" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-            </button>
-          </div>
-          <div id="team-b-card" class="col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 border-rose-300 transition-all">
-            <!-- Render động từ app.js -->
-          </div>
-        </div>
-
-        <!-- Khu vực thi đấu chính -->
         <div id="arena-stage" class="card-base bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-7 shadow-game border-2 border-slate-100 min-h-[300px]">
           <!-- Nội dung từng chế độ chơi sẽ được render tại đây -->
         </div>
@@ -890,11 +860,6 @@
         </div>
       </div>
 
-      <!-- Bảng Tổng kết So sánh 2 Đội (chỉ hiện trong Chế độ Đấu Đội) -->
-      <div id="result-team-banner" class="hidden card-base bg-white rounded-3xl p-5 sm:p-6 shadow-game border-2 border-indigo-200">
-        <!-- Render động từ app.js -->
-      </div>
-
       <!-- 2 Cột dưới: Ôn tập câu làm sai & Bảng Xếp Hạng Lớp -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 card-base bg-white rounded-3xl p-5 sm:p-6 shadow-game border-2 border-slate-100">
@@ -960,6 +925,11 @@
           <span>Hệ thống luyện tập độc quyền</span>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 4: KIỂM TRA BÀI CŨ (CHẾ ĐỘ MÁY CHIẾU GIÁO VIÊN) ==================== -->
+    <section id="screen-oral-check" class="hidden max-w-4xl mx-auto space-y-4 sm:space-y-5">
+      <!-- Render động từ app.js -->
     </section>
 
   </main>
@@ -1120,7 +1090,7 @@
     </div>
   </div>
 
-  <!-- ===================== MODAL BẢNG ĐIỀU KHIỂN GIÁO VIÊN (2 TAB: ĐẤU ĐỘI & QUẢN LÝ BXH) ===================== -->
+  <!-- ===================== MODAL BẢNG ĐIỀU KHIỂN GIÁO VIÊN (2 TAB: KIỂM TRA BÀI CŨ & QUẢN LÝ BXH) ===================== -->
   <div id="modal-teacher-panel" class="hidden modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-slate-900/60 backdrop-blur-sm">
     <div class="card-base bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border-2 border-slate-100 overflow-hidden animate-pop">
       <div class="px-4 sm:px-6 py-4 bg-gradient-to-r from-slate-800 via-indigo-900 to-violet-900 text-white flex items-center justify-between gap-3">
@@ -1130,7 +1100,7 @@
           </div>
           <div class="min-w-0">
             <h3 class="font-black text-lg sm:text-xl leading-tight truncate">Chế độ Giáo viên</h3>
-            <p class="text-xs font-bold text-indigo-200 truncate">Đấu Đội (Máy chiếu) • Quản lý Bảng xếp hạng Supabase</p>
+            <p class="text-xs font-bold text-indigo-200 truncate">Kiểm tra bài cũ (Máy chiếu) • Quản lý Bảng xếp hạng Supabase</p>
           </div>
         </div>
         <button id="btn-close-teacher-panel" type="button" aria-label="Đóng bảng điều khiển giáo viên"
@@ -1139,17 +1109,16 @@
         </button>
       </div>
 
-      <!-- Thanh chuyển Tab: Đấu Đội (Máy chiếu) | Quản lý BXH -->
+      <!-- Thanh chuyển Tab: Kiểm tra bài cũ | Quản lý BXH -->
       <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
-        <button id="btn-tc-tab-team" type="button" data-tc-tab="team"
+        <button id="btn-tc-tab-oral" type="button" data-tc-tab="oral"
           class="btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 bg-indigo-600 text-white border-indigo-700 shadow-sm transition">
-          <i data-lucide="swords" class="w-4 h-4 shrink-0"></i>
-          <span>Đấu Đội (Máy chiếu)</span>
+          <span>🎓 Kiểm tra bài cũ</span>
         </button>
         <button id="btn-tc-tab-lb" type="button" data-tc-tab="lb"
           class="btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 bg-white hover:bg-indigo-50 text-slate-700 border-slate-200 transition">
           <i data-lucide="trophy" class="w-4 h-4 shrink-0 text-amber-500"></i>
-          <span>Quản lý BXH</span>
+          <span>🏆 Quản lý BXH</span>
           <span id="tc-tab-lb-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">0</span>
         </button>
       </div>
@@ -1157,51 +1126,98 @@
       <!-- Nội dung các Tab -->
       <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5">
 
-        <!-- TAB 1: ĐẤU ĐỘI (MÁY CHIẾU - ĐỘI A VS ĐỘI B) -->
-        <div id="tc-panel-team" class="space-y-4">
-          <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 space-y-4">
-            <div class="flex items-center gap-2">
-              <i data-lucide="swords" class="w-5 h-5 text-indigo-600 shrink-0"></i>
-              <div>
-                <h4 class="font-black text-sm sm:text-base text-slate-900">Đấu Đội (Máy chiếu — Đội A vs Đội B)</h4>
-                <p class="text-xs font-bold text-indigo-900/80">Bật chế độ 2 đội tranh tài trên lớp kèm luật Cướp điểm.</p>
+        <!-- TAB 1: KIỂM TRA BÀI CŨ (MÁY CHIẾU LỚP HỌC - CÔ LẬP DỮ LIỆU) -->
+        <div id="tc-panel-oral" class="space-y-4">
+          <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border-2 border-indigo-200 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg shrink-0" aria-hidden="true">🎓</span>
+                <div>
+                  <h4 class="font-black text-sm sm:text-base text-slate-900">Kiểm tra bài cũ trên lớp (Chế độ Máy chiếu)</h4>
+                  <p class="text-xs font-bold text-indigo-900/80">Gọi học sinh trả lời miệng hoặc chạm đáp án — không ghi lên BXH hay ảnh hưởng SRS.</p>
+                </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="btn-match-solo" type="button"
-                class="btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 bg-indigo-600 text-white border-indigo-700">
-                <i data-lucide="user" class="w-4 h-4"></i>
-                <span>Cá nhân (Mặc định)</span>
-              </button>
-              <button id="btn-match-team" type="button"
-                class="btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50">
-                <i data-lucide="swords" class="w-4 h-4"></i>
-                <span>Đội A vs Đội B</span>
-              </button>
-            </div>
-
-            <div id="team-names-wrap" class="hidden space-y-3 p-3.5 rounded-2xl bg-white border-2 border-indigo-100">
-              <div class="text-xs font-black text-indigo-800 uppercase tracking-wider">Đặt tên 2 Đội đối đầu</div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="input-team-a" class="block text-xs font-extrabold text-sky-700 mb-1">Tên Đội 1</label>
-                  <input id="input-team-a" type="text" maxlength="20" value="Đội A"
-                    class="w-full px-3 py-2.5 rounded-xl border-2 border-sky-200 focus:border-sky-500 outline-none text-sm font-black text-slate-800 bg-white" />
-                </div>
-                <div>
-                  <label for="input-team-b" class="block text-xs font-extrabold text-rose-700 mb-1">Tên Đội 2</label>
-                  <input id="input-team-b" type="text" maxlength="20" value="Đội B"
-                    class="w-full px-3 py-2.5 rounded-xl border-2 border-rose-200 focus:border-rose-500 outline-none text-sm font-black text-slate-800 bg-white" />
+            <!-- Chọn Khối & Unit -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-5 space-y-1.5">
+                <div class="text-xs font-extrabold text-slate-600">Chọn Khối (6–9)</div>
+                <div id="tc-oral-grade-selector" class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-oral-grade="6" class="oral-grade-btn btn-game py-2 rounded-xl border-2 font-black text-sm bg-white text-slate-700 border-slate-200">K6</button>
+                  <button type="button" data-oral-grade="7" class="oral-grade-btn btn-game py-2 rounded-xl border-2 font-black text-sm bg-white text-slate-700 border-slate-200">K7</button>
+                  <button type="button" data-oral-grade="8" class="oral-grade-btn btn-game py-2 rounded-xl border-2 font-black text-sm bg-indigo-600 text-white border-indigo-700">K8</button>
+                  <button type="button" data-oral-grade="9" class="oral-grade-btn btn-game py-2 rounded-xl border-2 font-black text-sm bg-white text-slate-700 border-slate-200">K9</button>
                 </div>
               </div>
 
-              <button id="btn-tc-start-team" type="button"
-                class="btn-game w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white border-2 border-emerald-600 border-b-4 font-black text-sm shadow-md">
-                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                <span>Áp dụng &amp; Vào Đấu Đội ngay</span>
-              </button>
+              <div class="sm:col-span-7 space-y-1.5">
+                <label for="tc-oral-unit" class="block text-xs font-extrabold text-slate-600">Chọn Unit / Tổng ôn</label>
+                <select id="tc-oral-unit"
+                  class="w-full min-h-[42px] px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-indigo-500 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none">
+                  <!-- Render động từ app.js -->
+                </select>
+              </div>
             </div>
+
+            <!-- Loại câu hỏi -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-extrabold text-slate-600">Loại câu hỏi</div>
+              <div id="tc-oral-type-selector" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-oral-type="mixed"
+                  class="oral-type-btn btn-game py-2.5 px-3 rounded-xl border-2 font-black text-xs sm:text-sm bg-indigo-600 text-white border-indigo-700 shadow-sm">
+                  Hỗn hợp (Từ + Ngữ pháp + Câu)
+                </button>
+                <button type="button" data-oral-type="vocab"
+                  class="oral-type-btn btn-game py-2.5 px-3 rounded-xl border-2 font-extrabold text-xs sm:text-sm bg-white text-slate-700 border-slate-200 hover:bg-indigo-50">
+                  Chỉ Từ vựng
+                </button>
+                <button type="button" data-oral-type="grammar"
+                  class="oral-type-btn btn-game py-2.5 px-3 rounded-xl border-2 font-extrabold text-xs sm:text-sm bg-white text-slate-700 border-slate-200 hover:bg-indigo-50">
+                  Chỉ Ngữ pháp &amp; Câu
+                </button>
+              </div>
+            </div>
+
+            <!-- Số lượng câu & Đồng hồ mỗi câu -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-slate-600">Số lượng câu</div>
+                <div id="tc-oral-count-selector" class="grid grid-cols-2 gap-2">
+                  <button type="button" data-oral-count="5"
+                    class="oral-count-btn btn-game py-2.5 px-3 rounded-xl border-2 font-black text-xs sm:text-sm bg-indigo-600 text-white border-indigo-700 shadow-sm">
+                    5 câu
+                  </button>
+                  <button type="button" data-oral-count="10"
+                    class="oral-count-btn btn-game py-2.5 px-3 rounded-xl border-2 font-extrabold text-xs sm:text-sm bg-white text-slate-700 border-slate-200 hover:bg-indigo-50">
+                    10 câu
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-slate-600">Đồng hồ mỗi câu</div>
+                <div id="tc-oral-timer-selector" class="grid grid-cols-3 gap-2">
+                  <button type="button" data-oral-timer="0"
+                    class="oral-timer-btn btn-game py-2.5 px-2 rounded-xl border-2 font-black text-xs sm:text-sm bg-indigo-600 text-white border-indigo-700 shadow-sm">
+                    Không giới hạn
+                  </button>
+                  <button type="button" data-oral-timer="15"
+                    class="oral-timer-btn btn-game py-2.5 px-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm bg-white text-slate-700 border-slate-200 hover:bg-indigo-50">
+                    15 giây
+                  </button>
+                  <button type="button" data-oral-timer="20"
+                    class="oral-timer-btn btn-game py-2.5 px-2 rounded-xl border-2 font-extrabold text-xs sm:text-sm bg-white text-slate-700 border-slate-200 hover:bg-indigo-50">
+                    20 giây
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-tc-start-oral" type="button"
+              class="btn-game w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white border-2 border-emerald-700 border-b-4 font-black text-base shadow-md">
+              <span>🚀 Bắt đầu Kiểm tra bài cũ</span>
+            </button>
           </div>
         </div>
 

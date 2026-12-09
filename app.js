@@ -1418,9 +1418,6 @@
     modalLbPeriod: "week", // "week" | "all"
     tcLbPeriod: "week", // "week" | "all"
     streakSyncSeq: 0,
-    matchType: "solo", // solo | team
-    teamAName: "Đội A",
-    teamBName: "Đội B",
     selectedGrade: "8",
     selectedUnitId: "g8-u7",
     selectedMode: null,
@@ -1429,7 +1426,15 @@
     modalLbMode: "all",
     lbFetchSeq: 0,
     resLbFetchSeq: 0,
-    teacherTab: "team",
+    teacherTab: "oral", // "oral" | "lb"
+    oralConfig: {
+      grade: "8",
+      unitId: "g8-u7",
+      type: "mixed", // "mixed" | "vocab" | "grammar"
+      count: 5, // 5 | 10
+      timerSec: 0 // 0 | 15 | 20
+    },
+    oralCheck: null,
     tcLbGrade: "all",
     tcLbUnit: "all",
     tcLbMode: "all",
@@ -1459,19 +1464,14 @@
     screenLobby: document.getElementById("screen-lobby"),
     screenArena: document.getElementById("screen-arena"),
     screenResult: document.getElementById("screen-result"),
+    screenOralCheck: document.getElementById("screen-oral-check"),
 
     lobbyNotice: document.getElementById("lobby-notice"),
     lobbyNoticeIcon: document.getElementById("lobby-notice-icon"),
     lobbyNoticeText: document.getElementById("lobby-notice-text"),
     btnCloseLobbyNotice: document.getElementById("btn-close-lobby-notice"),
 
-    btnMatchSolo: document.getElementById("btn-match-solo"),
-    btnMatchTeam: document.getElementById("btn-match-team"),
     soloNameWrap: document.getElementById("solo-name-wrap"),
-    lobbyTeamBanner: document.getElementById("lobby-team-banner"),
-    lobbyTeamBannerText: document.getElementById("lobby-team-banner-text"),
-    btnExitTeamMode: document.getElementById("btn-exit-team-mode"),
-    teamNamesWrap: document.getElementById("team-names-wrap"),
     dqStreakBadge: document.getElementById("dq-streak-badge"),
     dqShieldBadge: document.getElementById("dq-shield-badge"),
     dqChipVocab: document.getElementById("dq-chip-vocab"),
@@ -1518,9 +1518,6 @@
     btnSavePlayerName: document.getElementById("btn-save-player-name"),
     avatarSelector: document.getElementById("avatar-selector"),
     selectedAvatarPreview: document.getElementById("selected-avatar-preview"),
-    inputTeamA: document.getElementById("input-team-a"),
-    inputTeamB: document.getElementById("input-team-b"),
-    btnTcStartTeam: document.getElementById("btn-tc-start-team"),
     nameError: document.getElementById("name-error"),
     gradeSelector: document.getElementById("grade-selector"),
     selectUnit: document.getElementById("select-unit"),
@@ -1529,11 +1526,6 @@
     modeSelector: document.getElementById("mode-selector"),
     modeCards: document.querySelectorAll(".mode-card"),
     btnLobbyLeaderboard: document.getElementById("btn-lobby-leaderboard"),
-
-    arenaTeamBar: document.getElementById("arena-team-bar"),
-    teamACard: document.getElementById("team-a-card"),
-    teamBCard: document.getElementById("team-b-card"),
-    btnTeamSwap: document.getElementById("btn-team-swap"),
 
     btnQuitArena: document.getElementById("btn-quit-arena"),
     hudModeTitle: document.getElementById("hud-mode-title"),
@@ -1559,7 +1551,6 @@
     resultRankBadge: document.getElementById("result-rank-badge"),
     resultPlayerTitle: document.getElementById("result-player-title"),
     resultMetaSubtitle: document.getElementById("result-meta-subtitle"),
-    resultTeamBanner: document.getElementById("result-team-banner"),
     resTotalScore: document.getElementById("res-total-score"),
     resAccuracy: document.getElementById("res-accuracy"),
     resCorrectCount: document.getElementById("res-correct-count"),
@@ -1609,11 +1600,17 @@
 
     modalTeacherPanel: document.getElementById("modal-teacher-panel"),
     btnCloseTeacherPanel: document.getElementById("btn-close-teacher-panel"),
-    btnTcTabTeam: document.getElementById("btn-tc-tab-team"),
+    btnTcTabOral: document.getElementById("btn-tc-tab-oral"),
     btnTcTabLb: document.getElementById("btn-tc-tab-lb"),
     tcTabLbBadge: document.getElementById("tc-tab-lb-badge"),
-    tcPanelTeam: document.getElementById("tc-panel-team"),
+    tcPanelOral: document.getElementById("tc-panel-oral"),
     tcPanelLb: document.getElementById("tc-panel-lb"),
+    tcOralGradeSelector: document.getElementById("tc-oral-grade-selector"),
+    tcOralUnit: document.getElementById("tc-oral-unit"),
+    tcOralTypeSelector: document.getElementById("tc-oral-type-selector"),
+    tcOralCountSelector: document.getElementById("tc-oral-count-selector"),
+    tcOralTimerSelector: document.getElementById("tc-oral-timer-selector"),
+    btnTcStartOral: document.getElementById("btn-tc-start-oral"),
     tcLbFilterGrade: document.getElementById("tc-lb-filter-grade"),
     tcLbFilterUnit: document.getElementById("tc-lb-filter-unit"),
     tcLbFilterMode: document.getElementById("tc-lb-filter-mode"),
@@ -1916,10 +1913,17 @@
   }
 
   function switchScreen(target) {
+    if (state.screen === "oral-check" && target !== "oral-check") {
+      if (typeof stopOralCheckTimer === "function") stopOralCheckTimer();
+      speech.stop();
+    }
     state.screen = target;
     dom.screenLobby.classList.toggle("hidden", target !== "lobby");
     dom.screenArena.classList.toggle("hidden", target !== "arena");
     dom.screenResult.classList.toggle("hidden", target !== "result");
+    if (dom.screenOralCheck) {
+      dom.screenOralCheck.classList.toggle("hidden", target !== "oral-check");
+    }
     if (target === "lobby") {
       renderDailyQuestAndStreak();
       renderSmartReviewCard();
@@ -2045,37 +2049,6 @@
   /* --------------------------------------------------------------------------
    * 5B. RENDER MÀN HÌNH 1: SẢNH CHỜ (LOBBY)
    * -------------------------------------------------------------------------- */
-  function renderMatchTypeUI() {
-    const isTeam = state.matchType === "team";
-    if (dom.btnMatchSolo) {
-      dom.btnMatchSolo.className = `btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 ${
-        !isTeam
-          ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
-          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50"
-      }`;
-    }
-    if (dom.btnMatchTeam) {
-      dom.btnMatchTeam.className = `btn-game py-3 px-3 rounded-2xl border-2 border-b-4 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 ${
-        isTeam
-          ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
-          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50"
-      }`;
-    }
-    if (dom.soloNameWrap) dom.soloNameWrap.classList.toggle("hidden", isTeam);
-    if (dom.teamNamesWrap) dom.teamNamesWrap.classList.toggle("hidden", !isTeam);
-    if (dom.lobbyTeamBanner) dom.lobbyTeamBanner.classList.toggle("hidden", !isTeam);
-    if (dom.mixedLessonCtaWrap) dom.mixedLessonCtaWrap.classList.toggle("hidden", isTeam);
-    if (isTeam && state.selectedMode === "mixed-lesson") {
-      state.selectedMode = null;
-    }
-    if (isTeam && dom.lobbyTeamBannerText) {
-      const teamA = (dom.inputTeamA?.value || "").trim() || "Đội A";
-      const teamB = (dom.inputTeamB?.value || "").trim() || "Đội B";
-      dom.lobbyTeamBannerText.textContent = `Đang bật Đấu Đội: ${teamA} vs ${teamB}`;
-    }
-    renderPlayerNameUI();
-  }
-
   function renderGradeSelector() {
     const grades = Object.keys(window.APP_DATA.grades);
     dom.gradeSelector.innerHTML = grades
@@ -2447,19 +2420,15 @@
   }
 
   function renderPlayerNameUI() {
-    const isTeam = state.matchType === "team";
-    const hasLocked = !isTeam && Boolean(state.playerName) && !state.isEditingName;
+    const hasLocked = Boolean(state.playerName) && !state.isEditingName;
     if (dom.soloNameLockedCard) dom.soloNameLockedCard.classList.toggle("hidden", !hasLocked);
     if (dom.soloNameEditWrap) dom.soloNameEditWrap.classList.toggle("hidden", hasLocked);
     if (dom.soloAvatarWrap) dom.soloAvatarWrap.classList.toggle("hidden", hasLocked);
-    if (dom.step1Header) dom.step1Header.classList.toggle("hidden", hasLocked || isTeam);
+    if (dom.step1Header) dom.step1Header.classList.toggle("hidden", hasLocked);
     if (dom.step1Card) {
       if (hasLocked) {
         dom.step1Card.className =
           "card-base bg-white rounded-2xl py-2.5 px-3.5 sm:py-3 sm:px-5 shadow-game border-2 border-indigo-100";
-      } else if (isTeam) {
-        dom.step1Card.className =
-          "card-base bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-game border-2 border-slate-100";
       } else {
         dom.step1Card.className =
           "card-base bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-game border-2 border-slate-100 space-y-3";
@@ -2605,10 +2574,6 @@
           return;
         }
         if (stage === "mixed") {
-          if (state.matchType === "team") {
-            showGlobalToast("Chuyển về chế độ Cá nhân để làm Kiểm tra Unit!");
-            return;
-          }
           state.selectedMode = "mixed-lesson";
           renderModeCards();
           startGame();
@@ -2824,38 +2789,22 @@
     updateHUD();
   }
 
-  function getActiveTeam() {
-    const g = state.game;
-    if (!g || !g.isTeamMode) return null;
-    return g.teams[g.activeTeam] || g.teams[0];
-  }
-
   function getActivePowerupCount() {
     const g = state.game;
-    if (!g) return 0;
-    return g.isTeamMode ? getActiveTeam().powerup5050 : g.powerup5050;
+    return g ? g.powerup5050 : 0;
   }
 
   function consumePowerup5050() {
     const g = state.game;
-    if (!g) return false;
-    if (g.isTeamMode) {
-      const team = getActiveTeam();
-      if (team.powerup5050 <= 0) return false;
-      team.powerup5050 -= 1;
-    } else {
-      if (g.powerup5050 <= 0) return false;
-      g.powerup5050 -= 1;
-    }
+    if (!g || g.powerup5050 <= 0) return false;
+    g.powerup5050 -= 1;
     updateHUD();
-    updateTeamScoreboard();
     return true;
   }
 
   function startGame(practiceConfig = null, { skipGrammarGuide = false } = {}) {
     const isMistakeLoop = Boolean(practiceConfig);
     const isSmartReview = Boolean(practiceConfig?.isSmartReview);
-    const isTeamMode = !isMistakeLoop && state.matchType === "team";
 
     const grade = isMistakeLoop ? practiceConfig.grade : state.selectedGrade;
     const mode = isMistakeLoop ? practiceConfig.mode : state.selectedMode;
@@ -2865,7 +2814,7 @@
     if (!isMistakeLoop && !mode) return;
 
     let playerLabel = state.playerName;
-    if (!isMistakeLoop && !isTeamMode) {
+    if (!isMistakeLoop) {
       const rawInput = state.isEditingName ? dom.inputPlayerName.value : (state.playerName || dom.inputPlayerName.value);
       const name = normalizeStudentName(rawInput);
       if (!name) {
@@ -2889,10 +2838,6 @@
       renderPlayerNameUI();
       syncStreakFromCloud();
       playerLabel = name;
-    } else if (isTeamMode) {
-      state.teamAName = (dom.inputTeamA.value || "").trim() || "Đội A";
-      state.teamBName = (dom.inputTeamB.value || "").trim() || "Đội B";
-      playerLabel = `${state.teamAName} vs ${state.teamBName}`;
     }
 
     if (!isUnitPlayableForMode(unit, mode)) return;
@@ -2948,7 +2893,6 @@
       isSmartReview,
       sessionMissedKeys: new Set(),
       isPractice: isMistakeLoop,
-      isTeamMode,
       pace, // "timed" | "practice"
       mode,
       grade,
@@ -2968,14 +2912,6 @@
       streak: 0,
       maxStreak: 0,
       powerup5050: 0,
-      teams: isTeamMode
-        ? [
-            { name: state.teamAName, score: 0, streak: 0, maxStreak: 0, correct: 0, wrong: 0, powerup5050: 0 },
-            { name: state.teamBName, score: 0, streak: 0, maxStreak: 0, correct: 0, wrong: 0, powerup5050: 0 }
-          ]
-        : [],
-      activeTeam: 0,
-      baseTurnTeam: 0,
       correctCount: 0,
       wrongCount: 0,
       completedCount: 0,
@@ -2993,14 +2929,12 @@
 
     const tagParts = [];
     if (isMistakeLoop) tagParts.push("Luyện lại lỗi sai 100%");
-    if (isTeamMode) tagParts.push("Đấu Đội");
 
     dom.hudModeTitle.textContent = `${MODE_META[mode].name} — ${MODE_META[mode].shortName}${
       tagParts.length ? ` [${tagParts.join(" • ")}]` : ""
     }`;
     dom.hudUnitSubtitle.textContent = `${playerLabel} • Khối ${grade} • ${unit.title}`;
 
-    dom.arenaTeamBar.classList.toggle("hidden", !isTeamMode);
     hideFeedback();
     switchScreen("arena");
 
@@ -3017,7 +2951,6 @@
     }
 
     updateHUD();
-    updateTeamScoreboard();
     startTimer();
   }
 
@@ -3064,84 +2997,43 @@
       showScorePopup("✓ Đã sửa (+0đ)");
       showAnswerReaction("happy");
       updateHUD();
-      updateTeamScoreboard();
       return;
     }
 
     const basePoints = TIMED_BASE_POINTS;
-    let currentStreak = 0;
+    g.streak += 1;
+    if (g.streak > g.maxStreak) g.maxStreak = g.streak;
+    const currentStreak = g.streak;
 
-    if (g.isTeamMode) {
-      const team = getActiveTeam();
-      team.streak += 1;
-      if (team.streak > team.maxStreak) team.maxStreak = team.streak;
-      if (team.streak > g.maxStreak) g.maxStreak = team.streak;
-      currentStreak = team.streak;
+    const mult = getMultiplier(currentStreak);
+    const gained = basePoints * mult;
+    g.score += gained;
+    g.correctCount += 1;
+    if (countAsCompleted) g.completedCount += 1;
 
-      const mult = getMultiplier(currentStreak);
-      const gained = basePoints * mult;
-      team.score += gained;
-      team.correct += 1;
-      g.score += gained;
-      g.correctCount += 1;
-      if (countAsCompleted) g.completedCount += 1;
-
-      if (currentStreak > 0 && currentStreak % 5 === 0) {
-        team.powerup5050 += 1;
-        showGlobalToast(`⚡ ${team.name} đạt Combo x${currentStreak}! Nhận Thẻ chiến thuật 50/50!`);
-      }
-
-      sound.playCorrect(currentStreak);
-      showScorePopup(`+${gained}${mult > 1 ? ` (x${mult}!)` : ""}`);
-    } else {
-      g.streak += 1;
-      if (g.streak > g.maxStreak) g.maxStreak = g.streak;
-      currentStreak = g.streak;
-
-      const mult = getMultiplier(currentStreak);
-      const gained = basePoints * mult;
-      g.score += gained;
-      g.correctCount += 1;
-      if (countAsCompleted) g.completedCount += 1;
-
-      if (currentStreak > 0 && currentStreak % 5 === 0) {
-        g.powerup5050 += 1;
-        showGlobalToast(`⚡ Combo x${currentStreak}! Tự động nhận quyền trợ giúp 50/50 cho câu tiếp theo!`);
-      }
-
-      sound.playCorrect(currentStreak);
-      showScorePopup(`+${gained}${mult > 1 ? ` (x${mult}!)` : ""}`);
+    if (currentStreak > 0 && currentStreak % 5 === 0) {
+      g.powerup5050 += 1;
+      showGlobalToast(`⚡ Combo x${currentStreak}! Tự động nhận quyền trợ giúp 50/50 cho câu tiếp theo!`);
     }
+
+    sound.playCorrect(currentStreak);
+    showScorePopup(`+${gained}${mult > 1 ? ` (x${mult}!)` : ""}`);
 
     showAnswerReaction("happy");
     updateHUD();
-    updateTeamScoreboard();
   }
 
   function applyHintPenalty(points = HINT_WORD_COST) {
     const g = state.game;
     if (!g) return;
-    if (g.isTeamMode) {
-      const team = getActiveTeam();
-      team.score = Math.max(0, team.score - points);
-      g.score = g.teams[0].score + g.teams[1].score;
-    } else {
-      g.score = Math.max(0, g.score - points);
-    }
+    g.score = Math.max(0, g.score - points);
     showScorePopup(`-${points}đ`, true);
     updateHUD();
-    updateTeamScoreboard();
   }
 
   function registerWrong(wrongRecord, sourceBucket = null, sourceObj = null, { countAsCompleted = true } = {}) {
     const g = state.game;
-    if (g.isTeamMode) {
-      const team = getActiveTeam();
-      team.streak = 0;
-      team.wrong += 1;
-    } else {
-      g.streak = 0;
-    }
+    g.streak = 0;
 
     g.wrongCount += 1;
     if (countAsCompleted) {
@@ -3157,7 +3049,7 @@
       g.rawWrongEntities[sourceBucket].set(sourceObj.id, sourceObj);
     }
 
-    if (!g.isTeamMode && sourceBucket && sourceObj) {
+    if (sourceBucket && sourceObj) {
       const srsKey = srs._entityKey(sourceBucket, sourceObj);
       if (srsKey) g.sessionMissedKeys.add(srsKey);
       srs.recordWrong(g.grade, sourceBucket, sourceObj);
@@ -3166,7 +3058,6 @@
     sound.playWrong();
     showAnswerReaction("sad");
     updateHUD();
-    updateTeamScoreboard();
   }
 
   function showScorePopup(text, isPenalty = false) {
@@ -3179,70 +3070,12 @@
     setTimeout(() => el.remove(), 780);
   }
 
-  function updateTeamScoreboard() {
-    const g = state.game;
-    if (!g || !g.isTeamMode) return;
-    const isStealing = Boolean(g.modeData && g.modeData.stealActive);
-
-    const renderCard = (idx, colorScheme) => {
-      const team = g.teams[idx];
-      const active = g.activeTeam === idx;
-
-      const badge = active
-        ? isStealing
-          ? `<span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-amber-400 text-amber-950 font-black text-[11px] sm:text-sm animate-pulse shrink-0">⚡ CƯỚP ĐIỂM!</span>`
-          : `<span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full ${
-              colorScheme === "sky" ? "bg-sky-600 text-white" : "bg-rose-600 text-white"
-            } font-black text-[11px] sm:text-sm shrink-0">ĐANG LƯỢT</span>`
-        : `<span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-slate-200 text-slate-600 font-bold text-[11px] sm:text-sm shrink-0">Đang chờ</span>`;
-
-      return `
-        <div class="flex items-center justify-between gap-2 sm:gap-4">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span class="font-black text-base sm:text-2xl lg:text-3xl tracking-tight text-slate-900 truncate leading-tight">${escapeHtml(team.name)}</span>
-              ${badge}
-            </div>
-            <div class="text-xs sm:text-sm font-extrabold text-slate-600 mt-1 flex flex-wrap items-center gap-2">
-              <span>Chuỗi: ${team.streak}</span>
-              ${team.powerup5050 > 0 ? `<span class="text-amber-600 font-black">⚡ 50/50 x${team.powerup5050}</span>` : ""}
-            </div>
-          </div>
-          <div class="text-right shrink-0">
-            <div class="text-2xl sm:text-4xl lg:text-5xl font-black leading-none tabular-nums ${colorScheme === "sky" ? "text-sky-700" : "text-rose-600"}">
-              ${team.score.toLocaleString("vi-VN")}
-            </div>
-            <div class="text-[10px] sm:text-xs font-extrabold text-slate-500 uppercase tracking-wider mt-0.5">điểm</div>
-          </div>
-        </div>
-      `;
-    };
-
-    dom.teamACard.className = `col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 transition-all ${
-      g.activeTeam === 0
-        ? isStealing
-          ? "border-amber-500 ring-4 ring-amber-200 bg-amber-50/70"
-          : "border-sky-500 ring-4 ring-sky-200 bg-sky-50/70"
-        : "border-slate-200 opacity-75"
-    }`;
-    dom.teamBCard.className = `col-span-5 card-base bg-white rounded-2xl p-2.5 sm:px-5 sm:py-3.5 border-2 transition-all ${
-      g.activeTeam === 1
-        ? isStealing
-          ? "border-amber-500 ring-4 ring-amber-200 bg-amber-50/70"
-          : "border-rose-500 ring-4 ring-rose-200 bg-rose-50/70"
-        : "border-slate-200 opacity-75"
-    }`;
-
-    dom.teamACard.innerHTML = renderCard(0, "sky");
-    dom.teamBCard.innerHTML = renderCard(1, "rose");
-  }
-
   function updateHUD() {
     const g = state.game;
     if (!g) return;
 
-    const displayScore = g.isTeamMode ? getActiveTeam().score : g.score;
-    const displayStreak = g.isTeamMode ? getActiveTeam().streak : g.streak;
+    const displayScore = g.score;
+    const displayStreak = g.streak;
     dom.hudScore.textContent = displayScore.toLocaleString("vi-VN");
 
     const pwr = getActivePowerupCount();
@@ -3611,9 +3444,7 @@
       activeTokenIndex: 0,
       typedValue: "",
       solvedCorrectly: false,
-      usedHintCount: 0,
-      stealOfferPending: false,
-      stealActive: false
+      usedHintCount: 0
     };
 
     renderAudioSpelling({ autoSpeak: true });
@@ -3648,8 +3479,6 @@
     const item = md.items[md.currentIndex];
     if (!item) return;
 
-    const stealingTeam = g.isTeamMode ? g.teams[1 - g.baseTurnTeam] : null;
-    const origTeam = g.isTeamMode ? g.teams[g.baseTurnTeam] : null;
     const activeToken = item.tokens[md.activeTokenIndex] || item.tokens[0];
     const activeState = item.tokenStates[md.activeTokenIndex] || item.tokenStates[0];
     const usedIdsInActive = new Set(
@@ -3686,7 +3515,7 @@
               <button type="button"
                 data-as-slot-token="${tIdx}"
                 data-as-slot-idx="${cIdx}"
-                ${!isCurrent || !tileObj || isHinted || g.locked || md.stealOfferPending ? "disabled" : ""}
+                ${!isCurrent || !tileObj || isHinted || g.locked ? "disabled" : ""}
                 class="as-slot btn-game min-w-[34px] sm:min-w-[44px] h-10 sm:h-12 px-1.5 sm:px-2 rounded-xl bg-slate-50 border-2 border-b-4 font-black text-base sm:text-xl flex items-center justify-center transition ${slotStyle}">
                 ${tileObj ? escapeHtml(tileObj.char.toUpperCase()) : "_"}
               </button>
@@ -3714,7 +3543,7 @@
         return `
           <button type="button"
             data-as-tile-id="${escapeHtml(tile.id)}"
-            ${used || g.locked || md.stealOfferPending ? "disabled" : ""}
+            ${used || g.locked ? "disabled" : ""}
             class="as-tile btn-game min-w-[40px] sm:min-w-[48px] h-11 sm:h-12 px-2 sm:px-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-900 border-2 border-b-4 border-slate-300 font-black text-lg sm:text-xl flex items-center justify-center shadow-sm transition ${
               used ? "opacity-25 pointer-events-none scale-95" : "cursor-pointer"
             }">
@@ -3776,34 +3605,6 @@
           </div>
         </div>
 
-        <!-- Banner Cướp điểm Đấu Đội -->
-        ${
-          md.stealOfferPending && stealingTeam && origTeam
-            ? `
-          <div id="team-steal-banner" class="p-3.5 sm:p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop">
-            <div class="space-y-0.5">
-              <div class="font-black text-amber-950 text-sm sm:text-base">
-                ⚡ ${escapeHtml(origTeam.name)} vừa ghép nhầm! Cơ hội CƯỚP ĐIỂM cho ${escapeHtml(stealingTeam.name)}!
-              </div>
-              <div class="text-xs font-bold text-amber-800">
-                ${escapeHtml(stealingTeam.name)} có sẵn sàng nghe và ghép lại từ này không?
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" id="btn-as-steal"
-                class="btn-game px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow">
-                ⚡ ${escapeHtml(stealingTeam.name)} Cướp điểm!
-              </button>
-              <button type="button" id="btn-as-skip-steal"
-                class="btn-game px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm">
-                Xem đáp án
-              </button>
-            </div>
-          </div>
-        `
-            : ""
-        }
-
         ${
           md.inputMode === "tap"
             ? `
@@ -3827,17 +3628,17 @@
 
             <!-- Thanh công cụ Tap -->
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
-              <button type="button" id="btn-as-hint" ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
+              <button type="button" id="btn-as-hint" ${g.locked || md.solvedCorrectly ? "disabled" : ""}
                 class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40">
                 <i data-lucide="lightbulb" class="w-4 h-4"></i>
                 <span>Gợi ý 1 chữ (-${AS_HINT_COST}đ)</span>
               </button>
-              <button type="button" id="btn-as-clear" ${!hasTypedOrPlaced || g.locked || md.stealOfferPending ? "disabled" : ""}
+              <button type="button" id="btn-as-clear" ${!hasTypedOrPlaced || g.locked ? "disabled" : ""}
                 class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border-2 border-slate-300 border-b-4 font-bold text-xs sm:text-sm disabled:opacity-40">
                 <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                 <span>Xóa từ</span>
               </button>
-              <button type="button" id="btn-as-skip" ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
+              <button type="button" id="btn-as-skip" ${g.locked || md.solvedCorrectly ? "disabled" : ""}
                 class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-300 border-b-4 font-bold text-xs sm:text-sm disabled:opacity-40">
                 <i data-lucide="skip-forward" class="w-4 h-4"></i>
                 <span>Bỏ qua</span>
@@ -3869,15 +3670,15 @@
               value="${escapeHtml(md.typedValue)}"
               placeholder="Gõ từ hoặc cụm từ bạn nghe được..."
               autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-              ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
+              ${g.locked || md.solvedCorrectly ? "disabled" : ""}
               class="w-full px-4 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 border-2 border-indigo-300 focus:border-indigo-600 focus:outline-none text-center text-lg sm:text-xl font-black tracking-wide" />
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <button type="submit" id="btn-as-submit" ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
+              <button type="submit" id="btn-as-submit" ${g.locked || md.solvedCorrectly ? "disabled" : ""}
                 class="btn-game inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white border-2 border-emerald-600 border-b-4 font-black text-sm shadow disabled:opacity-40">
                 <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                 <span>Kiểm tra (Enter)</span>
               </button>
-              <button type="button" id="btn-as-skip" ${g.locked || md.stealOfferPending || md.solvedCorrectly ? "disabled" : ""}
+              <button type="button" id="btn-as-skip" ${g.locked || md.solvedCorrectly ? "disabled" : ""}
                 class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-300 border-b-4 font-bold text-sm disabled:opacity-40">
                 <i data-lucide="skip-forward" class="w-4 h-4"></i>
                 <span>Bỏ qua</span>
@@ -3901,34 +3702,10 @@
     const btnToggle = document.getElementById("btn-as-mode-toggle");
     if (btnToggle) {
       btnToggle.addEventListener("click", () => {
-        if (g.locked || md.stealOfferPending) return;
+        if (g.locked) return;
         sound.playClick();
         md.inputMode = md.inputMode === "tap" ? "type" : "tap";
         renderAudioSpelling({ autoSpeak: false });
-      });
-    }
-
-    const btnSteal = document.getElementById("btn-as-steal");
-    if (btnSteal) {
-      btnSteal.addEventListener("click", () => {
-        sound.playClick();
-        md.stealOfferPending = false;
-        md.stealActive = true;
-        g.activeTeam = 1 - g.baseTurnTeam;
-        g.locked = false;
-        setGamePaused(false);
-        updateTeamScoreboard();
-        updateHUD();
-        renderAudioSpelling({ autoSpeak: true });
-      });
-    }
-
-    const btnSkipSteal = document.getElementById("btn-as-skip-steal");
-    if (btnSkipSteal) {
-      btnSkipSteal.addEventListener("click", () => {
-        sound.playClick();
-        md.stealOfferPending = false;
-        revealAudioSpellingWrongAndShowDrawer(item, "(Chưa chính xác)");
       });
     }
 
@@ -3947,7 +3724,7 @@
       const btnClear = document.getElementById("btn-as-clear");
       if (btnClear) {
         btnClear.addEventListener("click", () => {
-          if (g.locked || md.stealOfferPending) return;
+          if (g.locked) return;
           sound.playClick();
           const st = item.tokenStates[md.activeTokenIndex];
           item.tokens[md.activeTokenIndex].chars.forEach((c, idx) => {
@@ -3964,7 +3741,7 @@
         inputEl.addEventListener("input", () => {
           md.typedValue = inputEl.value;
         });
-        if (!g.locked && !md.stealOfferPending && !md.solvedCorrectly) {
+        if (!g.locked && !md.solvedCorrectly) {
           setTimeout(() => inputEl.focus(), 40);
         }
       }
@@ -3982,7 +3759,7 @@
       btnSkip.addEventListener("click", handleAudioSpellingSkip);
     }
 
-    if (autoSpeak && !md.stealOfferPending) {
+    if (autoSpeak) {
       scheduleGameTimeout(() => {
         if (state.game === g && !g.finished && !g.locked) {
           playCurrentAudioSpelling({ userInitiated: false });
@@ -3999,14 +3776,6 @@
     md.typedValue = "";
     md.solvedCorrectly = false;
     md.usedHintCount = 0;
-    md.stealOfferPending = false;
-    md.stealActive = false;
-    if (g.isTeamMode) {
-      g.baseTurnTeam = 1 - g.baseTurnTeam;
-      g.activeTeam = g.baseTurnTeam;
-      updateTeamScoreboard();
-      updateHUD();
-    }
     if (md.currentIndex < md.items.length) {
       if (g.isSmartReview) {
         const nextBox = md.items[md.currentIndex]?.srsBox || 0;
@@ -4024,7 +3793,7 @@
     md.solvedCorrectly = true;
     g.locked = true;
     registerCorrect({ isRetry: Boolean(item.isRetry) });
-    if (!g.isTeamMode && item.raw) {
+    if (item.raw) {
       const k = srs._entityKey("vocab", item.raw);
       srs.recordCorrect(g.grade, "vocab", item.raw, {
         isRetry: Boolean(item.isRetry),
@@ -4033,9 +3802,7 @@
       });
     }
 
-    const winTitle = md.stealActive
-      ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
-      : (state.lastReactionText || pickTrendyReactionMessage("happy"));
+    const winTitle = state.lastReactionText || pickTrendyReactionMessage("happy");
 
     showFeedbackDrawer({
       status: "correct",
@@ -4052,8 +3819,6 @@
   function revealAudioSpellingWrongAndShowDrawer(item, attemptText, customTitle = null) {
     const g = state.game;
     const md = g.modeData;
-    const banner = document.getElementById("team-steal-banner");
-    if (banner) banner.classList.add("hidden");
 
     showFeedbackDrawer({
       status: "wrong",
@@ -4075,7 +3840,7 @@
     const g = state.game;
     if (!g || g.mode !== "audio-spelling" || g.locked || g.finished) return;
     const md = g.modeData;
-    if (md.stealOfferPending || md.solvedCorrectly) return;
+    if (md.solvedCorrectly) return;
     const item = md.items[md.currentIndex];
     const tok = item?.tokens?.[md.activeTokenIndex];
     const st = item?.tokenStates?.[md.activeTokenIndex];
@@ -4124,31 +3889,6 @@
       })
       .join(" ");
 
-    if (g.isTeamMode && !md.stealActive) {
-      md.stealOfferPending = true;
-      setGamePaused(true);
-      tok.chars.forEach((c, idx) => {
-        if (!c.fixed && !st.hintedPositions.has(idx)) {
-          st.slots[idx] = null;
-        }
-      });
-      registerWrong(
-        {
-          key: `as-${item.id}`,
-          prompt: `Nghe & ghép từ: ${item.meaning}`,
-          yourAnswer: fullAttempt,
-          correctAnswer: formatWordWithPhonetic(item.word, item.phonetic),
-          explanation: item.example ? `Ví dụ: "${item.example}"` : `Nghĩa tiếng Việt: ${item.meaning}`,
-          speakText: item.word,
-          speakAudio: item.audio || ""
-        },
-        "vocab",
-        item.raw
-      );
-      renderAudioSpelling({ autoSpeak: false });
-      return;
-    }
-
     g.locked = true;
     registerWrong(
       {
@@ -4171,7 +3911,7 @@
     const g = state.game;
     if (!g || g.mode !== "audio-spelling" || g.locked || g.finished) return;
     const md = g.modeData;
-    if (md.stealOfferPending || md.solvedCorrectly) return;
+    if (md.solvedCorrectly) return;
     if (tokenIdx !== md.activeTokenIndex) return;
     const item = md.items[md.currentIndex];
     const st = item?.tokenStates?.[tokenIdx];
@@ -4188,7 +3928,7 @@
     const g = state.game;
     if (!g || g.mode !== "audio-spelling" || g.locked || g.finished) return;
     const md = g.modeData;
-    if (md.stealOfferPending || md.solvedCorrectly || md.inputMode !== "tap") return;
+    if (md.solvedCorrectly || md.inputMode !== "tap") return;
     const item = md.items[md.currentIndex];
     const tok = item?.tokens?.[md.activeTokenIndex];
     const st = item?.tokenStates?.[md.activeTokenIndex];
@@ -4263,7 +4003,7 @@
     const g = state.game;
     if (!g || g.mode !== "audio-spelling" || g.locked || g.finished) return;
     const md = g.modeData;
-    if (md.stealOfferPending || md.solvedCorrectly) return;
+    if (md.solvedCorrectly) return;
     const item = md.items[md.currentIndex];
     if (!item) return;
 
@@ -4277,27 +4017,6 @@
 
     if (isExact) {
       completeAudioSpellingSuccess(item);
-      return;
-    }
-
-    if (g.isTeamMode && !md.stealActive) {
-      md.stealOfferPending = true;
-      md.typedValue = "";
-      setGamePaused(true);
-      registerWrong(
-        {
-          key: `as-${item.id}`,
-          prompt: `Nghe & ghép từ: ${item.meaning}`,
-          yourAnswer: rawAttempt,
-          correctAnswer: formatWordWithPhonetic(item.word, item.phonetic),
-          explanation: item.example ? `Ví dụ: "${item.example}"` : `Nghĩa tiếng Việt: ${item.meaning}`,
-          speakText: item.word,
-          speakAudio: item.audio || ""
-        },
-        "vocab",
-        item.raw
-      );
-      renderAudioSpelling({ autoSpeak: false });
       return;
     }
 
@@ -4322,7 +4041,7 @@
     const g = state.game;
     if (!g || g.mode !== "audio-spelling" || g.locked || g.finished) return;
     const md = g.modeData;
-    if (md.stealOfferPending || md.solvedCorrectly) return;
+    if (md.solvedCorrectly) return;
     const item = md.items[md.currentIndex];
     if (!item) return;
 
@@ -4579,19 +4298,17 @@
         g.completedCount = Math.min(g.totalTarget, md.masteredIds.size);
         updateHUD();
       }
-      if (!g.isTeamMode && matchedItem && !isFiller) {
+      if (matchedItem) {
         const k = srs._entityKey("vocab", matchedItem);
-        srs.recordCorrect(g.grade, "vocab", matchedItem, {
-          isRetry: Boolean(isRetryWord),
-          isSmartReview: g.isSmartReview,
-          wasMissedInSession: g.sessionMissedKeys.has(k)
-        });
+        if (!isFiller) {
+          srs.recordCorrect(g.grade, "vocab", matchedItem, {
+            isRetry: Boolean(isRetryWord),
+            isSmartReview: g.isSmartReview,
+            wasMissedInSession: g.sessionMissedKeys.has(k)
+          });
+        }
       }
 
-      if (g.isTeamMode) {
-        g.activeTeam = 1 - g.activeTeam;
-        updateTeamScoreboard();
-      }
       renderSpeedMatch();
 
       const currentBatch = md.batches[md.batchIndex];
@@ -4686,10 +4403,6 @@
         onContinue: () => {
           md.selectedLeftId = null;
           md.selectedRightId = null;
-          if (g.isTeamMode) {
-            g.activeTeam = 1 - g.activeTeam;
-            updateTeamScoreboard();
-          }
           renderSpeedMatch();
         }
       });
@@ -4727,10 +4440,7 @@
       questions,
       currentIndex: 0,
       used5050OnCurrent: false,
-      eliminatedIndices: new Set(),
-      stealOfferPending: false,
-      stealActive: false,
-      stealWrongIdx: null
+      eliminatedIndices: new Set()
     };
     renderGrammarNinja();
   }
@@ -4757,16 +4467,13 @@
   function resetGrammarQuestionTransient(md) {
     md.used5050OnCurrent = false;
     md.eliminatedIndices = new Set();
-    md.stealOfferPending = false;
-    md.stealActive = false;
-    md.stealWrongIdx = null;
   }
 
   function activatePowerup5050() {
     const g = state.game;
     if (!g || g.mode !== "grammar-ninja" || g.locked || g.finished) return;
     const md = g.modeData;
-    if (!md || md.used5050OnCurrent || md.stealOfferPending || md.stealActive) return;
+    if (!md || md.used5050OnCurrent) return;
     if (getActivePowerupCount() <= 0) return;
 
     const q = md.questions[md.currentIndex];
@@ -4774,7 +4481,7 @@
 
     const wrongIndices = q.shuffledOptions
       .map((_, idx) => idx)
-      .filter((idx) => idx !== q.correctIdx && idx !== md.stealWrongIdx);
+      .filter((idx) => idx !== q.correctIdx);
 
     if (wrongIndices.length < 2) return;
     if (!consumePowerup5050()) return;
@@ -4815,9 +4522,7 @@
     );
 
     const avail5050 = getActivePowerupCount();
-    const canShow5050 = avail5050 > 0 && !md.used5050OnCurrent && !md.stealOfferPending && !md.stealActive;
-    const stealingTeam = g.isTeamMode ? g.teams[1 - g.baseTurnTeam] : null;
-    const origTeam = g.isTeamMode ? g.teams[g.baseTurnTeam] : null;
+    const canShow5050 = avail5050 > 0 && !md.used5050OnCurrent;
     const isTimedPenalty = !g.isMistakeLoop;
 
     dom.arenaStage.innerHTML = `
@@ -4855,7 +4560,7 @@
           <div class="gn-question-text text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 leading-snug text-balance flex-1">
             ${highlightedQuestion}
           </div>
-          <button type="button" id="btn-gn-formula" ${md.stealOfferPending ? "disabled" : ""}
+          <button type="button" id="btn-gn-formula"
             title="${isTimedPenalty ? "Mở Bí kíp Ngữ pháp (+5 giây phạt thời gian)" : "Mở Bí kíp Ngữ pháp (Miễn phí)"}"
             class="btn-game shrink-0 self-end sm:self-start min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 border-2 border-violet-300 border-b-4 font-black text-xs sm:text-sm whitespace-nowrap shadow-sm disabled:opacity-40">
             <i data-lucide="book-open-check" class="w-4 h-4 text-violet-700 shrink-0"></i>
@@ -4866,43 +4571,15 @@
           </button>
         </div>
 
-        ${
-          md.stealOfferPending && g.isTeamMode
-            ? `<div id="team-steal-banner" class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-3 animate-pop">
-                <div class="space-y-0.5">
-                  <div class="font-black text-amber-950 text-sm sm:text-base flex items-center gap-1.5">
-                    <i data-lucide="zap" class="w-5 h-5 text-amber-600"></i>
-                    <span>${escapeHtml(origTeam.name)} trả lời chưa đúng! Cơ hội CƯỚP ĐIỂM cho ${escapeHtml(stealingTeam.name)}!</span>
-                  </div>
-                  <div class="text-xs font-bold text-amber-800">Đáp án đúng vẫn đang được giữ bí mật.</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="btn-gn-steal"
-                    class="btn-game inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 border-2 border-amber-500 border-b-4 font-black text-xs sm:text-sm">
-                    <i data-lucide="swords" class="w-4 h-4"></i>
-                    <span>⚡ ${escapeHtml(stealingTeam.name)} Cướp điểm!</span>
-                  </button>
-                  <button type="button" id="btn-gn-skip-steal"
-                    class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 border-b-4 font-extrabold text-xs sm:text-sm">
-                    <span>Bỏ qua &amp; Xem đáp án</span>
-                  </button>
-                </div>
-              </div>`
-            : ""
-        }
-
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           ${q.shuffledOptions
             .map((opt, idx) => {
               const isEliminated = md.eliminatedIndices.has(idx);
-              const isStealWrong = md.stealWrongIdx === idx;
-              const disabled = isEliminated || isStealWrong || md.stealOfferPending;
-              const cls = isStealWrong
-                ? "bg-rose-500 text-white border-rose-600 opacity-75 cursor-not-allowed"
-                : isEliminated
+              const disabled = isEliminated;
+              const cls = isEliminated
                 ? "bg-slate-100 text-slate-400 border-slate-200 opacity-30 line-through cursor-not-allowed"
                 : btnThemes[idx];
-              const badgeCls = isStealWrong ? "bg-rose-700 text-white" : badgeThemes[idx];
+              const badgeCls = badgeThemes[idx];
 
               return `
                 <button type="button" data-idx="${idx}" ${disabled ? "disabled" : ""}
@@ -4926,7 +4603,7 @@
     const btnFormula = document.getElementById("btn-gn-formula");
     if (btnFormula) {
       btnFormula.addEventListener("click", () => {
-        if (!state.game || state.game !== g || g.locked || g.finished || md.stealOfferPending) return;
+        if (!state.game || state.game !== g || g.locked || g.finished) return;
         sound.playClick();
         const applyPenalty = !g.isMistakeLoop;
         if (applyPenalty) {
@@ -4944,36 +4621,12 @@
             inGame: true,
             isTimedPenalty: applyPenalty,
             onClose: () => {
-              if (state.game === g && !g.finished && !g.pendingContinue && !g.modeData?.stealOfferPending) {
+              if (state.game === g && !g.finished && !g.pendingContinue) {
                 setGamePaused(false);
               }
             }
           });
         }
-      });
-    }
-
-    const btnSteal = document.getElementById("btn-gn-steal");
-    if (btnSteal) {
-      btnSteal.addEventListener("click", () => {
-        sound.playClick();
-        md.stealOfferPending = false;
-        md.stealActive = true;
-        g.activeTeam = 1 - g.baseTurnTeam;
-        g.locked = false;
-        setGamePaused(false);
-        updateTeamScoreboard();
-        updateHUD();
-        renderGrammarNinja();
-      });
-    }
-
-    const btnSkipSteal = document.getElementById("btn-gn-skip-steal");
-    if (btnSkipSteal) {
-      btnSkipSteal.addEventListener("click", () => {
-        sound.playClick();
-        md.stealOfferPending = false;
-        revealGrammarWrongAndShowDrawer(q, md.stealWrongIdx);
       });
     }
 
@@ -4987,12 +4640,6 @@
     const md = g.modeData;
     md.currentIndex += 1;
     resetGrammarQuestionTransient(md);
-    if (g.isTeamMode) {
-      g.baseTurnTeam = 1 - g.baseTurnTeam;
-      g.activeTeam = g.baseTurnTeam;
-      updateTeamScoreboard();
-      updateHUD();
-    }
     if (md.currentIndex < md.questions.length) {
       renderGrammarNinja();
     } else {
@@ -5016,9 +4663,6 @@
         "gn-option btn-game w-full p-3.5 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 bg-emerald-500 text-white border-emerald-600";
     }
 
-    const banner = document.getElementById("team-steal-banner");
-    if (banner) banner.classList.add("hidden");
-
     showFeedbackDrawer({
       status: "wrong",
       title: customTitle || `${state.lastReactionText || pickTrendyReactionMessage("sad")} — Xem giải thích ngữ pháp nhé:`,
@@ -5038,8 +4682,7 @@
     const g = state.game;
     if (!g || g.locked || g.finished) return;
     const md = g.modeData;
-    if (md.stealOfferPending) return;
-    if (md.eliminatedIndices.has(chosenIdx) || md.stealWrongIdx === chosenIdx) return;
+    if (md.eliminatedIndices.has(chosenIdx)) return;
 
     const q = md.questions[md.currentIndex];
     if (!q || chosenIdx < 0 || chosenIdx >= q.shuffledOptions.length) return;
@@ -5056,17 +4699,13 @@
         "gn-option btn-game w-full p-3.5 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 bg-emerald-500 text-white border-emerald-600 animate-pop";
 
       registerCorrect({ isRetry: Boolean(q.isRetry) });
-      if (!g.isTeamMode) {
-        const k = srs._entityKey("grammar", q);
-        srs.recordCorrect(g.grade, "grammar", q, {
-          isRetry: Boolean(q.isRetry),
-          isSmartReview: g.isSmartReview,
-          wasMissedInSession: g.sessionMissedKeys.has(k)
-        });
-      }
-      const winTitle = md.stealActive
-        ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
-        : (state.lastReactionText || pickTrendyReactionMessage("happy"));
+      const k = srs._entityKey("grammar", q);
+      srs.recordCorrect(g.grade, "grammar", q, {
+        isRetry: Boolean(q.isRetry),
+        isSmartReview: g.isSmartReview,
+        wasMissedInSession: g.sessionMissedKeys.has(k)
+      });
+      const winTitle = state.lastReactionText || pickTrendyReactionMessage("happy");
 
       showFeedbackDrawer({
         status: "correct",
@@ -5077,28 +4716,6 @@
         onContinue: advanceGrammarToNext
       });
     } else {
-      // Lần sai đầu tiên ở Chế độ Đấu Đội: giữ bí mật đáp án và bật nút cho Đội kia Cướp điểm!
-      if (g.isTeamMode && !md.stealActive) {
-        md.stealWrongIdx = chosenIdx;
-        md.stealOfferPending = true;
-        setGamePaused(true);
-
-        registerWrong(
-          {
-            key: `grammar-${q.id}`,
-            prompt: q.question,
-            yourAnswer: chosenText,
-            correctAnswer: correctText,
-            explanation: q.explanation
-          },
-          "grammar",
-          q
-        );
-
-        renderGrammarNinja();
-        return;
-      }
-
       g.locked = true;
 
       registerWrong(
@@ -5113,11 +4730,7 @@
         q
       );
 
-      revealGrammarWrongAndShowDrawer(
-        q,
-        chosenIdx,
-        md.stealActive ? "Cả 2 đội đều chưa đúng! Xem đáp án chuẩn nhé:" : null
-      );
+      revealGrammarWrongAndShowDrawer(q, chosenIdx, null);
     }
   }
 
@@ -5149,10 +4762,7 @@
       items,
       currentIndex: 0,
       selectedChunkIds: [],
-      hintedChunkIds: new Set(),
-      stealOfferPending: false,
-      stealActive: false,
-      lastBuiltSentence: ""
+      hintedChunkIds: new Set()
     };
     renderSentenceBuilder();
   }
@@ -5160,9 +4770,6 @@
   function resetSentenceQuestionTransient(md) {
     md.selectedChunkIds = [];
     md.hintedChunkIds = new Set();
-    md.stealOfferPending = false;
-    md.stealActive = false;
-    md.lastBuiltSentence = "";
   }
 
   function renderSentenceBuilder() {
@@ -5179,8 +4786,6 @@
       .filter(Boolean);
 
     const allPlaced = selectedChunks.length === item.bank.length;
-    const stealingTeam = g.isTeamMode ? g.teams[1 - g.baseTurnTeam] : null;
-    const origTeam = g.isTeamMode ? g.teams[g.baseTurnTeam] : null;
 
     dom.arenaStage.innerHTML = `
       <div class="space-y-4 sm:space-y-5">
@@ -5198,7 +4803,7 @@
                 : ""
             }
           </div>
-          <button type="button" id="btn-sb-hint-word" ${allPlaced || md.stealOfferPending ? "disabled" : ""}
+          <button type="button" id="btn-sb-hint-word" ${allPlaced ? "disabled" : ""}
             title="Điền đúng 1 cụm từ kế tiếp và trừ ${HINT_WORD_COST} điểm"
             class="btn-game inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 border-b-4 font-black text-xs sm:text-sm disabled:opacity-40">
             <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
@@ -5213,31 +4818,6 @@
           </div>
         </div>
 
-        ${
-          md.stealOfferPending && g.isTeamMode
-            ? `<div id="team-steal-banner" class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-400 flex flex-wrap items-center justify-between gap-3 animate-pop">
-                <div class="space-y-0.5">
-                  <div class="font-black text-amber-950 text-sm sm:text-base flex items-center gap-1.5">
-                    <i data-lucide="zap" class="w-5 h-5 text-amber-600"></i>
-                    <span>${escapeHtml(origTeam.name)} ghép chưa đúng ("${escapeHtml(md.lastBuiltSentence)}")! Cơ hội CƯỚP ĐIỂM cho ${escapeHtml(stealingTeam.name)}!</span>
-                  </div>
-                  <div class="text-xs font-bold text-amber-800">Đáp án chuẩn vẫn đang được giữ bí mật.</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="btn-sb-steal"
-                    class="btn-game inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 border-2 border-amber-500 border-b-4 font-black text-xs sm:text-sm">
-                    <i data-lucide="swords" class="w-4 h-4"></i>
-                    <span>⚡ ${escapeHtml(stealingTeam.name)} Cướp điểm!</span>
-                  </button>
-                  <button type="button" id="btn-sb-skip-steal"
-                    class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-300 border-b-4 font-extrabold text-xs sm:text-sm">
-                    <span>Bỏ qua &amp; Xem đáp án</span>
-                  </button>
-                </div>
-              </div>`
-            : ""
-        }
-
         <div class="space-y-2">
           <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Câu của bạn (chạm vào cụm để bỏ ra)</div>
           <div id="sb-answer-zone"
@@ -5251,7 +4831,7 @@
                     .map((c) => {
                       const isHinted = md.hintedChunkIds.has(c.id);
                       return `
-                        <button type="button" data-chunk-id="${escapeHtml(c.id)}" ${md.stealOfferPending ? "disabled" : ""}
+                        <button type="button" data-chunk-id="${escapeHtml(c.id)}"
                           class="sb-selected-chunk btn-game max-w-full min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-sm sm:text-lg whitespace-normal text-center break-words animate-pop ${
                             isHinted
                               ? "bg-amber-500 hover:bg-amber-400 text-white border-amber-600"
@@ -5273,7 +4853,7 @@
               .map((c) => {
                 const used = md.selectedChunkIds.includes(c.id);
                 return `
-                  <button type="button" data-chunk-id="${escapeHtml(c.id)}" ${used || md.stealOfferPending ? "disabled" : ""}
+                  <button type="button" data-chunk-id="${escapeHtml(c.id)}" ${used ? "disabled" : ""}
                     class="sb-bank-chunk btn-game max-w-full min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-sm sm:text-lg whitespace-normal text-center break-words transition ${
                       used
                         ? "bg-slate-100 text-slate-300 border-slate-200 cursor-default"
@@ -5289,19 +4869,19 @@
 
         <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-sb-undo" ${selectedChunks.length === 0 || md.stealOfferPending ? "disabled" : ""}
+            <button type="button" id="btn-sb-undo" ${selectedChunks.length === 0 ? "disabled" : ""}
               class="btn-game flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
               <i data-lucide="undo-2" class="w-4 h-4"></i>
               <span>Hoàn tác</span>
             </button>
-            <button type="button" id="btn-sb-reset" ${selectedChunks.length === 0 || md.stealOfferPending ? "disabled" : ""}
+            <button type="button" id="btn-sb-reset" ${selectedChunks.length === 0 ? "disabled" : ""}
               class="btn-game flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               <span>Xếp lại</span>
             </button>
           </div>
 
-          <button type="button" id="btn-sb-check" ${selectedChunks.length === 0 || md.stealOfferPending ? "disabled" : ""}
+          <button type="button" id="btn-sb-check" ${selectedChunks.length === 0 ? "disabled" : ""}
             class="btn-game w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-3.5 rounded-2xl font-black text-base sm:text-lg border-2 border-b-4 transition disabled:opacity-40 ${
               allPlaced
                 ? "bg-emerald-500 hover:bg-emerald-400 text-white border-emerald-600 shadow-md"
@@ -5318,35 +4898,9 @@
     const hintBtn = document.getElementById("btn-sb-hint-word");
     if (hintBtn) hintBtn.addEventListener("click", handleSentenceHintWord);
 
-    const stealBtn = document.getElementById("btn-sb-steal");
-    if (stealBtn) {
-      stealBtn.addEventListener("click", () => {
-        sound.playClick();
-        md.stealOfferPending = false;
-        md.stealActive = true;
-        md.selectedChunkIds = [];
-        md.hintedChunkIds = new Set();
-        g.activeTeam = 1 - g.baseTurnTeam;
-        g.locked = false;
-        setGamePaused(false);
-        updateTeamScoreboard();
-        updateHUD();
-        renderSentenceBuilder();
-      });
-    }
-
-    const skipStealBtn = document.getElementById("btn-sb-skip-steal");
-    if (skipStealBtn) {
-      skipStealBtn.addEventListener("click", () => {
-        sound.playClick();
-        md.stealOfferPending = false;
-        revealSentenceWrongAndShowDrawer(item, md.lastBuiltSentence);
-      });
-    }
-
     dom.arenaStage.querySelectorAll(".sb-bank-chunk").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (state.game.locked || md.stealOfferPending) return;
+        if (state.game.locked) return;
         sound.playClick();
         md.selectedChunkIds.push(btn.dataset.chunkId);
         renderSentenceBuilder();
@@ -5355,7 +4909,7 @@
 
     dom.arenaStage.querySelectorAll(".sb-selected-chunk").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (state.game.locked || md.stealOfferPending) return;
+        if (state.game.locked) return;
         sound.playClick();
         md.selectedChunkIds = md.selectedChunkIds.filter((id) => id !== btn.dataset.chunkId);
         renderSentenceBuilder();
@@ -5363,14 +4917,14 @@
     });
 
     document.getElementById("btn-sb-undo").addEventListener("click", () => {
-      if (state.game.locked || md.stealOfferPending || md.selectedChunkIds.length === 0) return;
+      if (state.game.locked || md.selectedChunkIds.length === 0) return;
       sound.playClick();
       md.selectedChunkIds.pop();
       renderSentenceBuilder();
     });
 
     document.getElementById("btn-sb-reset").addEventListener("click", () => {
-      if (state.game.locked || md.stealOfferPending || md.selectedChunkIds.length === 0) return;
+      if (state.game.locked || md.selectedChunkIds.length === 0) return;
       sound.playClick();
       md.selectedChunkIds = [];
       md.hintedChunkIds = new Set();
@@ -5384,7 +4938,7 @@
     const g = state.game;
     if (!g || g.locked || g.finished) return;
     const md = g.modeData;
-    if (!md || md.stealOfferPending) return;
+    if (!md) return;
     const item = md.items[md.currentIndex];
     if (!item || md.selectedChunkIds.length >= item.targetTokens.length) return;
 
@@ -5419,12 +4973,6 @@
     const md = g.modeData;
     md.currentIndex += 1;
     resetSentenceQuestionTransient(md);
-    if (g.isTeamMode) {
-      g.baseTurnTeam = 1 - g.baseTurnTeam;
-      g.activeTeam = g.baseTurnTeam;
-      updateTeamScoreboard();
-      updateHUD();
-    }
     if (md.currentIndex < md.items.length) {
       renderSentenceBuilder();
     } else {
@@ -5435,8 +4983,6 @@
   function revealSentenceWrongAndShowDrawer(item, builtSentence, customTitle = null) {
     const g = state.game;
     const md = g.modeData;
-    const banner = document.getElementById("team-steal-banner");
-    if (banner) banner.classList.add("hidden");
 
     showFeedbackDrawer({
       status: "wrong",
@@ -5456,7 +5002,6 @@
     const g = state.game;
     if (!g || g.locked || g.finished) return;
     const md = g.modeData;
-    if (md.stealOfferPending) return;
     const item = md.items[md.currentIndex];
     if (!item || md.selectedChunkIds.length === 0) return;
 
@@ -5477,18 +5022,14 @@
         zone.classList.add("!bg-emerald-50", "!border-emerald-400", "animate-pop");
       }
       registerCorrect({ isRetry: Boolean(item.isRetry) });
-      if (!g.isTeamMode) {
-        const k = srs._entityKey("sentences", item);
-        srs.recordCorrect(g.grade, "sentences", item, {
-          isRetry: Boolean(item.isRetry),
-          isSmartReview: g.isSmartReview,
-          wasMissedInSession: g.sessionMissedKeys.has(k)
-        });
-      }
+      const k = srs._entityKey("sentences", item);
+      srs.recordCorrect(g.grade, "sentences", item, {
+        isRetry: Boolean(item.isRetry),
+        isSmartReview: g.isSmartReview,
+        wasMissedInSession: g.sessionMissedKeys.has(k)
+      });
 
-      const winTitle = md.stealActive
-        ? `⚡ ${getActiveTeam().name} CƯỚP ĐIỂM thành công!`
-        : (state.lastReactionText || pickTrendyReactionMessage("happy"));
+      const winTitle = state.lastReactionText || pickTrendyReactionMessage("happy");
 
       showFeedbackDrawer({
         status: "correct",
@@ -5500,27 +5041,6 @@
     } else {
       if (zone) {
         zone.classList.add("!bg-rose-50", "!border-rose-400", "animate-shake");
-      }
-
-      if (g.isTeamMode && !md.stealActive) {
-        md.lastBuiltSentence = builtSentence;
-        md.stealOfferPending = true;
-        setGamePaused(true);
-
-        registerWrong(
-          {
-            key: `sentence-${item.id}`,
-            prompt: item.meaning,
-            yourAnswer: builtSentence,
-            correctAnswer: item.sentence,
-            explanation: item.note
-          },
-          "sentences",
-          item
-        );
-
-        renderSentenceBuilder();
-        return;
       }
 
       g.locked = true;
@@ -5537,11 +5057,7 @@
         item
       );
 
-      revealSentenceWrongAndShowDrawer(
-        item,
-        builtSentence,
-        md.stealActive ? "Cả 2 đội đều ghép chưa đúng! Xem câu chuẩn nhé:" : null
-      );
+      revealSentenceWrongAndShowDrawer(item, builtSentence, null);
     }
   }
 
@@ -5851,7 +5367,7 @@
     g.locked = true;
     registerCorrect({ isRetry: Boolean(item.isRetry) });
 
-    if (!g.isTeamMode && item.raw) {
+    if (item.raw) {
       const k = srs._entityKey(item.bucket, item.raw);
       srs.recordCorrect(g.grade, item.bucket, item.raw, {
         isRetry: Boolean(item.isRetry),
@@ -6615,7 +6131,7 @@
     let shouldSubmitCloud = false;
     dom.resLbNote.classList.add("hidden");
 
-    if (completedAll && !g.isTeamMode) {
+    if (completedAll) {
       recordGameCompletionProgress({ mode: g.mode, grade: g.grade });
       if (!g.isMistakeLoop && g.unit && !g.unit.isComprehensiveReview) {
         if (g.mode === "speed-match") {
@@ -6635,9 +6151,6 @@
       dom.resLbNote.textContent = g.isSmartReview
         ? "Hoàn thành phiên Ôn tập thông minh! Tiến độ trí nhớ (SRS) & Chuỗi ngày đã được cập nhật."
         : "Phiên Luyện lại câu sai không ghi đè vào Bảng Xếp Hạng Lớp.";
-      dom.resLbNote.classList.remove("hidden");
-    } else if (g.isTeamMode) {
-      dom.resLbNote.textContent = "Chế độ Thi đấu Nhóm hiển thị bảng tỷ số Đội A vs Đội B riêng.";
       dom.resLbNote.classList.remove("hidden");
     } else if (!completedAll) {
       dom.resLbNote.textContent = "Cần hoàn thành trọn bộ câu hỏi mới được ghi danh lên Bảng Xếp Hạng Lớp.";
@@ -6687,42 +6200,9 @@
     dom.resultRankBadge.textContent = badgeLabel;
 
     let playerLabel = state.playerName;
-    if (g.isTeamMode) {
-      const [tA, tB] = g.teams;
-      playerLabel = `${tA.name} vs ${tB.name}`;
-      if (tA.score > tB.score) {
-        dom.resultPlayerTitle.textContent = `🏆 ${tA.name} Vô Địch!`;
-      } else if (tB.score > tA.score) {
-        dom.resultPlayerTitle.textContent = `🏆 ${tB.name} Vô Địch!`;
-      } else {
-        dom.resultPlayerTitle.textContent = `🤝 Hai đội Hòa nhau đầy kịch tính!`;
-      }
-
-      dom.resultTeamBanner.classList.remove("hidden");
-      dom.resultTeamBanner.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-2xl border-2 ${tA.score >= tB.score ? "border-sky-500 bg-sky-50/70" : "border-slate-200 bg-slate-50"} flex items-center justify-between">
-            <div>
-              <div class="font-black text-lg text-slate-900">${escapeHtml(tA.name)} ${tA.score > tB.score ? "🏆" : ""}</div>
-              <div class="text-xs font-bold text-slate-500">Đúng ${tA.correct} • Sai ${tA.wrong} • Chuỗi tối đa ${tA.maxStreak}</div>
-            </div>
-            <div class="text-3xl font-black text-sky-700">${tA.score.toLocaleString("vi-VN")}đ</div>
-          </div>
-          <div class="p-4 rounded-2xl border-2 ${tB.score >= tA.score ? "border-rose-500 bg-rose-50/70" : "border-slate-200 bg-slate-50"} flex items-center justify-between">
-            <div>
-              <div class="font-black text-lg text-slate-900">${escapeHtml(tB.name)} ${tB.score > tA.score ? "🏆" : ""}</div>
-              <div class="text-xs font-bold text-slate-500">Đúng ${tB.correct} • Sai ${tB.wrong} • Chuỗi tối đa ${tB.maxStreak}</div>
-            </div>
-            <div class="text-3xl font-black text-rose-600">${tB.score.toLocaleString("vi-VN")}đ</div>
-          </div>
-        </div>
-      `;
-    } else {
-      dom.resultTeamBanner.classList.add("hidden");
-      dom.resultPlayerTitle.textContent = g.isMistakeLoop
-        ? `${state.playerAvatar} Hoàn thành ôn lỗi sai, ${state.playerName}!`
-        : `${state.playerAvatar} Chúc mừng ${state.playerName}!`;
-    }
+    dom.resultPlayerTitle.textContent = g.isMistakeLoop
+      ? `${state.playerAvatar} Hoàn thành ôn lỗi sai, ${state.playerName}!`
+      : `${state.playerAvatar} Chúc mừng ${state.playerName}!`;
 
     dom.resultMetaSubtitle.textContent = `Khối ${g.grade} • ${g.unit.title} • ${MODE_META[g.mode].name}${
       g.isMistakeLoop
@@ -7705,12 +7185,818 @@
     }
   }
 
-  function switchTeacherTab(tab = "team") {
-    state.teacherTab = tab === "lb" ? "lb" : "team";
+  function resolveUnitById(grade, unitId) {
+    const gStr = String(grade || state.selectedGrade || "8");
+    const gradeData = window.APP_DATA?.grades?.[gStr];
+    if (!gradeData) return null;
+    const compUnit = buildComprehensiveReviewUnit(gStr, unitId);
+    if (compUnit) return compUnit;
+    return gradeData.units.find((u) => u.id === unitId) || gradeData.units[0] || null;
+  }
+
+  function formatOralScore10(correct, total) {
+    const t = Number(total || 0);
+    const c = Number(correct || 0);
+    if (t <= 0) return "0.0";
+    return ((c / t) * 10).toFixed(1);
+  }
+
+  function buildOralVocabWordDistractors(unit, grade, correctObj) {
+    const correctWord = String(correctObj?.word || "").trim();
+    const seen = new Set([correctWord.toLowerCase()]);
+    const distractors = [];
+
+    const collectFrom = (arr) => {
+      shuffleArray(arr || []).forEach((v) => {
+        if (distractors.length >= 3) return;
+        const w = String(v?.word || "").trim();
+        const k = w.toLowerCase();
+        if (!w || seen.has(k)) return;
+        seen.add(k);
+        distractors.push(w);
+      });
+    };
+
+    collectFrom(unit?.vocab);
+    if (distractors.length < 3) {
+      const gradeUnits = window.APP_DATA?.grades?.[String(grade)]?.units || [];
+      shuffleArray(gradeUnits).forEach((u) => {
+        if (distractors.length < 3) collectFrom(u?.vocab);
+      });
+    }
+
+    return shuffleArray([
+      { text: correctWord, isCorrect: true },
+      ...distractors.slice(0, 3).map((text) => ({ text, isCorrect: false }))
+    ]);
+  }
+
+  function pickOralWithoutRepeat(pool, count, keyFn, excludeKeys) {
+    const list = Array.isArray(pool) ? pool : [];
+    if (!list.length || count <= 0) return [];
+    const ex = excludeKeys instanceof Set ? excludeKeys : new Set();
+    const fresh = [];
+    const repeated = [];
+    list.forEach((item) => {
+      const k = keyFn(item);
+      if (k && ex.has(k)) repeated.push(item);
+      else fresh.push(item);
+    });
+    return [...shuffleArray(fresh), ...shuffleArray(repeated)].slice(0, count);
+  }
+
+  function buildOralCheckQuestions(unit, grade, { type = "mixed", count = 5, excludeKeys = null } = {}) {
+    if (!unit) return [];
+    const targetCount = Math.max(1, Number(count) || 5);
+    const vocabPool = Array.isArray(unit.vocab) ? unit.vocab : [];
+    const grammarPool = Array.isArray(unit.grammar) ? unit.grammar : [];
+    const sentencePool = Array.isArray(unit.sentences) ? unit.sentences : [];
+
+    let vQuota = 0;
+    let gQuota = 0;
+    let sQuota = 0;
+
+    if (type === "vocab") {
+      vQuota = Math.min(targetCount, vocabPool.length);
+    } else if (type === "grammar") {
+      const wantS = Math.min(sentencePool.length, Math.max(1, Math.round(targetCount * 0.4)));
+      const wantG = Math.min(grammarPool.length, targetCount - wantS);
+      gQuota = wantG;
+      sQuota = Math.min(sentencePool.length, targetCount - gQuota);
+      if (gQuota + sQuota < targetCount && grammarPool.length > gQuota) {
+        gQuota = Math.min(grammarPool.length, targetCount - sQuota);
+      }
+    } else {
+      const wantV = Math.min(vocabPool.length, Math.max(1, Math.round(targetCount * 0.4)));
+      const wantS = Math.min(sentencePool.length, Math.max(1, Math.round(targetCount * 0.2)));
+      const wantG = Math.min(grammarPool.length, Math.max(0, targetCount - wantV - wantS));
+      vQuota = wantV;
+      gQuota = wantG;
+      sQuota = wantS;
+      let rem = targetCount - (vQuota + gQuota + sQuota);
+      if (rem > 0 && grammarPool.length > gQuota) {
+        const add = Math.min(rem, grammarPool.length - gQuota);
+        gQuota += add;
+        rem -= add;
+      }
+      if (rem > 0 && vocabPool.length > vQuota) {
+        const add = Math.min(rem, vocabPool.length - vQuota);
+        vQuota += add;
+        rem -= add;
+      }
+      if (rem > 0 && sentencePool.length > sQuota) {
+        sQuota += Math.min(rem, sentencePool.length - sQuota);
+      }
+    }
+
+    const pickedVocab = pickOralWithoutRepeat(
+      vocabPool,
+      vQuota,
+      (v) => `v:${String(v.id || v.word || "").trim().toLowerCase()}`,
+      excludeKeys
+    );
+    const pickedGrammar = pickOralWithoutRepeat(
+      grammarPool,
+      gQuota,
+      (g) => `g:${String(g.id || g.question || "").trim().toLowerCase()}`,
+      excludeKeys
+    );
+    const pickedSentences = pickOralWithoutRepeat(
+      sentencePool,
+      sQuota,
+      (s) => `s:${String(s.id || s.sentence || "").trim().toLowerCase()}`,
+      excludeKeys
+    );
+
+    const questions = [];
+
+    // Trộn 2 chiều cho Từ vựng: Anh -> Việt (có loa) và Việt -> Anh (ẩn loa tới khi hiện/chọn đáp án)
+    const directions = pickedVocab.map((_, idx) => (idx % 2 === 0 ? "en2vi" : "vi2en"));
+    const shuffledDirs = shuffleArray(directions);
+
+    pickedVocab.forEach((v, idx) => {
+      const direction = shuffledDirs[idx] || "en2vi";
+      const opts =
+        direction === "en2vi"
+          ? buildMixedVocabDistractors(unit, grade, v)
+          : buildOralVocabWordDistractors(unit, grade, v);
+      questions.push({
+        uid: `oc-v-${idx}-${Date.now()}`,
+        key: `v:${String(v.id || v.word || "").trim().toLowerCase()}`,
+        kind: "vocab",
+        direction,
+        word: String(v.word || "").trim(),
+        phonetic: String(v.phonetic || "").trim(),
+        meaning: String(v.meaning || "").trim(),
+        example: String(v.example || "").trim(),
+        audio: String(v.audio || "").trim(),
+        options: opts,
+        correctIdx: opts.findIndex((o) => o.isCorrect)
+      });
+    });
+
+    pickedGrammar.forEach((gq, idx) => {
+      const built = buildShuffledGrammarQuestion(gq);
+      const correctText = built.shuffledOptions[built.correctIdx]?.text || "";
+      questions.push({
+        uid: `oc-g-${idx}-${Date.now()}`,
+        key: `g:${String(gq.id || gq.question || "").trim().toLowerCase()}`,
+        kind: "grammar",
+        question: built.question,
+        options: built.shuffledOptions,
+        correctIdx: built.correctIdx,
+        correctText,
+        fullSentence: fillQuestionBlanks(built.question, correctText),
+        explanation: String(built.explanation || "").trim()
+      });
+    });
+
+    pickedSentences.forEach((s, idx) => {
+      const tokens = splitIntoMeaningfulChunks(s.sentence);
+      const chunks = shuffleBankTokens(tokens);
+      questions.push({
+        uid: `oc-s-${idx}-${Date.now()}`,
+        key: `s:${String(s.id || s.sentence || "").trim().toLowerCase()}`,
+        kind: "sentence",
+        meaning: String(s.meaning || "").trim(),
+        chunks,
+        sentence: String(s.sentence || "").trim(),
+        note: String(s.note || "").trim()
+      });
+    });
+
+    return shuffleArray(questions);
+  }
+
+  function stopOralCheckTimer() {
+    if (state.oralCheck && state.oralCheck.timerId) {
+      clearInterval(state.oralCheck.timerId);
+      state.oralCheck.timerId = null;
+    }
+  }
+
+  function startOralCheckTimer() {
+    stopOralCheckTimer();
+    const oc = state.oralCheck;
+    if (!oc || oc.finished || oc.config.timerSec <= 0 || oc.revealed || oc.answered) return;
+
+    oc.timerId = setInterval(() => {
+      if (!state.oralCheck || state.oralCheck !== oc || oc.finished || oc.revealed || oc.answered) {
+        stopOralCheckTimer();
+        return;
+      }
+      oc.timeLeft = Math.max(0, oc.timeLeft - 1);
+      const badge = document.getElementById("oral-timer-badge");
+      if (badge) {
+        badge.textContent = oc.timeLeft > 0 ? `⏱️ ${oc.timeLeft}s` : "⏰ Hết giờ!";
+        badge.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 font-black text-sm sm:text-base tabular-nums ${
+          oc.timeLeft <= 5
+            ? "bg-rose-100 text-rose-700 border-rose-300 animate-urgent"
+            : "bg-sky-50 text-sky-800 border-sky-200"
+        }`;
+      }
+      if (oc.timeLeft <= 0) {
+        stopOralCheckTimer();
+        oc.timedOut = true;
+        sound.playWrong();
+      }
+    }, 1000);
+  }
+
+  function renderOralConfigUI() {
+    const cfg = state.oralConfig;
+    if (dom.tcOralGradeSelector) {
+      dom.tcOralGradeSelector.querySelectorAll(".oral-grade-btn").forEach((btn) => {
+        const active = btn.dataset.oralGrade === String(cfg.grade);
+        btn.className = `oral-grade-btn btn-game py-2 rounded-xl border-2 font-black text-sm transition ${
+          active
+            ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+            : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
+        }`;
+      });
+    }
+
+    if (dom.tcOralUnit) {
+      const gradeData = window.APP_DATA?.grades?.[String(cfg.grade)];
+      const units = gradeData?.units || [];
+      const hasMatch =
+        units.some((u) => u.id === cfg.unitId) ||
+        getComprehensiveReviewListForGrade(cfg.grade).some((c) => c.id === cfg.unitId);
+      if (!hasMatch) {
+        const firstReady = units.find(
+          (u) => (u.vocab && u.vocab.length > 0) || (u.grammar && u.grammar.length > 0)
+        );
+        cfg.unitId = (firstReady || units[0])?.id || "";
+      }
+
+      const unitOpts = units
+        .map((u) => `<option value="${escapeHtml(u.id)}" ${u.id === cfg.unitId ? "selected" : ""}>${escapeHtml(u.title)}</option>`)
+        .join("");
+      const compOpts = getComprehensiveReviewListForGrade(cfg.grade)
+        .map((c) => `<option value="${escapeHtml(c.id)}" ${c.id === cfg.unitId ? "selected" : ""}>${escapeHtml(c.title)}</option>`)
+        .join("");
+      dom.tcOralUnit.innerHTML = `
+        <optgroup label="Các bài học (Unit &amp; Review)">${unitOpts}</optgroup>
+        <optgroup label="🎯 Tổng ôn Học kỳ">${compOpts}</optgroup>
+      `;
+    }
+
+    if (dom.tcOralTypeSelector) {
+      dom.tcOralTypeSelector.querySelectorAll(".oral-type-btn").forEach((btn) => {
+        const active = btn.dataset.oralType === cfg.type;
+        btn.className = `oral-type-btn btn-game py-2.5 px-3 rounded-xl border-2 font-black text-xs sm:text-sm transition ${
+          active
+            ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+            : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
+        }`;
+      });
+    }
+
+    if (dom.tcOralCountSelector) {
+      dom.tcOralCountSelector.querySelectorAll(".oral-count-btn").forEach((btn) => {
+        const active = Number(btn.dataset.oralCount) === Number(cfg.count);
+        btn.className = `oral-count-btn btn-game py-2.5 px-3 rounded-xl border-2 font-black text-xs sm:text-sm transition ${
+          active
+            ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+            : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
+        }`;
+      });
+    }
+
+    if (dom.tcOralTimerSelector) {
+      dom.tcOralTimerSelector.querySelectorAll(".oral-timer-btn").forEach((btn) => {
+        const active = Number(btn.dataset.oralTimer) === Number(cfg.timerSec);
+        btn.className = `oral-timer-btn btn-game py-2.5 px-2 rounded-xl border-2 font-black text-xs sm:text-sm transition ${
+          active
+            ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
+            : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
+        }`;
+      });
+    }
+  }
+
+  function startOralCheckSession(configOverride = null, { excludeKeys = null } = {}) {
+    const cfg = configOverride ? { ...configOverride } : { ...state.oralConfig };
+    const unit = resolveUnitById(cfg.grade, cfg.unitId);
+    if (!unit) {
+      showGlobalToast("Không tìm thấy bài học đã chọn.");
+      return;
+    }
+
+    const questions = buildOralCheckQuestions(unit, cfg.grade, {
+      type: cfg.type,
+      count: cfg.count,
+      excludeKeys
+    });
+    if (!questions.length) {
+      sound.playWrong();
+      showGlobalToast("Bài học này chưa có câu hỏi phù hợp cho loại đã chọn!");
+      return;
+    }
+
+    abortCurrentGame();
+    stopOralCheckTimer();
+    speech.stop();
+    speech.unlock();
+    closeTeacherPanel();
+
+    state.oralCheck = {
+      config: cfg,
+      unit,
+      questions,
+      currentIndex: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      wrongItems: [],
+      revealed: false,
+      answered: false,
+      chosenIdx: null,
+      timeLeft: cfg.timerSec,
+      timedOut: false,
+      timerId: null,
+      finished: false
+    };
+
+    sound.playClick();
+    switchScreen("oral-check");
+    renderOralCheck();
+    startOralCheckTimer();
+  }
+
+  function advanceOralCheckNext() {
+    const oc = state.oralCheck;
+    if (!oc) return;
+    stopOralCheckTimer();
+    speech.stop();
+    oc.currentIndex += 1;
+    oc.revealed = false;
+    oc.answered = false;
+    oc.chosenIdx = null;
+    oc.timedOut = false;
+    oc.timeLeft = oc.config.timerSec;
+
+    if (oc.currentIndex >= oc.questions.length) {
+      oc.finished = true;
+      sound.playCorrect(3);
+      renderOralCheck();
+      return;
+    }
+
+    renderOralCheck();
+    startOralCheckTimer();
+  }
+
+  function gradeOralCheckCurrent(isCorrect, chosenIdx = null) {
+    const oc = state.oralCheck;
+    if (!oc || oc.finished || oc.answered) return;
+    const q = oc.questions[oc.currentIndex];
+    if (!q) return;
+
+    stopOralCheckTimer();
+    oc.answered = true;
+    oc.revealed = true;
+    oc.chosenIdx = chosenIdx;
+
+    if (isCorrect) {
+      oc.correctCount += 1;
+      sound.playCorrect(1);
+    } else {
+      oc.wrongCount += 1;
+      sound.playWrong();
+      let promptLabel = "";
+      let answerLabel = "";
+      let noteText = "";
+
+      if (q.kind === "vocab") {
+        promptLabel = q.direction === "en2vi" ? q.word : q.meaning;
+        answerLabel = `${q.word}${q.phonetic ? ` (${q.phonetic})` : ""} = ${q.meaning}`;
+        noteText = q.example ? `Ví dụ: "${q.example}"` : "";
+      } else if (q.kind === "grammar") {
+        promptLabel = q.question;
+        answerLabel = q.correctText;
+        noteText = q.explanation || q.fullSentence;
+      } else {
+        promptLabel = q.meaning;
+        answerLabel = q.sentence;
+        noteText = q.note || "";
+      }
+
+      oc.wrongItems.push({
+        prompt: promptLabel,
+        correctAnswer: answerLabel,
+        explanation: noteText
+      });
+    }
+    renderOralCheck();
+  }
+
+  function renderOralCheck() {
+    const oc = state.oralCheck;
+    if (!oc || !dom.screenOralCheck) return;
+
+    const total = oc.questions.length;
+    if (oc.finished) {
+      const score10 = formatOralScore10(oc.correctCount, total);
+      const numScore = Number(score10);
+      const badgeText =
+        numScore >= 9
+          ? "Xuất sắc!"
+          : numScore >= 7
+          ? "Khá tốt!"
+          : numScore >= 5
+          ? "Đạt yêu cầu"
+          : "Cần ôn thêm!";
+
+      dom.screenOralCheck.innerHTML = `
+        <div class="card-base bg-white rounded-3xl p-5 sm:p-8 shadow-game border-2 border-indigo-100 space-y-6 animate-pop">
+          <div class="text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-black">
+              <span>🎓 Hoàn thành Kiểm tra bài cũ • Khối ${escapeHtml(oc.config.grade)} • ${escapeHtml(oc.unit.title)}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto pt-2">
+              <div class="p-5 rounded-3xl bg-slate-50 border-2 border-slate-200">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-500 uppercase tracking-wider">Số câu đúng</div>
+                <div class="text-4xl sm:text-5xl font-black text-slate-900 mt-1 tabular-nums">${oc.correctCount} / ${total} <span class="text-xl font-extrabold text-slate-500">câu</span></div>
+              </div>
+              <div class="p-5 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-300">
+                <div class="text-xs sm:text-sm font-extrabold text-emerald-700 uppercase tracking-wider">Điểm thang 10 (${badgeText})</div>
+                <div class="text-4xl sm:text-5xl font-black text-emerald-700 mt-1 tabular-nums">${score10} <span class="text-xl font-extrabold">điểm</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-black text-base sm:text-lg text-slate-900 flex items-center gap-2">
+              <i data-lucide="book-open-check" class="w-5 h-5 text-indigo-600"></i>
+              <span>Tóm tắt câu cần lưu ý (${oc.wrongItems.length} câu)</span>
+            </h3>
+            ${
+              oc.wrongItems.length === 0
+                ? `<div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-black text-center">
+                    🎉 Trả lời đúng tuyệt đối 100%! Không có câu sai nào.
+                  </div>`
+                : `<div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+                    ${oc.wrongItems
+                      .map(
+                        (w, i) => `
+                        <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-1">
+                          <div class="font-black text-sm sm:text-base text-slate-900"><span class="text-rose-600">#${i + 1}</span> ${escapeHtml(w.prompt)}</div>
+                          <div class="text-xs sm:text-sm font-extrabold text-emerald-800">Đáp án chuẩn: ${escapeHtml(w.correctAnswer)}</div>
+                          ${w.explanation ? `<div class="text-xs font-bold text-slate-600">${escapeHtml(w.explanation)}</div>` : ""}
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>`
+            }
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <button id="btn-oral-next-student" type="button"
+              class="btn-game flex-1 min-h-[54px] px-5 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white border-2 border-indigo-700 border-b-4 font-black text-base shadow-md">
+              🔄 Gọi bạn tiếp theo (Đề mới)
+            </button>
+            <button id="btn-oral-change-lesson" type="button"
+              class="btn-game min-h-[54px] px-5 py-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 border-b-4 font-black text-base">
+              ⚙️ Đổi bài
+            </button>
+            <button id="btn-oral-back-lobby" type="button"
+              class="btn-game min-h-[54px] px-4 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm sm:text-base">
+              Về Sảnh chờ
+            </button>
+          </div>
+        </div>
+      `;
+      renderIcons(dom.screenOralCheck);
+
+      document.getElementById("btn-oral-next-student")?.addEventListener("click", () => {
+        const prevKeys = new Set(oc.questions.map((item) => item.key));
+        startOralCheckSession(oc.config, { excludeKeys: prevKeys });
+      });
+      document.getElementById("btn-oral-change-lesson")?.addEventListener("click", () => {
+        stopOralCheckTimer();
+        speech.stop();
+        switchScreen("lobby");
+        state.teacherTab = "oral";
+        openTeacherPanel();
+      });
+      document.getElementById("btn-oral-back-lobby")?.addEventListener("click", () => {
+        stopOralCheckTimer();
+        speech.stop();
+        sound.playClick();
+        switchScreen("lobby");
+      });
+      return;
+    }
+
+    const q = oc.questions[oc.currentIndex];
+    if (!q) return;
+
+    if (q.kind === "grammar" || q.kind === "sentence") {
+      speech.stop();
+    }
+
+    const letters = ["A", "B", "C", "D"];
+    const btnThemes = [
+      "bg-sky-50 hover:bg-sky-100 border-sky-200 text-sky-950",
+      "bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-950",
+      "bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-950",
+      "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-950"
+    ];
+    const badgeThemes = [
+      "bg-sky-500 text-white",
+      "bg-violet-500 text-white",
+      "bg-amber-500 text-white",
+      "bg-emerald-500 text-white"
+    ];
+
+    const kindBadge =
+      q.kind === "vocab"
+        ? q.direction === "en2vi"
+          ? "📚 Từ vựng (Anh → Việt)"
+          : "📚 Từ vựng (Việt → Anh)"
+        : q.kind === "grammar"
+        ? "🧠 Ngữ pháp"
+        : "🧩 Sắp xếp câu (Trả lời miệng)";
+
+    let promptHtml = "";
+    let optionsHtml = "";
+
+    if (q.kind === "vocab") {
+      if (q.direction === "en2vi") {
+        promptHtml = `
+          <div class="p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 text-center space-y-3">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-700">Đọc &amp; nêu nghĩa tiếng Việt</div>
+            <div class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight break-words">${escapeHtml(q.word)}</div>
+            ${q.phonetic ? `<div class="text-base sm:text-xl font-bold text-slate-500">${escapeHtml(q.phonetic)}</div>` : ""}
+            <div class="pt-1">
+              <button type="button" id="btn-oral-speak"
+                class="btn-game inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white border-2 border-sky-700 border-b-4 font-black text-sm sm:text-base shadow-sm">
+                <i data-lucide="volume-2" class="w-5 h-5"></i>
+                <span>🔊 Nghe phát âm</span>
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        promptHtml = `
+          <div class="p-5 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 text-center space-y-2">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-700">Chọn từ tiếng Anh tương ứng</div>
+            <div class="text-2xl sm:text-4xl font-black text-slate-900 leading-snug break-words">"${escapeHtml(q.meaning)}"</div>
+          </div>
+        `;
+      }
+    } else if (q.kind === "grammar") {
+      const highlighted = escapeHtml(q.question).replace(
+        /_{2,}/g,
+        `<span class="inline-block px-3 py-0.5 mx-1 rounded-xl bg-indigo-100 text-indigo-700 border-b-2 border-indigo-400 font-black">______</span>`
+      );
+      promptHtml = `
+        <div class="p-5 sm:p-8 rounded-3xl bg-slate-50 border-2 border-slate-200 text-left">
+          <div class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug text-balance">${highlighted}</div>
+        </div>
+      `;
+    } else {
+      promptHtml = `
+        <div class="space-y-4">
+          <div class="p-5 sm:p-7 rounded-3xl bg-indigo-50/80 border-2 border-indigo-200">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-600 mb-1">Sắp xếp thành câu tiếng Anh hoàn chỉnh</div>
+            <div class="text-2xl sm:text-3xl font-black text-slate-900 leading-snug">"${escapeHtml(q.meaning)}"</div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-slate-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Các cụm từ gợi ý</div>
+            <div class="flex flex-wrap gap-2.5">
+              ${q.chunks
+                .map(
+                  (ch) => `
+                  <span class="px-4 py-2.5 rounded-xl bg-white border-2 border-amber-300 font-black text-lg sm:text-xl text-slate-900 shadow-sm">${escapeHtml(ch)}</span>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (q.kind === "vocab" || q.kind === "grammar") {
+      optionsHtml = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          ${q.options
+            .map((opt, idx) => {
+              const showResult = oc.revealed || oc.answered;
+              const isCorrectOpt = idx === q.correctIdx;
+              const isChosenWrong = oc.answered && oc.chosenIdx === idx && !isCorrectOpt;
+              let cls = btnThemes[idx];
+              let badgeCls = badgeThemes[idx];
+              if (showResult) {
+                if (isCorrectOpt) {
+                  cls = "bg-emerald-500 text-white border-emerald-600 ring-4 ring-emerald-200";
+                  badgeCls = "bg-emerald-700 text-white";
+                } else if (isChosenWrong) {
+                  cls = "bg-rose-500 text-white border-rose-600 ring-4 ring-rose-200";
+                  badgeCls = "bg-rose-700 text-white";
+                } else {
+                  cls = "bg-slate-100 text-slate-400 border-slate-200 opacity-50";
+                  badgeCls = "bg-slate-300 text-slate-600";
+                }
+              }
+              return `
+                <button type="button" data-oral-opt="${idx}" ${oc.revealed || oc.answered ? "disabled" : ""}
+                  class="oral-opt-btn btn-game w-full min-h-[60px] p-4 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 transition ${cls}">
+                  <span class="w-11 h-11 rounded-xl ${badgeCls} font-black text-lg flex items-center justify-center shrink-0 shadow-sm">${letters[idx]}</span>
+                  <span class="font-extrabold text-lg sm:text-2xl leading-snug flex-1 min-w-0 break-words">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    let revealBoxHtml = "";
+    if (oc.revealed || oc.answered) {
+      if (q.kind === "vocab") {
+        revealBoxHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-lg sm:text-xl text-emerald-900">
+                Đáp án: ${escapeHtml(q.word)} ${q.phonetic ? `<span class="text-emerald-700 font-bold">${escapeHtml(q.phonetic)}</span>` : ""} = ${escapeHtml(q.meaning)}
+              </div>
+              <button type="button" id="btn-oral-speak-reveal"
+                class="btn-game inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white border-2 border-sky-700 border-b-4 font-black text-xs sm:text-sm">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                <span>🔊 Nghe phát âm</span>
+              </button>
+            </div>
+            ${q.example ? `<div class="text-sm sm:text-base font-bold text-slate-700">Ví dụ: "${escapeHtml(q.example)}"</div>` : ""}
+          </div>
+        `;
+      } else if (q.kind === "grammar") {
+        revealBoxHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-1.5 animate-pop">
+            <div class="font-black text-lg sm:text-xl text-emerald-900">Đáp án chuẩn: ${escapeHtml(q.correctText)}</div>
+            <div class="text-sm sm:text-base font-bold text-slate-800">Câu hoàn chỉnh: "${escapeHtml(q.fullSentence)}"</div>
+            ${q.explanation ? `<div class="text-sm font-bold text-emerald-800">${escapeHtml(q.explanation)}</div>` : ""}
+          </div>
+        `;
+      } else {
+        revealBoxHtml = `
+          <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-1.5 animate-pop">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Câu tiếng Anh hoàn chỉnh</div>
+            <div class="font-black text-xl sm:text-2xl text-emerald-950">${escapeHtml(q.sentence)}</div>
+            ${q.note ? `<div class="text-sm font-bold text-slate-700">${escapeHtml(q.note)}</div>` : ""}
+          </div>
+        `;
+      }
+    }
+
+    let teacherBarHtml = "";
+    if (!oc.revealed && !oc.answered) {
+      teacherBarHtml = `
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 pt-2">
+          <button id="btn-oral-reveal" type="button"
+            class="btn-game w-full sm:w-auto min-h-[54px] px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-base sm:text-lg shadow-md">
+            👁️ Hiện đáp án
+          </button>
+        </div>
+      `;
+    } else if (oc.revealed && !oc.answered) {
+      teacherBarHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <button id="btn-oral-mark-correct" type="button"
+            class="btn-game min-h-[54px] px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white border-2 border-emerald-600 border-b-4 font-black text-base sm:text-lg shadow-md">
+            ✅ Trả lời Đúng
+          </button>
+          <button id="btn-oral-mark-wrong" type="button"
+            class="btn-game min-h-[54px] px-5 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white border-2 border-rose-600 border-b-4 font-black text-base sm:text-lg shadow-md">
+            ❌ Trả lời Sai
+          </button>
+        </div>
+      `;
+    } else {
+      teacherBarHtml = `
+        <div class="flex justify-end pt-2">
+          <button id="btn-oral-next" type="button"
+            class="btn-game w-full sm:w-auto min-h-[54px] px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-base sm:text-lg shadow-md">
+            ${oc.currentIndex + 1 >= total ? "Xem tổng kết →" : "Câu tiếp theo →"}
+          </button>
+        </div>
+      `;
+    }
+
+    dom.screenOralCheck.innerHTML = `
+      <div class="card-base bg-white rounded-3xl p-4 sm:p-6 shadow-game border-2 border-slate-100 space-y-4 sm:space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="btn-oral-exit" type="button"
+              class="btn-game shrink-0 px-3.5 py-2 min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-xs sm:text-sm">
+              ⚙️ Đổi bài / Thoát
+            </button>
+            <div class="min-w-0">
+              <div class="font-black text-sm sm:text-base text-slate-900 truncate">🎓 Kiểm tra bài cũ • Khối ${escapeHtml(oc.config.grade)}</div>
+              <div class="text-xs font-bold text-slate-500 truncate">${escapeHtml(oc.unit.title)}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 font-black text-xs sm:text-sm tabular-nums">
+              Câu ${oc.currentIndex + 1} / ${total}
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-black text-xs sm:text-sm tabular-nums">
+              ✅ ${oc.correctCount}
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-black text-xs sm:text-sm tabular-nums">
+              ❌ ${oc.wrongCount}
+            </span>
+            ${
+              oc.config.timerSec > 0
+                ? `<span id="oral-timer-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border-2 font-black text-sm sm:text-base tabular-nums ${
+                    oc.timedOut || oc.timeLeft <= 5
+                      ? "bg-rose-100 text-rose-700 border-rose-300"
+                      : "bg-sky-50 text-sky-800 border-sky-200"
+                  }">
+                    ${oc.timedOut ? "⏰ Hết giờ!" : `⏱️ ${oc.timeLeft}s`}
+                  </span>`
+                : ""
+            }
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-black">
+            ${kindBadge}
+          </span>
+        </div>
+
+        ${promptHtml}
+        ${optionsHtml}
+        ${revealBoxHtml}
+        ${teacherBarHtml}
+      </div>
+    `;
+    renderIcons(dom.screenOralCheck);
+
+    document.getElementById("btn-oral-exit")?.addEventListener("click", () => {
+      stopOralCheckTimer();
+      speech.stop();
+      sound.playClick();
+      switchScreen("lobby");
+      state.teacherTab = "oral";
+      openTeacherPanel();
+    });
+
+    const playOralVocabAudio = () => {
+      if (q.kind !== "vocab" || !q.word) return;
+      speech.speak(q.word, { audioUrl: q.audio || "", userInitiated: true, immediate: true });
+    };
+    document.getElementById("btn-oral-speak")?.addEventListener("click", () => {
+      sound.playClick();
+      playOralVocabAudio();
+    });
+    document.getElementById("btn-oral-speak-reveal")?.addEventListener("click", () => {
+      sound.playClick();
+      playOralVocabAudio();
+    });
+
+    dom.screenOralCheck.querySelectorAll(".oral-opt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (oc.revealed || oc.answered) return;
+        const idx = Number(btn.dataset.oralOpt);
+        gradeOralCheckCurrent(idx === q.correctIdx, idx);
+      });
+    });
+
+    document.getElementById("btn-oral-reveal")?.addEventListener("click", () => {
+      stopOralCheckTimer();
+      sound.playClick();
+      oc.revealed = true;
+      renderOralCheck();
+    });
+
+    document.getElementById("btn-oral-mark-correct")?.addEventListener("click", () => {
+      gradeOralCheckCurrent(true, q.correctIdx ?? null);
+      advanceOralCheckNext();
+    });
+
+    document.getElementById("btn-oral-mark-wrong")?.addEventListener("click", () => {
+      gradeOralCheckCurrent(false, null);
+      advanceOralCheckNext();
+    });
+
+    document.getElementById("btn-oral-next")?.addEventListener("click", () => {
+      sound.playClick();
+      advanceOralCheckNext();
+    });
+  }
+
+  function switchTeacherTab(tab = "oral") {
+    state.teacherTab = tab === "lb" ? "lb" : "oral";
     const isLb = state.teacherTab === "lb";
 
-    if (dom.btnTcTabTeam) {
-      dom.btnTcTabTeam.className = `btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
+    if (dom.btnTcTabOral) {
+      dom.btnTcTabOral.className = `btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
         !isLb
           ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
           : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
@@ -7723,7 +8009,7 @@
           : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
       }`;
     }
-    if (dom.tcPanelTeam) dom.tcPanelTeam.classList.toggle("hidden", isLb);
+    if (dom.tcPanelOral) dom.tcPanelOral.classList.toggle("hidden", isLb);
     if (dom.tcPanelLb) dom.tcPanelLb.classList.toggle("hidden", !isLb);
 
     if (isLb) {
@@ -7732,13 +8018,18 @@
       if (dom.tcLbFilterMode) dom.tcLbFilterMode.value = state.tcLbMode;
       if (dom.tcLbSearch) dom.tcLbSearch.value = state.tcLbSearch;
       loadTeacherLeaderboard();
+    } else {
+      renderOralConfigUI();
     }
   }
 
   function openTeacherPanel() {
+    if (!state.oralCheck) {
+      state.oralConfig.grade = state.selectedGrade || "8";
+      state.oralConfig.unitId = state.selectedUnitId || "";
+    }
     dom.modalTeacherPanel.classList.remove("hidden");
-    renderMatchTypeUI();
-    switchTeacherTab(state.teacherTab || "team");
+    switchTeacherTab(state.teacherTab || "oral");
     renderIcons(dom.modalTeacherPanel);
   }
 
@@ -7814,16 +8105,18 @@
           confirmText: "Thoát về Sảnh"
         });
         if (!ok) {
-          if (!state.game?.pendingContinue && !state.game?.modeData?.stealOfferPending) setGamePaused(false);
+          if (!state.game?.pendingContinue) setGamePaused(false);
           return;
         }
+      }
+      if (state.screen === "oral-check") {
+        stopOralCheckTimer();
+        speech.stop();
       }
       abortCurrentGame();
       sound.playClick();
       switchScreen("lobby");
     });
-
-
 
     dom.btnLobbyLeaderboard.addEventListener("click", () =>
       openLeaderboardModal(state.selectedGrade, state.selectedUnitId || "all", state.selectedMode || "all")
@@ -7836,54 +8129,6 @@
       )
     );
     dom.btnCloseLobbyNotice.addEventListener("click", hideLobbyNotice);
-
-    // Match type: Solo vs Team (trong Chế độ Giáo viên + banner Sảnh chờ)
-    if (dom.btnMatchSolo) {
-      dom.btnMatchSolo.addEventListener("click", () => {
-        sound.playClick();
-        state.matchType = "solo";
-        renderMatchTypeUI();
-      });
-    }
-    if (dom.btnMatchTeam) {
-      dom.btnMatchTeam.addEventListener("click", () => {
-        sound.playClick();
-        state.matchType = "team";
-        dom.nameError.classList.add("hidden");
-        renderMatchTypeUI();
-      });
-    }
-    if (dom.btnExitTeamMode) {
-      dom.btnExitTeamMode.addEventListener("click", () => {
-        sound.playClick();
-        state.matchType = "solo";
-        renderMatchTypeUI();
-        showGlobalToast("Đã chuyển về chế độ Cá nhân.");
-      });
-    }
-    if (dom.inputTeamA) {
-      dom.inputTeamA.addEventListener("input", () => {
-        if (state.matchType === "team") renderMatchTypeUI();
-      });
-    }
-    if (dom.inputTeamB) {
-      dom.inputTeamB.addEventListener("input", () => {
-        if (state.matchType === "team") renderMatchTypeUI();
-      });
-    }
-    if (dom.btnTcStartTeam) {
-      dom.btnTcStartTeam.addEventListener("click", () => {
-        sound.playClick();
-        state.matchType = "team";
-        renderMatchTypeUI();
-        closeTeacherPanel();
-        if (state.screen === "lobby" && state.selectedMode && isUnitPlayableForMode(getSelectedUnit(), state.selectedMode)) {
-          startGame();
-        } else {
-          showGlobalToast("Đã bật chế độ Đấu Đội! Chạm trực tiếp một trò chơi ở Bước 3 để bắt đầu.");
-        }
-      });
-    }
 
     // Pre-game Flashcards
     dom.btnOpenFlashcards.addEventListener("click", () => {
@@ -7981,10 +8226,6 @@
 
     if (dom.btnStartMixedLesson) {
       dom.btnStartMixedLesson.addEventListener("click", () => {
-        if (state.matchType === "team") {
-          showGlobalToast("Chuyển về chế độ Cá nhân để làm Kiểm tra Unit!");
-          return;
-        }
         const unit = getSelectedUnit();
         if (!isUnitPlayableForMode(unit, "mixed-lesson")) {
           sound.playWrong();
@@ -8015,17 +8256,6 @@
     });
 
     // Arena controls
-    dom.btnTeamSwap.addEventListener("click", () => {
-      const g = state.game;
-      if (!g || !g.isTeamMode || g.locked || g.finished || g.modeData?.stealOfferPending) return;
-      sound.playClick();
-      g.activeTeam = 1 - g.activeTeam;
-      g.baseTurnTeam = g.activeTeam;
-      updateTeamScoreboard();
-      updateHUD();
-      showGlobalToast(`Đã chuyển lượt sang ${getActiveTeam().name}`);
-    });
-
     dom.btnQuitArena.addEventListener("click", async () => {
       if (state.game && !state.game.finished) {
         setGamePaused(true);
@@ -8035,7 +8265,7 @@
           confirmText: "Thoát ngay"
         });
         if (!ok) {
-          if (!state.game?.pendingContinue && !state.game?.modeData?.stealOfferPending) setGamePaused(false);
+          if (!state.game?.pendingContinue) setGamePaused(false);
           return;
         }
       }
@@ -8200,7 +8430,7 @@
       }
       requestTeacherAuth({
         title: "Chế độ Giáo viên",
-        desc: "Nhập mã PIN Giáo viên để bật Đấu Đội hoặc quản lý Bảng xếp hạng.",
+        desc: "Nhập mã PIN Giáo viên để mở Kiểm tra bài cũ hoặc quản lý Bảng xếp hạng.",
         onSuccess: openTeacherPanel
       });
     });
@@ -8220,11 +8450,55 @@
       if (e.target === dom.modalTeacherPanel) closeTeacherPanel();
     });
 
-    if (dom.btnTcTabTeam) {
-      dom.btnTcTabTeam.addEventListener("click", () => {
+    if (dom.btnTcTabOral) {
+      dom.btnTcTabOral.addEventListener("click", () => {
         sound.playClick();
-        switchTeacherTab("team");
+        switchTeacherTab("oral");
       });
+    }
+    if (dom.tcOralGradeSelector) {
+      dom.tcOralGradeSelector.querySelectorAll(".oral-grade-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sound.playClick();
+          state.oralConfig.grade = btn.dataset.oralGrade || "8";
+          renderOralConfigUI();
+        });
+      });
+    }
+    if (dom.tcOralUnit) {
+      dom.tcOralUnit.addEventListener("change", () => {
+        state.oralConfig.unitId = dom.tcOralUnit.value || "";
+      });
+    }
+    if (dom.tcOralTypeSelector) {
+      dom.tcOralTypeSelector.querySelectorAll(".oral-type-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sound.playClick();
+          state.oralConfig.type = btn.dataset.oralType || "mixed";
+          renderOralConfigUI();
+        });
+      });
+    }
+    if (dom.tcOralCountSelector) {
+      dom.tcOralCountSelector.querySelectorAll(".oral-count-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sound.playClick();
+          state.oralConfig.count = Number(btn.dataset.oralCount) || 5;
+          renderOralConfigUI();
+        });
+      });
+    }
+    if (dom.tcOralTimerSelector) {
+      dom.tcOralTimerSelector.querySelectorAll(".oral-timer-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sound.playClick();
+          state.oralConfig.timerSec = Number(btn.dataset.oralTimer) || 0;
+          renderOralConfigUI();
+        });
+      });
+    }
+    if (dom.btnTcStartOral) {
+      dom.btnTcStartOral.addEventListener("click", () => startOralCheckSession());
     }
     if (dom.btnTcTabLb) {
       dom.btnTcTabLb.addEventListener("click", () => {
@@ -8657,6 +8931,37 @@
       const isEditableTarget = (el) =>
         Boolean(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/i.test(el.tagName || "")));
       if (isEditableTarget(e.target) || isEditableTarget(document.activeElement)) return;
+
+      if (state.screen === "oral-check" && state.oralCheck && !state.oralCheck.finished) {
+        const oc = state.oralCheck;
+        const q = oc.questions[oc.currentIndex];
+        if (!q) return;
+        const lower = e.key.toLowerCase();
+        if (!oc.revealed && !oc.answered && (q.kind === "vocab" || q.kind === "grammar")) {
+          const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+          const idx = keyMap[lower];
+          if (idx !== undefined && q.options[idx]) {
+            e.preventDefault();
+            gradeOralCheckCurrent(idx === q.correctIdx, idx);
+            return;
+          }
+        }
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (!oc.revealed && !oc.answered) {
+            stopOralCheckTimer();
+            sound.playClick();
+            oc.revealed = true;
+            renderOralCheck();
+          } else if (oc.answered) {
+            sound.playClick();
+            advanceOralCheckNext();
+          }
+          return;
+        }
+        return;
+      }
+
       if (state.screen !== "arena" || !state.game || state.game.finished) return;
 
       const g = state.game;
@@ -8682,12 +8987,12 @@
         }
       }
 
-      if (g.mode === "audio-spelling" && !g.locked && !g.modeData?.stealOfferPending && !g.modeData?.solvedCorrectly) {
+      if (g.mode === "audio-spelling" && !g.locked && !g.modeData?.solvedCorrectly) {
         if (e.key.toLowerCase() === "r" && document.activeElement?.tagName !== "INPUT") {
           e.preventDefault();
           playCurrentAudioSpelling({ userInitiated: true });
         }
-      } else if (g.mode === "grammar-ninja" && !g.locked && !g.modeData?.stealOfferPending) {
+      } else if (g.mode === "grammar-ninja" && !g.locked) {
         const lower = e.key.toLowerCase();
         if (lower === "h") {
           e.preventDefault();
@@ -8700,7 +9005,7 @@
           e.preventDefault();
           handleGrammarAnswer(idx);
         }
-      } else if (g.mode === "sentence-builder" && !g.locked && !g.modeData?.stealOfferPending) {
+      } else if (g.mode === "sentence-builder" && !g.locked) {
         if (e.key === "Enter" && g.modeData?.selectedChunkIds?.length > 0) {
           e.preventDefault();
           checkSentenceBuilderAnswer();
@@ -8713,7 +9018,6 @@
     normalizeBuiltinAppData();
     srs.migrateFromMistakeBankIfNeeded();
     applyUrlParams();
-    renderMatchTypeUI();
     renderPlayerNameUI();
     renderDailyQuestAndStreak();
     renderSmartReviewCard();
@@ -8745,7 +9049,9 @@
       buildMixedLessonQueue,
       mergeCloudStreakIntoLocal,
       buildZaloAttendanceMessage,
-      syncStreakFromCloud
+      syncStreakFromCloud,
+      buildOralCheckQuestions,
+      formatOralScore10
     };
 
     if (window.VGAFlashcards && typeof window.VGAFlashcards.init === "function") {
@@ -8769,7 +9075,7 @@
           renderSmartReviewCard();
         },
         onComplete: (unit) => {
-          if (unit && !unit.isComprehensiveReview && state.matchType !== "team") {
+          if (unit && !unit.isComprehensiveReview) {
             unitPath.markStageDone(unit.id, "vocab");
             renderUnitPathBar();
           }

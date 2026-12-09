@@ -1494,6 +1494,8 @@
     btnSrSentence: document.getElementById("btn-sr-sentence"),
     srSentenceCount: document.getElementById("sr-sentence-count"),
 
+    unitProgressCard: document.getElementById("unit-progress-card"),
+    unitProgressDivider: document.getElementById("unit-progress-divider"),
     unitMasteryWrap: document.getElementById("unit-mastery-wrap"),
     unitMasteryText: document.getElementById("unit-mastery-text"),
     unitMasteryBarLearning: document.getElementById("unit-mastery-bar-learning"),
@@ -1504,6 +1506,9 @@
     mixedLessonCtaWrap: document.getElementById("mixed-lesson-cta-wrap"),
     btnStartMixedLesson: document.getElementById("btn-start-mixed-lesson"),
 
+    step1Card: document.getElementById("step-1-card"),
+    step1Header: document.getElementById("step-1-header"),
+    soloAvatarWrap: document.getElementById("solo-avatar-wrap"),
     soloNameLockedCard: document.getElementById("solo-name-locked-card"),
     soloLockedAvatar: document.getElementById("solo-locked-avatar"),
     soloLockedName: document.getElementById("solo-locked-name"),
@@ -2068,6 +2073,7 @@
       const teamB = (dom.inputTeamB?.value || "").trim() || "Đội B";
       dom.lobbyTeamBannerText.textContent = `Đang bật Đấu Đội: ${teamA} vs ${teamB}`;
     }
+    renderPlayerNameUI();
   }
 
   function renderGradeSelector() {
@@ -2080,13 +2086,13 @@
         );
         return `
           <button type="button" data-grade="${g}"
-            class="grade-btn btn-game relative py-3 px-2 rounded-2xl border-2 border-b-4 font-black text-center transition ${
+            class="grade-btn btn-game relative py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl sm:rounded-2xl border-2 border-b-4 font-black text-center transition ${
               active
                 ? "bg-indigo-600 text-white border-indigo-700 shadow-md"
                 : "bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200"
             }">
-            <div class="text-xs font-bold ${active ? "text-indigo-200" : "text-slate-400"}">Khối</div>
-            <div class="text-xl sm:text-2xl leading-tight">${g}</div>
+            <div class="text-[11px] sm:text-xs font-bold leading-none ${active ? "text-indigo-200" : "text-slate-400"}">Khối</div>
+            <div class="text-lg sm:text-2xl leading-tight mt-0.5">${g}</div>
             ${
               hasContent
                 ? `<span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white" title="Đã có dữ liệu bài học"></span>`
@@ -2351,14 +2357,14 @@
     if (dom.dqChipVocab) {
       dom.dqChipVocab.textContent = dq.vocabDone ? "✓ Từ vựng (1/1)" : "Từ vựng (0/1)";
       dom.dqChipVocab.className = dq.vocabDone
-        ? "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"
-        : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+        ? "px-2 py-0.5 sm:px-2.5 text-[11px] sm:text-xs rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"
+        : "px-2 py-0.5 sm:px-2.5 text-[11px] sm:text-xs rounded-full bg-slate-100 text-slate-600 border border-slate-200";
     }
     if (dom.dqChipGrammar) {
       dom.dqChipGrammar.textContent = dq.grammarDone ? "✓ Ngữ pháp/Câu (1/1)" : "Ngữ pháp/Câu (0/1)";
       dom.dqChipGrammar.className = dq.grammarDone
-        ? "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"
-        : "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+        ? "px-2 py-0.5 sm:px-2.5 text-[11px] sm:text-xs rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"
+        : "px-2 py-0.5 sm:px-2.5 text-[11px] sm:text-xs rounded-full bg-slate-100 text-slate-600 border border-slate-200";
     }
     if (dom.dqCompleteBanner) {
       dom.dqCompleteBanner.classList.toggle("hidden", doneCount < 2);
@@ -2441,9 +2447,24 @@
   }
 
   function renderPlayerNameUI() {
-    const hasLocked = Boolean(state.playerName) && !state.isEditingName;
+    const isTeam = state.matchType === "team";
+    const hasLocked = !isTeam && Boolean(state.playerName) && !state.isEditingName;
     if (dom.soloNameLockedCard) dom.soloNameLockedCard.classList.toggle("hidden", !hasLocked);
     if (dom.soloNameEditWrap) dom.soloNameEditWrap.classList.toggle("hidden", hasLocked);
+    if (dom.soloAvatarWrap) dom.soloAvatarWrap.classList.toggle("hidden", hasLocked);
+    if (dom.step1Header) dom.step1Header.classList.toggle("hidden", hasLocked || isTeam);
+    if (dom.step1Card) {
+      if (hasLocked) {
+        dom.step1Card.className =
+          "card-base bg-white rounded-2xl py-2.5 px-3.5 sm:py-3 sm:px-5 shadow-game border-2 border-indigo-100";
+      } else if (isTeam) {
+        dom.step1Card.className =
+          "card-base bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-game border-2 border-slate-100";
+      } else {
+        dom.step1Card.className =
+          "card-base bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-game border-2 border-slate-100 space-y-3";
+      }
+    }
     if (hasLocked) {
       if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
       if (dom.soloLockedName) dom.soloLockedName.textContent = state.playerName;
@@ -2469,20 +2490,33 @@
     if (dom.smartReviewDueCount) dom.smartReviewDueCount.textContent = String(ov.totalDue);
   }
 
+  function syncUnitProgressCardVisibility() {
+    const masteryHidden = !dom.unitMasteryWrap || dom.unitMasteryWrap.classList.contains("hidden");
+    const pathHidden = !dom.unitPathWrap || dom.unitPathWrap.classList.contains("hidden");
+    if (dom.unitProgressCard) {
+      dom.unitProgressCard.classList.toggle("hidden", masteryHidden && pathHidden);
+    }
+    if (dom.unitProgressDivider) {
+      dom.unitProgressDivider.classList.toggle("hidden", masteryHidden || pathHidden);
+    }
+  }
+
   function renderUnitMasteryBar() {
     if (!dom.unitMasteryWrap) return;
     const unit = getSelectedUnit();
     if (!unit || unit.isComprehensiveReview || !Array.isArray(unit.vocab) || unit.vocab.length === 0) {
       dom.unitMasteryWrap.classList.add("hidden");
+      syncUnitProgressCardVisibility();
       return;
     }
     const m = srs.getUnitVocabMastery(state.selectedGrade, unit);
     dom.unitMasteryWrap.classList.remove("hidden");
     if (dom.unitMasteryText) {
-      dom.unitMasteryText.textContent = `Độ thuộc bài: ${m.learningCount}/${m.total} từ (${m.pct}%) • Thành thạo: ${m.masteredCount}`;
+      dom.unitMasteryText.textContent = `Độ thuộc: ${m.learningCount}/${m.total} từ (${m.pct}%) • Thành thạo: ${m.masteredCount}`;
     }
     if (dom.unitMasteryBarLearning) dom.unitMasteryBarLearning.style.width = `${m.pct}%`;
     if (dom.unitMasteryBarMastered) dom.unitMasteryBarMastered.style.width = `${m.masteredPct}%`;
+    syncUnitProgressCardVisibility();
   }
 
   function renderUnitPathBar() {
@@ -2490,21 +2524,23 @@
     const unit = getSelectedUnit();
     if (!unit || unit.isComprehensiveReview) {
       dom.unitPathWrap.classList.add("hidden");
+      syncUnitProgressCardVisibility();
       return;
     }
 
     const progress = unitPath.getUnitProgress(unit.id);
     const stages = [
-      { key: "vocab", num: 1, label: "Nạp từ", done: progress.vocab },
-      { key: "spelling", num: 2, label: "Nghe & Viết", done: progress.spelling },
-      { key: "grammar", num: 3, label: "Ngữ pháp", done: progress.grammar },
-      { key: "mixed", num: 4, label: "Kiểm tra Unit", done: progress.mixed }
+      { key: "vocab", num: 1, mobileLabel: "Nạp từ", desktopLabel: "Nạp từ", done: progress.vocab },
+      { key: "spelling", num: 2, mobileLabel: "Nghe-Viết", desktopLabel: "Nghe & Viết", done: progress.spelling },
+      { key: "grammar", num: 3, mobileLabel: "Ngữ pháp", desktopLabel: "Ngữ pháp", done: progress.grammar },
+      { key: "mixed", num: 4, mobileLabel: "KT Unit", desktopLabel: "Kiểm tra Unit", done: progress.mixed }
     ];
     const doneCount = stages.filter((s) => s.done).length;
     dom.unitPathWrap.classList.remove("hidden");
     if (dom.unitPathSummary) {
       dom.unitPathSummary.textContent = `${doneCount}/4 chặng`;
     }
+    syncUnitProgressCardVisibility();
 
     dom.unitPathTrack.innerHTML = stages
       .map((st, idx) => {
@@ -2527,7 +2563,10 @@
             <span class="relative z-10 w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-black transition ${circleCls}">
               ${st.done ? "✓" : st.num}
             </span>
-            <span class="mt-1 text-[10px] sm:text-xs leading-tight ${labelCls}">${st.label}</span>
+            <span class="mt-1 text-[11px] sm:text-xs leading-tight whitespace-nowrap ${labelCls}">
+              <span class="unit-path-label-mobile">${st.mobileLabel}</span>
+              <span class="unit-path-label-desktop">${st.desktopLabel}</span>
+            </span>
           </button>
         `;
       })
@@ -2719,7 +2758,7 @@
       const active = mode === state.selectedMode;
       const playable = isUnitPlayableForMode(unit, mode);
       card.disabled = !playable;
-      card.className = `mode-card btn-game text-left p-3.5 sm:p-4 min-h-[64px] rounded-2xl border-2 border-b-4 transition flex items-center gap-3 shadow-sm ${
+      card.className = `mode-card btn-game text-left py-3 px-3.5 sm:p-4 min-h-[52px] sm:min-h-[60px] rounded-2xl border-2 border-b-4 transition flex items-center gap-3 shadow-sm ${
         !playable
           ? "bg-slate-100 border-slate-200 opacity-50 cursor-not-allowed"
           : active
@@ -3309,7 +3348,7 @@
           <div class="flex flex-wrap items-center gap-2">
             ${
               correctAnswer
-                ? `<span class="drawer-answer-pill px-3 py-1 rounded-xl bg-white/90 text-slate-900 border border-black/10 font-black text-xs sm:text-sm shadow-sm">
+                ? `<span class="drawer-answer-pill px-3 py-1 rounded-xl bg-white/90 text-slate-900 border border-black/10 font-black text-xs sm:text-sm shadow-sm break-words max-w-full">
                     Đáp án: ${escapeHtml(correctAnswer)}
                   </span>`
                 : ""
@@ -3342,7 +3381,7 @@
         </div>
 
         <button type="button" id="btn-feedback-continue" ${lockSeconds > 0 ? "disabled" : ""}
-          class="btn-game shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-2xl border-2 border-b-4 font-black text-sm sm:text-base shadow-md ${btnClass}">
+          class="btn-game w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-2xl border-2 border-b-4 font-black text-sm sm:text-base shadow-md ${btnClass}">
           <span id="btn-feedback-continue-label">${escapeHtml(initialBtnText)}</span>
           <i data-lucide="arrow-right" class="w-5 h-5"></i>
         </button>
@@ -3648,7 +3687,7 @@
                 data-as-slot-token="${tIdx}"
                 data-as-slot-idx="${cIdx}"
                 ${!isCurrent || !tileObj || isHinted || g.locked || md.stealOfferPending ? "disabled" : ""}
-                class="as-slot btn-game min-w-[36px] sm:min-w-[44px] h-11 sm:h-12 px-2 rounded-xl bg-slate-50 border-2 border-b-4 font-black text-lg sm:text-xl flex items-center justify-center transition ${slotStyle}">
+                class="as-slot btn-game min-w-[34px] sm:min-w-[44px] h-10 sm:h-12 px-1.5 sm:px-2 rounded-xl bg-slate-50 border-2 border-b-4 font-black text-base sm:text-xl flex items-center justify-center transition ${slotStyle}">
                 ${tileObj ? escapeHtml(tileObj.char.toUpperCase()) : "_"}
               </button>
             `;
@@ -3656,7 +3695,7 @@
           .join("");
 
         return `
-          <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl ${
+          <div class="max-w-full inline-flex flex-wrap items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl ${
             isCurrent && item.tokens.length > 1
               ? "bg-indigo-50 ring-2 ring-indigo-400"
               : isDone && item.tokens.length > 1
@@ -3676,7 +3715,7 @@
           <button type="button"
             data-as-tile-id="${escapeHtml(tile.id)}"
             ${used || g.locked || md.stealOfferPending ? "disabled" : ""}
-            class="as-tile btn-game min-w-[42px] sm:min-w-[48px] h-11 sm:h-12 px-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-900 border-2 border-b-4 border-slate-300 font-black text-lg sm:text-xl flex items-center justify-center shadow-sm transition ${
+            class="as-tile btn-game min-w-[40px] sm:min-w-[48px] h-11 sm:h-12 px-2 sm:px-2.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-900 border-2 border-b-4 border-slate-300 font-black text-lg sm:text-xl flex items-center justify-center shadow-sm transition ${
               used ? "opacity-25 pointer-events-none scale-95" : "cursor-pointer"
             }">
             ${escapeHtml(tile.char.toUpperCase())}
@@ -3686,7 +3725,7 @@
       .join("");
 
     dom.arenaStage.innerHTML = `
-      <div class="as-stage rounded-3xl bg-gradient-to-br from-fuchsia-50/80 via-white to-indigo-50/80 border-2 border-fuchsia-200/80 p-4 sm:p-6 space-y-4 sm:space-y-5 shadow-sm">
+      <div class="as-stage rounded-3xl bg-gradient-to-br from-fuchsia-50/80 via-white to-indigo-50/80 border-2 border-fuchsia-200/80 p-3 sm:p-6 space-y-3 sm:space-y-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-200 font-extrabold text-xs sm:text-sm">
@@ -4867,11 +4906,11 @@
 
               return `
                 <button type="button" data-idx="${idx}" ${disabled ? "disabled" : ""}
-                  class="gn-option btn-game w-full min-h-[54px] p-4 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 transition ${cls}">
+                  class="gn-option btn-game w-full min-h-[52px] p-3.5 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 sm:gap-3.5 transition ${cls}">
                   <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${badgeCls} font-black text-base sm:text-lg flex items-center justify-center shrink-0 shadow-sm">
                     ${letters[idx]}
                   </span>
-                  <span class="gn-option-text font-extrabold text-base sm:text-xl leading-snug flex-1">${escapeHtml(opt.text)}</span>
+                  <span class="gn-option-text font-extrabold text-base sm:text-xl leading-snug flex-1 min-w-0 break-words">${escapeHtml(opt.text)}</span>
                 </button>
               `;
             })
@@ -5213,7 +5252,7 @@
                       const isHinted = md.hintedChunkIds.has(c.id);
                       return `
                         <button type="button" data-chunk-id="${escapeHtml(c.id)}" ${md.stealOfferPending ? "disabled" : ""}
-                          class="sb-selected-chunk btn-game min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-base sm:text-lg whitespace-nowrap animate-pop ${
+                          class="sb-selected-chunk btn-game max-w-full min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-sm sm:text-lg whitespace-normal text-center break-words animate-pop ${
                             isHinted
                               ? "bg-amber-500 hover:bg-amber-400 text-white border-amber-600"
                               : "bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-700"
@@ -5235,7 +5274,7 @@
                 const used = md.selectedChunkIds.includes(c.id);
                 return `
                   <button type="button" data-chunk-id="${escapeHtml(c.id)}" ${used || md.stealOfferPending ? "disabled" : ""}
-                    class="sb-bank-chunk btn-game min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-base sm:text-lg whitespace-nowrap transition ${
+                    class="sb-bank-chunk btn-game max-w-full min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-sm sm:text-lg whitespace-normal text-center break-words transition ${
                       used
                         ? "bg-slate-100 text-slate-300 border-slate-200 cursor-default"
                         : "bg-white hover:bg-amber-50 text-slate-800 border-amber-300 shadow-sm"
@@ -5248,22 +5287,22 @@
           </div>
         </div>
 
-        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div class="flex items-center gap-2">
             <button type="button" id="btn-sb-undo" ${selectedChunks.length === 0 || md.stealOfferPending ? "disabled" : ""}
-              class="btn-game inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
+              class="btn-game flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
               <i data-lucide="undo-2" class="w-4 h-4"></i>
               <span>Hoàn tác</span>
             </button>
             <button type="button" id="btn-sb-reset" ${selectedChunks.length === 0 || md.stealOfferPending ? "disabled" : ""}
-              class="btn-game inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
+              class="btn-game flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               <span>Xếp lại</span>
             </button>
           </div>
 
           <button type="button" id="btn-sb-check" ${selectedChunks.length === 0 || md.stealOfferPending ? "disabled" : ""}
-            class="btn-game inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-black text-base sm:text-lg border-2 border-b-4 transition disabled:opacity-40 ${
+            class="btn-game w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-3.5 rounded-2xl font-black text-base sm:text-lg border-2 border-b-4 transition disabled:opacity-40 ${
               allPlaced
                 ? "bg-emerald-500 hover:bg-emerald-400 text-white border-emerald-600 shadow-md"
                 : "bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-700"
@@ -5938,9 +5977,9 @@
               .map(
                 (opt, idx) => `
                 <button type="button" data-ml-opt="${idx}"
-                  class="ml-vocab-opt btn-game w-full min-h-[56px] p-4 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 transition ${btnThemes[idx]}">
+                  class="ml-vocab-opt btn-game w-full min-h-[52px] p-3.5 sm:p-4 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 sm:gap-3.5 transition ${btnThemes[idx]}">
                   <span class="w-10 h-10 rounded-xl ${badgeThemes[idx]} font-black text-base flex items-center justify-center shrink-0 shadow-sm">${letters[idx]}</span>
-                  <span class="font-extrabold text-base sm:text-lg leading-snug flex-1">${escapeHtml(opt.text)}</span>
+                  <span class="font-extrabold text-base sm:text-lg leading-snug flex-1 min-w-0 break-words">${escapeHtml(opt.text)}</span>
                 </button>
               `
               )
@@ -6014,13 +6053,13 @@
               return `
                 <button type="button" data-ml-slot-token="${tIdx}" data-ml-slot-idx="${cIdx}"
                   ${!isCurrent || !tileObj || isHinted || g.locked ? "disabled" : ""}
-                  class="as-slot btn-game min-w-[36px] sm:min-w-[44px] h-11 sm:h-12 px-2 rounded-xl bg-slate-50 border-2 border-b-4 font-black text-lg sm:text-xl flex items-center justify-center transition ${slotStyle}">
+                  class="as-slot btn-game min-w-[34px] sm:min-w-[44px] h-10 sm:h-12 px-1.5 sm:px-2 rounded-xl bg-slate-50 border-2 border-b-4 font-black text-base sm:text-xl flex items-center justify-center transition ${slotStyle}">
                   ${tileObj ? escapeHtml(tileObj.char.toUpperCase()) : "_"}
                 </button>
               `;
             })
             .join("");
-          return `<div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl ${
+          return `<div class="max-w-full inline-flex flex-wrap items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl ${
             isCurrent && sp.tokens.length > 1 ? "bg-indigo-50 ring-2 ring-indigo-400" : ""
           }">${charBoxes}</div>`;
         })
@@ -6088,7 +6127,7 @@
                         const isUsed = usedIds.has(tile.id);
                         return `
                           <button type="button" data-ml-tile-id="${escapeHtml(tile.id)}" ${isUsed || g.locked ? "disabled" : ""}
-                            class="as-tile btn-game min-w-[44px] sm:min-w-[48px] h-11 sm:h-12 px-3 rounded-xl border-2 border-b-4 font-black text-lg transition ${
+                            class="as-tile btn-game min-w-[40px] sm:min-w-[48px] h-11 sm:h-12 px-2 sm:px-3 rounded-xl border-2 border-b-4 font-black text-lg transition ${
                               isUsed
                                 ? "bg-slate-100 text-slate-300 border-slate-200 cursor-default"
                                 : "bg-white hover:bg-fuchsia-50 text-slate-900 border-slate-300 shadow-sm"
@@ -6371,9 +6410,9 @@
               .map(
                 (opt, idx) => `
                 <button type="button" data-idx="${idx}"
-                  class="gn-option btn-game w-full min-h-[54px] p-4 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3.5 transition ${btnThemes[idx]}">
+                  class="gn-option btn-game w-full min-h-[52px] p-3.5 sm:p-5 rounded-2xl border-2 border-b-4 text-left flex items-center gap-3 sm:gap-3.5 transition ${btnThemes[idx]}">
                   <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl ${badgeThemes[idx]} font-black text-base sm:text-lg flex items-center justify-center shrink-0 shadow-sm">${letters[idx]}</span>
-                  <span class="gn-option-text font-extrabold text-base sm:text-xl leading-snug flex-1">${escapeHtml(opt.text)}</span>
+                  <span class="gn-option-text font-extrabold text-base sm:text-xl leading-snug flex-1 min-w-0 break-words">${escapeHtml(opt.text)}</span>
                 </button>
               `
               )
@@ -6433,7 +6472,7 @@
                     .map(
                       (c) => `
                       <button type="button" data-ml-sel-chunk="${escapeHtml(c.id)}"
-                        class="sb-selected-chunk btn-game min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-base sm:text-lg whitespace-nowrap bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-700">
+                        class="sb-selected-chunk btn-game max-w-full min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-sm sm:text-lg whitespace-normal text-center break-words bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-700">
                         ${escapeHtml(c.text)}
                       </button>
                     `
@@ -6451,7 +6490,7 @@
                 const used = item.selectedChunkIds.includes(c.id);
                 return `
                   <button type="button" data-ml-bank-chunk="${escapeHtml(c.id)}" ${used ? "disabled" : ""}
-                    class="sb-bank-chunk btn-game min-h-[48px] px-3.5 py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-base sm:text-lg whitespace-nowrap transition ${
+                    class="sb-bank-chunk btn-game max-w-full min-h-[44px] sm:min-h-[48px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border-2 border-b-4 font-extrabold text-sm sm:text-lg whitespace-normal text-center break-words transition ${
                       used
                         ? "bg-slate-100 text-slate-300 border-slate-200 cursor-default"
                         : "bg-white hover:bg-amber-50 text-slate-800 border-amber-300 shadow-sm"
@@ -6464,19 +6503,19 @@
           </div>
         </div>
 
-        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div class="flex items-center gap-2">
             <button type="button" id="btn-ml-sb-undo" ${selectedChunks.length === 0 ? "disabled" : ""}
-              class="btn-game inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
+              class="btn-game flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
               <span>Hoàn tác</span>
             </button>
             <button type="button" id="btn-ml-sb-clear" ${selectedChunks.length === 0 ? "disabled" : ""}
-              class="btn-game inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
+              class="btn-game flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-sm disabled:opacity-40">
               <span>Xóa hết</span>
             </button>
           </div>
           <button type="button" id="btn-ml-sb-check" ${selectedChunks.length === 0 || g.locked ? "disabled" : ""}
-            class="btn-game inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white border-2 border-emerald-600 border-b-4 font-black text-base shadow-md disabled:opacity-40">
+            class="btn-game w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white border-2 border-emerald-600 border-b-4 font-black text-base shadow-md disabled:opacity-40">
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
             <span>Kiểm tra câu</span>
           </button>

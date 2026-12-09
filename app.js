@@ -8142,13 +8142,20 @@
           if (!ok) return;
 
           let cloudOk = false;
+          let cloudError = "";
+          const rawGrade = targetGrade == null ? "" : String(targetGrade).trim();
+          const isAllGrade = !rawGrade || rawGrade.toLowerCase() === "all";
+          const parsedGrade = isAllGrade ? null : Number(rawGrade);
+          const normalizedGrade = parsedGrade !== null && !Number.isNaN(parsedGrade) ? parsedGrade : null;
+
           if (window.VGASupabase && typeof window.VGASupabase.clearLeaderboard === "function") {
             const res = await window.VGASupabase.clearLeaderboard({
-              grade: targetGrade,
-              unit: targetUnit,
-              mode: targetMode
+              grade: normalizedGrade,
+              unit: targetUnit && targetUnit !== "all" ? targetUnit : null,
+              mode: targetMode && targetMode !== "all" ? targetMode : null
             });
             cloudOk = Boolean(res && res.ok);
+            cloudError = res?.error || "";
           }
 
           leaderboard.clearFiltered({
@@ -8171,7 +8178,7 @@
           showGlobalToast(
             cloudOk
               ? `Đã xóa Bảng xếp hạng (${scopeDesc}) trên Supabase & cục bộ.`
-              : `Đã xóa BXH cục bộ (${scopeDesc}). Vui lòng xác thực lại mã PIN Giáo viên.`
+              : `Đã xóa BXH cục bộ (${scopeDesc}). Lỗi Supabase: ${cloudError || "Không rõ nguyên nhân"}`
           );
         }
       });
@@ -8565,7 +8572,12 @@
 
     if (dom.btnTcClearLeaderboard) {
       dom.btnTcClearLeaderboard.addEventListener("click", async () => {
-        const targetGrade = dom.tcLbClearGrade ? dom.tcLbClearGrade.value || "all" : "all";
+        const rawGrade = dom.tcLbClearGrade ? String(dom.tcLbClearGrade.value || "").trim() : "";
+        const isAllGrades = !rawGrade || rawGrade.toLowerCase() === "all";
+        const parsedGrade = isAllGrades ? null : Number(rawGrade);
+        const normalizedGrade = parsedGrade !== null && !Number.isNaN(parsedGrade) ? parsedGrade : null;
+        const targetGrade = normalizedGrade === null ? "all" : String(normalizedGrade);
+
         const scopeLabel = targetGrade === "all" ? "toàn bộ Bảng xếp hạng tất cả các Khối" : `Bảng xếp hạng Khối ${targetGrade}`;
         const ok = await showConfirm({
           title: "Xóa dữ liệu Bảng xếp hạng",
@@ -8577,12 +8589,12 @@
 
         dom.btnTcClearLeaderboard.disabled = true;
         let cloudOk = false;
-        let cloudReason = "";
+        let cloudError = "";
         try {
           if (window.VGASupabase && typeof window.VGASupabase.clearLeaderboard === "function") {
-            const res = await window.VGASupabase.clearLeaderboard({ grade: targetGrade });
+            const res = await window.VGASupabase.clearLeaderboard({ grade: normalizedGrade, unit: null, mode: null });
             cloudOk = Boolean(res && res.ok);
-            cloudReason = res?.reason || "";
+            cloudError = res?.error || "";
           }
         } finally {
           dom.btnTcClearLeaderboard.disabled = false;
@@ -8615,9 +8627,7 @@
         showGlobalToast(
           cloudOk
             ? `Đã xóa ${scopeLabel} trên Supabase & cục bộ!`
-            : cloudReason === "permission"
-            ? `Đã xóa cục bộ ${scopeLabel}; Supabase đang chặn quyền xóa anon.`
-            : `Đã xóa cục bộ ${scopeLabel} (mất kết nối Supabase).`
+            : `Đã xóa cục bộ ${scopeLabel}. Lỗi Supabase: ${cloudError || "Không rõ nguyên nhân"}`
         );
       });
     }

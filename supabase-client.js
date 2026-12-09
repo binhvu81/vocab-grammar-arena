@@ -504,7 +504,7 @@
     }
   }
 
-  async function clearLeaderboard({ grade = "all", unit = "all", mode = "all", pin = null } = {}) {
+  async function clearLeaderboard({ grade = null, unit = null, mode = null, pin = null } = {}) {
     const activePin = String(pin || getSessionTeacherPin() || "").trim();
     if (!activePin) {
       return { ok: false, reason: "auth_required", error: "Cần xác thực mã PIN Giáo viên." };
@@ -515,12 +515,23 @@
       return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
     }
 
+    const rawGrade = grade == null ? "" : String(grade).trim();
+    const isAllGrade = !rawGrade || rawGrade.toLowerCase() === "all";
+    const numGrade = isAllGrade ? null : Number(rawGrade);
+    const pGrade = numGrade !== null && !Number.isNaN(numGrade) ? numGrade : null;
+
+    const rawUnit = unit == null ? "" : String(unit).trim();
+    const pUnit = !rawUnit || rawUnit.toLowerCase() === "all" ? null : rawUnit;
+
+    const rawMode = mode == null ? "" : String(mode).trim();
+    const pMode = !rawMode || rawMode.toLowerCase() === "all" ? null : rawMode;
+
     try {
       const { error } = await client.rpc("clear_leaderboard_secure", {
         p_pin: activePin,
-        p_grade: grade && grade !== "all" ? String(grade) : null,
-        p_unit: unit && unit !== "all" ? String(unit) : null,
-        p_mode: mode && mode !== "all" ? String(mode) : null
+        p_grade: pGrade,
+        p_unit: pUnit,
+        p_mode: pMode
       });
       if (error) {
         const msg = String(error.message || error);

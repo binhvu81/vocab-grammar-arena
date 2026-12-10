@@ -1,0 +1,30 @@
+{
+  "name": "Luyện tập Tiếng Anh cùng thầy Bình",
+  "short_name": "TA Thầy Bình",
+  "description": "Ứng dụng luyện tập Từ vựng, Ngữ pháp và Phát âm Tiếng Anh THCS (Khối 6–9).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

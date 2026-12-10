@@ -5,6 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
 
+  <!-- PWA Manifest & Mobile Web App Meta -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TA Thầy Bình" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+
+  <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
+  <script>
+    (function () {
+      try {
+        var ua = String(navigator.userAgent || "");
+        var isInApp = /Zalo|FBAN|FBAV|FB_IAB|FB4A|Messenger|Instagram|Line\//i.test(ua);
+        var isAndroid = /Android/i.test(ua);
+        var isSimulated = /[?&]test_webview=/i.test(window.location.search || "");
+        if (isInApp && isAndroid && !isSimulated && !sessionStorage.getItem("vga_chrome_intent_tried")) {
+          sessionStorage.setItem("vga_chrome_intent_tried", "1");
+          var href = String(window.location.href || "");
+          var scheme = window.location.protocol === "http:" ? "http" : "https";
+          var target = window.location.host + window.location.pathname + window.location.search;
+          var intentUrl =
+            "intent://" +
+            target +
+            "#Intent;scheme=" +
+            scheme +
+            ";package=com.android.chrome;S.browser_fallback_url=" +
+            encodeURIComponent(href) +
+            ";end";
+          window.location.replace(intentUrl);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Google Fonts: Nunito (hỗ trợ tiếng Việt tròn trịa, thân thiện) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -354,8 +390,8 @@
     </div>
   </div>
 
-  <!-- ===================== HỘP HƯỚNG DẪN MỞ SAFARI TRÊN IPHONE (ZALO / MESSENGER) ===================== -->
-  <div id="webview-ios-modal" class="hidden modal-backdrop fixed inset-0 z-[68] flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+  <!-- ===================== HỘP HƯỚNG DẪN MỞ TRÌNH DUYỆT NGOÀI TOÀN MÀN HÌNH (iOS / ANDROID FALLBACK) ===================== -->
+  <div id="webview-ios-modal" class="hidden modal-backdrop fixed inset-0 z-[68] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
     <!-- Mũi tên chỉ vào nút ... ở góc trên bên phải -->
     <div class="fixed top-3 right-4 z-[69] flex items-center gap-2 text-amber-300 font-black text-sm sm:text-base pointer-events-none animate-pointer-ur drop-shadow">
       <span class="px-3 py-1.5 rounded-full bg-slate-900/90 border border-amber-300/60 whitespace-nowrap">Chạm nút ⋯ ở đây</span>
@@ -366,37 +402,44 @@
       <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-sky-600 text-white flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <i data-lucide="volume-2" class="w-6 h-6 text-amber-300 shrink-0"></i>
-          <h3 class="font-black text-lg leading-tight text-balance">Bật âm thanh trên iPhone / iPad</h3>
+          <h3 id="webview-guide-title" class="font-black text-lg leading-tight text-balance">Mở bằng Safari để bật âm thanh</h3>
         </div>
-        <button id="btn-webview-ios-x" type="button" aria-label="Đóng hướng dẫn Safari"
+        <button id="btn-webview-ios-x" type="button" aria-label="Đóng hướng dẫn mở trình duyệt ngoài"
           class="min-w-[44px] min-h-[44px] rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="p-5 space-y-4">
-        <p class="text-base font-bold text-slate-700 leading-relaxed">
-          Trình duyệt trong Zalo / Messenger không phát được tiếng Anh. Thầy/cô &amp; các em làm theo 2 bước sau để mở bằng <strong>Safari</strong>:
+        <p id="webview-guide-desc" class="text-base font-bold text-slate-700 leading-relaxed">
+          Trình duyệt trong Zalo / Messenger không phát được tiếng Anh. Con làm theo 2 bước sau để mở bằng <strong>Safari</strong>:
         </p>
         <div class="space-y-2.5 text-base font-extrabold text-slate-800">
-          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center gap-3">
+          <div id="webview-guide-step1" class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0">1</span>
             <span>Chạm biểu tượng <strong class="px-2 py-0.5 rounded-lg bg-white border border-indigo-300">⋯</strong> ở góc trên bên phải</span>
           </div>
-          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+          <div id="webview-guide-step2" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">2</span>
             <span>Chọn <strong>Mở bằng Safari</strong> (hoặc Mở bằng trình duyệt)</span>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row items-stretch gap-2.5 pt-1">
-          <button id="btn-webview-ios-copy" type="button"
-            class="btn-game flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-base whitespace-nowrap">
-            <i data-lucide="copy" class="w-5 h-5 shrink-0"></i>
-            <span>Sao chép đường link</span>
-          </button>
-          <button id="btn-webview-ios-close" type="button"
-            class="btn-game min-h-[48px] inline-flex items-center justify-center px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-base whitespace-nowrap">
-            Vẫn xem tại đây
-          </button>
+        <div class="flex flex-col gap-2.5 pt-1">
+          <a id="btn-webview-guide-chrome" href="#"
+            class="hidden btn-game min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white border-2 border-emerald-700 border-b-4 font-black text-base whitespace-nowrap">
+            <i data-lucide="external-link" class="w-5 h-5 shrink-0"></i>
+            <span>Mở ngay bằng Chrome</span>
+          </a>
+          <div class="flex flex-col sm:flex-row items-stretch gap-2.5">
+            <button id="btn-webview-ios-copy" type="button"
+              class="btn-game flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-base whitespace-nowrap">
+              <i data-lucide="copy" class="w-5 h-5 shrink-0"></i>
+              <span>📋 Sao chép đường dẫn</span>
+            </button>
+            <button id="btn-webview-ios-close" type="button"
+              class="btn-game min-h-[48px] inline-flex items-center justify-center px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 border-b-4 font-extrabold text-base whitespace-nowrap">
+              Vẫn xem tại đây
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -421,6 +464,14 @@
             Luyện tập Tiếng Anh <span class="text-indigo-600">cùng thầy Bình</span>
           </h1>
         </div>
+      </button>
+
+      <!-- Nút Cài ra màn hình chính (PWA - tự ẩn khi đang mở standalone) -->
+      <button id="btn-install-app" type="button" aria-label="Cài ra màn hình chính" title="Cài ra màn hình chính"
+        class="btn-game shrink-0 inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 border-b-2 font-black text-xs sm:text-sm whitespace-nowrap transition">
+        <span aria-hidden="true">📲</span>
+        <span class="unit-path-label-mobile">Cài app</span>
+        <span class="unit-path-label-desktop">Cài ra màn hình chính</span>
       </button>
     </div>
   </header>
@@ -1378,6 +1429,45 @@
             Copy ngay
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL HƯỚNG DẪN CÀI RA MÀN HÌNH CHÍNH (PWA / SAFARI 3 BƯỚC) ===================== -->
+  <div id="modal-install-guide" class="hidden modal-backdrop fixed inset-0 z-[67] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+    <div class="card-base bg-white rounded-3xl w-full max-w-md shadow-2xl border-2 border-indigo-200 overflow-hidden animate-pop">
+      <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl leading-none shrink-0" aria-hidden="true">📲</span>
+          <h3 class="font-black text-base sm:text-lg leading-tight truncate">Cài ứng dụng ra màn hình chính</h3>
+        </div>
+        <button id="btn-close-install-guide" type="button" aria-label="Đóng hướng dẫn cài đặt"
+          class="w-9 h-9 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed">
+          Cài <strong>TA Thầy Bình</strong> ra màn hình chính để mở học nhanh 1 chạm như ứng dụng (trên iPhone/iPad dùng trình duyệt <strong>Safari</strong>):
+        </p>
+        <div class="space-y-2.5 text-sm sm:text-base font-extrabold text-slate-800">
+          <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0">1</span>
+            <span>Chạm nút <strong>Chia sẻ</strong> <span class="inline-block px-2 py-0.5 rounded-lg bg-white border border-indigo-300">⬆️</span> ở thanh dưới Safari</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-violet-50 border border-violet-200 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-violet-600 text-white flex items-center justify-center shrink-0">2</span>
+            <span>Kéo xuống và chọn <strong>"Thêm vào MH chính"</strong></span>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">3</span>
+            <span>Bấm <strong>"Thêm"</strong> ở góc trên bên phải để hoàn tất</span>
+          </div>
+        </div>
+        <button id="btn-install-guide-ok" type="button"
+          class="btn-game w-full min-h-[48px] py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-base shadow-sm">
+          Đã hiểu!
+        </button>
       </div>
     </div>
   </div>

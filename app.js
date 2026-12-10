@@ -39,10 +39,10 @@
   const MAX_SMART_REVIEW_ITEMS = 12;
 
   const COMPREHENSIVE_REVIEW_SPECS = [
-    { suffix: "mid1", title: "🎯 Tổng ôn Giữa HK1 (Unit 1–3)", unitNums: [1, 2, 3] },
-    { suffix: "fin1", title: "🎯 Tổng ôn Cuối HK1 (Unit 1–6)", unitNums: [1, 2, 3, 4, 5, 6] },
-    { suffix: "mid2", title: "🎯 Tổng ôn Giữa HK2 (Unit 7–9)", unitNums: [7, 8, 9] },
-    { suffix: "fin2", title: "🎯 Tổng ôn Cuối HK2 (Unit 7–12)", unitNums: [7, 8, 9, 10, 11, 12] }
+    { suffix: "mid1", replacesReview: "r1", title: "🎯 Ôn tập Giữa HK1 (Unit 1–3)", unitNums: [1, 2, 3], reviewNums: [1] },
+    { suffix: "fin1", replacesReview: "r2", title: "🎯 Ôn tập Cuối HK1 (Unit 1–6)", unitNums: [1, 2, 3, 4, 5, 6], reviewNums: [1, 2] },
+    { suffix: "mid2", replacesReview: "r3", title: "🎯 Ôn tập Giữa HK2 (Unit 7–9)", unitNums: [7, 8, 9], reviewNums: [3] },
+    { suffix: "fin2", replacesReview: "r4", title: "🎯 Ôn tập Cuối HK2 (Unit 7–12)", unitNums: [7, 8, 9, 10, 11, 12], reviewNums: [3, 4] }
   ];
 
   const AVATAR_CHOICES = ["🦁", "🦊", "🐼", "🐯", "🐱", "🐶", "🐸", "🦄", "🦖", "🦉", "🚀", "⭐"];
@@ -1446,17 +1446,27 @@
     pinAction: null,
     pinLockTimer: null,
     confirmResolve: null,
+    deferredInstallPrompt: null,
     game: null
   };
 
   const dom = {
     btnHeaderHome: document.getElementById("btn-header-home"),
+    btnInstallApp: document.getElementById("btn-install-app"),
+    modalInstallGuide: document.getElementById("modal-install-guide"),
+    btnCloseInstallGuide: document.getElementById("btn-close-install-guide"),
+    btnInstallGuideOk: document.getElementById("btn-install-guide-ok"),
     toastGlobal: document.getElementById("toast-global"),
     answerReactionOverlay: document.getElementById("answer-reaction-overlay"),
     webviewAndroidBanner: document.getElementById("webview-android-banner"),
     btnWebviewOpenChrome: document.getElementById("btn-webview-open-chrome"),
     btnWebviewAndroidClose: document.getElementById("btn-webview-android-close"),
     webviewIosModal: document.getElementById("webview-ios-modal"),
+    webviewGuideTitle: document.getElementById("webview-guide-title"),
+    webviewGuideDesc: document.getElementById("webview-guide-desc"),
+    webviewGuideStep1: document.getElementById("webview-guide-step1"),
+    webviewGuideStep2: document.getElementById("webview-guide-step2"),
+    btnWebviewGuideChrome: document.getElementById("btn-webview-guide-chrome"),
     btnWebviewIosX: document.getElementById("btn-webview-ios-x"),
     btnWebviewIosCopy: document.getElementById("btn-webview-ios-copy"),
     btnWebviewIosClose: document.getElementById("btn-webview-ios-close"),
@@ -1681,9 +1691,9 @@
     };
   }
 
-  function buildAndroidChromeIntentUrl() {
-    const href = String(window.location.href || "");
-    const scheme = window.location.protocol === "http:" ? "http" : "https";
+  function buildAndroidChromeIntentUrl(customHref = null) {
+    const href = String(customHref || window.location.href || "");
+    const scheme = /^http:\/\//i.test(href) ? "http" : "https";
     const stripped = href.replace(/^https?:\/\//i, "");
     const fallback = encodeURIComponent(href);
     return `intent://${stripped}#Intent;scheme=${scheme};package=com.android.chrome;S.browser_fallback_url=${fallback};end`;
@@ -1727,6 +1737,56 @@
     const info = detectInAppBrowser();
     if (!info.isInApp) return;
 
+    const showExternalBrowserOverlay = ({ isAndroidFallback = false, intentUrl = "" } = {}) => {
+      const closeModal = () => {
+        if (dom.webviewIosModal) dom.webviewIosModal.classList.add("hidden");
+      };
+      if (dom.webviewGuideTitle) {
+        dom.webviewGuideTitle.textContent = isAndroidFallback
+          ? "Mở bằng Chrome để bật âm thanh"
+          : "Mở bằng Safari để bật âm thanh";
+      }
+      if (dom.webviewGuideDesc) {
+        dom.webviewGuideDesc.innerHTML = isAndroidFallback
+          ? `Trình duyệt trong Zalo / Messenger đang chặn âm thanh tiếng Anh. Con hãy chạm nút <strong>Mở ngay bằng Chrome</strong> bên dưới hoặc làm theo 2 bước:`
+          : `Trình duyệt trong Zalo / Messenger không phát được tiếng Anh. Con làm theo 2 bước sau để mở bằng <strong>Safari</strong>:`;
+      }
+      if (dom.webviewGuideStep2) {
+        dom.webviewGuideStep2.innerHTML = isAndroidFallback
+          ? `<span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">2</span><span>Chọn <strong>Mở bằng trình duyệt</strong> (hoặc Mở bằng Chrome)</span>`
+          : `<span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">2</span><span>Chọn <strong>Mở bằng Safari</strong> (hoặc Mở bằng trình duyệt)</span>`;
+      }
+      if (dom.btnWebviewGuideChrome) {
+        if (isAndroidFallback && intentUrl) {
+          dom.btnWebviewGuideChrome.setAttribute("href", intentUrl);
+          dom.btnWebviewGuideChrome.classList.remove("hidden");
+        } else {
+          dom.btnWebviewGuideChrome.classList.add("hidden");
+        }
+      }
+      if (dom.webviewIosModal) {
+        dom.webviewIosModal.classList.remove("hidden");
+        renderIcons(dom.webviewIosModal);
+      }
+      if (dom.btnWebviewIosX) dom.btnWebviewIosX.addEventListener("click", closeModal);
+      if (dom.btnWebviewIosClose) dom.btnWebviewIosClose.addEventListener("click", closeModal);
+      if (dom.webviewIosModal) {
+        dom.webviewIosModal.addEventListener("click", (e) => {
+          if (e.target === dom.webviewIosModal) closeModal();
+        });
+      }
+      if (dom.btnWebviewIosCopy) {
+        dom.btnWebviewIosCopy.addEventListener("click", async () => {
+          const ok = await copyCurrentLinkToClipboard();
+          showGlobalToast(
+            ok
+              ? `Đã sao chép đường dẫn! Hãy dán vào ${isAndroidFallback ? "Chrome" : "Safari"} để học nhé.`
+              : `Không tự sao chép được, hãy chọn nút ⋯ và Mở bằng ${isAndroidFallback ? "trình duyệt" : "Safari"}.`
+          );
+        });
+      }
+    };
+
     if (info.platform === "android") {
       const intentUrl = buildAndroidChromeIntentUrl();
       if (dom.btnWebviewOpenChrome) {
@@ -1741,43 +1801,52 @@
           dom.webviewAndroidBanner.classList.add("hidden");
         });
       }
-      // Tự động thử mở Chrome 1 lần duy nhất mỗi phiên (không tự chuyển hướng khi đang chạy ?test_webview)
-      if (!info.isSimulated) {
+      let alreadyTried = false;
+      try {
+        alreadyTried = Boolean(sessionStorage.getItem("vga_chrome_intent_tried"));
+      } catch {
+        alreadyTried = false;
+      }
+      // Tự động chuyển hướng ngay sang Chrome 1 lần duy nhất mỗi phiên nếu không phải đang mô phỏng ?test_webview
+      if (!info.isSimulated && !alreadyTried) {
         try {
-          if (!sessionStorage.getItem("vga_chrome_intent_tried")) {
-            sessionStorage.setItem("vga_chrome_intent_tried", "1");
-            window.location.href = intentUrl;
-          }
+          sessionStorage.setItem("vga_chrome_intent_tried", "1");
+          window.location.replace(intentUrl);
         } catch {
           // Ignore storage/intent restriction
         }
       }
-    } else if (info.platform === "ios") {
-      const closeIosModal = () => {
-        if (dom.webviewIosModal) dom.webviewIosModal.classList.add("hidden");
-      };
-      if (dom.webviewIosModal) {
-        dom.webviewIosModal.classList.remove("hidden");
-        renderIcons(dom.webviewIosModal);
-      }
-      if (dom.btnWebviewIosX) dom.btnWebviewIosX.addEventListener("click", closeIosModal);
-      if (dom.btnWebviewIosClose) dom.btnWebviewIosClose.addEventListener("click", closeIosModal);
-      if (dom.webviewIosModal) {
-        dom.webviewIosModal.addEventListener("click", (e) => {
-          if (e.target === dom.webviewIosModal) closeIosModal();
-        });
-      }
-      if (dom.btnWebviewIosCopy) {
-        dom.btnWebviewIosCopy.addEventListener("click", async () => {
-          const ok = await copyCurrentLinkToClipboard();
-          showGlobalToast(
-            ok
-              ? "Đã sao chép đường link! Hãy dán vào Safari để bật âm thanh."
-              : "Không tự sao chép được, hãy chọn nút ⋯ và Mở bằng Safari."
-          );
-        });
-      }
+      // Nếu vẫn đang trong WebView (máy không cài Chrome hoặc ?test_webview=android) -> hiện lớp phủ hướng dẫn thân thiện
+      showExternalBrowserOverlay({ isAndroidFallback: true, intentUrl });
+    } else {
+      showExternalBrowserOverlay({ isAndroidFallback: false });
     }
+  }
+
+  function isRunningStandalone() {
+    try {
+      if (window.navigator && window.navigator.standalone === true) return true;
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch {
+      // ignore
+    }
+    return false;
+  }
+
+  function updateInstallAppButtonVisibility() {
+    if (!dom.btnInstallApp) return;
+    const hide = isRunningStandalone() || state.screen !== "lobby";
+    dom.btnInstallApp.classList.toggle("hidden", hide);
+  }
+
+  function openInstallGuideModal() {
+    if (!dom.modalInstallGuide) return;
+    dom.modalInstallGuide.classList.remove("hidden");
+    renderIcons(dom.modalInstallGuide);
+  }
+
+  function closeInstallGuideModal() {
+    if (dom.modalInstallGuide) dom.modalInstallGuide.classList.add("hidden");
   }
 
   /* --- Hiệu ứng phản hồi Mặt vui / Mặt buồn & câu Trendy đồng bộ toàn bộ trò chơi --- */
@@ -1906,6 +1975,7 @@
       !dom.modalTeacherPanel.classList.contains("hidden") ||
       !dom.modalConfirm.classList.contains("hidden") ||
       Boolean(dom.modalZaloCopy && !dom.modalZaloCopy.classList.contains("hidden")) ||
+      Boolean(dom.modalInstallGuide && !dom.modalInstallGuide.classList.contains("hidden")) ||
       Boolean(dom.modalSmartReview && !dom.modalSmartReview.classList.contains("hidden")) ||
       Boolean(window.VGAFlashcards && window.VGAFlashcards.isOpen()) ||
       Boolean(window.VGAGrammarGuide && window.VGAGrammarGuide.isOpen())
@@ -1931,6 +2001,7 @@
       renderUnitPathBar();
       renderPlayerNameUI();
     }
+    updateInstallAppButtonVisibility();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1939,16 +2010,66 @@
     return COMPREHENSIVE_REVIEW_SPECS.map((spec) => ({
       id: `g${gStr}-${spec.suffix}`,
       title: spec.title,
-      unitNums: spec.unitNums
+      unitNums: spec.unitNums,
+      reviewNums: spec.reviewNums || []
     }));
+  }
+
+  function mapLegacyReviewIdToComprehensive(grade, unitId) {
+    const gStr = String(grade || "");
+    const raw = String(unitId || "").trim();
+    const spec = COMPREHENSIVE_REVIEW_SPECS.find((s) => `g${gStr}-${s.replacesReview}` === raw);
+    return spec ? `g${gStr}-${spec.suffix}` : raw;
+  }
+
+  function getDisplayUnitEntriesForGrade(grade) {
+    const gStr = String(grade || "");
+    const units = window.APP_DATA?.grades?.[gStr]?.units || [];
+    const entries = [];
+    const seenIds = new Set();
+
+    units.forEach((u) => {
+      const uid = String(u.id || "");
+      const matchedSpec = COMPREHENSIVE_REVIEW_SPECS.find((s) => `g${gStr}-${s.replacesReview}` === uid);
+      if (matchedSpec) {
+        const compId = `g${gStr}-${matchedSpec.suffix}`;
+        if (!seenIds.has(compId)) {
+          seenIds.add(compId);
+          entries.push({
+            id: compId,
+            title: matchedSpec.title,
+            isComprehensiveReview: true,
+            ready: true
+          });
+        }
+        return;
+      }
+      if (!seenIds.has(uid)) {
+        seenIds.add(uid);
+        const vocabLen = Array.isArray(u.vocab) ? u.vocab.length : 0;
+        const gramLen = Array.isArray(u.grammar) ? u.grammar.length : 0;
+        entries.push({
+          id: uid,
+          title: u.title,
+          isComprehensiveReview: false,
+          ready: vocabLen > 0 || gramLen > 0
+        });
+      }
+    });
+
+    return entries;
   }
 
   function buildComprehensiveReviewUnit(grade, reviewId) {
     const gStr = String(grade || "");
-    const spec = COMPREHENSIVE_REVIEW_SPECS.find((s) => `g${gStr}-${s.suffix}` === String(reviewId));
+    const mappedId = mapLegacyReviewIdToComprehensive(gStr, reviewId);
+    const spec = COMPREHENSIVE_REVIEW_SPECS.find((s) => `g${gStr}-${s.suffix}` === mappedId);
     if (!spec) return null;
     const units = window.APP_DATA?.grades?.[gStr]?.units || [];
-    const targetIds = new Set(spec.unitNums.map((n) => `g${gStr}-u${n}`));
+    const targetIds = new Set([
+      ...spec.unitNums.map((n) => `g${gStr}-u${n}`),
+      ...(spec.reviewNums || []).map((r) => `g${gStr}-r${r}`)
+    ]);
 
     const vocab = [];
     const grammar = [];
@@ -2678,25 +2799,18 @@
   }
 
   function renderUnitSelector() {
-    const gradeData = window.APP_DATA.grades[state.selectedGrade];
-    const unitOptions = gradeData.units
-      .map((u) => {
-        const vocabLen = Array.isArray(u.vocab) ? u.vocab.length : 0;
-        const gramLen = Array.isArray(u.grammar) ? u.grammar.length : 0;
-        const ready = vocabLen > 0 || gramLen > 0;
-        const suffix = ready ? "" : " (Đang cập nhật)";
-        return `<option value="${escapeHtml(u.id)}" ${u.id === state.selectedUnitId ? "selected" : ""}>${escapeHtml(u.title + suffix)}</option>`;
+    const entries = getDisplayUnitEntriesForGrade(state.selectedGrade);
+    state.selectedUnitId = mapLegacyReviewIdToComprehensive(state.selectedGrade, state.selectedUnitId);
+    if (!entries.some((e) => e.id === state.selectedUnitId) && entries[0]) {
+      state.selectedUnitId = entries[0].id;
+    }
+
+    dom.selectUnit.innerHTML = entries
+      .map((entry) => {
+        const suffix = entry.ready ? "" : " (Đang cập nhật)";
+        return `<option value="${escapeHtml(entry.id)}" ${entry.id === state.selectedUnitId ? "selected" : ""}>${escapeHtml(entry.title + suffix)}</option>`;
       })
       .join("");
-
-    const compOptions = getComprehensiveReviewListForGrade(state.selectedGrade)
-      .map((c) => `<option value="${escapeHtml(c.id)}" ${c.id === state.selectedUnitId ? "selected" : ""}>${escapeHtml(c.title)}</option>`)
-      .join("");
-
-    dom.selectUnit.innerHTML = `
-      <optgroup label="Các bài học (Unit &amp; Review)">${unitOptions}</optgroup>
-      <optgroup label="🎯 Tổng ôn Học kỳ (Trộn 20 câu)">${compOptions}</optgroup>
-    `;
 
     syncLobbyActionAvailability();
   }
@@ -6579,20 +6693,18 @@
 
   function populateLbUnitDropdown() {
     if (!dom.lbFilterUnit) return;
-    const units = window.APP_DATA?.grades?.[state.modalLbGrade]?.units || [];
-    const compList = getComprehensiveReviewListForGrade(state.modalLbGrade);
-    const options = [`<option value="all">Tất cả các Unit (${units.length})</option>`];
-    units.forEach((u) => {
-      options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
-    });
-    compList.forEach((c) => {
-      options.push(`<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`);
+    const entries = getDisplayUnitEntriesForGrade(state.modalLbGrade);
+    state.modalLbUnit =
+      state.modalLbUnit === "all"
+        ? "all"
+        : mapLegacyReviewIdToComprehensive(state.modalLbGrade, state.modalLbUnit);
+
+    const options = [`<option value="all">Tất cả các bài (${entries.length})</option>`];
+    entries.forEach((entry) => {
+      options.push(`<option value="${escapeHtml(entry.id)}">${escapeHtml(entry.title)}</option>`);
     });
     dom.lbFilterUnit.innerHTML = options.join("");
-    if (
-      units.some((u) => String(u.id) === String(state.modalLbUnit)) ||
-      compList.some((c) => String(c.id) === String(state.modalLbUnit))
-    ) {
+    if (entries.some((entry) => String(entry.id) === String(state.modalLbUnit))) {
       dom.lbFilterUnit.value = state.modalLbUnit;
     } else {
       state.modalLbUnit = "all";
@@ -6938,19 +7050,16 @@
     const grade = state.tcLbGrade || "all";
     const options = [`<option value="all">Tất cả các Unit</option>`];
     if (grade !== "all" && window.APP_DATA?.grades?.[grade]?.units) {
-      const units = window.APP_DATA.grades[grade].units;
-      const compList = getComprehensiveReviewListForGrade(grade);
-      units.forEach((u) => {
-        options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
-      });
-      compList.forEach((c) => {
-        options.push(`<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`);
+      const entries = getDisplayUnitEntriesForGrade(grade);
+      state.tcLbUnit =
+        state.tcLbUnit === "all"
+          ? "all"
+          : mapLegacyReviewIdToComprehensive(grade, state.tcLbUnit);
+      entries.forEach((entry) => {
+        options.push(`<option value="${escapeHtml(entry.id)}">${escapeHtml(entry.title)}</option>`);
       });
       dom.tcLbFilterUnit.innerHTML = options.join("");
-      if (
-        units.some((u) => String(u.id) === String(state.tcLbUnit)) ||
-        compList.some((c) => String(c.id) === String(state.tcLbUnit))
-      ) {
+      if (entries.some((entry) => String(entry.id) === String(state.tcLbUnit))) {
         dom.tcLbFilterUnit.value = state.tcLbUnit;
       } else {
         state.tcLbUnit = "all";
@@ -7417,28 +7526,21 @@
     }
 
     if (dom.tcOralUnit) {
-      const gradeData = window.APP_DATA?.grades?.[String(cfg.grade)];
-      const units = gradeData?.units || [];
-      const hasMatch =
-        units.some((u) => u.id === cfg.unitId) ||
-        getComprehensiveReviewListForGrade(cfg.grade).some((c) => c.id === cfg.unitId);
-      if (!hasMatch) {
-        const firstReady = units.find(
-          (u) => (u.vocab && u.vocab.length > 0) || (u.grammar && u.grammar.length > 0)
-        );
-        cfg.unitId = (firstReady || units[0])?.id || "";
+      const entries = getDisplayUnitEntriesForGrade(cfg.grade);
+      cfg.unitId = mapLegacyReviewIdToComprehensive(cfg.grade, cfg.unitId);
+      if (!entries.some((e) => e.id === cfg.unitId)) {
+        const firstReady = entries.find((e) => e.ready);
+        cfg.unitId = (firstReady || entries[0])?.id || "";
       }
 
-      const unitOpts = units
-        .map((u) => `<option value="${escapeHtml(u.id)}" ${u.id === cfg.unitId ? "selected" : ""}>${escapeHtml(u.title)}</option>`)
+      dom.tcOralUnit.innerHTML = entries
+        .map(
+          (entry) =>
+            `<option value="${escapeHtml(entry.id)}" ${entry.id === cfg.unitId ? "selected" : ""}>${escapeHtml(
+              entry.title
+            )}</option>`
+        )
         .join("");
-      const compOpts = getComprehensiveReviewListForGrade(cfg.grade)
-        .map((c) => `<option value="${escapeHtml(c.id)}" ${c.id === cfg.unitId ? "selected" : ""}>${escapeHtml(c.title)}</option>`)
-        .join("");
-      dom.tcOralUnit.innerHTML = `
-        <optgroup label="Các bài học (Unit &amp; Review)">${unitOpts}</optgroup>
-        <optgroup label="🎯 Tổng ôn Học kỳ">${compOpts}</optgroup>
-      `;
     }
 
     if (dom.tcOralTypeSelector) {
@@ -8051,10 +8153,11 @@
         state.selectedGrade = qGrade;
         const units = window.APP_DATA.grades[qGrade].units;
         if (qUnit) {
+          const mappedQUnit = mapLegacyReviewIdToComprehensive(state.selectedGrade, qUnit);
           const compMatch = getComprehensiveReviewListForGrade(state.selectedGrade).find(
-            (c) => c.id === qUnit || c.id.toLowerCase() === String(qUnit).toLowerCase()
+            (c) => c.id === mappedQUnit || c.id.toLowerCase() === String(mappedQUnit).toLowerCase()
           );
-          const found = units.find((u) => u.id === qUnit);
+          const found = units.find((u) => u.id === mappedQUnit);
           if (compMatch) {
             state.selectedUnitId = compMatch.id;
           } else if (found) {
@@ -8906,11 +9009,59 @@
       });
     }
 
+    // PWA Install Button & Safari 3-Step Guide Modal
+    if (dom.btnInstallApp) {
+      dom.btnInstallApp.addEventListener("click", async () => {
+        sound.playClick();
+        if (state.deferredInstallPrompt && typeof state.deferredInstallPrompt.prompt === "function") {
+          try {
+            state.deferredInstallPrompt.prompt();
+            await state.deferredInstallPrompt.userChoice;
+          } catch {
+            // fallback to guide modal
+            openInstallGuideModal();
+          } finally {
+            state.deferredInstallPrompt = null;
+            updateInstallAppButtonVisibility();
+          }
+          return;
+        }
+        openInstallGuideModal();
+      });
+    }
+    if (dom.btnCloseInstallGuide) {
+      dom.btnCloseInstallGuide.addEventListener("click", closeInstallGuideModal);
+    }
+    if (dom.btnInstallGuideOk) {
+      dom.btnInstallGuideOk.addEventListener("click", closeInstallGuideModal);
+    }
+    if (dom.modalInstallGuide) {
+      dom.modalInstallGuide.addEventListener("click", (e) => {
+        if (e.target === dom.modalInstallGuide) closeInstallGuideModal();
+      });
+    }
+    if (typeof window.addEventListener === "function") {
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        updateInstallAppButtonVisibility();
+      });
+      window.addEventListener("appinstalled", () => {
+        state.deferredInstallPrompt = null;
+        updateInstallAppButtonVisibility();
+        showGlobalToast("Đã cài ứng dụng ra màn hình chính!");
+      });
+    }
+
     // Global Keyboard Shortcuts (1-4 chọn đáp án, Enter tiếp tục/kiểm tra, Space nghe phát âm, H dùng 50/50)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!dom.modalConfirm.classList.contains("hidden")) {
           closeConfirmModal(false);
+          return;
+        }
+        if (dom.modalInstallGuide && !dom.modalInstallGuide.classList.contains("hidden")) {
+          closeInstallGuideModal();
           return;
         }
         if (!dom.modalTeacherPin.classList.contains("hidden")) {
@@ -9029,6 +9180,7 @@
     renderModeCards();
     bindEvents();
     initInAppBrowserRescue();
+    updateInstallAppButtonVisibility();
 
     if (state.playerName) {
       syncStreakFromCloud({ silent: true });
@@ -9051,7 +9203,12 @@
       buildZaloAttendanceMessage,
       syncStreakFromCloud,
       buildOralCheckQuestions,
-      formatOralScore10
+      formatOralScore10,
+      getDisplayUnitEntriesForGrade,
+      buildComprehensiveReviewUnit,
+      detectInAppBrowser,
+      buildAndroidChromeIntentUrl,
+      isRunningStandalone
     };
 
     if (window.VGAFlashcards && typeof window.VGAFlashcards.init === "function") {

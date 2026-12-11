@@ -22,6 +22,7 @@
   const STORAGE_KEYS = {
     LEADERBOARD: "vga_leaderboard_v1",
     PLAYER_NAME: "vga_player_name_v1",
+    PLAYER_CLASS: "vga_player_class_v1",
     PLAYER_AVATAR: "vga_player_avatar_v1",
     DAILY_QUEST: "vga_daily_quest_v1",
     STREAK: "vga_streak_v1",
@@ -30,6 +31,39 @@
     UNIT_PATH: "vga_unit_path_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
   };
+
+  const CLASS_OPTIONS_BY_GRADE = {
+    "6": ["6A", "6B"],
+    "7": ["7 (Trảng Dài)", "7/1", "7/3", "7/4"],
+    "8": ["8 (Trảng Dài)"],
+    "9": ["9A", "9B", "9/2", "9/3", "9/4", "9/5"]
+  };
+  const ALL_KNOWN_CLASSES = Object.values(CLASS_OPTIONS_BY_GRADE).flat();
+
+  function getGradeFromClassName(className) {
+    const clean = String(className || "").trim();
+    if (!clean) return null;
+    for (const [g, list] of Object.entries(CLASS_OPTIONS_BY_GRADE)) {
+      if (list.includes(clean)) return g;
+    }
+    const m = clean.match(/^([6-9])\b|^([6-9])[a-zA-Z\/(]/);
+    if (m) return m[1] || m[2];
+    return null;
+  }
+
+  function normalizeVietnameseKey(name) {
+    if (window.VGASupabase && typeof window.VGASupabase.normalizeVietnameseKey === "function") {
+      return window.VGASupabase.normalizeVietnameseKey(name);
+    }
+    return String(name || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "d")
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
 
   const GRAMMAR_NINJA_ROUND_LIMIT = 15;
   const SENTENCE_BUILDER_ROUND_LIMIT = 15;
@@ -1462,10 +1496,12 @@
   const unitPath = new UnitPathStore();
   const savedAvatar = safeStorageGet(STORAGE_KEYS.PLAYER_AVATAR);
   const initialPlayerName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
+  const initialPlayerClass = String(safeStorageGet(STORAGE_KEYS.PLAYER_CLASS) || "").trim();
 
   const state = {
     screen: "lobby", // lobby | arena | result
     playerName: initialPlayerName,
+    playerClass: initialPlayerClass,
     isEditingName: !initialPlayerName,
     playerAvatar: AVATAR_CHOICES.includes(savedAvatar) ? savedAvatar : DEFAULT_AVATAR,
     avatarCategory: "all",
@@ -1473,10 +1509,11 @@
     modalLbPeriod: "week", // "week" | "all"
     tcLbPeriod: "week", // "week" | "all"
     streakSyncSeq: 0,
-    selectedGrade: "8",
+    selectedGrade: getGradeFromClassName(initialPlayerClass) || "8",
     selectedUnitId: "g8-u7",
     selectedMode: null,
-    modalLbGrade: "8",
+    modalLbGrade: getGradeFromClassName(initialPlayerClass) || "8",
+    modalLbClass: "all",
     modalLbUnit: "all",
     modalLbMode: "all",
     lbFetchSeq: 0,
@@ -1491,6 +1528,7 @@
     },
     oralCheck: null,
     tcLbGrade: "all",
+    tcLbClass: "all",
     tcLbUnit: "all",
     tcLbMode: "all",
     tcLbSearch: "",
@@ -1581,8 +1619,11 @@
     soloNameLockedCard: document.getElementById("solo-name-locked-card"),
     soloLockedAvatar: document.getElementById("solo-locked-avatar"),
     soloLockedName: document.getElementById("solo-locked-name"),
+    soloLockedClassBadge: document.getElementById("solo-locked-class-badge"),
     btnChangePlayerName: document.getElementById("btn-change-player-name"),
     soloNameEditWrap: document.getElementById("solo-name-edit-wrap"),
+    selectPlayerClass: document.getElementById("select-player-class"),
+    inputCustomClass: document.getElementById("input-custom-class"),
     inputPlayerName: document.getElementById("input-player-name"),
     btnSavePlayerName: document.getElementById("btn-save-player-name"),
     avatarSelector: document.getElementById("avatar-selector"),
@@ -1652,6 +1693,7 @@
     lbPeriodHint: document.getElementById("lb-period-hint"),
     lbTotalCount: document.getElementById("lb-total-count"),
     lbGradeTabs: document.getElementById("lb-grade-tabs"),
+    lbFilterClass: document.getElementById("lb-filter-class"),
     lbFilterUnit: document.getElementById("lb-filter-unit"),
     lbFilterMode: document.getElementById("lb-filter-mode"),
     lbCloudStatus: document.getElementById("lb-cloud-status"),
@@ -1683,6 +1725,7 @@
     tcOralTimerSelector: document.getElementById("tc-oral-timer-selector"),
     btnTcStartOral: document.getElementById("btn-tc-start-oral"),
     tcLbFilterGrade: document.getElementById("tc-lb-filter-grade"),
+    tcLbFilterClass: document.getElementById("tc-lb-filter-class"),
     tcLbFilterUnit: document.getElementById("tc-lb-filter-unit"),
     tcLbFilterMode: document.getElementById("tc-lb-filter-mode"),
     tcLbSearch: document.getElementById("tc-lb-search"),
@@ -2411,6 +2454,21 @@
     const todayKey = getVietnamDateKey();
     const local = loadStreakState();
     const prevStreak = Number(local.current_streak || 0);
+    if (
+      res.entry.name &&
+      normalizeVietnameseKey(res.entry.name) === normalizeVietnameseKey(cleanName) &&
+      res.entry.name !== state.playerName
+    ) {
+      state.playerName = res.entry.name;
+      safeStorageSet(STORAGE_KEYS.PLAYER_NAME, res.entry.name);
+      if (dom.inputPlayerName) dom.inputPlayerName.value = res.entry.name;
+      renderPlayerNameUI();
+    }
+    if (res.entry.class_name && !state.playerClass) {
+      state.playerClass = res.entry.class_name;
+      safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, res.entry.class_name);
+      renderPlayerNameUI();
+    }
     const { changed, state: merged } = mergeCloudStreakIntoLocal(local, res.entry, todayKey);
     if (changed) {
       saveStreakState(merged);
@@ -2422,13 +2480,27 @@
     return { ok: true, changed, state: merged };
   }
 
-  function buildZaloAttendanceMessage(entries, { grade = "all", todayKey = getVietnamDateKey() } = {}) {
-    const isAll = !grade || grade === "all";
+  function buildZaloAttendanceMessage(
+    entries,
+    { grade = "all", className = "all", todayKey = getVietnamDateKey() } = {}
+  ) {
+    const isAllGrade = !grade || grade === "all";
+    const hasSpecificClass = Boolean(className && className !== "all");
     const ddmm = `${todayKey.slice(8, 10)}/${todayKey.slice(5, 7)}`;
-    const scopeLabel = isAll ? "TẤT CẢ CÁC KHỐI" : `KHỐI ${grade}`;
+    const scopeLabel = hasSpecificClass
+      ? `LỚP ${String(className).toUpperCase()}`
+      : isAllGrade
+      ? "TẤT CẢ CÁC KHỐI"
+      : `KHỐI ${grade}`;
 
     const filtered = (Array.isArray(entries) ? entries : [])
-      .filter((e) => e && String(e.last_active_date || "") === todayKey)
+      .filter((e) => {
+        if (!e || String(e.last_active_date || "") !== todayKey) return false;
+        if (hasSpecificClass) {
+          return String(e.class_name || "").trim() === String(className).trim();
+        }
+        return true;
+      })
       .sort((a, b) => {
         const sDiff = Number(b.current_streak || 0) - Number(a.current_streak || 0);
         if (sDiff !== 0) return sDiff;
@@ -2437,15 +2509,19 @@
         return String(a.name || "").localeCompare(String(b.name || ""), "vi");
       });
 
-    const lines = [`🔥 ĐIỂM DANH LUYỆN TẬP HÔM NAY (${ddmm}) — ${scopeLabel}:`];
+    const lines = [`📌 ĐIỂM DANH HỌC TẬP — ${scopeLabel} (Ngày ${ddmm}):`];
     if (filtered.length === 0) {
       lines.push("(Chưa có học sinh nào hoàn thành luyện tập hôm nay)");
       lines.push("⏰ Các bạn tranh thủ vào làm bài luyện tập hôm nay để giữ chuỗi nhé!");
     } else {
       filtered.forEach((e, idx) => {
-        const gradeSuffix = isAll && e.grade ? ` (K${e.grade})` : "";
+        const suffix = !hasSpecificClass && e.class_name
+          ? ` (${e.class_name})`
+          : isAllGrade && e.grade
+          ? ` (K${e.grade})`
+          : "";
         const avatar = e.avatar || "🦁";
-        lines.push(`${idx + 1}. ${avatar} ${e.name}${gradeSuffix} — ${Number(e.current_streak || 0)} ngày liên tiếp`);
+        lines.push(`${idx + 1}. ${avatar} ${e.name}${suffix} — ${Number(e.current_streak || 0)} ngày liên tiếp`);
       });
       lines.push("⏰ Các bạn chưa hoàn thành bài luyện tập hôm nay tranh thủ vào làm để giữ chuỗi nhé!");
     }
@@ -2600,6 +2676,7 @@
         .upsertStudentStreak({
           student_name: cleanName,
           grade: String(grade || state.selectedGrade),
+          class_name: state.playerClass || null,
           avatar: state.playerAvatar,
           current_streak: st.current_streak,
           best_streak: st.best_streak,
@@ -2607,6 +2684,33 @@
         })
         .catch(() => {});
     }
+  }
+
+  function syncPlayerClassInputsUI() {
+    if (!dom.selectPlayerClass) return;
+    const cls = String(state.playerClass || "").trim();
+    if (!cls) {
+      dom.selectPlayerClass.value = "";
+      if (dom.inputCustomClass) dom.inputCustomClass.classList.add("hidden");
+    } else if (ALL_KNOWN_CLASSES.includes(cls)) {
+      dom.selectPlayerClass.value = cls;
+      if (dom.inputCustomClass) dom.inputCustomClass.classList.add("hidden");
+    } else {
+      dom.selectPlayerClass.value = "__other__";
+      if (dom.inputCustomClass) {
+        dom.inputCustomClass.value = cls;
+        dom.inputCustomClass.classList.remove("hidden");
+      }
+    }
+  }
+
+  function readSelectedClassNameFromInputs() {
+    if (!dom.selectPlayerClass) return state.playerClass || "";
+    const val = String(dom.selectPlayerClass.value || "").trim();
+    if (val === "__other__") {
+      return String(dom.inputCustomClass ? dom.inputCustomClass.value : "").trim().replace(/\s+/g, " ");
+    }
+    return val;
   }
 
   function renderPlayerNameUI() {
@@ -2627,9 +2731,20 @@
     if (hasLocked) {
       if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
       if (dom.soloLockedName) dom.soloLockedName.textContent = state.playerName;
+      if (dom.soloLockedClassBadge) {
+        if (state.playerClass) {
+          dom.soloLockedClassBadge.textContent = ` • Lớp ${state.playerClass}`;
+          dom.soloLockedClassBadge.classList.remove("hidden");
+        } else {
+          dom.soloLockedClassBadge.classList.add("hidden");
+        }
+      }
       if (dom.nameError) dom.nameError.classList.add("hidden");
-    } else if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
-      dom.inputPlayerName.value = state.playerName;
+    } else {
+      if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
+        dom.inputPlayerName.value = state.playerName;
+      }
+      syncPlayerClassInputsUI();
     }
   }
 
@@ -6633,6 +6748,7 @@
     id,
     createdAt,
     student_name,
+    class_name,
     avatar,
     grade,
     unit,
@@ -6650,6 +6766,7 @@
       id: String(id || ""),
       created_at_vn: formattedTime,
       student_name: String(student_name || "").trim() || "Ẩn danh",
+      class_name: String(class_name || "").trim(),
       avatar: String(avatar || "").trim() || "🎓",
       grade: String(grade || ""),
       unit: String(unit || ""),
@@ -6680,6 +6797,7 @@
     if (shouldSubmitCloud) {
       const submitRes = await sb.submitLeaderboardEntry({
         student_name: state.playerName,
+        class_name: state.playerClass || null,
         avatar: state.playerAvatar,
         grade: String(g.grade),
         unit: String(g.unit.id),
@@ -6698,6 +6816,7 @@
           id: submitRes?.id || localEntryId || `local-${Date.now()}`,
           createdAt: submitRes?.created_at || Date.now(),
           student_name: state.playerName,
+          class_name: state.playerClass || "",
           avatar: state.playerAvatar,
           grade: String(g.grade),
           unit: String(g.unit.id),
@@ -6782,6 +6901,11 @@
                 <div class="flex items-center gap-1.5">
                   <span class="text-lg sm:text-xl leading-none shrink-0" aria-hidden="true">${escapeHtml(entry.avatar || "🎓")}</span>
                   <span class="font-black text-slate-900 text-sm sm:text-base truncate">${escapeHtml(entry.name)}</span>
+                  ${
+                    entry.class_name
+                      ? `<span class="px-1.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700 text-[10px] font-extrabold shrink-0">${escapeHtml(entry.class_name)}</span>`
+                      : ""
+                  }
                   ${
                     isHighlight
                       ? `<span class="px-1.5 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-black uppercase">Mới</span>`
@@ -6910,6 +7034,11 @@
                 <div class="flex items-center gap-1.5">
                   <span class="text-lg sm:text-xl leading-none shrink-0" aria-hidden="true">${escapeHtml(entry.avatar || "🎓")}</span>
                   <span class="font-black text-slate-900 text-sm sm:text-base truncate">${escapeHtml(entry.name)}</span>
+                  ${
+                    entry.class_name
+                      ? `<span class="px-1.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700 text-[10px] font-extrabold shrink-0">${escapeHtml(entry.class_name)}</span>`
+                      : ""
+                  }
                 </div>
                 <div class="text-[11px] font-bold text-slate-500 mt-0.5">
                   Kỷ lục: ${entry.best_streak} ngày${entry.last_active_date ? ` • Gần nhất: ${escapeHtml(entry.last_active_date)}` : ""}
@@ -6947,6 +7076,36 @@
     }
   }
 
+  function populateClassFilterDropdown(selectEl, grade = "all", currentVal = "all", extraClasses = []) {
+    if (!selectEl) return "all";
+    const baseClasses =
+      grade && grade !== "all" && CLASS_OPTIONS_BY_GRADE[String(grade)]
+        ? [...CLASS_OPTIONS_BY_GRADE[String(grade)]]
+        : [...ALL_KNOWN_CLASSES];
+    const seen = new Set(baseClasses);
+    (Array.isArray(extraClasses) ? extraClasses : []).forEach((cls) => {
+      const clean = String(cls || "").trim();
+      if (clean && !seen.has(clean)) {
+        seen.add(clean);
+        baseClasses.push(clean);
+      }
+    });
+    const options = [`<option value="all">Tất cả Lớp</option>`].concat(
+      baseClasses.map((c) => `<option value="${escapeHtml(c)}">Lớp ${escapeHtml(c)}</option>`)
+    );
+    selectEl.innerHTML = options.join("");
+    const nextVal = currentVal && currentVal !== "all" && seen.has(currentVal) ? currentVal : "all";
+    selectEl.value = nextVal;
+    return nextVal;
+  }
+
+  function filterEntriesByClass(entries, className) {
+    const list = Array.isArray(entries) ? entries : [];
+    const target = String(className || "").trim();
+    if (!target || target === "all") return list;
+    return list.filter((e) => String(e?.class_name || "").trim() === target);
+  }
+
   async function renderModalLeaderboard() {
     renderPeriodTogglePair(dom.btnLbPeriodWeek, dom.btnLbPeriodAll, dom.lbPeriodHint, state.modalLbPeriod);
     const grades = Object.keys(window.APP_DATA.grades);
@@ -6970,6 +7129,7 @@
       btn.addEventListener("click", () => {
         sound.playClick();
         state.modalLbGrade = btn.dataset.lbGrade;
+        state.modalLbClass = "all";
         state.modalLbUnit = state.modalLbGrade === state.selectedGrade ? state.selectedUnitId || "all" : "all";
         renderModalLeaderboard();
       });
@@ -6996,6 +7156,7 @@
       return;
     }
 
+    state.modalLbClass = populateClassFilterDropdown(dom.lbFilterClass, state.modalLbGrade, state.modalLbClass);
     populateLbUnitDropdown();
     if (dom.lbFilterMode) {
       dom.lbFilterMode.value = state.modalLbMode;
@@ -7004,12 +7165,15 @@
     const showUnitChip = state.modalLbUnit === "all";
     const weekInfo = getVietnamWeekStartIso();
     const isWeek = state.modalLbPeriod === "week";
-    const localEntries = leaderboard.getFiltered({
-      grade: state.modalLbGrade,
-      unitId: state.modalLbUnit,
-      mode: state.modalLbMode,
-      sinceMs: isWeek ? weekInfo.ms : null
-    });
+    const localEntries = filterEntriesByClass(
+      leaderboard.getFiltered({
+        grade: state.modalLbGrade,
+        unitId: state.modalLbUnit,
+        mode: state.modalLbMode,
+        sinceMs: isWeek ? weekInfo.ms : null
+      }),
+      state.modalLbClass
+    );
     if (dom.lbTotalCount) {
       dom.lbTotalCount.textContent = `Tổng: ${localEntries.length} học sinh`;
     }
@@ -7035,10 +7199,17 @@
 
     if (cloudRes && cloudRes.ok) {
       setCloudStatusBadge(dom.lbCloudStatus, "cloud", "Đám mây Supabase");
+      state.modalLbClass = populateClassFilterDropdown(
+        dom.lbFilterClass,
+        state.modalLbGrade,
+        state.modalLbClass,
+        cloudRes.entries.map((e) => e.class_name)
+      );
+      const filteredCloud = filterEntriesByClass(cloudRes.entries, state.modalLbClass);
       if (dom.lbTotalCount) {
-        dom.lbTotalCount.textContent = `Tổng: ${cloudRes.entries.length} học sinh`;
+        dom.lbTotalCount.textContent = `Tổng: ${filteredCloud.length} học sinh`;
       }
-      renderLeaderboardList(dom.modalLeaderboardBody, cloudRes.entries, null, { showUnitChip });
+      renderLeaderboardList(dom.modalLeaderboardBody, filteredCloud, null, { showUnitChip });
     } else {
       setCloudStatusBadge(dom.lbCloudStatus, "fallback", sb.statusLabel(cloudRes));
     }
@@ -7168,10 +7339,7 @@
   }
 
   function normalizeTeacherStudentKey(name) {
-    return String(name || "")
-      .trim()
-      .replace(/\s+/g, " ")
-      .toLowerCase();
+    return normalizeVietnameseKey(name);
   }
 
   function populateTcLbUnitDropdown() {
@@ -7249,7 +7417,14 @@
 
   function renderTeacherLeaderboard() {
     if (!dom.tcLbList) return;
-    const rawList = Array.isArray(state.tcLbRawEntries) ? state.tcLbRawEntries : [];
+    const allRaw = Array.isArray(state.tcLbRawEntries) ? state.tcLbRawEntries : [];
+    state.tcLbClass = populateClassFilterDropdown(
+      dom.tcLbFilterClass,
+      state.tcLbGrade || "all",
+      state.tcLbClass,
+      allRaw.map((e) => e.class_name)
+    );
+    const rawList = filterEntriesByClass(allRaw, state.tcLbClass);
     const { uniqueCount, duplicateKeys, redundantEntries } = analyzeTeacherDuplicates(rawList);
 
     if (dom.tcLbSummary) {
@@ -8401,12 +8576,54 @@
       dom.nameError.classList.add("hidden");
       dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
       dom.inputPlayerName.value = norm;
+      const pickedClass = readSelectedClassNameFromInputs();
+      if (pickedClass) {
+        state.playerClass = pickedClass;
+        safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, pickedClass);
+        const mappedGrade = getGradeFromClassName(pickedClass);
+        if (mappedGrade && window.APP_DATA?.grades?.[mappedGrade] && mappedGrade !== state.selectedGrade) {
+          selectGrade(mappedGrade);
+        }
+      }
       state.playerName = norm;
       state.isEditingName = false;
       safeStorageSet(STORAGE_KEYS.PLAYER_NAME, norm);
       renderPlayerNameUI();
       syncStreakFromCloud();
     };
+
+    if (dom.selectPlayerClass) {
+      dom.selectPlayerClass.addEventListener("change", () => {
+        sound.playClick();
+        const val = dom.selectPlayerClass.value || "";
+        if (dom.inputCustomClass) {
+          dom.inputCustomClass.classList.toggle("hidden", val !== "__other__");
+          if (val === "__other__") {
+            setTimeout(() => dom.inputCustomClass.focus(), 30);
+          }
+        }
+        const clsName = val === "__other__" ? readSelectedClassNameFromInputs() : val;
+        if (clsName) {
+          state.playerClass = clsName;
+          safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, clsName);
+          const mappedGrade = getGradeFromClassName(clsName);
+          if (mappedGrade && window.APP_DATA?.grades?.[mappedGrade]) {
+            selectGrade(mappedGrade);
+          }
+        }
+      });
+    }
+    if (dom.inputCustomClass) {
+      dom.inputCustomClass.addEventListener("input", () => {
+        const clsName = readSelectedClassNameFromInputs();
+        state.playerClass = clsName;
+        safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, clsName);
+        const mappedGrade = getGradeFromClassName(clsName);
+        if (mappedGrade && window.APP_DATA?.grades?.[mappedGrade] && mappedGrade !== state.selectedGrade) {
+          selectGrade(mappedGrade);
+        }
+      });
+    }
 
     if (dom.btnSavePlayerName) {
       dom.btnSavePlayerName.addEventListener("click", commitNameInput);
@@ -8531,6 +8748,7 @@
             if (sb && typeof sb.submitLeaderboardEntry === "function") {
               sb.submitLeaderboardEntry({
                 student_name: state.playerName,
+                class_name: state.playerClass || null,
                 avatar: state.playerAvatar,
                 grade: String(grade),
                 unit: String(unitId),
@@ -8545,6 +8763,7 @@
                       id: submitRes?.id || localEntryId,
                       createdAt: submitRes?.created_at || Date.now(),
                       student_name: state.playerName,
+                      class_name: state.playerClass || "",
                       avatar: state.playerAvatar,
                       grade: String(grade),
                       unit: String(unitId),
@@ -8657,6 +8876,12 @@
     dom.modalLeaderboard.addEventListener("click", (e) => {
       if (e.target === dom.modalLeaderboard) closeLeaderboardModal();
     });
+    if (dom.lbFilterClass) {
+      dom.lbFilterClass.addEventListener("change", () => {
+        state.modalLbClass = dom.lbFilterClass.value || "all";
+        renderModalLeaderboard();
+      });
+    }
     if (dom.lbFilterUnit) {
       dom.lbFilterUnit.addEventListener("change", () => {
         state.modalLbUnit = dom.lbFilterUnit.value || "all";
@@ -8848,9 +9073,16 @@
     if (dom.tcLbFilterGrade) {
       dom.tcLbFilterGrade.addEventListener("change", () => {
         state.tcLbGrade = dom.tcLbFilterGrade.value || "all";
+        state.tcLbClass = "all";
         state.tcLbUnit = "all";
         populateTcLbUnitDropdown();
         loadTeacherLeaderboard();
+      });
+    }
+    if (dom.tcLbFilterClass) {
+      dom.tcLbFilterClass.addEventListener("change", () => {
+        state.tcLbClass = dom.tcLbFilterClass.value || "all";
+        renderTeacherLeaderboard();
       });
     }
     if (dom.tcLbFilterUnit) {
@@ -8906,6 +9138,7 @@
               id: entry.id,
               createdAt: entry.created_at,
               student_name: entry.student_name,
+              class_name: entry.class_name || "",
               avatar: entry.avatar,
               grade: entry.grade,
               unit: entry.unit,
@@ -8957,12 +9190,16 @@
         dom.btnTcCopyZalo.disabled = true;
         try {
           const targetGrade = state.tcLbGrade || "all";
+          const targetClass = state.tcLbClass || "all";
           const res = await sb.fetchStudentStreaks({ grade: targetGrade, limit: 300 });
           if (!res || !res.ok) {
             showGlobalToast("Không tải được dữ liệu điểm danh từ Supabase.");
             return;
           }
-          const { text, count } = buildZaloAttendanceMessage(res.entries, { grade: targetGrade });
+          const { text, count } = buildZaloAttendanceMessage(res.entries, {
+            grade: targetGrade,
+            className: targetClass
+          });
           const copied = await copyTextToClipboard(text);
           if (copied) {
             showGlobalToast(

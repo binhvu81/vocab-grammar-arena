@@ -136,8 +136,26 @@
       .join(" ");
   }
 
+  function normalizeVietnameseKey(name) {
+    return String(name || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "d")
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
+  function countVietnameseDiacritics(name) {
+    const nfd = String(name || "").normalize("NFD");
+    const marks = nfd.match(/[\u0300-\u036f]/g);
+    const dCount = (String(name || "").match(/[đĐ]/g) || []).length;
+    return (marks ? marks.length : 0) + dCount;
+  }
+
   function normalizeStudentNameKey(name) {
-    return normalizeStudentNameDisplay(name).toLowerCase();
+    return normalizeVietnameseKey(name);
   }
 
   function normalizeAvatar(avatar, fallback = "🎓") {
@@ -185,6 +203,7 @@
       name: displayName,
       avatar: normalizeAvatar(row.avatar, "🎓"),
       grade: String(row.grade || fallbackGrade || ""),
+      class_name: String(row.class_name || "").trim() || null,
       unitId: String(row.unit || ""),
       mode: String(row.mode || ""),
       score,
@@ -226,8 +245,19 @@
       };
 
       const prev = bestByStudent.get(nameKey);
-      if (!prev || compareLeaderboardEntries(normalized, prev) < 0) {
+      if (!prev) {
         bestByStudent.set(nameKey, normalized);
+      } else {
+        const prettierName =
+          countVietnameseDiacritics(normalized.name) > countVietnameseDiacritics(prev.name)
+            ? normalized.name
+            : prev.name;
+        const winner = compareLeaderboardEntries(normalized, prev) < 0 ? normalized : prev;
+        bestByStudent.set(nameKey, {
+          ...winner,
+          name: prettierName,
+          class_name: winner.class_name || normalized.class_name || prev.class_name || null
+        });
       }
     });
 
@@ -292,7 +322,7 @@
     }
   }
 
-  async function submitLeaderboardEntry({ student_name, avatar, grade, unit, mode, score, accuracy, time_seconds }) {
+  async function submitLeaderboardEntry({ student_name, avatar, grade, class_name, unit, mode, score, accuracy, time_seconds }) {
     const cleanName = normalizeStudentNameDisplay(student_name).slice(0, 60);
     const cleanScore = Math.round(Number(score) || 0);
     if (!cleanName || cleanScore <= 0) {
@@ -304,10 +334,12 @@
       return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
     }
 
+    const cleanClass = String(class_name || "").trim().slice(0, 40) || null;
     const payload = {
       student_name: cleanName,
       avatar: normalizeAvatar(avatar, "🦁"),
       grade: String(grade || ""),
+      class_name: cleanClass,
       unit: String(unit || ""),
       mode: String(mode || ""),
       score: cleanScore,
@@ -550,6 +582,7 @@
   async function upsertStudentStreak({
     student_name,
     grade,
+    class_name,
     avatar,
     current_streak,
     best_streak,
@@ -563,9 +596,11 @@
       return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
     }
 
+    const cleanClass = String(class_name || "").trim().slice(0, 40) || null;
     const payload = {
       student_name: cleanName,
       grade: String(grade || ""),
+      class_name: cleanClass,
       avatar: normalizeAvatar(avatar, "🦁"),
       current_streak: Math.max(0, Math.round(Number(current_streak) || 0)),
       best_streak: Math.max(0, Math.round(Number(best_streak) || 0)),
@@ -594,7 +629,7 @@
     try {
       let query = client
         .from("student_streaks")
-        .select("student_name, grade, avatar, current_streak, best_streak, last_active_date");
+        .select("student_name, grade, class_name, avatar, current_streak, best_streak, last_active_date");
       if (grade && grade !== "all") {
         query = query.eq("grade", String(grade));
       }
@@ -611,6 +646,7 @@
       const entries = (Array.isArray(data) ? data : []).map((row) => ({
         name: normalizeStudentNameDisplay(row.student_name) || "Ẩn danh",
         grade: String(row.grade || ""),
+        class_name: String(row.class_name || "").trim() || null,
         avatar: normalizeAvatar(row.avatar, "🎓"),
         current_streak: Math.max(0, Math.round(Number(row.current_streak) || 0)),
         best_streak: Math.max(0, Math.round(Number(row.best_streak) || 0)),
@@ -626,7 +662,8 @@
   async function fetchStudentStreakSingle({ student_name, grade } = {}) {
     const cleanName = normalizeStudentNameDisplay(student_name).slice(0, 60);
     const cleanGrade = String(grade || "").trim();
-    if (!cleanName || !cleanGrade) {
+    const targetKey = normalizeVietnameseKey(cleanName);
+    if (!targetKey || !cleanGrade) {
       return { ok: true, entry: null };
     }
 
@@ -638,25 +675,39 @@
     try {
       const { data, error } = await client
         .from("student_streaks")
-        .select("student_name, grade, avatar, current_streak, best_streak, last_active_date")
-        .eq("student_name", cleanName)
+        .select("student_name, grade, class_name, avatar, current_streak, best_streak, last_active_date")
         .eq("grade", cleanGrade)
-        .limit(1);
+        .order("current_streak", { ascending: false })
+        .order("best_streak", { ascending: false })
+        .limit(200);
 
       if (error) {
         return { ok: false, reason: classifyError(error), error: error.message || String(error), entry: null };
       }
 
-      const row = Array.isArray(data) && data.length > 0 ? data[0] : null;
-      if (!row) {
+      const matches = (Array.isArray(data) ? data : []).filter(
+        (r) => normalizeVietnameseKey(r.student_name) === targetKey
+      );
+      if (matches.length === 0) {
         return { ok: true, entry: null };
       }
+
+      // Ưu tiên bản ghi có tên có dấu đẹp nhất & chuỗi cao nhất
+      const row = matches[0];
+      let bestName = normalizeStudentNameDisplay(row.student_name) || cleanName;
+      matches.forEach((m) => {
+        const cand = normalizeStudentNameDisplay(m.student_name);
+        if (countVietnameseDiacritics(cand) > countVietnameseDiacritics(bestName)) {
+          bestName = cand;
+        }
+      });
 
       return {
         ok: true,
         entry: {
-          name: normalizeStudentNameDisplay(row.student_name) || cleanName,
+          name: bestName,
           grade: String(row.grade || cleanGrade),
+          class_name: String(row.class_name || "").trim() || null,
           avatar: normalizeAvatar(row.avatar, "🎓"),
           current_streak: Math.max(0, Math.round(Number(row.current_streak) || 0)),
           best_streak: Math.max(0, Math.round(Number(row.best_streak) || 0)),
@@ -715,6 +766,7 @@
     normalizeStudentName: normalizeStudentNameDisplay,
     normalizeStudentNameDisplay,
     normalizeStudentNameKey,
+    normalizeVietnameseKey,
     getSessionTeacherPin,
     setSessionTeacherPin,
     clearSessionTeacherPin,

@@ -6,13 +6,13 @@
   <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
 
   <!-- PWA Manifest & Mobile Web App Meta -->
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json?v=6.8.5" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TA Thầy Bình" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=6.8.5" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=6.8.5" />
 
   <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
   <script>
@@ -590,7 +590,7 @@
               <div class="flex items-center gap-2 min-w-0">
                 <span id="solo-locked-avatar" class="text-xl sm:text-2xl leading-none shrink-0">🦁</span>
                 <div class="min-w-0 text-sm sm:text-base font-extrabold text-slate-600 truncate">
-                  Xin chào, <span id="solo-locked-name" class="font-black text-slate-900">Học sinh</span>
+                  <span id="solo-locked-name" class="font-black text-slate-900">Học sinh</span><span id="solo-locked-class-badge" class="hidden text-indigo-700 font-black"> • Lớp 9A</span>
                 </div>
               </div>
               <button id="btn-change-player-name" type="button"
@@ -599,16 +599,53 @@
               </button>
             </div>
 
-            <!-- Ô nhập tên (hiện lần đầu hoặc khi bấm Sửa) -->
-            <div id="solo-name-edit-wrap" class="flex items-stretch gap-2">
-              <label for="input-player-name" class="sr-only">Họ tên học sinh &amp; Tên lớp</label>
-              <input id="input-player-name" type="text" maxlength="48" autocomplete="off"
-                placeholder="Ví dụ: Nguyễn Văn An 8A1"
-                class="flex-1 min-w-0 min-h-[48px] sm:min-h-[52px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-base sm:text-lg font-bold text-slate-800 placeholder:text-slate-400 transition" />
-              <button id="btn-save-player-name" type="button"
-                class="btn-game shrink-0 min-h-[48px] sm:min-h-[52px] px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-sm sm:text-base whitespace-nowrap">
-                Lưu
-              </button>
+            <!-- Chọn Lớp + Ô nhập Họ tên (hiện lần đầu hoặc khi bấm Sửa) -->
+            <div id="solo-name-edit-wrap" class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-4 flex flex-col gap-1.5">
+                  <label for="select-player-class" class="sr-only">Chọn Lớp của con</label>
+                  <select id="select-player-class" aria-label="Chọn Lớp"
+                    class="w-full min-h-[48px] sm:min-h-[52px] px-3 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 bg-white outline-none text-sm sm:text-base font-extrabold text-slate-800 transition">
+                    <option value="">-- Chọn Lớp --</option>
+                    <optgroup label="Khối 6">
+                      <option value="6A">Lớp 6A</option>
+                      <option value="6B">Lớp 6B</option>
+                    </optgroup>
+                    <optgroup label="Khối 7">
+                      <option value="7 (Trảng Dài)">Lớp 7 (Trảng Dài)</option>
+                      <option value="7/1">Lớp 7/1</option>
+                      <option value="7/3">Lớp 7/3</option>
+                      <option value="7/4">Lớp 7/4</option>
+                    </optgroup>
+                    <optgroup label="Khối 8">
+                      <option value="8 (Trảng Dài)">Lớp 8 (Trảng Dài)</option>
+                    </optgroup>
+                    <optgroup label="Khối 9">
+                      <option value="9A">Lớp 9A</option>
+                      <option value="9B">Lớp 9B</option>
+                      <option value="9/2">Lớp 9/2</option>
+                      <option value="9/3">Lớp 9/3</option>
+                      <option value="9/4">Lớp 9/4</option>
+                      <option value="9/5">Lớp 9/5</option>
+                    </optgroup>
+                    <option value="__other__">Khác (tự nhập lớp)...</option>
+                  </select>
+                  <input id="input-custom-class" type="text" maxlength="24" autocomplete="off"
+                    placeholder="Nhập tên lớp (VD: 8A2)"
+                    class="hidden w-full min-h-[42px] px-3 py-2 rounded-xl border-2 border-indigo-200 focus:border-indigo-500 outline-none text-sm font-bold text-slate-800 placeholder:text-slate-400 transition" />
+                </div>
+
+                <div class="sm:col-span-8 flex items-stretch gap-2">
+                  <label for="input-player-name" class="sr-only">Họ và tên học sinh</label>
+                  <input id="input-player-name" type="text" maxlength="48" autocomplete="off"
+                    placeholder="Họ và tên (VD: Nguyễn Văn An)"
+                    class="flex-1 min-w-0 min-h-[48px] sm:min-h-[52px] px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-base sm:text-lg font-bold text-slate-800 placeholder:text-slate-400 transition" />
+                  <button id="btn-save-player-name" type="button"
+                    class="btn-game shrink-0 min-h-[48px] sm:min-h-[52px] px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 font-black text-sm sm:text-base whitespace-nowrap">
+                    Lưu
+                  </button>
+                </div>
+              </div>
             </div>
             <p id="name-error" class="hidden text-rose-600 text-sm font-bold mt-2 flex items-center gap-1.5 leading-snug">
               <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
@@ -1207,12 +1244,16 @@
             </div>
             <span id="lb-period-hint" class="text-[11px] font-bold text-slate-500">Reset T2 00:00 giờ VN</span>
           </div>
+          <select id="lb-filter-class" aria-label="Lọc bảng xếp hạng theo Lớp"
+            class="sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+            <option value="all">Tất cả Lớp</option>
+          </select>
           <select id="lb-filter-unit" aria-label="Lọc bảng xếp hạng theo Unit"
-            class="sm:col-span-5 px-3 py-2 rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs text-slate-800 outline-none focus:border-indigo-500">
+            class="sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs text-slate-800 outline-none focus:border-indigo-500">
             <option value="all">Tất cả các Unit</option>
           </select>
           <select id="lb-filter-mode" aria-label="Lọc bảng xếp hạng theo Chế độ"
-            class="sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-sm text-slate-800 outline-none focus:border-indigo-500">
+            class="sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
             <option value="all">Tất cả Chế độ</option>
             <option value="mixed-lesson">Kiểm tra Unit</option>
             <option value="listening">Luyện nghe hiểu</option>
@@ -1221,7 +1262,7 @@
             <option value="grammar-ninja">Grammar Ninja</option>
             <option value="sentence-builder">Sentence Builder</option>
           </select>
-          <div class="sm:col-span-3 flex sm:justify-end">
+          <div class="sm:col-span-2 flex sm:justify-end">
             <span id="lb-cloud-status"
               class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-600 border border-slate-200">
               Sẵn sàng
@@ -1410,7 +1451,7 @@
           <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
               <select id="tc-lb-filter-grade" aria-label="Lọc theo Khối"
-                class="sm:col-span-3 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+                class="sm:col-span-2 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả Khối</option>
                 <option value="6">Khối 6</option>
                 <option value="7">Khối 7</option>
@@ -1418,13 +1459,18 @@
                 <option value="9">Khối 9</option>
               </select>
 
+              <select id="tc-lb-filter-class" aria-label="Lọc theo Lớp"
+                class="sm:col-span-3 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+                <option value="all">Tất cả Lớp</option>
+              </select>
+
               <select id="tc-lb-filter-unit" aria-label="Lọc theo Unit"
-                class="sm:col-span-5 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+                class="sm:col-span-4 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả các Unit</option>
               </select>
 
               <select id="tc-lb-filter-mode" aria-label="Lọc theo Chế độ"
-                class="sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-white font-extrabold text-sm text-slate-800 outline-none focus:border-indigo-500">
+                class="sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả Chế độ</option>
                 <option value="mixed-lesson">Kiểm tra Unit</option>
                 <option value="listening">Luyện nghe hiểu</option>
@@ -1845,20 +1891,20 @@
   </div>
 
   <!-- Dữ liệu tách biệt theo 4 Khối lớp & Các module xử lý -->
-  <script src="data.js"></script>
-  <script src="data-6.js"></script>
-  <script src="data-7.js"></script>
-  <script src="data-8.js"></script>
-  <script src="data-9.js"></script>
-  <script src="data-listening-6.js"></script>
-  <script src="data-listening-7.js"></script>
-  <script src="data-listening-8.js"></script>
-  <script src="data-listening-9.js"></script>
-  <script src="supabase-client.js"></script>
-  <script src="export-sheet.js"></script>
-  <script src="flashcards.js"></script>
-  <script src="grammar-guide.js"></script>
-  <script src="listening.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=6.8.5"></script>
+  <script src="data-6.js?v=6.8.5"></script>
+  <script src="data-7.js?v=6.8.5"></script>
+  <script src="data-8.js?v=6.8.5"></script>
+  <script src="data-9.js?v=6.8.5"></script>
+  <script src="data-listening-6.js?v=6.8.5"></script>
+  <script src="data-listening-7.js?v=6.8.5"></script>
+  <script src="data-listening-8.js?v=6.8.5"></script>
+  <script src="data-listening-9.js?v=6.8.5"></script>
+  <script src="supabase-client.js?v=6.8.5"></script>
+  <script src="export-sheet.js?v=6.8.5"></script>
+  <script src="flashcards.js?v=6.8.5"></script>
+  <script src="grammar-guide.js?v=6.8.5"></script>
+  <script src="listening.js?v=6.8.5"></script>
+  <script src="app.js?v=6.8.5"></script>
 </body>
 </html>

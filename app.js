@@ -45,7 +45,56 @@
     { suffix: "fin2", replacesReview: "r4", title: "🎯 Ôn tập Cuối HK2 (Unit 7–12)", unitNums: [7, 8, 9, 10, 11, 12], reviewNums: [3, 4] }
   ];
 
-  const AVATAR_CHOICES = ["🦁", "🦊", "🐼", "🐯", "🐱", "🐶", "🐸", "🦄", "🦖", "🦉", "🚀", "⭐"];
+  const ORIGINAL_AVATARS_12 = ["🦁", "🦊", "🐼", "🐯", "🐱", "🐶", "🐸", "🦄", "🦖", "🦉", "🚀", "⭐"];
+  const AVATAR_CATEGORIES = [
+    {
+      id: "animals",
+      label: "Động vật",
+      icons: [
+        "🦁", "🦊", "🐼", "🐯", "🐱", "🐶", "🐸", "🦄", "🦖", "🦉",
+        "🐨", "🐻", "🐰", "🐹", "🐭", "🐷", "🐮", "🐵", "🐔", "🐧",
+        "🐦", "🐤", "🦆", "🦅", "🐺", "🐗", "🐴", "🐝", "🦋", "🐢",
+        "🐙", "🐬", "🐳", "🦈", "🐊", "🐘", "🦒", "🦘"
+      ]
+    },
+    {
+      id: "study",
+      label: "Học tập",
+      icons: [
+        "🚀", "⭐", "🎓", "📚", "✏️", "🎨", "🎭", "🎮", "🕹️", "🎧",
+        "🎸", "🎹", "🏆", "🥇", "🎯", "💡", "🔬", "🔭", "🤖", "🛸",
+        "🌍", "🌙"
+      ]
+    },
+    {
+      id: "sports",
+      label: "Thể thao",
+      icons: [
+        "⚽", "🏀", "🏈", "⚾", "🎾", "🏐", "🏓", "🏸", "🥊", "🛹",
+        "🚴", "🏊", "⚡", "🔥"
+      ]
+    },
+    {
+      id: "food",
+      label: "Ẩm thực",
+      icons: [
+        "🍎", "🍓", "🍉", "🍑", "🍍", "🥑", "🍕", "🍔", "🍟", "🍩",
+        "🍪", "🍦", "🧋", "🌻", "🍀", "🌈"
+      ]
+    },
+    {
+      id: "cool",
+      label: "Ngầu",
+      icons: [
+        "😎", "🤓", "🥳", "🤩", "😇", "🤠", "🥷", "🦸", "👑", "💎"
+      ]
+    }
+  ];
+  const AVATAR_CHOICES = [
+    ...ORIGINAL_AVATARS_12,
+    ...AVATAR_CATEGORIES.flatMap((cat) => cat.icons).filter((icon) => !ORIGINAL_AVATARS_12.includes(icon))
+  ];
+  const AVATARS = AVATAR_CHOICES;
   const DEFAULT_AVATAR = "🦁";
 
   const MODE_META = {
@@ -1419,6 +1468,7 @@
     playerName: initialPlayerName,
     isEditingName: !initialPlayerName,
     playerAvatar: AVATAR_CHOICES.includes(savedAvatar) ? savedAvatar : DEFAULT_AVATAR,
+    avatarCategory: "all",
     modalLbTab: "score", // "score" | "streak"
     modalLbPeriod: "week", // "week" | "all"
     tcLbPeriod: "week", // "week" | "all"
@@ -1536,6 +1586,8 @@
     inputPlayerName: document.getElementById("input-player-name"),
     btnSavePlayerName: document.getElementById("btn-save-player-name"),
     avatarSelector: document.getElementById("avatar-selector"),
+    avatarCategoryTabs: document.getElementById("avatar-category-tabs"),
+    btnRandomAvatar: document.getElementById("btn-random-avatar"),
     selectedAvatarPreview: document.getElementById("selected-avatar-preview"),
     nameError: document.getElementById("name-error"),
     gradeSelector: document.getElementById("grade-selector"),
@@ -2781,22 +2833,60 @@
     });
   }
 
-  function renderAvatarSelector() {
+  function renderAvatarSelector({ scrollToActive = false } = {}) {
     if (!dom.avatarSelector) return;
-    dom.avatarSelector.innerHTML = AVATAR_CHOICES.map((emoji) => {
-      const active = emoji === state.playerAvatar;
-      return `
-        <button type="button" data-avatar="${emoji}" role="radio" aria-checked="${active ? "true" : "false"}"
-          aria-label="Chọn avatar ${emoji}"
-          class="avatar-btn btn-game min-h-[44px] rounded-xl border-2 text-xl sm:text-2xl flex items-center justify-center transition ${
-            active
-              ? "bg-indigo-100 border-indigo-500 ring-2 ring-indigo-200 scale-105 shadow-sm"
-              : "bg-slate-50 hover:bg-indigo-50/70 border-slate-200"
-          }">
-          ${emoji}
-        </button>
-      `;
-    }).join("");
+
+    if (dom.avatarCategoryTabs) {
+      const tabs = [
+        { id: "all", label: `Tất cả (${AVATAR_CHOICES.length})` },
+        ...AVATAR_CATEGORIES.map((c) => ({ id: c.id, label: c.label }))
+      ];
+      dom.avatarCategoryTabs.innerHTML = tabs
+        .map((t) => {
+          const isCur = state.avatarCategory === t.id;
+          return `
+            <button type="button" data-avatar-cat="${t.id}" role="tab" aria-selected="${isCur ? "true" : "false"}"
+              class="avatar-cat-btn shrink-0 px-2.5 py-1 rounded-full text-xs font-black border transition whitespace-nowrap ${
+                isCur
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                  : "bg-white hover:bg-slate-100 text-slate-600 border-slate-200"
+              }">
+              ${t.label}
+            </button>
+          `;
+        })
+        .join("");
+
+      dom.avatarCategoryTabs.querySelectorAll(".avatar-cat-btn").forEach((tabBtn) => {
+        tabBtn.addEventListener("click", () => {
+          const catId = tabBtn.dataset.avatarCat || "all";
+          if (state.avatarCategory === catId) return;
+          sound.playClick();
+          state.avatarCategory = catId;
+          renderAvatarSelector({ scrollToActive: false });
+        });
+      });
+    }
+
+    const activeCategory = AVATAR_CATEGORIES.find((c) => c.id === state.avatarCategory);
+    const visibleIcons = activeCategory ? activeCategory.icons : AVATAR_CHOICES;
+
+    dom.avatarSelector.innerHTML = visibleIcons
+      .map((emoji) => {
+        const active = emoji === state.playerAvatar;
+        return `
+          <button type="button" data-avatar="${emoji}" role="radio" aria-checked="${active ? "true" : "false"}"
+            aria-label="Chọn avatar ${emoji}"
+            class="avatar-btn btn-game min-h-[40px] rounded-xl border-2 text-xl sm:text-2xl flex items-center justify-center transition ${
+              active
+                ? "ring-2 ring-indigo-500 bg-indigo-50 border-indigo-500 scale-105 shadow-sm"
+                : "bg-white hover:bg-indigo-50/70 border-slate-200"
+            }">
+            ${emoji}
+          </button>
+        `;
+      })
+      .join("");
 
     if (dom.selectedAvatarPreview) {
       dom.selectedAvatarPreview.textContent = `${state.playerAvatar} Đang chọn`;
@@ -2809,10 +2899,19 @@
         sound.playClick();
         state.playerAvatar = picked;
         safeStorageSet(STORAGE_KEYS.PLAYER_AVATAR, picked);
-        renderAvatarSelector();
+        renderAvatarSelector({ scrollToActive: false });
         renderPlayerNameUI();
       });
     });
+
+    if (scrollToActive) {
+      const activeBtn = dom.avatarSelector.querySelector('.avatar-btn[aria-checked="true"]');
+      if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+        setTimeout(() => {
+          activeBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }, 20);
+      }
+    }
   }
 
   function renderUnitSelector() {
@@ -8312,11 +8411,24 @@
     if (dom.btnSavePlayerName) {
       dom.btnSavePlayerName.addEventListener("click", commitNameInput);
     }
+    if (dom.btnRandomAvatar) {
+      dom.btnRandomAvatar.addEventListener("click", () => {
+        sound.playClick();
+        const pool = AVATAR_CHOICES.filter((a) => a !== state.playerAvatar);
+        const picked = pool[Math.floor(Math.random() * pool.length)] || AVATAR_CHOICES[0];
+        state.playerAvatar = picked;
+        state.avatarCategory = "all";
+        safeStorageSet(STORAGE_KEYS.PLAYER_AVATAR, picked);
+        renderAvatarSelector({ scrollToActive: true });
+        renderPlayerNameUI();
+      });
+    }
     if (dom.btnChangePlayerName) {
       dom.btnChangePlayerName.addEventListener("click", () => {
         sound.playClick();
         state.isEditingName = true;
         renderPlayerNameUI();
+        renderAvatarSelector({ scrollToActive: true });
         if (dom.inputPlayerName) {
           dom.inputPlayerName.value = state.playerName;
           setTimeout(() => {

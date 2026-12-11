@@ -710,8 +710,711 @@
           explanation: "Vy nói: 'We wear new clothes and visit our relatives'."
         }
       ]
+    },
+
+    "g6-u7": {
+      unitId: "g6-u7",
+      title: "Unit 7: Television",
+      subtitle: "Các chương trình truyền hình yêu thích",
+      audioUrl: "audio/listening/g6-u7.mp3",
+      transcript: [
+        {
+          speaker: "Phong",
+          voice: "en-GB-RyanNeural",
+          en: "What are you watching on television tonight, Linda?",
+          vi: "Tối nay cậu xem gì trên ti vi thế Linda?"
+        },
+        {
+          speaker: "Linda",
+          voice: "en-GB-SoniaNeural",
+          en: "I'm watching a funny animated film on Channel 3. The main character is a clever dog.",
+          vi: "Tớ đang xem một bộ phim hoạt hình vui nhộn trên Kênh 3. Nhân vật chính là một chú chó thông minh."
+        },
+        {
+          speaker: "Phong",
+          voice: "en-GB-RyanNeural",
+          en: "Oh, I love cartoons too! Which channel has the best science programmes?",
+          vi: "Ồ, tớ cũng thích phim hoạt hình! Kênh nào có các chương trình khoa học hay nhất nhỉ?"
+        },
+        {
+          speaker: "Linda",
+          voice: "en-GB-SoniaNeural",
+          en: "Try Channel 7. Every Friday at eight o'clock, there is an interesting wildlife programme.",
+          vi: "Thử Kênh 7 xem. Mỗi tối thứ Sáu lúc tám giờ có một chương trình thế giới động vật rất thú vị."
+        },
+        {
+          speaker: "Phong",
+          voice: "en-GB-RyanNeural",
+          en: "That sounds great! Do you watch game shows or talent shows?",
+          vi: "Nghe hay đấy! Cậu có xem trò chơi truyền hình hay chương trình tìm kiếm tài năng không?"
+        },
+        {
+          speaker: "Linda",
+          voice: "en-GB-SoniaNeural",
+          en: "I really like talent shows because viewers can see amazing singers and dancers.",
+          vi: "Tớ rất thích các chương trình tài năng vì khán giả được xem những ca sĩ và vũ công tuyệt vời."
+        },
+        {
+          speaker: "Phong",
+          voice: "en-GB-RyanNeural",
+          en: "What about comedies? My brother laughs out loud whenever he watches one.",
+          vi: "Còn phim hài thì sao? Anh trai tớ cười phá lên mỗi khi xem phim hài đấy."
+        },
+        {
+          speaker: "Linda",
+          voice: "en-GB-SoniaNeural",
+          en: "Me too, but remember not to watch TV for more than two hours a day!",
+          vi: "Tớ cũng vậy, nhưng nhớ đừng xem ti vi quá hai tiếng mỗi ngày nhé!"
+        }
+      ],
+      mcq: [
+        {
+          id: "g6-u7-m1",
+          question: "What is Linda watching on Channel 3 tonight?",
+          options: ["A game show", "A comedy", "An animated film", "A wildlife programme"],
+          correctIndex: 2,
+          explanation: "Linda nói: 'I'm watching a funny animated film on Channel 3'."
+        },
+        {
+          id: "g6-u7-m2",
+          question: "When is the wildlife programme on Channel 7?",
+          options: ["Every Friday at 8:00", "Every Saturday at 7:00", "Every Sunday at 8:00", "Every Monday at 9:00"],
+          correctIndex: 0,
+          explanation: "Linda nói: 'Every Friday at eight o'clock, there is an interesting wildlife programme'."
+        },
+        {
+          id: "g6-u7-m3",
+          question: "Why does Linda like talent shows?",
+          options: [
+            "Because they have funny animals",
+            "Because viewers can see amazing singers and dancers",
+            "Because they are very short",
+            "Because her brother is on the show"
+          ],
+          correctIndex: 1,
+          explanation: "Linda nói: 'because viewers can see amazing singers and dancers'."
+        },
+        {
+          id: "g6-u7-m4",
+          question: "Linda advises Phong to watch TV for at least three hours a day.",
+          options: ["True", "False"],
+          correctIndex: 1,
+          explanation: "Sai. Linda dặn không nên xem ti vi quá hai tiếng mỗi ngày ('not to watch TV for more than two hours')."
+        }
+      ],
+      gapfill: [
+        {
+          id: "g6-u7-g1",
+          prompt: "The main character in the animated film is a clever _____.",
+          answers: ["dog"],
+          explanation: "Linda nói: 'The main character is a clever dog'."
+        },
+        {
+          id: "g6-u7-g2",
+          prompt: "The wildlife programme is on Channel _____.",
+          answers: ["7", "seven"],
+          explanation: "Linda giới thiệu: 'Try Channel 7'."
+        },
+        {
+          id: "g6-u7-g3",
+          prompt: "Phong's brother laughs out loud when watching _____.",
+          answers: ["comedies", "comedy"],
+          explanation: "Phong nói về phim hài ('comedies')."
+        },
+        {
+          id: "g6-u7-g4",
+          prompt: "They should not watch TV for more than _____ hours a day.",
+          answers: ["2", "two"],
+          explanation: "Linda nhắc: 'more than two hours a day'."
+        }
+      ]
+    },
+
+    "g6-u8": {
+      unitId: "g6-u8",
+      title: "Unit 8: Sports and Games",
+      subtitle: "Hoạt động thể thao ở câu lạc bộ",
+      audioUrl: "audio/listening/g6-u8.mp3",
+      transcript: [
+        {
+          speaker: "Khang",
+          voice: "en-GB-RyanNeural",
+          en: "You look very fit and sporty, Mi! Do you often go to the sports gym?",
+          vi: "Trông cậu rất khỏe khoắn và năng động đấy Mi! Cậu có thường đến phòng tập thể thao không?"
+        },
+        {
+          speaker: "Mi",
+          voice: "en-GB-SoniaNeural",
+          en: "Yes, I go there three times a week to do aerobics and play table tennis.",
+          vi: "Có chứ, tớ đến đó ba lần một tuần để tập thể dục nhịp điệu và chơi bóng bàn."
+        },
+        {
+          speaker: "Khang",
+          voice: "en-GB-RyanNeural",
+          en: "Wow, table tennis is fantastic! Do you need expensive equipment to play it?",
+          vi: "Ồ, bóng bàn tuyệt lắm! Cậu có cần dụng cụ đắt tiền để chơi môn đó không?"
+        },
+        {
+          speaker: "Mi",
+          voice: "en-GB-SoniaNeural",
+          en: "Not at all! You just need a small ball and two paddles. What sport do you play, Khang?",
+          vi: "Không hề! Chỉ cần một quả bóng nhỏ và hai chiếc vợt thôi. Còn cậu chơi môn gì thế Khang?"
+        },
+        {
+          speaker: "Khang",
+          voice: "en-GB-RyanNeural",
+          en: "I do karate on Tuesday evenings and play football with my cousins on Sundays.",
+          vi: "Tớ tập võ karate vào tối thứ Ba và đá bóng với anh chị em họ vào Chủ nhật."
+        },
+        {
+          speaker: "Mi",
+          voice: "en-GB-SoniaNeural",
+          en: "Did you win your football match last Sunday?",
+          vi: "Chủ nhật vừa rồi đội cậu có thắng trận bóng đá không?"
+        },
+        {
+          speaker: "Khang",
+          voice: "en-GB-RyanNeural",
+          en: "Yes! Our team scored four goals, though I felt exhausted after the match.",
+          vi: "Có! Đội tớ ghi được bốn bàn thắng, dù sau trận đấu tớ thấy kiệt sức luôn."
+        },
+        {
+          speaker: "Mi",
+          voice: "en-GB-SoniaNeural",
+          en: "Congrats! Next time, let's play chess together when we want to relax.",
+          vi: "Chúc mừng nhé! Lần tới chúng mình cùng chơi cờ vua khi muốn thư giãn đi."
+        }
+      ],
+      mcq: [
+        {
+          id: "g6-u8-m1",
+          question: "How often does Mi go to the sports gym?",
+          options: ["Once a week", "Twice a week", "Three times a week", "Every day"],
+          correctIndex: 2,
+          explanation: "Mi nói: 'I go there three times a week'."
+        },
+        {
+          id: "g6-u8-m2",
+          question: "What does Khang do on Tuesday evenings?",
+          options: ["Plays table tennis", "Does karate", "Does aerobics", "Plays chess"],
+          correctIndex: 1,
+          explanation: "Khang nói: 'I do karate on Tuesday evenings'."
+        },
+        {
+          id: "g6-u8-m3",
+          question: "Khang's team lost the football match last Sunday.",
+          options: ["True", "False"],
+          correctIndex: 1,
+          explanation: "Sai. Khang nói 'Yes!' khi Mi hỏi có thắng không, và đội ghi được bốn bàn."
+        },
+        {
+          id: "g6-u8-m4",
+          question: "What game does Mi suggest playing to relax?",
+          options: ["Badminton", "Volleyball", "Chess", "Swimming"],
+          correctIndex: 2,
+          explanation: "Mi rủ: 'let's play chess together when we want to relax'."
+        }
+      ],
+      gapfill: [
+        {
+          id: "g6-u8-g1",
+          prompt: "Mi does _____ and plays table tennis at the gym.",
+          answers: ["aerobics"],
+          explanation: "Mi nói: 'do aerobics and play table tennis'."
+        },
+        {
+          id: "g6-u8-g2",
+          prompt: "To play table tennis, you need a small ball and two _____.",
+          answers: ["paddles"],
+          explanation: "Mi nói: 'a small ball and two paddles'."
+        },
+        {
+          id: "g6-u8-g3",
+          prompt: "Khang's football team scored _____ goals last Sunday.",
+          answers: ["4", "four"],
+          explanation: "Khang nói: 'Our team scored four goals'."
+        },
+        {
+          id: "g6-u8-g4",
+          prompt: "Khang felt _____ after the football match.",
+          answers: ["exhausted"],
+          explanation: "Khang nói: 'though I felt exhausted after the match'."
+        }
+      ]
+    },
+
+    "g6-u9": {
+      unitId: "g6-u9",
+      title: "Unit 9: Cities of the World",
+      subtitle: "Khám phá thành phố và món ăn đường phố",
+      audioUrl: "audio/listening/g6-u9.mp3",
+      transcript: [
+        {
+          speaker: "Nick",
+          voice: "en-GB-RyanNeural",
+          en: "Look at these photos from my family holiday in Bangkok and London, Trang!",
+          vi: "Nhìn những bức ảnh kỳ nghỉ gia đình tớ ở Bangkok và London này Trang ơi!"
+        },
+        {
+          speaker: "Trang",
+          voice: "en-GB-SoniaNeural",
+          en: "They look amazing! What famous landmark did you visit in London?",
+          vi: "Đẹp quá! Ở London cậu đã tham quan địa danh nổi tiếng nào thế?"
+        },
+        {
+          speaker: "Nick",
+          voice: "en-GB-RyanNeural",
+          en: "We visited Tower Bridge and an old royal palace near the river bank.",
+          vi: "Bọn tớ đã thăm Cầu Tháp và một cung điện hoàng gia cổ kính gần bờ sông."
+        },
+        {
+          speaker: "Trang",
+          voice: "en-GB-SoniaNeural",
+          en: "What was the weather like there?",
+          vi: "Thời tiết ở đó thế nào?"
+        },
+        {
+          speaker: "Nick",
+          voice: "en-GB-RyanNeural",
+          en: "It was cool and rainy, so we carried umbrellas everywhere. Bangkok was much sunnier!",
+          vi: "Trời mát và có mưa, nên đi đâu bọn tớ cũng mang ô. Ở Bangkok thì nắng hơn nhiều!"
+        },
+        {
+          speaker: "Trang",
+          voice: "en-GB-SoniaNeural",
+          en: "Did you go to a floating market in Bangkok?",
+          vi: "Cậu có đi chợ nổi ở Bangkok không?"
+        },
+        {
+          speaker: "Nick",
+          voice: "en-GB-RyanNeural",
+          en: "Yes! Boats were full of fresh fruit, and the street food at the night stalls was delicious.",
+          vi: "Có chứ! Các con thuyền đầy ắp trái cây tươi, và đồ ăn đường phố ở các quầy hàng đêm rất ngon."
+        },
+        {
+          speaker: "Trang",
+          voice: "en-GB-SoniaNeural",
+          en: "I hope I can visit a busy harbour city like Sydney one day!",
+          vi: "Tớ hy vọng một ngày nào đó được đến thăm một thành phố cảng nhộn nhịp như Sydney!"
+        }
+      ],
+      mcq: [
+        {
+          id: "g6-u9-m1",
+          question: "Which two cities did Nick visit on his family holiday?",
+          options: ["Paris and Tokyo", "Bangkok and London", "Sydney and London", "Bangkok and Singapore"],
+          correctIndex: 1,
+          explanation: "Nick nói về chuyến đi tới 'Bangkok and London'."
+        },
+        {
+          id: "g6-u9-m2",
+          question: "What was the weather like in London?",
+          options: ["Hot and sunny", "Cool and rainy", "Windy and snowy", "Warm and dry"],
+          correctIndex: 1,
+          explanation: "Nick nói thời tiết ở London 'cool and rainy' (mát và có mưa)."
+        },
+        {
+          id: "g6-u9-m3",
+          question: "In Bangkok, the boats at the floating market were full of fresh fruit.",
+          options: ["True", "False"],
+          correctIndex: 0,
+          explanation: "Đúng. Nick nói: 'Boats were full of fresh fruit'."
+        },
+        {
+          id: "g6-u9-m4",
+          question: "Which city does Trang hope to visit one day?",
+          options: ["London", "Bangkok", "Sydney", "New York"],
+          correctIndex: 2,
+          explanation: "Trang nói: 'I hope I can visit a busy harbour city like Sydney one day!'."
+        }
+      ],
+      gapfill: [
+        {
+          id: "g6-u9-g1",
+          prompt: "In London, Nick visited Tower _____ and a royal palace.",
+          answers: ["bridge"],
+          explanation: "Nick nói: 'We visited Tower Bridge and an old royal palace'."
+        },
+        {
+          id: "g6-u9-g2",
+          prompt: "Nick's family carried _____ everywhere in London because of the rain.",
+          answers: ["umbrellas", "umbrella"],
+          explanation: "Nick nói: 'so we carried umbrellas everywhere'."
+        },
+        {
+          id: "g6-u9-g3",
+          prompt: "The _____ food at the night stalls in Bangkok was delicious.",
+          answers: ["street"],
+          explanation: "Nick khen: 'the street food at the night stalls was delicious'."
+        },
+        {
+          id: "g6-u9-g4",
+          prompt: "Trang wants to visit a busy _____ city like Sydney.",
+          answers: ["harbour", "harbor"],
+          explanation: "Trang nói: 'a busy harbour city like Sydney'."
+        }
+      ]
+    },
+
+    "g6-u10": {
+      unitId: "g6-u10",
+      title: "Unit 10: Our Houses in the Future",
+      subtitle: "Ngôi nhà thông minh trong tương lai",
+      audioUrl: "audio/listening/g6-u10.mp3",
+      transcript: [
+        {
+          speaker: "An",
+          voice: "en-GB-SoniaNeural",
+          en: "What type of house will you live in in the future, Binh?",
+          vi: "Trong tương lai cậu sẽ sống trong kiểu nhà nào thế Bình?"
+        },
+        {
+          speaker: "Binh",
+          voice: "en-GB-RyanNeural",
+          en: "I think I will live in a hi-tech solar-powered villa near the sea.",
+          vi: "Tớ nghĩ tớ sẽ sống trong một căn biệt thự công nghệ cao dùng năng lượng mặt trời gần biển."
+        },
+        {
+          speaker: "An",
+          voice: "en-GB-SoniaNeural",
+          en: "Cool! What smart appliances will your villa have?",
+          vi: "Ngầu quá! Biệt thự của cậu sẽ có những thiết bị thông minh gì?"
+        },
+        {
+          speaker: "Binh",
+          voice: "en-GB-RyanNeural",
+          en: "It will have a super smart fridge that orders food online, and a wireless TV on every wall.",
+          vi: "Nó sẽ có tủ lạnh siêu thông minh tự đặt đồ ăn trực tuyến, và ti vi không dây trên mỗi bức tường."
+        },
+        {
+          speaker: "An",
+          voice: "en-GB-SoniaNeural",
+          en: "Will you have a robot to help with housework?",
+          vi: "Cậu có rô bốt giúp làm việc nhà không?"
+        },
+        {
+          speaker: "Binh",
+          voice: "en-GB-RyanNeural",
+          en: "Yes, a friendly home robot will clean the floors and water the garden.",
+          vi: "Có chứ, một rô bốt gia đình thân thiện sẽ lau sàn và tưới cây ngoài vườn."
+        },
+        {
+          speaker: "An",
+          voice: "en-GB-SoniaNeural",
+          en: "That sounds great! I prefer a quiet cottage on the moon or a cosy apartment in the sky.",
+          vi: "Nghe tuyệt đấy! Tớ thích một ngôi nhà tranh yên tĩnh trên mặt trăng hoặc một căn hộ ấm cúng trên bầu trời hơn."
+        },
+        {
+          speaker: "Binh",
+          voice: "en-GB-RyanNeural",
+          en: "Haha, maybe we will visit each other in a flying car!",
+          vi: "Haha, biết đâu chúng mình sẽ đến thăm nhau bằng ô tô bay!"
+        }
+      ],
+      mcq: [
+        {
+          id: "g6-u10-m1",
+          question: "Where will Binh's future villa be located?",
+          options: ["In the mountains", "Near the sea", "On the moon", "In a big city"],
+          correctIndex: 1,
+          explanation: "Bình nói: 'a hi-tech solar-powered villa near the sea'."
+        },
+        {
+          id: "g6-u10-m2",
+          question: "What can Binh's super smart fridge do?",
+          options: ["Cook dinner", "Clean the floor", "Order food online", "Water the garden"],
+          correctIndex: 2,
+          explanation: "Bình nói: 'a super smart fridge that orders food online'."
+        },
+        {
+          id: "g6-u10-m3",
+          question: "Binh will have a home robot to clean the floors and water the garden.",
+          options: ["True", "False"],
+          correctIndex: 0,
+          explanation: "Đúng. Bình xác nhận rô bốt gia đình sẽ lau sàn và tưới vườn."
+        },
+        {
+          id: "g6-u10-m4",
+          question: "What kind of future house does An prefer?",
+          options: [
+            "A villa near the sea",
+            "A cottage on the moon or an apartment in the sky",
+            "A UFO under the ocean",
+            "A town house in London"
+          ],
+          correctIndex: 1,
+          explanation: "An nói: 'I prefer a quiet cottage on the moon or a cosy apartment in the sky'."
+        }
+      ],
+      gapfill: [
+        {
+          id: "g6-u10-g1",
+          prompt: "Binh wants a hi-tech solar-powered _____.",
+          answers: ["villa"],
+          explanation: "Bình nói cậu muốn sống trong một căn 'villa'."
+        },
+        {
+          id: "g6-u10-g2",
+          prompt: "There will be a _____ TV on every wall in Binh's house.",
+          answers: ["wireless"],
+          explanation: "Bình nói: 'and a wireless TV on every wall'."
+        },
+        {
+          id: "g6-u10-g3",
+          prompt: "An prefers a quiet _____ on the moon.",
+          answers: ["cottage"],
+          explanation: "An nói: 'a quiet cottage on the moon'."
+        },
+        {
+          id: "g6-u10-g4",
+          prompt: "They might visit each other in a flying _____.",
+          answers: ["car"],
+          explanation: "Bình đùa: 'visit each other in a flying car!'."
+        }
+      ]
+    },
+
+    "g6-u11": {
+      unitId: "g6-u11",
+      title: "Unit 11: Our Greener World",
+      subtitle: "Chiến dịch 3R bảo vệ môi trường",
+      audioUrl: "audio/listening/g6-u11.mp3",
+      transcript: [
+        {
+          speaker: "Duc",
+          voice: "en-GB-RyanNeural",
+          en: "Hi, Chau! Why are you carrying that big green cloth bag?",
+          vi: "Chào Châu! Sao cậu lại mang chiếc túi vải màu xanh to thế?"
+        },
+        {
+          speaker: "Chau",
+          voice: "en-GB-SoniaNeural",
+          en: "It's a reusable bag! Our school is having a Go Green Week to protect the environment.",
+          vi: "Đây là túi tái sử dụng đấy! Trường mình đang tổ chức Tuần lễ Sống Xanh để bảo vệ môi trường."
+        },
+        {
+          speaker: "Duc",
+          voice: "en-GB-RyanNeural",
+          en: "That's awesome! What can students do to help?",
+          vi: "Tuyệt vời! Học sinh tụi mình có thể làm gì để giúp nhỉ?"
+        },
+        {
+          speaker: "Chau",
+          voice: "en-GB-SoniaNeural",
+          en: "We follow the three Rs: reduce, reuse, and recycle. First, we should reduce using single-use plastic bags.",
+          vi: "Chúng mình làm theo quy tắc 3R: giảm thiểu, tái sử dụng và tái chế. Đầu tiên, nên giảm dùng túi ni lông dùng một lần."
+        },
+        {
+          speaker: "Duc",
+          voice: "en-GB-RyanNeural",
+          en: "And we can reuse glass jars as flower vases or pencil containers!",
+          vi: "Và tụi mình có thể tái sử dụng lọ thủy tinh làm lọ hoa hoặc hộp đựng bút!"
+        },
+        {
+          speaker: "Chau",
+          voice: "en-GB-SoniaNeural",
+          en: "Exactly! Also, put old newspapers and plastic bottles into the recycling bins in the schoolyard.",
+          vi: "Chính xác! Ngoài ra hãy bỏ báo cũ và chai nhựa vào thùng rác tái chế ở sân trường nhé."
+        },
+        {
+          speaker: "Duc",
+          voice: "en-GB-RyanNeural",
+          en: "If we all cycle to school more often, the air will be much cleaner too.",
+          vi: "Nếu tất cả chúng mình đạp xe đi học thường xuyên hơn thì không khí cũng sẽ sạch hơn nhiều."
+        },
+        {
+          speaker: "Chau",
+          voice: "en-GB-SoniaNeural",
+          en: "Yes! Let's invite our whole class to join the tree-planting project this Saturday.",
+          vi: "Đúng rồi! Hãy rủ cả lớp cùng tham gia dự án trồng cây vào thứ Bảy này đi."
+        }
+      ],
+      mcq: [
+        {
+          id: "g6-u11-m1",
+          question: "What is Chau carrying?",
+          options: ["A plastic bag", "A reusable green cloth bag", "A glass jar", "A recycling bin"],
+          correctIndex: 1,
+          explanation: "Châu trả lời chiếc túi vải xanh là 'a reusable bag'."
+        },
+        {
+          id: "g6-u11-m2",
+          question: "What do the three Rs stand for?",
+          options: [
+            "Read, run, and rest",
+            "Reduce, reuse, and recycle",
+            "Repair, remove, and return",
+            "Reuse, rewrite, and ride"
+          ],
+          correctIndex: 1,
+          explanation: "Châu nói rõ quy tắc 3R: 'reduce, reuse, and recycle'."
+        },
+        {
+          id: "g6-u11-m3",
+          question: "Duc suggests reusing glass jars as flower vases or pencil containers.",
+          options: ["True", "False"],
+          correctIndex: 0,
+          explanation: "Đúng. Đức gợi ý dùng lại lọ thủy tinh làm lọ hoa hoặc hộp đựng bút."
+        },
+        {
+          id: "g6-u11-m4",
+          question: "When will their class join the tree-planting project?",
+          options: ["This Friday", "This Saturday", "This Sunday", "Next Monday"],
+          correctIndex: 1,
+          explanation: "Châu rủ cả lớp tham gia trồng cây vào 'this Saturday'."
+        }
+      ],
+      gapfill: [
+        {
+          id: "g6-u11-g1",
+          prompt: "Their school is having a Go _____ Week to protect the environment.",
+          answers: ["green"],
+          explanation: "Châu nói: 'Our school is having a Go Green Week'."
+        },
+        {
+          id: "g6-u11-g2",
+          prompt: "Students should reduce using single-use _____ bags.",
+          answers: ["plastic"],
+          explanation: "Châu nói: 'reduce using single-use plastic bags'."
+        },
+        {
+          id: "g6-u11-g3",
+          prompt: "Put old newspapers and bottles into the _____ bins in the schoolyard.",
+          answers: ["recycling"],
+          explanation: "Châu nhắc bỏ vào 'the recycling bins in the schoolyard'."
+        },
+        {
+          id: "g6-u11-g4",
+          prompt: "If students _____ to school more often, the air will be cleaner.",
+          answers: ["cycle"],
+          explanation: "Đức nói: 'If we all cycle to school more often...'."
+        }
+      ]
+    },
+
+    "g6-u12": {
+      unitId: "g6-u12",
+      title: "Unit 12: Robots",
+      subtitle: "Triển lãm rô bốt quốc tế",
+      audioUrl: "audio/listening/g6-u12.mp3",
+      transcript: [
+        {
+          speaker: "Quang",
+          voice: "en-GB-RyanNeural",
+          en: "Welcome to the International Robot Show, May! Which robot do you like best?",
+          vi: "Chào mừng đến Triển lãm Rô bốt Quốc tế, May! Cậu thích chú rô bốt nào nhất?"
+        },
+        {
+          speaker: "May",
+          voice: "en-GB-SoniaNeural",
+          en: "I really like the home robot! It can do the dishes, iron clothes, and make delicious meals.",
+          vi: "Tớ rất thích rô bốt gia đình! Nó có thể rửa bát, là quần áo và nấu những bữa ăn ngon."
+        },
+        {
+          speaker: "Quang",
+          voice: "en-GB-RyanNeural",
+          en: "That's super useful for busy parents! Look over there—that's a worker robot.",
+          vi: "Siêu hữu ích cho các bố mẹ bận rộn luôn! Nhìn đằng kia kìa—đó là rô bốt công nhân."
+        },
+        {
+          speaker: "May",
+          voice: "en-GB-SoniaNeural",
+          en: "Wow, it is very strong! It can lift heavy boxes and build tall houses.",
+          vi: "Ồ, nó khỏe thật đấy! Nó có thể nâng thùng nặng và xây những ngôi nhà cao tầng."
+        },
+        {
+          speaker: "Quang",
+          voice: "en-GB-RyanNeural",
+          en: "And my favourite is the doctor robot because it can help sick people in hospitals.",
+          vi: "Còn rô bốt yêu thích của tớ là rô bốt bác sĩ vì nó có thể giúp người bệnh ở bệnh viện."
+        },
+        {
+          speaker: "May",
+          voice: "en-GB-SoniaNeural",
+          en: "Can any robot here work on a space station?",
+          vi: "Ở đây có rô bốt nào làm việc được trên trạm vũ trụ không?"
+        },
+        {
+          speaker: "Quang",
+          voice: "en-GB-RyanNeural",
+          en: "Yes, space robots can repair satellites! And teacher robots can teach English and Maths.",
+          vi: "Có chứ, rô bốt vũ trụ có thể sửa vệ tinh! Còn rô bốt giáo viên dạy được Tiếng Anh và Toán."
+        },
+        {
+          speaker: "May",
+          voice: "en-GB-SoniaNeural",
+          en: "Robots are smart, but humans are still needed to programme and control them!",
+          vi: "Rô bốt thông minh thật, nhưng vẫn cần con người lập trình và điều khiển chúng!"
+        }
+      ],
+      mcq: [
+        {
+          id: "g6-u12-m1",
+          question: "Which robot does May like best?",
+          options: ["The worker robot", "The home robot", "The doctor robot", "The space robot"],
+          correctIndex: 1,
+          explanation: "May nói: 'I really like the home robot!'."
+        },
+        {
+          id: "g6-u12-m2",
+          question: "What can the worker robot do?",
+          options: [
+            "Help sick people in hospitals",
+            "Lift heavy boxes and build tall houses",
+            "Teach English and Maths",
+            "Iron clothes and make meals"
+          ],
+          correctIndex: 1,
+          explanation: "May mô tả rô bốt công nhân: 'It can lift heavy boxes and build tall houses'."
+        },
+        {
+          id: "g6-u12-m3",
+          question: "Quang's favourite robot is the doctor robot.",
+          options: ["True", "False"],
+          correctIndex: 0,
+          explanation: "Đúng. Quang nói: 'my favourite is the doctor robot'."
+        },
+        {
+          id: "g6-u12-m4",
+          question: "According to May, why are humans still needed?",
+          options: [
+            "To wash the dishes",
+            "To programme and control robots",
+            "To lift heavy boxes",
+            "To repair satellites"
+          ],
+          correctIndex: 1,
+          explanation: "May kết luận: 'humans are still needed to programme and control them!'."
+        }
+      ],
+      gapfill: [
+        {
+          id: "g6-u12-g1",
+          prompt: "The home robot can do the dishes, _____ clothes, and make meals.",
+          answers: ["iron"],
+          explanation: "May nói: 'do the dishes, iron clothes, and make delicious meals'."
+        },
+        {
+          id: "g6-u12-g2",
+          prompt: "The doctor robot helps sick people in _____.",
+          answers: ["hospitals", "hospital"],
+          explanation: "Quang nói: 'help sick people in hospitals'."
+        },
+        {
+          id: "g6-u12-g3",
+          prompt: "Space robots can work on a space _____ and repair satellites.",
+          answers: ["station"],
+          explanation: "May hỏi về 'a space station' và Quang xác nhận rô bốt vũ trụ sửa được vệ tinh."
+        },
+        {
+          id: "g6-u12-g4",
+          prompt: "Teacher robots can teach _____ and Maths.",
+          answers: ["english"],
+          explanation: "Quang nói: 'teacher robots can teach English and Maths'."
+        }
+      ]
     }
   };
 
-  global.LISTENING_DATA = LISTENING_DATA;
+  global.LISTENING_DATA = Object.assign(global.LISTENING_DATA || {}, LISTENING_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

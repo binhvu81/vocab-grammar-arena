@@ -54,6 +54,11 @@
       shortName: "KT Unit",
       badgeClass: "bg-teal-100 text-teal-800"
     },
+    "listening": {
+      name: "Luyện nghe hiểu",
+      shortName: "Nghe hiểu",
+      badgeClass: "bg-sky-100 text-sky-700"
+    },
     "speed-match": {
       name: "Speed Match",
       shortName: "Nối từ siêu tốc",
@@ -1475,6 +1480,7 @@
     screenArena: document.getElementById("screen-arena"),
     screenResult: document.getElementById("screen-result"),
     screenOralCheck: document.getElementById("screen-oral-check"),
+    screenListening: document.getElementById("screen-listening"),
 
     lobbyNotice: document.getElementById("lobby-notice"),
     lobbyNoticeIcon: document.getElementById("lobby-notice-icon"),
@@ -1513,8 +1519,11 @@
     unitPathWrap: document.getElementById("unit-path-wrap"),
     unitPathSummary: document.getElementById("unit-path-summary"),
     unitPathTrack: document.getElementById("unit-path-track"),
+    listeningCtaWrap: document.getElementById("listening-cta-wrap"),
+    btnStartListening: document.getElementById("btn-start-listening"),
     mixedLessonCtaWrap: document.getElementById("mixed-lesson-cta-wrap"),
     btnStartMixedLesson: document.getElementById("btn-start-mixed-lesson"),
+    mixedLessonTitle: document.getElementById("mixed-lesson-title"),
 
     step1Card: document.getElementById("step-1-card"),
     step1Header: document.getElementById("step-1-header"),
@@ -1987,12 +1996,20 @@
       if (typeof stopOralCheckTimer === "function") stopOralCheckTimer();
       speech.stop();
     }
+    if (state.screen === "listening" && target !== "listening") {
+      if (window.VGAListening && typeof window.VGAListening.stopAudio === "function") {
+        window.VGAListening.stopAudio();
+      }
+    }
     state.screen = target;
     dom.screenLobby.classList.toggle("hidden", target !== "lobby");
     dom.screenArena.classList.toggle("hidden", target !== "arena");
     dom.screenResult.classList.toggle("hidden", target !== "result");
     if (dom.screenOralCheck) {
       dom.screenOralCheck.classList.toggle("hidden", target !== "oral-check");
+    }
+    if (dom.screenListening) {
+      dom.screenListening.classList.toggle("hidden", target !== "listening");
     }
     if (target === "lobby") {
       renderDailyQuestAndStreak();
@@ -2449,7 +2466,7 @@
     if (dom.dqProgressBar) dom.dqProgressBar.style.width = `${doneCount * 50}%`;
 
     if (dom.dqChipVocab) {
-      dom.dqChipVocab.textContent = dq.vocabDone ? "✓ Từ vựng (1/1)" : "Từ vựng (0/1)";
+      dom.dqChipVocab.textContent = dq.vocabDone ? "✓ Từ vựng / Nghe (1/1)" : "Từ vựng / Nghe (0/1)";
       dom.dqChipVocab.className = dq.vocabDone
         ? "px-2 py-0.5 sm:px-2.5 text-[11px] sm:text-xs rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300"
         : "px-2 py-0.5 sm:px-2.5 text-[11px] sm:text-xs rounded-full bg-slate-100 text-slate-600 border border-slate-200";
@@ -2473,7 +2490,7 @@
     if (mode === "mixed-lesson") {
       dq.vocabDone = true;
       dq.grammarDone = true;
-    } else if (mode === "speed-match" || mode === "audio-spelling") {
+    } else if (mode === "speed-match" || mode === "audio-spelling" || mode === "listening") {
       dq.vocabDone = true;
     } else if (mode === "grammar-ninja" || mode === "sentence-builder") {
       dq.grammarDone = true;
@@ -2820,6 +2837,19 @@
     const vLen = unit && Array.isArray(unit.vocab) ? unit.vocab.length : 0;
     if (dom.btnOpenFlashcards) {
       dom.btnOpenFlashcards.disabled = vLen === 0;
+    }
+    const hasListening = Boolean(
+      unit &&
+        window.LISTENING_DATA &&
+        Object.prototype.hasOwnProperty.call(window.LISTENING_DATA, unit.id)
+    );
+    if (dom.listeningCtaWrap) {
+      dom.listeningCtaWrap.classList.toggle("hidden", !hasListening);
+    }
+    if (dom.mixedLessonTitle) {
+      dom.mixedLessonTitle.textContent = hasListening
+        ? "7. Kiểm tra Unit (Trộn 12 câu)"
+        : "6. Kiểm tra Unit (Trộn 12 câu)";
     }
   }
 
@@ -8326,6 +8356,100 @@
       renderUnitMasteryBar();
       renderUnitPathBar();
     });
+
+    if (dom.btnStartListening) {
+      dom.btnStartListening.addEventListener("click", () => {
+        const unit = getSelectedUnit();
+        const lesson = unit && window.LISTENING_DATA ? window.LISTENING_DATA[unit.id] : null;
+        if (!lesson || !window.VGAListening) {
+          sound.playWrong();
+          showGlobalToast("Unit này chưa có bài Luyện nghe hiểu!");
+          return;
+        }
+        const rawInput = state.isEditingName
+          ? dom.inputPlayerName.value
+          : (state.playerName || dom.inputPlayerName.value);
+        const name = normalizeStudentName(rawInput);
+        if (!name) {
+          state.isEditingName = true;
+          renderPlayerNameUI();
+          dom.nameError.classList.remove("hidden");
+          dom.inputPlayerName.classList.add("animate-shake", "border-rose-500", "ring-4", "ring-rose-100");
+          dom.inputPlayerName.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => dom.inputPlayerName.focus(), 180);
+          setTimeout(() => dom.inputPlayerName.classList.remove("animate-shake"), 450);
+          showGlobalToast("Con nhập Họ tên & Lớp ở Bước 1 trước nhé!");
+          sound.playWrong();
+          return;
+        }
+        dom.nameError.classList.add("hidden");
+        dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
+        dom.inputPlayerName.value = name;
+        state.playerName = name;
+        state.isEditingName = false;
+        safeStorageSet(STORAGE_KEYS.PLAYER_NAME, name);
+        renderPlayerNameUI();
+        syncStreakFromCloud();
+
+        speech.stop();
+        sound.playClick();
+        switchScreen("listening");
+        window.VGAListening.startLesson(lesson, {
+          grade: state.selectedGrade,
+          onExit: () => switchScreen("lobby"),
+          onComplete: ({ unitId, grade, mode, score, accuracy, elapsedSec }) => {
+            if (accuracy >= 50) {
+              unitPath.markStageDone(unitId, "spelling");
+            }
+            recordGameCompletionProgress({ mode: "listening", grade });
+
+            const lbResult = leaderboard.addEntry({
+              name: state.playerName,
+              avatar: state.playerAvatar,
+              grade,
+              unitId,
+              mode: "listening",
+              score,
+              accuracy,
+              timeSec: elapsedSec
+            });
+            const localEntryId = lbResult?.entry?.id || `local-${Date.now()}`;
+
+            const sb = window.VGASupabase;
+            if (sb && typeof sb.submitLeaderboardEntry === "function") {
+              sb.submitLeaderboardEntry({
+                student_name: state.playerName,
+                avatar: state.playerAvatar,
+                grade: String(grade),
+                unit: String(unitId),
+                mode: "listening",
+                score,
+                accuracy,
+                time_seconds: elapsedSec
+              })
+                .then((submitRes) => {
+                  if (typeof sb.pushRecordToGoogleSheets === "function") {
+                    const sheetRow = buildSheetRowPayload({
+                      id: submitRes?.id || localEntryId,
+                      createdAt: submitRes?.created_at || Date.now(),
+                      student_name: state.playerName,
+                      avatar: state.playerAvatar,
+                      grade: String(grade),
+                      unit: String(unitId),
+                      mode: "listening",
+                      score,
+                      accuracy,
+                      time_seconds: elapsedSec
+                    });
+                    sb.pushRecordToGoogleSheets(sheetRow).catch(() => {});
+                  }
+                })
+                .catch(() => {});
+            }
+          }
+        });
+      });
+    }
 
     if (dom.btnStartMixedLesson) {
       dom.btnStartMixedLesson.addEventListener("click", () => {

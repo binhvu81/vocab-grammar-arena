@@ -29,7 +29,16 @@
     MISTAKE_BANK: "vga_mistake_bank_v1",
     SRS: "vga_srs_v1",
     UNIT_PATH: "vga_unit_path_v1",
+    ACTIVITY_DONE: "vga_activity_done_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
+  };
+
+  const ACTIVE_CAMPAIGN = {
+    enabled: true,
+    id: "hk1-final-2026",
+    unitSuffix: "fin1",
+    badge: "🔥 ÔN THI CUỐI HK1",
+    subtitle: "Unit 1–6"
   };
 
   const CLASS_OPTIONS_BY_GRADE = {
@@ -1606,6 +1615,8 @@
     selectedGrade: initialParsed.grade || "8",
     selectedUnitId: "g8-u7",
     selectedMode: null,
+    urlExplicitUnit: false,
+    campaignAppliedGrades: new Set(),
     modalLbGrade: initialParsed.grade || "8",
     modalLbClass: "all",
     modalLbUnit: "all",
@@ -1706,6 +1717,9 @@
     mixedLessonCtaWrap: document.getElementById("mixed-lesson-cta-wrap"),
     btnStartMixedLesson: document.getElementById("btn-start-mixed-lesson"),
     mixedLessonTitle: document.getElementById("mixed-lesson-title"),
+    campaignBanner: document.getElementById("campaign-banner"),
+    campaignBannerTitle: document.getElementById("campaign-banner-title"),
+    btnCampaignStart: document.getElementById("btn-campaign-start"),
 
     step1Card: document.getElementById("step-1-card"),
     step1Header: document.getElementById("step-1-header"),
@@ -2202,6 +2216,8 @@
       renderSmartReviewCard();
       renderUnitMasteryBar();
       renderUnitPathBar();
+      renderActivityCompletionBadges();
+      renderCampaignBanner();
       renderPlayerNameUI();
     }
     updateInstallAppButtonVisibility();
@@ -2373,28 +2389,180 @@
   /* --------------------------------------------------------------------------
    * 5B. RENDER MÀN HÌNH 1: SẢNH CHỜ (LOBBY)
    * -------------------------------------------------------------------------- */
+  function triggerConfettiBurst() {
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.cssText =
+        "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90;";
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth || 390;
+      const h = window.innerHeight || 844;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        canvas.remove();
+        return;
+      }
+      ctx.scale(dpr, dpr);
+
+      const colors = ["#4f46e5", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#f97316", "#8b5cf6"];
+      const particles = Array.from({ length: 72 }, () => {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+        const speed = 5 + Math.random() * 8;
+        return {
+          x: w * (0.2 + Math.random() * 0.6),
+          y: h * 0.28 + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      });
+
+      const start = performance.now();
+      const durationMs = 2500;
+
+      function frame(now) {
+        const elapsed = now - start;
+        if (elapsed >= durationMs) {
+          canvas.remove();
+          return;
+        }
+        const alpha = elapsed > 1800 ? Math.max(0, 1 - (elapsed - 1800) / 700) : 1;
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalAlpha = alpha;
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+          ctx.restore();
+        });
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+      setTimeout(() => {
+        if (canvas.parentNode) canvas.remove();
+      }, durationMs + 150);
+    } catch {
+      // ignore
+    }
+  }
+
+  function readActivityDoneMap() {
+    try {
+      const parsed = JSON.parse(safeStorageGet(STORAGE_KEYS.ACTIVITY_DONE) || "{}");
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function markActivityDone(unitId, activityKey) {
+    const uid = String(unitId || "").trim();
+    const key = String(activityKey || "").trim();
+    if (!uid || !key) return;
+    const all = readActivityDoneMap();
+    if (!all[uid] || typeof all[uid] !== "object") all[uid] = {};
+    all[uid][key] = true;
+    safeStorageSet(STORAGE_KEYS.ACTIVITY_DONE, JSON.stringify(all));
+    renderActivityCompletionBadges();
+  }
+
+  function isActivityDone(unitId, activityKey) {
+    const uid = String(unitId || "").trim();
+    const key = String(activityKey || "").trim();
+    if (!uid || !key) return false;
+    const all = readActivityDoneMap();
+    if (all[uid] && all[uid][key]) return true;
+    // Kế thừa tiến độ cũ từ unitPath (v6.4–v6.8)
+    const legacy = unitPath.getUnitProgress(uid);
+    if (key === "flashcards" && legacy.vocab) return true;
+    if (key === "audio-spelling" && legacy.spelling) return true;
+    if (key === "mixed-lesson" && legacy.mixed) return true;
+    return false;
+  }
+
+  function renderActivityCompletionBadges() {
+    const unit = getSelectedUnit();
+    const uid = unit ? unit.id : "";
+    document.querySelectorAll("[data-done-badge]").forEach((badge) => {
+      const key = badge.getAttribute("data-done-badge");
+      const done = Boolean(uid && key && isActivityDone(uid, key));
+      badge.classList.toggle("hidden", !done);
+    });
+  }
+
+  function getCampaignUnitIdForGrade(grade) {
+    if (!ACTIVE_CAMPAIGN || !ACTIVE_CAMPAIGN.enabled || !ACTIVE_CAMPAIGN.unitSuffix) return null;
+    const gStr = String(grade || "").trim();
+    if (!gStr) return null;
+    return `g${gStr}-${ACTIVE_CAMPAIGN.unitSuffix}`;
+  }
+
+  function renderCampaignBanner() {
+    if (!dom.campaignBanner) return;
+    const enabled = Boolean(ACTIVE_CAMPAIGN && ACTIVE_CAMPAIGN.enabled);
+    dom.campaignBanner.classList.toggle("hidden", !enabled);
+    if (!enabled) return;
+    const gStr = String(state.selectedGrade || "8");
+    if (dom.campaignBannerTitle) {
+      dom.campaignBannerTitle.textContent = `${ACTIVE_CAMPAIGN.badge} • Tổng ôn Khối ${gStr} (${ACTIVE_CAMPAIGN.subtitle})`;
+    }
+  }
+
+  function selectGrade(grade, { applyCampaign = true } = {}) {
+    const gStr = String(grade || "").trim();
+    if (!gStr || !window.APP_DATA?.grades?.[gStr]) return;
+    state.selectedGrade = gStr;
+    const campaignUnitId = getCampaignUnitIdForGrade(gStr);
+    if (applyCampaign && campaignUnitId && !state.campaignAppliedGrades.has(gStr)) {
+      state.campaignAppliedGrades.add(gStr);
+      state.selectedUnitId = campaignUnitId;
+    } else {
+      const units = window.APP_DATA.grades[gStr].units;
+      const firstReady = units.find(
+        (u) => (Array.isArray(u.vocab) && u.vocab.length > 0) || (Array.isArray(u.grammar) && u.grammar.length > 0)
+      );
+      state.selectedUnitId = (firstReady || units[0])?.id || "";
+    }
+    renderGradeSelector();
+    renderUnitSelector();
+    renderModeCards();
+    renderSmartReviewCard();
+    renderUnitMasteryBar();
+    renderCampaignBanner();
+    syncStreakFromCloud();
+  }
+
   function renderGradeSelector() {
     const grades = Object.keys(window.APP_DATA.grades);
     dom.gradeSelector.innerHTML = grades
       .map((g) => {
         const active = g === state.selectedGrade;
-        const hasContent = window.APP_DATA.grades[g].units.some(
-          (u) => (Array.isArray(u.vocab) && u.vocab.length > 0) || (Array.isArray(u.grammar) && u.grammar.length > 0)
-        );
         return `
           <button type="button" data-grade="${g}"
-            class="grade-btn btn-game relative py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-xl sm:rounded-2xl border-2 border-b-4 font-black text-center transition ${
+            class="grade-btn btn-game relative py-2 px-1.5 sm:py-2.5 sm:px-2 rounded-2xl border-2 border-b-4 active:translate-y-0.5 font-black text-center transition-all ${
               active
-                ? "bg-indigo-600 text-white border-indigo-700 shadow-md"
+                ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
                 : "bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200"
             }">
-            <div class="text-[11px] sm:text-xs font-bold leading-none ${active ? "text-indigo-200" : "text-slate-400"}">Khối</div>
-            <div class="text-lg sm:text-2xl leading-tight mt-0.5">${g}</div>
-            ${
-              hasContent
-                ? `<span class="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white" title="Đã có dữ liệu bài học"></span>`
-                : ""
-            }
+            <div class="text-[10px] sm:text-xs font-extrabold leading-none ${active ? "text-indigo-200" : "text-slate-400"}">Khối</div>
+            <div class="text-lg sm:text-xl leading-tight mt-0.5">${g}</div>
           </button>
         `;
       })
@@ -2403,19 +2571,7 @@
     dom.gradeSelector.querySelectorAll(".grade-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         sound.playClick();
-        state.selectedGrade = btn.dataset.grade;
-        const units = window.APP_DATA.grades[state.selectedGrade].units;
-        const firstReady = units.find(
-          (u) => (Array.isArray(u.vocab) && u.vocab.length > 0) || (Array.isArray(u.grammar) && u.grammar.length > 0)
-        );
-        state.selectedUnitId = (firstReady || units[0])?.id || "";
-        renderGradeSelector();
-        renderUnitSelector();
-        renderModeCards();
-        renderSmartReviewCard();
-        renderUnitMasteryBar();
-        renderUnitPathBar();
-        syncStreakFromCloud();
+        selectGrade(btn.dataset.grade, { applyCampaign: true });
       });
     });
   }
@@ -2686,7 +2842,13 @@
     if (dom.dqStreakBadge) dom.dqStreakBadge.textContent = `🔥 ${st.current_streak} ngày`;
     if (dom.dqShieldBadge) dom.dqShieldBadge.textContent = `🛡️ ${st.shields}/2`;
     if (dom.dqProgressText) dom.dqProgressText.textContent = `${doneCount}/2`;
-    if (dom.dqProgressBar) dom.dqProgressBar.style.width = `${doneCount * 50}%`;
+    if (dom.dqProgressBar) {
+      dom.dqProgressBar.style.width = `${doneCount * 50}%`;
+      dom.dqProgressBar.className =
+        doneCount >= 2
+          ? "h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300"
+          : "h-full bg-gradient-to-r from-amber-400 to-indigo-500 rounded-full transition-all duration-300";
+    }
 
     if (dom.dqChipVocab) {
       dom.dqChipVocab.textContent = dq.vocabDone ? "✓ Từ vựng / Nghe (1/1)" : "Từ vựng / Nghe (0/1)";
@@ -2723,6 +2885,7 @@
     const isNowAllDone = dq.vocabDone && dq.grammarDone;
     if (!wasAllDone && isNowAllDone) {
       setTimeout(() => showGlobalToast("Hoàn thành mục tiêu hôm nay! 🔥"), 500);
+      triggerConfettiBurst();
     }
 
     const st = loadStreakState();
@@ -2786,16 +2949,6 @@
     if (dom.soloNameLockedCard) dom.soloNameLockedCard.classList.toggle("hidden", !hasLocked);
     if (dom.soloNameEditWrap) dom.soloNameEditWrap.classList.toggle("hidden", hasLocked);
     if (dom.soloAvatarWrap) dom.soloAvatarWrap.classList.toggle("hidden", hasLocked);
-    if (dom.step1Header) dom.step1Header.classList.toggle("hidden", hasLocked);
-    if (dom.step1Card) {
-      if (hasLocked) {
-        dom.step1Card.className =
-          "card-base bg-white rounded-2xl py-2.5 px-3.5 sm:py-3 sm:px-5 shadow-game border-2 border-indigo-100";
-      } else {
-        dom.step1Card.className =
-          "card-base bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-game border-2 border-slate-100 space-y-3";
-      }
-    }
     if (hasLocked) {
       if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
       if (dom.soloLockedName) dom.soloLockedName.textContent = state.playerName;
@@ -3138,7 +3291,7 @@
       const active = mode === state.selectedMode;
       const playable = isUnitPlayableForMode(unit, mode);
       card.disabled = !playable;
-      card.className = `mode-card btn-game text-left py-3 px-3.5 sm:p-4 min-h-[52px] sm:min-h-[60px] rounded-2xl border-2 border-b-4 transition flex items-center gap-3 shadow-sm ${
+      card.className = `mode-card btn-game relative text-left py-3 px-3.5 sm:p-4 min-h-[54px] sm:min-h-[60px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 transition-all flex items-center gap-3 shadow-xs ${
         !playable
           ? "bg-slate-100 border-slate-200 opacity-50 cursor-not-allowed"
           : active
@@ -3146,6 +3299,7 @@
           : "bg-white hover:bg-slate-50 border-slate-200"
       }`;
     });
+    renderActivityCompletionBadges();
   }
 
   /* --------------------------------------------------------------------------
@@ -6549,17 +6703,22 @@
 
     if (completedAll) {
       recordGameCompletionProgress({ mode: g.mode, grade: g.grade });
-      if (!g.isMistakeLoop && g.unit && !g.unit.isComprehensiveReview) {
-        if (g.mode === "speed-match") {
-          unitPath.markStageDone(g.unit.id, "vocab");
-        } else if (g.mode === "audio-spelling") {
-          unitPath.markStageDone(g.unit.id, "spelling");
-        } else if (g.mode === "grammar-ninja" || g.mode === "sentence-builder") {
-          unitPath.markStageDone(g.unit.id, "grammar");
-        } else if (g.mode === "mixed-lesson") {
-          unitPath.markStageDone(g.unit.id, "mixed");
+      if (!g.isMistakeLoop && g.unit) {
+        markActivityDone(g.unit.id, g.mode);
+        if (!g.unit.isComprehensiveReview) {
+          if (g.mode === "speed-match") {
+            unitPath.markStageDone(g.unit.id, "vocab");
+          } else if (g.mode === "audio-spelling") {
+            unitPath.markStageDone(g.unit.id, "spelling");
+          } else if (g.mode === "grammar-ninja" || g.mode === "sentence-builder") {
+            unitPath.markStageDone(g.unit.id, "grammar");
+          } else if (g.mode === "mixed-lesson") {
+            unitPath.markStageDone(g.unit.id, "mixed");
+          }
         }
-        renderUnitPathBar();
+        if (g.mode === "mixed-lesson" && accuracy >= 80) {
+          triggerConfettiBurst();
+        }
       }
     }
 
@@ -8544,6 +8703,7 @@
         state.selectedGrade = qGrade;
         const units = window.APP_DATA.grades[qGrade].units;
         if (qUnit) {
+          state.urlExplicitUnit = true;
           const mappedQUnit = mapLegacyReviewIdToComprehensive(state.selectedGrade, qUnit);
           const compMatch = getComprehensiveReviewListForGrade(state.selectedGrade).find(
             (c) => c.id === mappedQUnit || c.id.toLowerCase() === String(mappedQUnit).toLowerCase()
@@ -8780,6 +8940,10 @@
           onComplete: ({ unitId, grade, mode, score, accuracy, elapsedSec }) => {
             if (accuracy >= 50) {
               unitPath.markStageDone(unitId, "spelling");
+              markActivityDone(unitId, "listening");
+            }
+            if (accuracy >= 80) {
+              triggerConfettiBurst();
             }
             recordGameCompletionProgress({ mode: "listening", grade });
 
@@ -8830,6 +8994,21 @@
             }
           }
         });
+      });
+    }
+
+    if (dom.btnCampaignStart) {
+      dom.btnCampaignStart.addEventListener("click", () => {
+        const campaignUnitId = getCampaignUnitIdForGrade(state.selectedGrade);
+        if (!campaignUnitId) return;
+        sound.playClick();
+        state.selectedUnitId = campaignUnitId;
+        state.campaignAppliedGrades.add(String(state.selectedGrade));
+        renderUnitSelector();
+        renderModeCards();
+        renderUnitMasteryBar();
+        state.selectedMode = "mixed-lesson";
+        startGame();
       });
     }
 
@@ -9693,8 +9872,16 @@
     normalizeBuiltinAppData();
     srs.migrateFromMistakeBankIfNeeded();
     applyUrlParams();
+    if (!state.urlExplicitUnit) {
+      const initialCampaignUnit = getCampaignUnitIdForGrade(state.selectedGrade);
+      if (initialCampaignUnit) {
+        state.selectedUnitId = initialCampaignUnit;
+        state.campaignAppliedGrades.add(String(state.selectedGrade));
+      }
+    }
     renderPlayerNameUI();
     renderDailyQuestAndStreak();
+    renderCampaignBanner();
     renderSmartReviewCard();
     renderAvatarSelector();
     renderGradeSelector();
@@ -9702,6 +9889,7 @@
     renderUnitMasteryBar();
     renderUnitPathBar();
     renderModeCards();
+    renderActivityCompletionBadges();
     bindEvents();
     initInAppBrowserRescue();
     updateInstallAppButtonVisibility();
@@ -9756,8 +9944,11 @@
           renderSmartReviewCard();
         },
         onComplete: (unit) => {
-          if (unit && !unit.isComprehensiveReview) {
-            unitPath.markStageDone(unit.id, "vocab");
+          if (unit) {
+            markActivityDone(unit.id, "flashcards");
+            if (!unit.isComprehensiveReview) {
+              unitPath.markStageDone(unit.id, "vocab");
+            }
             renderUnitPathBar();
           }
         },

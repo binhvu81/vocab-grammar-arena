@@ -6,13 +6,13 @@
   <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
 
   <!-- PWA Manifest & Mobile Web App Meta -->
-  <link rel="manifest" href="manifest.json?v=6.8.5" />
+  <link rel="manifest" href="manifest.json?v=6.8.6" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TA Thầy Bình" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png?v=6.8.5" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=6.8.5" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=6.8.6" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=6.8.6" />
 
   <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
   <script>
@@ -590,7 +590,7 @@
               <div class="flex items-center gap-2 min-w-0">
                 <span id="solo-locked-avatar" class="text-xl sm:text-2xl leading-none shrink-0">🦁</span>
                 <div class="min-w-0 text-sm sm:text-base font-extrabold text-slate-600 truncate">
-                  <span id="solo-locked-name" class="font-black text-slate-900">Học sinh</span><span id="solo-locked-class-badge" class="hidden text-indigo-700 font-black"> • Lớp 9A</span>
+                  <span id="solo-locked-name" class="font-black text-slate-900">Học sinh</span><span id="solo-locked-class-badge" class="hidden text-indigo-700 font-black"></span>
                 </div>
               </div>
               <button id="btn-change-player-name" type="button"
@@ -601,6 +601,9 @@
 
             <!-- Chọn Lớp + Ô nhập Họ tên (hiện lần đầu hoặc khi bấm Sửa) -->
             <div id="solo-name-edit-wrap" class="space-y-2">
+              <p id="class-reminder-hint" class="hidden px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold leading-snug">
+                💡 Chọn Lớp của con để vào đúng BXH lớp nhé!
+              </p>
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                 <div class="sm:col-span-4 flex flex-col gap-1.5">
                   <label for="select-player-class" class="sr-only">Chọn Lớp của con</label>
@@ -1245,15 +1248,15 @@
             <span id="lb-period-hint" class="text-[11px] font-bold text-slate-500">Reset T2 00:00 giờ VN</span>
           </div>
           <select id="lb-filter-class" aria-label="Lọc bảng xếp hạng theo Lớp"
-            class="sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+            class="w-full min-w-0 sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
             <option value="all">Tất cả Lớp</option>
           </select>
           <select id="lb-filter-unit" aria-label="Lọc bảng xếp hạng theo Unit"
-            class="sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs text-slate-800 outline-none focus:border-indigo-500">
+            class="w-full min-w-0 sm:col-span-4 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs text-slate-800 outline-none focus:border-indigo-500">
             <option value="all">Tất cả các Unit</option>
           </select>
           <select id="lb-filter-mode" aria-label="Lọc bảng xếp hạng theo Chế độ"
-            class="sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+            class="w-full min-w-0 sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
             <option value="all">Tất cả Chế độ</option>
             <option value="mixed-lesson">Kiểm tra Unit</option>
             <option value="listening">Luyện nghe hiểu</option>
@@ -1451,7 +1454,7 @@
           <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2.5">
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
               <select id="tc-lb-filter-grade" aria-label="Lọc theo Khối"
-                class="sm:col-span-2 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+                class="w-full min-w-0 sm:col-span-2 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả Khối</option>
                 <option value="6">Khối 6</option>
                 <option value="7">Khối 7</option>
@@ -1460,17 +1463,17 @@
               </select>
 
               <select id="tc-lb-filter-class" aria-label="Lọc theo Lớp"
-                class="sm:col-span-3 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+                class="w-full min-w-0 sm:col-span-3 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả Lớp</option>
               </select>
 
               <select id="tc-lb-filter-unit" aria-label="Lọc theo Unit"
-                class="sm:col-span-4 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+                class="w-full min-w-0 sm:col-span-4 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả các Unit</option>
               </select>
 
               <select id="tc-lb-filter-mode" aria-label="Lọc theo Chế độ"
-                class="sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+                class="w-full min-w-0 sm:col-span-3 px-3 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
                 <option value="all">Tất cả Chế độ</option>
                 <option value="mixed-lesson">Kiểm tra Unit</option>
                 <option value="listening">Luyện nghe hiểu</option>
@@ -1891,20 +1894,20 @@
   </div>
 
   <!-- Dữ liệu tách biệt theo 4 Khối lớp & Các module xử lý -->
-  <script src="data.js?v=6.8.5"></script>
-  <script src="data-6.js?v=6.8.5"></script>
-  <script src="data-7.js?v=6.8.5"></script>
-  <script src="data-8.js?v=6.8.5"></script>
-  <script src="data-9.js?v=6.8.5"></script>
-  <script src="data-listening-6.js?v=6.8.5"></script>
-  <script src="data-listening-7.js?v=6.8.5"></script>
-  <script src="data-listening-8.js?v=6.8.5"></script>
-  <script src="data-listening-9.js?v=6.8.5"></script>
-  <script src="supabase-client.js?v=6.8.5"></script>
-  <script src="export-sheet.js?v=6.8.5"></script>
-  <script src="flashcards.js?v=6.8.5"></script>
-  <script src="grammar-guide.js?v=6.8.5"></script>
-  <script src="listening.js?v=6.8.5"></script>
-  <script src="app.js?v=6.8.5"></script>
+  <script src="data.js?v=6.8.6"></script>
+  <script src="data-6.js?v=6.8.6"></script>
+  <script src="data-7.js?v=6.8.6"></script>
+  <script src="data-8.js?v=6.8.6"></script>
+  <script src="data-9.js?v=6.8.6"></script>
+  <script src="data-listening-6.js?v=6.8.6"></script>
+  <script src="data-listening-7.js?v=6.8.6"></script>
+  <script src="data-listening-8.js?v=6.8.6"></script>
+  <script src="data-listening-9.js?v=6.8.6"></script>
+  <script src="supabase-client.js?v=6.8.6"></script>
+  <script src="export-sheet.js?v=6.8.6"></script>
+  <script src="flashcards.js?v=6.8.6"></script>
+  <script src="grammar-guide.js?v=6.8.6"></script>
+  <script src="listening.js?v=6.8.6"></script>
+  <script src="app.js?v=6.8.6"></script>
 </body>
 </html>

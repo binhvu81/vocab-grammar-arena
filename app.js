@@ -51,6 +51,19 @@
     return null;
   }
 
+  function normalizeClassNameDisplay(raw) {
+    const clean = String(raw ?? "").trim().replace(/\s+/g, " ");
+    if (!clean || clean.toLowerCase() === "null" || clean.toLowerCase() === "undefined") {
+      return "";
+    }
+    return clean;
+  }
+
+  function normalizeClassKey(raw) {
+    const clean = normalizeClassNameDisplay(raw);
+    return clean ? normalizeVietnameseKey(clean) : "";
+  }
+
   function normalizeVietnameseKey(name) {
     if (window.VGASupabase && typeof window.VGASupabase.normalizeVietnameseKey === "function") {
       return window.VGASupabase.normalizeVietnameseKey(name);
@@ -1496,13 +1509,13 @@
   const unitPath = new UnitPathStore();
   const savedAvatar = safeStorageGet(STORAGE_KEYS.PLAYER_AVATAR);
   const initialPlayerName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
-  const initialPlayerClass = String(safeStorageGet(STORAGE_KEYS.PLAYER_CLASS) || "").trim();
+  const initialPlayerClass = normalizeClassNameDisplay(safeStorageGet(STORAGE_KEYS.PLAYER_CLASS));
 
   const state = {
     screen: "lobby", // lobby | arena | result
     playerName: initialPlayerName,
     playerClass: initialPlayerClass,
-    isEditingName: !initialPlayerName,
+    isEditingName: !initialPlayerName || !initialPlayerClass,
     playerAvatar: AVATAR_CHOICES.includes(savedAvatar) ? savedAvatar : DEFAULT_AVATAR,
     avatarCategory: "all",
     modalLbTab: "score", // "score" | "streak"
@@ -1624,6 +1637,7 @@
     soloNameEditWrap: document.getElementById("solo-name-edit-wrap"),
     selectPlayerClass: document.getElementById("select-player-class"),
     inputCustomClass: document.getElementById("input-custom-class"),
+    classReminderHint: document.getElementById("class-reminder-hint"),
     inputPlayerName: document.getElementById("input-player-name"),
     btnSavePlayerName: document.getElementById("btn-save-player-name"),
     avatarSelector: document.getElementById("avatar-selector"),
@@ -2446,7 +2460,11 @@
     }
 
     const seq = ++state.streakSyncSeq;
-    const res = await sb.fetchStudentStreakSingle({ student_name: cleanName, grade });
+    const res = await sb.fetchStudentStreakSingle({
+      student_name: cleanName,
+      grade,
+      class_name: normalizeClassNameDisplay(state.playerClass) || null
+    });
     if (seq !== state.streakSyncSeq || !res || !res.ok || !res.entry) {
       return res;
     }
@@ -2728,23 +2746,29 @@
           "card-base bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-game border-2 border-slate-100 space-y-3";
       }
     }
+    const cleanClass = normalizeClassNameDisplay(state.playerClass);
     if (hasLocked) {
       if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
       if (dom.soloLockedName) dom.soloLockedName.textContent = state.playerName;
       if (dom.soloLockedClassBadge) {
-        if (state.playerClass) {
-          dom.soloLockedClassBadge.textContent = ` • Lớp ${state.playerClass}`;
+        if (cleanClass) {
+          dom.soloLockedClassBadge.textContent = ` • Lớp ${cleanClass}`;
           dom.soloLockedClassBadge.classList.remove("hidden");
         } else {
+          dom.soloLockedClassBadge.textContent = "";
           dom.soloLockedClassBadge.classList.add("hidden");
         }
       }
+      if (dom.classReminderHint) dom.classReminderHint.classList.add("hidden");
       if (dom.nameError) dom.nameError.classList.add("hidden");
     } else {
       if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
         dom.inputPlayerName.value = state.playerName;
       }
       syncPlayerClassInputsUI();
+      if (dom.classReminderHint) {
+        dom.classReminderHint.classList.toggle("hidden", !(Boolean(state.playerName) && !cleanClass));
+      }
     }
   }
 
@@ -7371,15 +7395,24 @@
 
   function analyzeTeacherDuplicates(rawEntries) {
     const list = Array.isArray(rawEntries) ? rawEntries : [];
-    const grouped = new Map();
+    const byGradeAndName = new Map();
 
     list.forEach((entry) => {
-      const key = normalizeTeacherStudentKey(entry.student_name);
-      if (!key) return;
-      if (!grouped.has(key)) {
-        grouped.set(key, []);
+      const nameKey = normalizeTeacherStudentKey(entry.student_name);
+      if (!nameKey) return;
+      const gradeKey = String(entry.grade || "").trim();
+      const classKey = normalizeClassKey(entry.class_name);
+      const baseKey = `${gradeKey}|${nameKey}`;
+      if (!byGradeAndName.has(baseKey)) {
+        byGradeAndName.set(baseKey, { byClass: new Map(), legacy: [] });
       }
-      grouped.get(key).push(entry);
+      const bucket = byGradeAndName.get(baseKey);
+      if (classKey) {
+        if (!bucket.byClass.has(classKey)) bucket.byClass.set(classKey, []);
+        bucket.byClass.get(classKey).push(entry);
+      } else {
+        bucket.legacy.push(entry);
+      }
     });
 
     const compareRaw = (a, b) => {
@@ -7397,20 +7430,40 @@
       return tB - tA;
     };
 
-    const duplicateKeys = new Set();
+    const studentGroups = [];
+    byGradeAndName.forEach(({ byClass, legacy }) => {
+      if (byClass.size === 0) {
+        if (legacy.length > 0) studentGroups.push(legacy);
+        return;
+      }
+      if (byClass.size === 1) {
+        const onlyList = Array.from(byClass.values())[0];
+        studentGroups.push([...onlyList, ...legacy]);
+        return;
+      }
+      // 2+ lớp khác nhau trùng tên trong cùng Khối -> giữ tách biệt từng lớp
+      const classLists = Array.from(byClass.values()).map((arr) => [...arr].sort(compareRaw));
+      classLists.sort((a, b) => compareRaw(a[0], b[0]));
+      if (legacy.length > 0 && classLists.length > 0) {
+        classLists[0] = [...classLists[0], ...legacy];
+      }
+      classLists.forEach((grp) => studentGroups.push(grp));
+    });
+
+    const duplicateEntrySet = new Set();
     const redundantEntries = [];
 
-    grouped.forEach((group, key) => {
+    studentGroups.forEach((group) => {
       if (group.length >= 2) {
-        duplicateKeys.add(key);
         const sortedGroup = [...group].sort(compareRaw);
+        sortedGroup.forEach((item) => duplicateEntrySet.add(item));
         sortedGroup.slice(1).forEach((item) => redundantEntries.push(item));
       }
     });
 
     return {
-      uniqueCount: grouped.size,
-      duplicateKeys,
+      uniqueCount: studentGroups.length,
+      duplicateEntrySet,
       redundantEntries
     };
   }
@@ -7425,7 +7478,7 @@
       allRaw.map((e) => e.class_name)
     );
     const rawList = filterEntriesByClass(allRaw, state.tcLbClass);
-    const { uniqueCount, duplicateKeys, redundantEntries } = analyzeTeacherDuplicates(rawList);
+    const { uniqueCount, duplicateEntrySet, redundantEntries } = analyzeTeacherDuplicates(rawList);
 
     if (dom.tcLbSummary) {
       dom.tcLbSummary.textContent = `Tổng: ${rawList.length} lượt nộp • ${uniqueCount} học sinh • ${redundantEntries.length} bản ghi trùng`;
@@ -7443,7 +7496,7 @@
     const rankedList = rawList.map((entry, idx) => ({
       ...entry,
       _rank: idx + 1,
-      _isDuplicate: duplicateKeys.has(normalizeTeacherStudentKey(entry.student_name))
+      _isDuplicate: duplicateEntrySet.has(entry)
     }));
 
     const visibleList = searchKey
@@ -8606,6 +8659,7 @@
         if (clsName) {
           state.playerClass = clsName;
           safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, clsName);
+          if (dom.classReminderHint) dom.classReminderHint.classList.add("hidden");
           const mappedGrade = getGradeFromClassName(clsName);
           if (mappedGrade && window.APP_DATA?.grades?.[mappedGrade]) {
             selectGrade(mappedGrade);

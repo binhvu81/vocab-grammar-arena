@@ -158,6 +158,12 @@
     return normalizeVietnameseKey(name);
   }
 
+  function normalizeClassKey(className) {
+    const raw = String(className ?? "").trim();
+    if (!raw || raw.toLowerCase() === "null" || raw.toLowerCase() === "undefined") return "";
+    return normalizeVietnameseKey(raw);
+  }
+
   function normalizeAvatar(avatar, fallback = "🎓") {
     const clean = String(avatar || "").trim();
     return clean ? clean.slice(0, 8) : fallback;
@@ -223,10 +229,37 @@
     return (b.createdAt || 0) - (a.createdAt || 0);
   }
 
+  function mergeStudentGroup(group) {
+    if (!Array.isArray(group) || group.length === 0) return null;
+    let best = group[0];
+    let prettierName = best.name;
+    let bestClass = best.class_name || null;
+
+    for (let i = 1; i < group.length; i++) {
+      const cur = group[i];
+      if (countVietnameseDiacritics(cur.name) > countVietnameseDiacritics(prettierName)) {
+        prettierName = cur.name;
+      }
+      if (!bestClass && cur.class_name) {
+        bestClass = cur.class_name;
+      }
+      if (compareLeaderboardEntries(cur, best) < 0) {
+        best = cur;
+        if (cur.class_name) bestClass = cur.class_name;
+      }
+    }
+
+    return {
+      ...best,
+      name: prettierName,
+      class_name: bestClass || null
+    };
+  }
+
   function dedupeLeaderboardEntries(entries, limit = null) {
     const hasPositiveLimit = Number.isFinite(Number(limit)) && Number(limit) > 0;
     const cleanLimit = hasPositiveLimit ? Math.max(1, Math.min(MAX_LEADERBOARD_QUERY, Number(limit))) : null;
-    const bestByStudent = new Map();
+    const byGradeAndName = new Map();
 
     (Array.isArray(entries) ? entries : []).forEach((rawEntry) => {
       if (!rawEntry) return;
@@ -234,35 +267,73 @@
       const nameKey = normalizeStudentNameKey(displayName);
       if (!nameKey) return;
 
+      const gradeKey = String(rawEntry.grade || "").trim();
+      const cleanClassRaw = String(rawEntry.class_name ?? "").trim();
+      const cleanClass =
+        !cleanClassRaw || cleanClassRaw.toLowerCase() === "null" || cleanClassRaw.toLowerCase() === "undefined"
+          ? null
+          : cleanClassRaw;
+      const classKey = normalizeClassKey(cleanClass);
       const parsedDuration = Number(rawEntry.durationSec ?? rawEntry.time_seconds);
       const normalized = {
         ...rawEntry,
         name: displayName,
+        class_name: cleanClass,
+        _classKey: classKey,
         avatar: normalizeAvatar(rawEntry.avatar, "🎓"),
         score: Math.round(Number(rawEntry.score) || 0),
         accuracy: Math.max(0, Math.min(100, Math.round(Number(rawEntry.accuracy) || 0))),
         durationSec: Number.isFinite(parsedDuration) ? Math.max(0, Math.round(parsedDuration)) : null
       };
 
-      const prev = bestByStudent.get(nameKey);
-      if (!prev) {
-        bestByStudent.set(nameKey, normalized);
+      const baseKey = `${gradeKey}|${nameKey}`;
+      if (!byGradeAndName.has(baseKey)) {
+        byGradeAndName.set(baseKey, { byClass: new Map(), legacy: [] });
+      }
+      const bucket = byGradeAndName.get(baseKey);
+      if (classKey) {
+        if (!bucket.byClass.has(classKey)) bucket.byClass.set(classKey, []);
+        bucket.byClass.get(classKey).push(normalized);
       } else {
-        const prettierName =
-          countVietnameseDiacritics(normalized.name) > countVietnameseDiacritics(prev.name)
-            ? normalized.name
-            : prev.name;
-        const winner = compareLeaderboardEntries(normalized, prev) < 0 ? normalized : prev;
-        bestByStudent.set(nameKey, {
-          ...winner,
-          name: prettierName,
-          class_name: winner.class_name || normalized.class_name || prev.class_name || null
-        });
+        bucket.legacy.push(normalized);
       }
     });
 
-    const sorted = Array.from(bestByStudent.values()).sort(compareLeaderboardEntries);
-    return cleanLimit ? sorted.slice(0, cleanLimit) : sorted;
+    const mergedResults = [];
+    byGradeAndName.forEach(({ byClass, legacy }) => {
+      if (byClass.size === 0) {
+        const m = mergeStudentGroup(legacy);
+        if (m) mergedResults.push(m);
+        return;
+      }
+
+      if (byClass.size === 1) {
+        const onlyList = Array.from(byClass.values())[0];
+        const m = mergeStudentGroup([...onlyList, ...legacy]);
+        if (m) mergedResults.push(m);
+        return;
+      }
+
+      // Có từ 2 lớp khác nhau cùng trùng tên trong 1 Khối -> giữ tách biệt từng lớp
+      const classWinners = [];
+      byClass.forEach((clsList) => {
+        const m = mergeStudentGroup(clsList);
+        if (m) classWinners.push({ classKey: m._classKey, list: clsList, winner: m });
+      });
+
+      if (legacy.length > 0 && classWinners.length > 0) {
+        classWinners.sort((a, b) => compareLeaderboardEntries(a.winner, b.winner));
+        const top = classWinners[0];
+        top.winner = mergeStudentGroup([...top.list, ...legacy]);
+      }
+
+      classWinners.forEach((cw) => {
+        if (cw.winner) mergedResults.push(cw.winner);
+      });
+    });
+
+    const cleaned = mergedResults.map(({ _classKey, ...rest }) => rest).sort(compareLeaderboardEntries);
+    return cleanLimit ? cleaned.slice(0, cleanLimit) : cleaned;
   }
 
   function unwrapRawId(id) {
@@ -659,10 +730,11 @@
     }
   }
 
-  async function fetchStudentStreakSingle({ student_name, grade } = {}) {
+  async function fetchStudentStreakSingle({ student_name, grade, class_name = null } = {}) {
     const cleanName = normalizeStudentNameDisplay(student_name).slice(0, 60);
     const cleanGrade = String(grade || "").trim();
     const targetKey = normalizeVietnameseKey(cleanName);
+    const targetClassKey = normalizeClassKey(class_name);
     if (!targetKey || !cleanGrade) {
       return { ok: true, entry: null };
     }
@@ -685,15 +757,23 @@
         return { ok: false, reason: classifyError(error), error: error.message || String(error), entry: null };
       }
 
-      const matches = (Array.isArray(data) ? data : []).filter(
-        (r) => normalizeVietnameseKey(r.student_name) === targetKey
-      );
+      const matches = (Array.isArray(data) ? data : []).filter((r) => {
+        if (normalizeVietnameseKey(r.student_name) !== targetKey) return false;
+        const rowClassKey = normalizeClassKey(r.class_name);
+        if (targetClassKey && rowClassKey && rowClassKey !== targetClassKey) {
+          return false;
+        }
+        return true;
+      });
       if (matches.length === 0) {
         return { ok: true, entry: null };
       }
 
-      // Ưu tiên bản ghi có tên có dấu đẹp nhất & chuỗi cao nhất
-      const row = matches[0];
+      // Ưu tiên bản ghi khớp đúng lớp (nếu có), sau đó đến chuỗi cao nhất & tên có dấu đẹp nhất
+      const exactClassMatches = targetClassKey
+        ? matches.filter((m) => normalizeClassKey(m.class_name) === targetClassKey)
+        : [];
+      const row = exactClassMatches.length > 0 ? exactClassMatches[0] : matches[0];
       let bestName = normalizeStudentNameDisplay(row.student_name) || cleanName;
       matches.forEach((m) => {
         const cand = normalizeStudentNameDisplay(m.student_name);

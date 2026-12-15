@@ -78,6 +78,69 @@
       .toLowerCase();
   }
 
+  function parseNameAndClass(fullInput) {
+    const fullName = String(fullInput || "").trim().replace(/\s+/g, " ");
+    if (!fullName) {
+      return { fullName: "", className: null, grade: null };
+    }
+
+    // 1. Khớp lớp có địa danh như "7 (Trảng Dài)" hoặc "8 (Trảng Dài)" ở cuối chuỗi
+    const parenClassMatch = fullName.match(/(?:\s+|[-–—]\s*)(?:lớp\s*)?([6-9]\s*\([^)]+\))$/i);
+    if (parenClassMatch) {
+      const clsRaw = parenClassMatch[1].replace(/\s+/g, " ").trim();
+      const gradeMatch = clsRaw.match(/^([6-9])/);
+      return {
+        fullName,
+        className: clsRaw,
+        grade: gradeMatch ? gradeMatch[1] : null
+      };
+    }
+
+    // 2. Khớp các dạng lớp chuẩn ở cuối chuỗi: 6A, 6B, 7/1, 7/3, 7/4, 7A, 8, 8A1, 9A, 9/2..9/5...
+    const suffixMatch = fullName.match(
+      /(?:\s+|[-–—]\s*)(?:lớp\s*)?([6-9](?:\/[0-9]{1,2}|[A-Za-z][0-9]{0,2})?)$/i
+    );
+    if (suffixMatch) {
+      const rawToken = suffixMatch[1].trim();
+      const formattedClass = rawToken.replace(/[a-z]+/g, (m) => m.toUpperCase());
+      const grade = formattedClass.charAt(0);
+      return {
+        fullName,
+        className: formattedClass,
+        grade
+      };
+    }
+
+    return { fullName, className: null, grade: null };
+  }
+
+  function migrateLegacyPlayerNameAndClass(rawName, rawClass) {
+    const cleanName = String(rawName || "").trim().replace(/\s+/g, " ");
+    const cleanClass = normalizeClassNameDisplay(rawClass);
+    if (!cleanName || !cleanClass) {
+      return { mergedName: cleanName, migrated: false };
+    }
+    const nameKey = normalizeVietnameseKey(cleanName);
+    const classKey = normalizeVietnameseKey(cleanClass);
+    if (nameKey === classKey || nameKey.endsWith(" " + classKey) || nameKey.endsWith("-" + classKey)) {
+      return { mergedName: cleanName, migrated: true };
+    }
+    return { mergedName: `${cleanName} ${cleanClass}`.replace(/\s+/g, " ").trim(), migrated: true };
+  }
+
+  function entryMatchesClass(entry, targetClass) {
+    const targetKey = normalizeClassKey(targetClass);
+    if (!targetKey || targetKey === "all") return true;
+    const explicitKey = normalizeClassKey(entry?.class_name);
+    if (explicitKey && explicitKey === targetKey) return true;
+    const displayName = String(entry?.name || entry?.student_name || "").trim();
+    if (!displayName) return false;
+    const parsed = parseNameAndClass(displayName);
+    if (parsed.className && normalizeClassKey(parsed.className) === targetKey) return true;
+    const normName = normalizeVietnameseKey(displayName);
+    return normName.endsWith(" " + targetKey);
+  }
+
   const GRAMMAR_NINJA_ROUND_LIMIT = 15;
   const SENTENCE_BUILDER_ROUND_LIMIT = 15;
   const COMPREHENSIVE_ROUND_LIMIT = 20;
@@ -308,6 +371,14 @@
       return localStorage.getItem(key);
     } catch {
       return null;
+    }
+  }
+
+  function safeStorageRemove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // ignore
     }
   }
 
@@ -1508,24 +1579,34 @@
   const srs = new SRSStore();
   const unitPath = new UnitPathStore();
   const savedAvatar = safeStorageGet(STORAGE_KEYS.PLAYER_AVATAR);
-  const initialPlayerName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
-  const initialPlayerClass = normalizeClassNameDisplay(safeStorageGet(STORAGE_KEYS.PLAYER_CLASS));
+  const rawStoredName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
+  const rawLegacyClass = normalizeClassNameDisplay(safeStorageGet(STORAGE_KEYS.PLAYER_CLASS));
+  const legacyMigration = migrateLegacyPlayerNameAndClass(rawStoredName, rawLegacyClass);
+  const initialPlayerName = normalizeStudentName(legacyMigration.mergedName || rawStoredName);
+  if (rawLegacyClass) {
+    if (initialPlayerName && initialPlayerName !== rawStoredName) {
+      safeStorageSet(STORAGE_KEYS.PLAYER_NAME, initialPlayerName);
+    }
+    safeStorageRemove(STORAGE_KEYS.PLAYER_CLASS);
+  }
+  const initialParsed = parseNameAndClass(initialPlayerName);
+  const initialPlayerClass = initialParsed.className || "";
 
   const state = {
     screen: "lobby", // lobby | arena | result
     playerName: initialPlayerName,
     playerClass: initialPlayerClass,
-    isEditingName: !initialPlayerName || !initialPlayerClass,
+    isEditingName: !initialPlayerName,
     playerAvatar: AVATAR_CHOICES.includes(savedAvatar) ? savedAvatar : DEFAULT_AVATAR,
     avatarCategory: "all",
     modalLbTab: "score", // "score" | "streak"
     modalLbPeriod: "week", // "week" | "all"
     tcLbPeriod: "week", // "week" | "all"
     streakSyncSeq: 0,
-    selectedGrade: getGradeFromClassName(initialPlayerClass) || "8",
+    selectedGrade: initialParsed.grade || "8",
     selectedUnitId: "g8-u7",
     selectedMode: null,
-    modalLbGrade: getGradeFromClassName(initialPlayerClass) || "8",
+    modalLbGrade: initialParsed.grade || "8",
     modalLbClass: "all",
     modalLbUnit: "all",
     modalLbMode: "all",
@@ -1632,12 +1713,8 @@
     soloNameLockedCard: document.getElementById("solo-name-locked-card"),
     soloLockedAvatar: document.getElementById("solo-locked-avatar"),
     soloLockedName: document.getElementById("solo-locked-name"),
-    soloLockedClassBadge: document.getElementById("solo-locked-class-badge"),
     btnChangePlayerName: document.getElementById("btn-change-player-name"),
     soloNameEditWrap: document.getElementById("solo-name-edit-wrap"),
-    selectPlayerClass: document.getElementById("select-player-class"),
-    inputCustomClass: document.getElementById("input-custom-class"),
-    classReminderHint: document.getElementById("class-reminder-hint"),
     inputPlayerName: document.getElementById("input-player-name"),
     btnSavePlayerName: document.getElementById("btn-save-player-name"),
     avatarSelector: document.getElementById("avatar-selector"),
@@ -2515,7 +2592,7 @@
       .filter((e) => {
         if (!e || String(e.last_active_date || "") !== todayKey) return false;
         if (hasSpecificClass) {
-          return String(e.class_name || "").trim() === String(className).trim();
+          return entryMatchesClass(e, className);
         }
         return true;
       })
@@ -2704,33 +2781,6 @@
     }
   }
 
-  function syncPlayerClassInputsUI() {
-    if (!dom.selectPlayerClass) return;
-    const cls = String(state.playerClass || "").trim();
-    if (!cls) {
-      dom.selectPlayerClass.value = "";
-      if (dom.inputCustomClass) dom.inputCustomClass.classList.add("hidden");
-    } else if (ALL_KNOWN_CLASSES.includes(cls)) {
-      dom.selectPlayerClass.value = cls;
-      if (dom.inputCustomClass) dom.inputCustomClass.classList.add("hidden");
-    } else {
-      dom.selectPlayerClass.value = "__other__";
-      if (dom.inputCustomClass) {
-        dom.inputCustomClass.value = cls;
-        dom.inputCustomClass.classList.remove("hidden");
-      }
-    }
-  }
-
-  function readSelectedClassNameFromInputs() {
-    if (!dom.selectPlayerClass) return state.playerClass || "";
-    const val = String(dom.selectPlayerClass.value || "").trim();
-    if (val === "__other__") {
-      return String(dom.inputCustomClass ? dom.inputCustomClass.value : "").trim().replace(/\s+/g, " ");
-    }
-    return val;
-  }
-
   function renderPlayerNameUI() {
     const hasLocked = Boolean(state.playerName) && !state.isEditingName;
     if (dom.soloNameLockedCard) dom.soloNameLockedCard.classList.toggle("hidden", !hasLocked);
@@ -2746,29 +2796,12 @@
           "card-base bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 shadow-game border-2 border-slate-100 space-y-3";
       }
     }
-    const cleanClass = normalizeClassNameDisplay(state.playerClass);
     if (hasLocked) {
       if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
       if (dom.soloLockedName) dom.soloLockedName.textContent = state.playerName;
-      if (dom.soloLockedClassBadge) {
-        if (cleanClass) {
-          dom.soloLockedClassBadge.textContent = ` • Lớp ${cleanClass}`;
-          dom.soloLockedClassBadge.classList.remove("hidden");
-        } else {
-          dom.soloLockedClassBadge.textContent = "";
-          dom.soloLockedClassBadge.classList.add("hidden");
-        }
-      }
-      if (dom.classReminderHint) dom.classReminderHint.classList.add("hidden");
       if (dom.nameError) dom.nameError.classList.add("hidden");
-    } else {
-      if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
-        dom.inputPlayerName.value = state.playerName;
-      }
-      syncPlayerClassInputsUI();
-      if (dom.classReminderHint) {
-        dom.classReminderHint.classList.toggle("hidden", !(Boolean(state.playerName) && !cleanClass));
-      }
+    } else if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
+      dom.inputPlayerName.value = state.playerName;
     }
   }
 
@@ -3215,6 +3248,7 @@
       dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
       dom.inputPlayerName.value = name;
       state.playerName = name;
+      state.playerClass = parseNameAndClass(name).className || "";
       state.isEditingName = false;
       safeStorageSet(STORAGE_KEYS.PLAYER_NAME, name);
       renderPlayerNameUI();
@@ -7127,7 +7161,7 @@
     const list = Array.isArray(entries) ? entries : [];
     const target = String(className || "").trim();
     if (!target || target === "all") return list;
-    return list.filter((e) => String(e?.class_name || "").trim() === target);
+    return list.filter((e) => entryMatchesClass(e, target));
   }
 
   async function renderModalLeaderboard() {
@@ -8629,55 +8663,17 @@
       dom.nameError.classList.add("hidden");
       dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
       dom.inputPlayerName.value = norm;
-      const pickedClass = readSelectedClassNameFromInputs();
-      if (pickedClass) {
-        state.playerClass = pickedClass;
-        safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, pickedClass);
-        const mappedGrade = getGradeFromClassName(pickedClass);
-        if (mappedGrade && window.APP_DATA?.grades?.[mappedGrade] && mappedGrade !== state.selectedGrade) {
-          selectGrade(mappedGrade);
-        }
-      }
+      const parsed = parseNameAndClass(norm);
       state.playerName = norm;
+      state.playerClass = parsed.className || "";
       state.isEditingName = false;
       safeStorageSet(STORAGE_KEYS.PLAYER_NAME, norm);
+      if (parsed.grade && window.APP_DATA?.grades?.[parsed.grade] && parsed.grade !== state.selectedGrade) {
+        selectGrade(parsed.grade);
+      }
       renderPlayerNameUI();
       syncStreakFromCloud();
     };
-
-    if (dom.selectPlayerClass) {
-      dom.selectPlayerClass.addEventListener("change", () => {
-        sound.playClick();
-        const val = dom.selectPlayerClass.value || "";
-        if (dom.inputCustomClass) {
-          dom.inputCustomClass.classList.toggle("hidden", val !== "__other__");
-          if (val === "__other__") {
-            setTimeout(() => dom.inputCustomClass.focus(), 30);
-          }
-        }
-        const clsName = val === "__other__" ? readSelectedClassNameFromInputs() : val;
-        if (clsName) {
-          state.playerClass = clsName;
-          safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, clsName);
-          if (dom.classReminderHint) dom.classReminderHint.classList.add("hidden");
-          const mappedGrade = getGradeFromClassName(clsName);
-          if (mappedGrade && window.APP_DATA?.grades?.[mappedGrade]) {
-            selectGrade(mappedGrade);
-          }
-        }
-      });
-    }
-    if (dom.inputCustomClass) {
-      dom.inputCustomClass.addEventListener("input", () => {
-        const clsName = readSelectedClassNameFromInputs();
-        state.playerClass = clsName;
-        safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, clsName);
-        const mappedGrade = getGradeFromClassName(clsName);
-        if (mappedGrade && window.APP_DATA?.grades?.[mappedGrade] && mappedGrade !== state.selectedGrade) {
-          selectGrade(mappedGrade);
-        }
-      });
-    }
 
     if (dom.btnSavePlayerName) {
       dom.btnSavePlayerName.addEventListener("click", commitNameInput);
@@ -8769,6 +8765,7 @@
         dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
         dom.inputPlayerName.value = name;
         state.playerName = name;
+        state.playerClass = parseNameAndClass(name).className || "";
         state.isEditingName = false;
         safeStorageSet(STORAGE_KEYS.PLAYER_NAME, name);
         renderPlayerNameUI();

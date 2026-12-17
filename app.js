@@ -19,7 +19,8 @@
   /* --------------------------------------------------------------------------
    * 1. CONFIG, UTILS, HASH, TOKENIZER & SANITIZER
    * -------------------------------------------------------------------------- */
-  const ROSTER_SHEET_API_URL = "https://luyentap-thaybinh.vercel.app/";
+  const ROSTER_SHEET_API_URL =
+    "https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuosNtsY767JUbOVEWcs_lfNeeuTlqssrMdJ0tL0AYrBwuszYSP5x10y9dWb6tvGDFmDowKnLz_cJa2RZmWOFqJeRTrAcYa74SM_LOo70tIIODnRXmy43RH1bNKctG7ODalV_DvZY_Br8-Jt_QSmLOB2JZiAvFJK9jaWLaFgBxxhkq6SZXiqfECQ_v_n4JjeKzMkKw7jZhP9ITkUqXgBbu3CDPZGUI38dCKhtvqo_LfPPFHfot1GUlcK8TtDJNg2KULZR2RLj0kg2cE0iLQK92XJaujlXA&lib=MFvVjC3E2sdLVOmV119T-bhz2aiC72MHv";
 
   const DEFAULT_ROSTER_CLASSES = [
     "Trảng Dài - 6A",

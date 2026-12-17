@@ -6,13 +6,13 @@
   <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
 
   <!-- PWA Manifest & Mobile Web App Meta -->
-  <link rel="manifest" href="manifest.json?v=6.9" />
+  <link rel="manifest" href="manifest.json?v=6.9.0" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TA Thầy Bình" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png?v=6.9" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=6.9" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=6.9.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=6.9.0" />
 
   <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
   <script>
@@ -523,7 +523,7 @@
 
           <div class="p-3.5 sm:p-5 space-y-3">
             <div id="solo-name-wrap" class="space-y-2.5">
-              <!-- Hàng trên (khi đã lưu tên): Avatar to tròn + Tên/Lớp + Sửa + Streak/Khiên -->
+              <!-- Hàng trên (khi đã lưu tên): Avatar to tròn + Tên • Lớp (Mã HS) + Đổi + Streak/Khiên -->
               <div id="solo-name-locked-card" class="hidden flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <div id="solo-locked-avatar"
@@ -535,7 +535,7 @@
                       <span id="solo-locked-name" class="font-black text-slate-900 text-sm sm:text-base truncate">Học sinh</span>
                       <button id="btn-change-player-name" type="button"
                         class="shrink-0 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 font-extrabold text-[11px] transition">
-                        Sửa
+                        Đổi
                       </button>
                     </div>
                     <div class="flex items-center gap-1.5 mt-1">
@@ -552,20 +552,52 @@
                 </div>
               </div>
 
-              <!-- Ô nhập Họ và tên + Lớp duy nhất (hiện lần đầu hoặc khi bấm Sửa) -->
-              <div id="solo-name-edit-wrap" class="space-y-2">
+              <!-- Bước 1 gọn 2 chạm theo DS_Hoc_Sinh + Tìm nhanh 1 giây (hiện lần đầu hoặc khi bấm Đổi) -->
+              <div id="solo-name-edit-wrap" class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-sm font-black text-slate-800">Họ và tên + Lớp của con</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-extrabold shrink-0">Bắt buộc</span>
+                  <span class="text-sm font-black text-slate-800">Chọn tên của con</span>
+                  <span id="roster-sync-badge" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold shrink-0">DS Học Sinh</span>
                 </div>
-                <div class="flex items-stretch gap-2">
+
+                <!-- Ô tìm nhanh 1 giây (Mã HS hoặc 2-3 chữ cái không dấu) -->
+                <div id="roster-picker-wrap" class="space-y-2">
+                  <div class="relative">
+                    <label for="roster-search-input" class="sr-only">Tìm nhanh theo Mã HS hoặc Tên</label>
+                    <input id="roster-search-input" type="search" maxlength="48" autocomplete="off"
+                      placeholder="🔎 Tìm nhanh: gõ Mã HS (HS045) hoặc tên..."
+                      class="w-full min-h-[44px] px-3.5 py-2 rounded-2xl border-2 border-indigo-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm font-bold text-slate-800 placeholder:text-slate-400 bg-indigo-50/30 transition" />
+                    <div id="roster-search-results" class="hidden mt-1.5 max-h-44 overflow-y-auto rounded-xl border-2 border-indigo-200 bg-white shadow-md divide-y divide-slate-100"></div>
+                  </div>
+
+                  <!-- Hoặc chọn 2 chạm: Lớp -> Tên học sinh -->
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                    <select id="roster-class-select" aria-label="Chọn Lớp"
+                      class="w-full min-w-0 sm:col-span-5 min-h-[44px] px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-indigo-500 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none">
+                      <option value="">1. Chọn Lớp...</option>
+                    </select>
+                    <select id="roster-student-select" aria-label="Chọn Tên học sinh"
+                      class="w-full min-w-0 sm:col-span-7 min-h-[44px] px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-indigo-500 bg-slate-50 font-extrabold text-xs sm:text-sm text-slate-800 outline-none">
+                      <option value="">2. Chọn Tên học sinh...</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Ô nhập tay dự phòng (tự hiện nếu chưa tải được DS_Hoc_Sinh hoặc khi bấm Nhập tay) -->
+                <div id="manual-name-wrap" class="hidden">
                   <label for="input-player-name" class="sr-only">Họ và tên + Lớp</label>
                   <input id="input-player-name" type="text" maxlength="48" autocomplete="off"
                     placeholder="Ví dụ: Nguyễn Văn An 9A hoặc Hồ My 7/3"
-                    class="flex-1 min-w-0 min-h-[46px] sm:min-h-[50px] px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-400 transition" />
+                    class="w-full min-h-[46px] px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none text-sm sm:text-base font-bold text-slate-800 placeholder:text-slate-400 transition" />
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <button id="btn-toggle-manual-name" type="button"
+                    class="text-[11px] font-extrabold text-slate-500 hover:text-indigo-700 underline underline-offset-2">
+                    Không thấy tên? Nhập tay
+                  </button>
                   <button id="btn-save-player-name" type="button"
-                    class="btn-game shrink-0 min-h-[46px] sm:min-h-[50px] px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 active:translate-y-0.5 font-black text-sm whitespace-nowrap transition-all">
-                    Lưu
+                    class="btn-game shrink-0 min-h-[44px] px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white border-2 border-indigo-700 border-b-4 active:translate-y-0.5 font-black text-sm whitespace-nowrap transition-all">
+                    Xác nhận &amp; Lưu
                   </button>
                 </div>
               </div>
@@ -1275,14 +1307,18 @@
         </button>
       </div>
 
-      <!-- Thanh chuyển Tab: Kiểm tra bài cũ | Quản lý BXH -->
-      <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2">
+      <!-- Thanh chuyển Tab: Kiểm tra bài cũ | Kiểm soát Lớp | Quản lý BXH -->
+      <div class="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
         <button id="btn-tc-tab-oral" type="button" data-tc-tab="oral"
-          class="btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 bg-indigo-600 text-white border-indigo-700 shadow-sm transition">
+          class="btn-game shrink-0 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 bg-indigo-600 text-white border-indigo-700 shadow-sm transition whitespace-nowrap">
           <span>🎓 Kiểm tra bài cũ</span>
         </button>
+        <button id="btn-tc-tab-roster" type="button" data-tc-tab="roster"
+          class="btn-game shrink-0 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 bg-white hover:bg-indigo-50 text-slate-700 border-slate-200 transition whitespace-nowrap">
+          <span>📋 Kiểm soát Lớp</span>
+        </button>
         <button id="btn-tc-tab-lb" type="button" data-tc-tab="lb"
-          class="btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 bg-white hover:bg-indigo-50 text-slate-700 border-slate-200 transition">
+          class="btn-game shrink-0 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 bg-white hover:bg-indigo-50 text-slate-700 border-slate-200 transition whitespace-nowrap">
           <i data-lucide="trophy" class="w-4 h-4 shrink-0 text-amber-500"></i>
           <span>🏆 Quản lý BXH</span>
           <span id="tc-tab-lb-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black">0</span>
@@ -1294,6 +1330,26 @@
 
         <!-- TAB 1: KIỂM TRA BÀI CŨ (MÁY CHIẾU LỚP HỌC - CÔ LẬP DỮ LIỆU) -->
         <div id="tc-panel-oral" class="space-y-4">
+          <!-- Thanh quay chọn học sinh từ nhóm Chưa luyện (tự hiện khi chuyển từ Kiểm soát Lớp) -->
+          <div id="tc-oral-unpracticed-box" class="hidden p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="tc-oral-unpracticed-title" class="text-xs sm:text-sm font-black text-rose-900">
+                🎯 Danh sách Chưa luyện (0 em)
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-tc-oral-spin-student" type="button"
+                  class="btn-game px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white border-b-2 border-rose-800 font-black text-xs">
+                  🎲 Quay gọi tên
+                </button>
+                <button id="btn-tc-oral-clear-pool" type="button"
+                  class="px-2 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 font-bold text-xs">
+                  Xóa DS
+                </button>
+              </div>
+            </div>
+            <div id="tc-oral-picked-student" class="hidden px-3 py-2 rounded-xl bg-white border border-rose-200 font-black text-sm sm:text-base text-indigo-900 text-center">
+            </div>
+          </div>
           <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border-2 border-indigo-200 space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5">
@@ -1384,6 +1440,57 @@
               class="btn-game w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white border-2 border-emerald-700 border-b-4 font-black text-base shadow-md">
               <span>🚀 Bắt đầu Kiểm tra bài cũ</span>
             </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: KIỂM SOÁT LỚP (ĐÃ LUYỆN / CHƯA LUYỆN THEO DS_HOC_SINH) -->
+        <div id="tc-panel-roster" class="hidden space-y-3.5">
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <select id="tc-roster-class" aria-label="Chọn lớp kiểm soát"
+                class="w-full min-w-0 sm:col-span-5 px-3 py-2.5 min-h-[42px] rounded-xl border-2 border-slate-200 bg-white font-extrabold text-xs sm:text-sm text-slate-800 outline-none focus:border-indigo-500">
+              </select>
+              <div class="sm:col-span-5 inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-slate-200">
+                <button id="btn-tc-roster-today" type="button"
+                  class="flex-1 px-3 py-1.5 rounded-lg font-black text-xs bg-indigo-600 text-white shadow-xs transition">
+                  📅 Hôm nay
+                </button>
+                <button id="btn-tc-roster-week" type="button"
+                  class="flex-1 px-3 py-1.5 rounded-lg font-extrabold text-xs text-slate-600 hover:bg-slate-100 transition">
+                  📆 Tuần này
+                </button>
+              </div>
+              <button id="btn-tc-roster-refresh" type="button"
+                class="btn-game sm:col-span-2 px-3 py-2 min-h-[40px] rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border-2 border-indigo-200 font-black text-xs">
+                🔄 Tải lại
+              </button>
+            </div>
+
+            <div id="tc-roster-summary" class="px-3 py-2 rounded-xl bg-white border border-slate-200 font-black text-xs sm:text-sm text-slate-800">
+              Chọn lớp để đối chiếu danh sách Đã luyện / Chưa luyện...
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-tc-roster-copy-zalo" type="button"
+                class="btn-game flex-1 min-w-[180px] px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white border-b-2 border-sky-800 font-black text-xs sm:text-sm">
+                📋 Copy nhắc bài Zalo lớp này
+              </button>
+              <button id="btn-tc-roster-oral-pick" type="button"
+                class="btn-game flex-1 min-w-[180px] px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white border-b-2 border-rose-800 font-black text-xs sm:text-sm">
+                🎯 Quay trả bài nhóm Chưa luyện
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="space-y-1.5">
+              <div id="tc-roster-missing-title" class="font-black text-xs sm:text-sm text-rose-700 px-1">❌ Chưa luyện (0 em)</div>
+              <div id="tc-roster-missing-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+            </div>
+            <div class="space-y-1.5">
+              <div id="tc-roster-done-title" class="font-black text-xs sm:text-sm text-emerald-700 px-1">✅ Đã luyện (0 em)</div>
+              <div id="tc-roster-done-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+            </div>
           </div>
         </div>
 
@@ -1833,20 +1940,20 @@
   </div>
 
   <!-- Dữ liệu tách biệt theo 4 Khối lớp & Các module xử lý -->
-  <script src="data.js?v=6.9"></script>
-  <script src="data-6.js?v=6.9"></script>
-  <script src="data-7.js?v=6.9"></script>
-  <script src="data-8.js?v=6.9"></script>
-  <script src="data-9.js?v=6.9"></script>
-  <script src="data-listening-6.js?v=6.9"></script>
-  <script src="data-listening-7.js?v=6.9"></script>
-  <script src="data-listening-8.js?v=6.9"></script>
-  <script src="data-listening-9.js?v=6.9"></script>
-  <script src="supabase-client.js?v=6.9"></script>
-  <script src="export-sheet.js?v=6.9"></script>
-  <script src="flashcards.js?v=6.9"></script>
-  <script src="grammar-guide.js?v=6.9"></script>
-  <script src="listening.js?v=6.9"></script>
-  <script src="app.js?v=6.9"></script>
+  <script src="data.js?v=6.9.0"></script>
+  <script src="data-6.js?v=6.9.0"></script>
+  <script src="data-7.js?v=6.9.0"></script>
+  <script src="data-8.js?v=6.9.0"></script>
+  <script src="data-9.js?v=6.9.0"></script>
+  <script src="data-listening-6.js?v=6.9.0"></script>
+  <script src="data-listening-7.js?v=6.9.0"></script>
+  <script src="data-listening-8.js?v=6.9.0"></script>
+  <script src="data-listening-9.js?v=6.9.0"></script>
+  <script src="supabase-client.js?v=6.9.0"></script>
+  <script src="export-sheet.js?v=6.9.0"></script>
+  <script src="flashcards.js?v=6.9.0"></script>
+  <script src="grammar-guide.js?v=6.9.0"></script>
+  <script src="listening.js?v=6.9.0"></script>
+  <script src="app.js?v=6.9.0"></script>
 </body>
 </html>

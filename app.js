@@ -19,10 +19,25 @@
   /* --------------------------------------------------------------------------
    * 1. CONFIG, UTILS, HASH, TOKENIZER & SANITIZER
    * -------------------------------------------------------------------------- */
+  const ROSTER_SHEET_API_URL = "https://luyentap-thaybinh.vercel.app/";
+
+  const DEFAULT_ROSTER_CLASSES = [
+    "Trảng Dài - 6A",
+    "Trảng Dài - 6B",
+    "Trảng Dài - 7",
+    "Trảng Dài - 8",
+    "Trảng Dài - 9A",
+    "Trảng Dài - 9B",
+    "Ngô Gia Tự - 7",
+    "Ngô Gia Tự - 9"
+  ];
+
   const STORAGE_KEYS = {
     LEADERBOARD: "vga_leaderboard_v1",
     PLAYER_NAME: "vga_player_name_v1",
     PLAYER_CLASS: "vga_player_class_v1",
+    STUDENT_ID: "vga_student_id_v1",
+    SHEET_ROSTER: "vga_sheet_roster_v1",
     PLAYER_AVATAR: "vga_player_avatar_v1",
     DAILY_QUEST: "vga_daily_quest_v1",
     STREAK: "vga_streak_v1",
@@ -55,8 +70,8 @@
     for (const [g, list] of Object.entries(CLASS_OPTIONS_BY_GRADE)) {
       if (list.includes(clean)) return g;
     }
-    const m = clean.match(/^([6-9])\b|^([6-9])[a-zA-Z\/(]/);
-    if (m) return m[1] || m[2];
+    const m = clean.match(/(?:^|[\s\-–—])([6-9])(?:[a-zA-Z\/(\s]|$)/);
+    if (m) return m[1];
     return null;
   }
 
@@ -148,6 +163,222 @@
     if (parsed.className && normalizeClassKey(parsed.className) === targetKey) return true;
     const normName = normalizeVietnameseKey(displayName);
     return normName.endsWith(" " + targetKey);
+  }
+
+  function stripClassSuffixFromName(fullName) {
+    const clean = String(fullName || "").trim().replace(/\s+/g, " ");
+    if (!clean) return "";
+    const parsed = parseNameAndClass(clean);
+    if (!parsed.className) return clean;
+    const escaped = parsed.className.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const stripped = clean
+      .replace(new RegExp(`(?:\\s+|[-–—]\\s*)(?:lớp\\s*)?${escaped}$`, "i"), "")
+      .trim();
+    return stripped || clean;
+  }
+
+  function parseRosterPayload(raw) {
+    let list = [];
+    if (Array.isArray(raw)) {
+      list = raw;
+    } else if (raw && typeof raw === "object") {
+      list = raw.students || raw.rows || raw.data || raw.roster || [];
+    }
+    if (!Array.isArray(list)) return [];
+
+    const seen = new Set();
+    const result = [];
+    list.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
+      const name = String(item.name ?? item.ho_ten ?? item.student_name ?? item["Họ và tên"] ?? item["Họ tên"] ?? "")
+        .trim()
+        .replace(/\s+/g, " ");
+      if (!name) return;
+      const id = String(item.id ?? item.student_id ?? item.ma_hs ?? item["Mã HS"] ?? `HS${String(idx + 1).padStart(3, "0")}`)
+        .trim()
+        .toUpperCase();
+      const className = normalizeClassNameDisplay(
+        item.className ?? item.class_name ?? item.lop ?? item["Lớp"] ?? ""
+      );
+      const gradeRaw = String(item.grade ?? item.khoi ?? item["Khối"] ?? "").trim();
+      const grade = /^[6-9]$/.test(gradeRaw) ? gradeRaw : (getGradeFromClassName(className) || "");
+      const note = String(item.note ?? item.ghi_chu ?? item["Ghi chú"] ?? "").trim();
+
+      const dedupeKey = id || `${normalizeVietnameseKey(name)}|${normalizeClassKey(className)}`;
+      if (seen.has(dedupeKey)) return;
+      seen.add(dedupeKey);
+      result.push({ id, name, grade, className, note });
+    });
+    return result;
+  }
+
+  function getRosterClassList(rosterList) {
+    const list = Array.isArray(rosterList) ? rosterList : (state?.rosterStudents || []);
+    const seen = new Set();
+    const classes = [];
+    list.forEach((s) => {
+      const c = normalizeClassNameDisplay(s?.className);
+      if (c && !seen.has(c)) {
+        seen.add(c);
+        classes.push(c);
+      }
+    });
+    return classes.length > 0 ? classes : [...DEFAULT_ROSTER_CLASSES];
+  }
+
+  function filterRosterByQuery(rosterList, query) {
+    const list = Array.isArray(rosterList) ? rosterList : [];
+    const q = normalizeVietnameseKey(query);
+    if (!q) return [];
+    return list
+      .filter((s) => {
+        const idKey = normalizeVietnameseKey(s.id);
+        const nameKey = normalizeVietnameseKey(s.name);
+        const clsKey = normalizeVietnameseKey(s.className);
+        const noteKey = normalizeVietnameseKey(s.note);
+        return idKey.includes(q) || nameKey.includes(q) || clsKey.includes(q) || noteKey.includes(q);
+      })
+      .slice(0, 15);
+  }
+
+  function computeClassControlReport(rosterStudents, lbRows, className) {
+    const targetClassKey = normalizeClassKey(className);
+    const classStudents = (Array.isArray(rosterStudents) ? rosterStudents : []).filter(
+      (s) => s && (!targetClassKey || normalizeClassKey(s.className) === targetClassKey)
+    );
+
+    const rows = Array.isArray(lbRows) ? lbRows : [];
+    const shortTokenMatch = String(className || "").match(/([6-9](?:\/[0-9]{1,2}|[A-Za-z][0-9]{0,2})?)$/);
+    const shortClassKey = shortTokenMatch ? normalizeClassKey(shortTokenMatch[1]) : "";
+
+    const practicedMap = new Map();
+    rows.forEach((r) => {
+      if (!r) return;
+      const rawName = String(r.student_name || r.name || "").trim();
+      if (!rawName) return;
+      const strippedKey = normalizeVietnameseKey(stripClassSuffixFromName(rawName));
+      const fullKey = normalizeVietnameseKey(rawName);
+      const rowClassKey = normalizeClassKey(r.class_name || parseNameAndClass(rawName).className);
+      const rowGrade = String(r.grade || "").trim();
+      const rec = {
+        rawName,
+        strippedKey,
+        fullKey,
+        rowClassKey,
+        rowGrade,
+        score: Math.round(Number(r.score) || 0)
+      };
+      if (!practicedMap.has(strippedKey)) practicedMap.set(strippedKey, []);
+      practicedMap.get(strippedKey).push(rec);
+    });
+
+    const doneStudents = [];
+    const missingStudents = [];
+
+    classStudents.forEach((stu) => {
+      const sNameKey = normalizeVietnameseKey(stu.name);
+      const sClassKey = normalizeClassKey(stu.className);
+      const sGrade = String(stu.grade || getGradeFromClassName(stu.className) || "");
+      const candidates = practicedMap.get(sNameKey) || [];
+      const matched = candidates.find((c) => {
+        if (c.rowGrade && sGrade && c.rowGrade !== sGrade) return false;
+        if (!c.rowClassKey) return true; // Bản ghi cũ chưa có class_name
+        if (c.rowClassKey === sClassKey) return true;
+        if (shortClassKey && c.rowClassKey === shortClassKey) return true;
+        return false;
+      });
+      if (matched) {
+        doneStudents.push({ ...stu, bestScore: matched.score });
+      } else {
+        missingStudents.push(stu);
+      }
+    });
+
+    const total = classStudents.length;
+    const doneCount = doneStudents.length;
+    const missingCount = missingStudents.length;
+    const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+    return {
+      className: String(className || ""),
+      total,
+      doneCount,
+      missingCount,
+      percent,
+      doneStudents,
+      missingStudents
+    };
+  }
+
+  function buildRosterZaloReminderMessage(report, { periodLabel = "Hôm nay", todayKey = getVietnamDateKey() } = {}) {
+    const ddmm = `${todayKey.slice(8, 10)}/${todayKey.slice(5, 7)}`;
+    const lines = [
+      `📋 BÁO CÁO LUYỆN TẬP — ${String(report.className || "LỚP").toUpperCase()} (${periodLabel} • ${ddmm})`,
+      `📊 Tiến độ: ${report.doneCount}/${report.total} em (${report.percent}%)`,
+      ""
+    ];
+
+    lines.push(`🌟 Tuyên dương đã luyện (${report.doneCount} em):`);
+    if (report.doneStudents.length === 0) {
+      lines.push("• (Chưa có học sinh nào hoàn thành)");
+    } else {
+      report.doneStudents.forEach((s, i) => {
+        lines.push(`${i + 1}. ${s.name}${s.note ? ` (${s.note})` : ""}`);
+      });
+    }
+
+    lines.push("");
+    lines.push(`⏰ Nhắc các em chưa luyện (${report.missingCount} em):`);
+    if (report.missingStudents.length === 0) {
+      lines.push("• Tuyệt vời! 100% cả lớp đã hoàn thành bài luyện tập! 🎉");
+    } else {
+      report.missingStudents.forEach((s, i) => {
+        lines.push(`${i + 1}. ${s.name}${s.note ? ` (${s.note})` : ""}`);
+      });
+      lines.push("👉 Các em tranh thủ vào app làm ít nhất 1 bài hôm nay để giữ chuỗi nhé!");
+    }
+
+    return lines.join("\n");
+  }
+
+  function isValidRosterApiUrl(url) {
+    const s = String(url || "").trim();
+    return /^https?:\/\/.+/i.test(s) && !s.includes("[DÁN_LINK");
+  }
+
+  async function postPracticeLogToSheet({
+    student_id,
+    student_name,
+    grade,
+    class_name,
+    unit,
+    mode,
+    score,
+    total,
+    streak
+  }) {
+    if (!isValidRosterApiUrl(ROSTER_SHEET_API_URL)) return { ok: false, skipped: true };
+    try {
+      await fetch(ROSTER_SHEET_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          student_id: String(student_id || "").trim(),
+          student_name: String(student_name || "").trim(),
+          grade: String(grade || "").trim(),
+          class_name: String(class_name || "").trim(),
+          unit: String(unit || "").trim(),
+          mode: String(mode || "").trim(),
+          score: Math.round(Number(score) || 0),
+          total: Math.round(Number(total) || 0),
+          streak: Math.max(0, Math.round(Number(streak) || 0))
+        })
+      });
+      return { ok: true };
+    } catch {
+      return { ok: false };
+    }
   }
 
   const GRAMMAR_NINJA_ROUND_LIMIT = 15;
@@ -1588,23 +1819,21 @@
   const srs = new SRSStore();
   const unitPath = new UnitPathStore();
   const savedAvatar = safeStorageGet(STORAGE_KEYS.PLAYER_AVATAR);
-  const rawStoredName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
-  const rawLegacyClass = normalizeClassNameDisplay(safeStorageGet(STORAGE_KEYS.PLAYER_CLASS));
-  const legacyMigration = migrateLegacyPlayerNameAndClass(rawStoredName, rawLegacyClass);
-  const initialPlayerName = normalizeStudentName(legacyMigration.mergedName || rawStoredName);
-  if (rawLegacyClass) {
-    if (initialPlayerName && initialPlayerName !== rawStoredName) {
-      safeStorageSet(STORAGE_KEYS.PLAYER_NAME, initialPlayerName);
-    }
-    safeStorageRemove(STORAGE_KEYS.PLAYER_CLASS);
-  }
+  const initialStudentId = String(safeStorageGet(STORAGE_KEYS.STUDENT_ID) || "").trim().toUpperCase();
+  const initialPlayerName = normalizeStudentName(safeStorageGet(STORAGE_KEYS.PLAYER_NAME) || "");
+  const storedClass = normalizeClassNameDisplay(safeStorageGet(STORAGE_KEYS.PLAYER_CLASS));
   const initialParsed = parseNameAndClass(initialPlayerName);
-  const initialPlayerClass = initialParsed.className || "";
+  const initialPlayerClass = storedClass || initialParsed.className || "";
+  const initialDetectedGrade = getGradeFromClassName(initialPlayerClass) || initialParsed.grade || "8";
 
   const state = {
     screen: "lobby", // lobby | arena | result
+    studentId: initialStudentId,
     playerName: initialPlayerName,
     playerClass: initialPlayerClass,
+    rosterStudents: [],
+    rosterManualMode: false,
+    pendingRosterPick: null,
     isEditingName: !initialPlayerName,
     playerAvatar: AVATAR_CHOICES.includes(savedAvatar) ? savedAvatar : DEFAULT_AVATAR,
     avatarCategory: "all",
@@ -1612,18 +1841,22 @@
     modalLbPeriod: "week", // "week" | "all"
     tcLbPeriod: "week", // "week" | "all"
     streakSyncSeq: 0,
-    selectedGrade: initialParsed.grade || "8",
+    selectedGrade: initialDetectedGrade,
     selectedUnitId: "g8-u7",
     selectedMode: null,
     urlExplicitUnit: false,
     campaignAppliedGrades: new Set(),
-    modalLbGrade: initialParsed.grade || "8",
+    modalLbGrade: initialDetectedGrade,
     modalLbClass: "all",
     modalLbUnit: "all",
     modalLbMode: "all",
     lbFetchSeq: 0,
     resLbFetchSeq: 0,
-    teacherTab: "oral", // "oral" | "lb"
+    teacherTab: "oral", // "oral" | "roster" | "lb"
+    tcRosterClass: DEFAULT_ROSTER_CLASSES[0],
+    tcRosterPeriod: "today", // "today" | "week"
+    tcRosterLastReport: null,
+    oralUnpracticedPool: [],
     oralConfig: {
       grade: "8",
       unitId: "g8-u7",
@@ -1729,6 +1962,14 @@
     soloLockedName: document.getElementById("solo-locked-name"),
     btnChangePlayerName: document.getElementById("btn-change-player-name"),
     soloNameEditWrap: document.getElementById("solo-name-edit-wrap"),
+    rosterSyncBadge: document.getElementById("roster-sync-badge"),
+    rosterPickerWrap: document.getElementById("roster-picker-wrap"),
+    rosterSearchInput: document.getElementById("roster-search-input"),
+    rosterSearchResults: document.getElementById("roster-search-results"),
+    rosterClassSelect: document.getElementById("roster-class-select"),
+    rosterStudentSelect: document.getElementById("roster-student-select"),
+    manualNameWrap: document.getElementById("manual-name-wrap"),
+    btnToggleManualName: document.getElementById("btn-toggle-manual-name"),
     inputPlayerName: document.getElementById("input-player-name"),
     btnSavePlayerName: document.getElementById("btn-save-player-name"),
     avatarSelector: document.getElementById("avatar-selector"),
@@ -1819,10 +2060,28 @@
     modalTeacherPanel: document.getElementById("modal-teacher-panel"),
     btnCloseTeacherPanel: document.getElementById("btn-close-teacher-panel"),
     btnTcTabOral: document.getElementById("btn-tc-tab-oral"),
+    btnTcTabRoster: document.getElementById("btn-tc-tab-roster"),
     btnTcTabLb: document.getElementById("btn-tc-tab-lb"),
     tcTabLbBadge: document.getElementById("tc-tab-lb-badge"),
     tcPanelOral: document.getElementById("tc-panel-oral"),
+    tcPanelRoster: document.getElementById("tc-panel-roster"),
     tcPanelLb: document.getElementById("tc-panel-lb"),
+    tcOralUnpracticedBox: document.getElementById("tc-oral-unpracticed-box"),
+    tcOralUnpracticedTitle: document.getElementById("tc-oral-unpracticed-title"),
+    btnTcOralSpinStudent: document.getElementById("btn-tc-oral-spin-student"),
+    btnTcOralClearPool: document.getElementById("btn-tc-oral-clear-pool"),
+    tcOralPickedStudent: document.getElementById("tc-oral-picked-student"),
+    tcRosterClass: document.getElementById("tc-roster-class"),
+    btnTcRosterToday: document.getElementById("btn-tc-roster-today"),
+    btnTcRosterWeek: document.getElementById("btn-tc-roster-week"),
+    btnTcRosterRefresh: document.getElementById("btn-tc-roster-refresh"),
+    tcRosterSummary: document.getElementById("tc-roster-summary"),
+    btnTcRosterCopyZalo: document.getElementById("btn-tc-roster-copy-zalo"),
+    btnTcRosterOralPick: document.getElementById("btn-tc-roster-oral-pick"),
+    tcRosterMissingTitle: document.getElementById("tc-roster-missing-title"),
+    tcRosterMissingList: document.getElementById("tc-roster-missing-list"),
+    tcRosterDoneTitle: document.getElementById("tc-roster-done-title"),
+    tcRosterDoneList: document.getElementById("tc-roster-done-list"),
     tcOralGradeSelector: document.getElementById("tc-oral-grade-selector"),
     tcOralUnit: document.getElementById("tc-oral-unit"),
     tcOralTypeSelector: document.getElementById("tc-oral-type-selector"),
@@ -2944,6 +3203,120 @@
     }
   }
 
+  function loadRosterFromCache() {
+    try {
+      const raw = safeStorageGet(STORAGE_KEYS.SHEET_ROSTER);
+      if (!raw) return [];
+      const parsed = parseRosterPayload(JSON.parse(raw));
+      state.rosterStudents = parsed;
+      return parsed;
+    } catch {
+      return [];
+    }
+  }
+
+  function reconcileSavedStudentWithRoster(rosterList) {
+    if (!state.studentId || !Array.isArray(rosterList) || rosterList.length === 0) return;
+    const found = rosterList.find((s) => s.id === state.studentId);
+    if (!found) return;
+    let changed = false;
+    if (found.name && found.name !== state.playerName) {
+      state.playerName = found.name;
+      safeStorageSet(STORAGE_KEYS.PLAYER_NAME, found.name);
+      changed = true;
+    }
+    if (found.className && found.className !== state.playerClass) {
+      state.playerClass = found.className;
+      safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, found.className);
+      changed = true;
+    }
+    const g = found.grade || getGradeFromClassName(found.className);
+    if (g && window.APP_DATA?.grades?.[g] && g !== state.selectedGrade && !state.urlExplicitUnit) {
+      selectGrade(g, { applyCampaign: true });
+    }
+    if (changed) renderPlayerNameUI();
+  }
+
+  async function fetchRosterFromSheet() {
+    if (!isValidRosterApiUrl(ROSTER_SHEET_API_URL)) {
+      renderRosterPickerUI();
+      return;
+    }
+    try {
+      const res = await fetch(ROSTER_SHEET_API_URL, { method: "GET" });
+      if (!res.ok) return;
+      const text = await res.text();
+      const json = JSON.parse(text);
+      const parsed = parseRosterPayload(json);
+      if (parsed.length > 0) {
+        state.rosterStudents = parsed;
+        safeStorageSet(STORAGE_KEYS.SHEET_ROSTER, JSON.stringify(parsed));
+        reconcileSavedStudentWithRoster(parsed);
+        renderRosterPickerUI();
+      }
+    } catch {
+      // Giữ cache localStorage hoặc nhập tay nếu URL chưa trả JSON
+    }
+  }
+
+  function renderRosterStudentSelectForClass(className, selectedId = "") {
+    if (!dom.rosterStudentSelect) return;
+    const clsKey = normalizeClassKey(className);
+    const students = (state.rosterStudents || []).filter(
+      (s) => !clsKey || normalizeClassKey(s.className) === clsKey
+    );
+    const opts = [`<option value="">2. Chọn Tên học sinh (${students.length} em)...</option>`].concat(
+      students.map((s) => {
+        const label = `${s.name}${s.note ? ` (${s.note})` : ""} — ${s.id}`;
+        return `<option value="${escapeHtml(s.id)}">${escapeHtml(label)}</option>`;
+      })
+    );
+    dom.rosterStudentSelect.innerHTML = opts.join("");
+    if (selectedId && students.some((s) => s.id === selectedId)) {
+      dom.rosterStudentSelect.value = selectedId;
+    }
+  }
+
+  function renderRosterPickerUI() {
+    const hasRoster = Array.isArray(state.rosterStudents) && state.rosterStudents.length > 0;
+    const useManual = state.rosterManualMode || !hasRoster;
+
+    if (dom.rosterPickerWrap) dom.rosterPickerWrap.classList.toggle("hidden", useManual);
+    if (dom.manualNameWrap) dom.manualNameWrap.classList.toggle("hidden", !useManual);
+    if (dom.rosterSyncBadge) {
+      dom.rosterSyncBadge.textContent = hasRoster
+        ? `DS Học Sinh (${state.rosterStudents.length})`
+        : "Nhập tay";
+    }
+    if (dom.btnToggleManualName) {
+      dom.btnToggleManualName.classList.toggle("hidden", !hasRoster);
+      dom.btnToggleManualName.textContent = useManual
+        ? "← Chọn lại từ Danh sách lớp"
+        : "Không thấy tên? Nhập tay";
+    }
+
+    if (hasRoster && dom.rosterClassSelect) {
+      const classes = getRosterClassList(state.rosterStudents);
+      const currentCls =
+        (state.pendingRosterPick && state.pendingRosterPick.className) ||
+        state.playerClass ||
+        dom.rosterClassSelect.value ||
+        "";
+      dom.rosterClassSelect.innerHTML = [`<option value="">1. Chọn Lớp...</option>`]
+        .concat(classes.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`))
+        .join("");
+      if (currentCls && classes.includes(currentCls)) {
+        dom.rosterClassSelect.value = currentCls;
+        renderRosterStudentSelectForClass(
+          currentCls,
+          (state.pendingRosterPick && state.pendingRosterPick.id) || state.studentId
+        );
+      } else {
+        renderRosterStudentSelectForClass("", "");
+      }
+    }
+  }
+
   function renderPlayerNameUI() {
     const hasLocked = Boolean(state.playerName) && !state.isEditingName;
     if (dom.soloNameLockedCard) dom.soloNameLockedCard.classList.toggle("hidden", !hasLocked);
@@ -2951,10 +3324,17 @@
     if (dom.soloAvatarWrap) dom.soloAvatarWrap.classList.toggle("hidden", hasLocked);
     if (hasLocked) {
       if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
-      if (dom.soloLockedName) dom.soloLockedName.textContent = state.playerName;
+      if (dom.soloLockedName) {
+        const clsPart = state.playerClass ? ` • ${state.playerClass}` : "";
+        const idPart = state.studentId ? ` (${state.studentId})` : "";
+        dom.soloLockedName.textContent = `${state.playerName}${clsPart}${idPart}`;
+      }
       if (dom.nameError) dom.nameError.classList.add("hidden");
-    } else if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
-      dom.inputPlayerName.value = state.playerName;
+    } else {
+      if (dom.inputPlayerName && dom.inputPlayerName.value !== state.playerName && !dom.inputPlayerName.value) {
+        dom.inputPlayerName.value = state.playerName;
+      }
+      renderRosterPickerUI();
     }
   }
 
@@ -6705,6 +7085,18 @@
       recordGameCompletionProgress({ mode: g.mode, grade: g.grade });
       if (!g.isMistakeLoop && g.unit) {
         markActivityDone(g.unit.id, g.mode);
+        const stNow = loadStreakState();
+        postPracticeLogToSheet({
+          student_id: state.studentId,
+          student_name: state.playerName,
+          grade: g.grade,
+          class_name: state.playerClass,
+          unit: g.unit.id,
+          mode: g.mode,
+          score: g.score,
+          total: g.totalQuestions || 0,
+          streak: stNow.current_streak
+        });
         if (!g.unit.isComprehensiveReview) {
           if (g.mode === "speed-match") {
             unitPath.markStageDone(g.unit.id, "vocab");
@@ -7295,20 +7687,31 @@
 
   function populateClassFilterDropdown(selectEl, grade = "all", currentVal = "all", extraClasses = []) {
     if (!selectEl) return "all";
+    const dynamicClasses = getRosterClassList(state.rosterStudents);
+    const gradeStr = String(grade || "all");
     const baseClasses =
-      grade && grade !== "all" && CLASS_OPTIONS_BY_GRADE[String(grade)]
-        ? [...CLASS_OPTIONS_BY_GRADE[String(grade)]]
+      gradeStr !== "all"
+        ? dynamicClasses.filter((c) => {
+            const g = getGradeFromClassName(c);
+            return !g || g === gradeStr;
+          })
+        : [...dynamicClasses];
+    const fallbackBase =
+      baseClasses.length > 0
+        ? baseClasses
+        : gradeStr !== "all" && CLASS_OPTIONS_BY_GRADE[gradeStr]
+        ? [...CLASS_OPTIONS_BY_GRADE[gradeStr]]
         : [...ALL_KNOWN_CLASSES];
-    const seen = new Set(baseClasses);
+    const seen = new Set(fallbackBase);
     (Array.isArray(extraClasses) ? extraClasses : []).forEach((cls) => {
-      const clean = String(cls || "").trim();
+      const clean = normalizeClassNameDisplay(cls);
       if (clean && !seen.has(clean)) {
         seen.add(clean);
-        baseClasses.push(clean);
+        fallbackBase.push(clean);
       }
     });
     const options = [`<option value="all">Tất cả Lớp</option>`].concat(
-      baseClasses.map((c) => `<option value="${escapeHtml(c)}">Lớp ${escapeHtml(c)}</option>`)
+      fallbackBase.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
     );
     selectEl.innerHTML = options.join("");
     const nextVal = currentVal && currentVal !== "all" && seen.has(currentVal) ? currentVal : "all";
@@ -8643,25 +9046,128 @@
     });
   }
 
+  function getVietnamTodayStartIso() {
+    const todayKey = getVietnamDateKey();
+    return `${todayKey}T00:00:00+07:00`;
+  }
+
+  function renderOralUnpracticedBox() {
+    if (!dom.tcOralUnpracticedBox) return;
+    const pool = Array.isArray(state.oralUnpracticedPool) ? state.oralUnpracticedPool : [];
+    dom.tcOralUnpracticedBox.classList.toggle("hidden", pool.length === 0);
+    if (dom.tcOralUnpracticedTitle) {
+      dom.tcOralUnpracticedTitle.textContent = `🎯 Nhóm Chưa luyện (${pool.length} em) — bấm Quay gọi tên để kiểm tra bài cũ`;
+    }
+  }
+
+  async function loadTeacherClassControl() {
+    if (!dom.tcRosterClass || !dom.tcRosterSummary) return;
+    const classes = getRosterClassList(state.rosterStudents);
+    if (!classes.includes(state.tcRosterClass)) {
+      state.tcRosterClass = classes[0] || "";
+    }
+    dom.tcRosterClass.innerHTML = classes
+      .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+      .join("");
+    dom.tcRosterClass.value = state.tcRosterClass;
+
+    const isToday = state.tcRosterPeriod === "today";
+    if (dom.btnTcRosterToday) {
+      dom.btnTcRosterToday.className = `flex-1 px-3 py-1.5 rounded-lg text-xs transition ${
+        isToday ? "font-black bg-indigo-600 text-white shadow-xs" : "font-extrabold text-slate-600 hover:bg-slate-100"
+      }`;
+    }
+    if (dom.btnTcRosterWeek) {
+      dom.btnTcRosterWeek.className = `flex-1 px-3 py-1.5 rounded-lg text-xs transition ${
+        !isToday ? "font-black bg-indigo-600 text-white shadow-xs" : "font-extrabold text-slate-600 hover:bg-slate-100"
+      }`;
+    }
+
+    if (!state.rosterStudents || state.rosterStudents.length === 0) {
+      dom.tcRosterSummary.textContent =
+        "Chưa có dữ liệu DS_Hoc_Sinh (cần dán link Web App Apps Script vào ROSTER_SHEET_API_URL).";
+      if (dom.tcRosterMissingList) dom.tcRosterMissingList.innerHTML = "";
+      if (dom.tcRosterDoneList) dom.tcRosterDoneList.innerHTML = "";
+      state.tcRosterLastReport = null;
+      return;
+    }
+
+    dom.tcRosterSummary.textContent = "Đang đối chiếu với Supabase...";
+    const targetGrade = getGradeFromClassName(state.tcRosterClass) || "all";
+    const sinceIso = isToday ? getVietnamTodayStartIso() : getVietnamWeekStartIso().iso;
+    let lbRows = [];
+    const sb = window.VGASupabase;
+    if (sb && typeof sb.fetchRawLeaderboard === "function") {
+      const res = await sb.fetchRawLeaderboard({
+        grade: targetGrade,
+        unit: "all",
+        mode: "all",
+        sinceIso
+      });
+      if (res && res.ok) lbRows = res.entries;
+    }
+
+    const report = computeClassControlReport(state.rosterStudents, lbRows, state.tcRosterClass);
+    state.tcRosterLastReport = report;
+
+    dom.tcRosterSummary.textContent = `Đã luyện: ${report.doneCount}/${report.total} em (${report.percent}%) • Chưa luyện: ${report.missingCount} em`;
+    if (dom.tcRosterMissingTitle) {
+      dom.tcRosterMissingTitle.textContent = `❌ Chưa luyện (${report.missingCount} em)`;
+    }
+    if (dom.tcRosterDoneTitle) {
+      dom.tcRosterDoneTitle.textContent = `✅ Đã luyện (${report.doneCount} em)`;
+    }
+    if (dom.tcRosterMissingList) {
+      dom.tcRosterMissingList.innerHTML =
+        report.missingStudents.length === 0
+          ? `<div class="col-span-full px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">🎉 100% học sinh lớp này đã hoàn thành luyện tập!</div>`
+          : report.missingStudents
+              .map(
+                (s) => `
+              <div class="px-3 py-2 rounded-xl bg-rose-50/70 border border-rose-200 flex items-center justify-between gap-2 text-xs">
+                <span class="font-black text-rose-950 truncate">${escapeHtml(s.name)}${
+                  s.note ? ` <span class="font-bold text-rose-700">(${escapeHtml(s.note)})</span>` : ""
+                }</span>
+                <span class="text-[10px] font-black text-rose-600 shrink-0">${escapeHtml(s.id)}</span>
+              </div>`
+              )
+              .join("");
+    }
+    if (dom.tcRosterDoneList) {
+      dom.tcRosterDoneList.innerHTML =
+        report.doneStudents.length === 0
+          ? `<div class="col-span-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs font-bold">Chưa có học sinh nào hoàn thành trong khung thời gian này.</div>`
+          : report.doneStudents
+              .map(
+                (s) => `
+              <div class="px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2 text-xs">
+                <span class="font-black text-emerald-950 truncate">${escapeHtml(s.name)}</span>
+                <span class="text-[10px] font-black text-emerald-700 shrink-0">${escapeHtml(s.id)}</span>
+              </div>`
+              )
+              .join("");
+    }
+  }
+
   function switchTeacherTab(tab = "oral") {
-    state.teacherTab = tab === "lb" ? "lb" : "oral";
+    state.teacherTab = tab === "lb" || tab === "roster" ? tab : "oral";
+    const isOral = state.teacherTab === "oral";
+    const isRoster = state.teacherTab === "roster";
     const isLb = state.teacherTab === "lb";
 
-    if (dom.btnTcTabOral) {
-      dom.btnTcTabOral.className = `btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
-        !isLb
+    const tabCls = (active) =>
+      `btn-game shrink-0 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 transition whitespace-nowrap ${
+        active
           ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
           : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
       }`;
-    }
-    if (dom.btnTcTabLb) {
-      dom.btnTcTabLb.className = `btn-game flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black text-xs sm:text-sm border-2 transition ${
-        isLb
-          ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
-          : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
-      }`;
-    }
-    if (dom.tcPanelOral) dom.tcPanelOral.classList.toggle("hidden", isLb);
+
+    if (dom.btnTcTabOral) dom.btnTcTabOral.className = tabCls(isOral);
+    if (dom.btnTcTabRoster) dom.btnTcTabRoster.className = tabCls(isRoster);
+    if (dom.btnTcTabLb) dom.btnTcTabLb.className = tabCls(isLb);
+
+    if (dom.tcPanelOral) dom.tcPanelOral.classList.toggle("hidden", !isOral);
+    if (dom.tcPanelRoster) dom.tcPanelRoster.classList.toggle("hidden", !isRoster);
     if (dom.tcPanelLb) dom.tcPanelLb.classList.toggle("hidden", !isLb);
 
     if (isLb) {
@@ -8670,8 +9176,11 @@
       if (dom.tcLbFilterMode) dom.tcLbFilterMode.value = state.tcLbMode;
       if (dom.tcLbSearch) dom.tcLbSearch.value = state.tcLbSearch;
       loadTeacherLeaderboard();
+    } else if (isRoster) {
+      loadTeacherClassControl();
     } else {
       renderOralConfigUI();
+      renderOralUnpracticedBox();
     }
   }
 
@@ -8809,7 +9318,122 @@
         dom.inputPlayerName.classList.remove("ring-4", "ring-rose-100");
       }
     });
+    const applySelectedRosterStudent = (stu) => {
+      if (!stu) return;
+      state.pendingRosterPick = stu;
+      if (dom.rosterSearchResults) dom.rosterSearchResults.classList.add("hidden");
+      if (dom.rosterSearchInput) dom.rosterSearchInput.value = `${stu.name} (${stu.className}) — ${stu.id}`;
+      if (dom.rosterClassSelect && stu.className) {
+        dom.rosterClassSelect.value = stu.className;
+        renderRosterStudentSelectForClass(stu.className, stu.id);
+      }
+      if (dom.nameError) dom.nameError.classList.add("hidden");
+    };
+
+    if (dom.rosterSearchInput) {
+      dom.rosterSearchInput.addEventListener("input", () => {
+        const q = dom.rosterSearchInput.value || "";
+        const matches = filterRosterByQuery(state.rosterStudents, q);
+        if (!dom.rosterSearchResults) return;
+        if (!q.trim() || matches.length === 0) {
+          dom.rosterSearchResults.classList.add("hidden");
+          dom.rosterSearchResults.innerHTML = "";
+          return;
+        }
+        dom.rosterSearchResults.innerHTML = matches
+          .map(
+            (s) => `
+            <button type="button" data-roster-pick-id="${escapeHtml(s.id)}"
+              class="w-full text-left px-3 py-2 hover:bg-indigo-50 flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="font-black text-slate-900 truncate">${escapeHtml(s.name)}${
+                s.note ? ` <span class="font-bold text-slate-500">(${escapeHtml(s.note)})</span>` : ""
+              }</span>
+              <span class="text-[11px] font-extrabold text-indigo-700 shrink-0">${escapeHtml(s.className)} • ${escapeHtml(s.id)}</span>
+            </button>`
+          )
+          .join("");
+        dom.rosterSearchResults.classList.remove("hidden");
+      });
+    }
+
+    if (dom.rosterSearchResults) {
+      dom.rosterSearchResults.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-roster-pick-id]");
+        if (!btn) return;
+        const pickedId = btn.getAttribute("data-roster-pick-id");
+        const stu = (state.rosterStudents || []).find((s) => s.id === pickedId);
+        if (stu) {
+          sound.playClick();
+          applySelectedRosterStudent(stu);
+        }
+      });
+    }
+
+    if (dom.rosterClassSelect) {
+      dom.rosterClassSelect.addEventListener("change", () => {
+        sound.playClick();
+        const cls = dom.rosterClassSelect.value || "";
+        state.pendingRosterPick = null;
+        renderRosterStudentSelectForClass(cls, "");
+      });
+    }
+
+    if (dom.rosterStudentSelect) {
+      dom.rosterStudentSelect.addEventListener("change", () => {
+        const pickedId = dom.rosterStudentSelect.value || "";
+        const stu = (state.rosterStudents || []).find((s) => s.id === pickedId);
+        if (stu) {
+          sound.playClick();
+          applySelectedRosterStudent(stu);
+        }
+      });
+    }
+
+    if (dom.btnToggleManualName) {
+      dom.btnToggleManualName.addEventListener("click", () => {
+        sound.playClick();
+        state.rosterManualMode = !state.rosterManualMode;
+        renderRosterPickerUI();
+        if (state.rosterManualMode && dom.inputPlayerName) {
+          setTimeout(() => dom.inputPlayerName.focus(), 30);
+        }
+      });
+    }
+
     const commitNameInput = () => {
+      const hasRoster = Array.isArray(state.rosterStudents) && state.rosterStudents.length > 0;
+      const useManual = state.rosterManualMode || !hasRoster;
+
+      if (!useManual) {
+        const pickedId =
+          (state.pendingRosterPick && state.pendingRosterPick.id) ||
+          (dom.rosterStudentSelect ? dom.rosterStudentSelect.value : "");
+        const stu = (state.rosterStudents || []).find((s) => s.id === pickedId);
+        if (!stu) {
+          dom.nameError.classList.remove("hidden");
+          showGlobalToast("Con hãy tìm hoặc chọn Lớp → Tên của mình nhé!");
+          sound.playWrong();
+          return;
+        }
+        sound.playClick();
+        dom.nameError.classList.add("hidden");
+        state.studentId = stu.id;
+        state.playerName = stu.name;
+        state.playerClass = stu.className || "";
+        state.isEditingName = false;
+        state.pendingRosterPick = null;
+        safeStorageSet(STORAGE_KEYS.STUDENT_ID, stu.id);
+        safeStorageSet(STORAGE_KEYS.PLAYER_NAME, stu.name);
+        safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, state.playerClass);
+        const targetGrade = stu.grade || getGradeFromClassName(stu.className);
+        if (targetGrade && window.APP_DATA?.grades?.[targetGrade] && targetGrade !== state.selectedGrade) {
+          selectGrade(targetGrade);
+        }
+        renderPlayerNameUI();
+        syncStreakFromCloud();
+        return;
+      }
+
       const norm = normalizeStudentName(dom.inputPlayerName.value);
       if (!norm) {
         dom.nameError.classList.remove("hidden");
@@ -8824,10 +9448,13 @@
       dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
       dom.inputPlayerName.value = norm;
       const parsed = parseNameAndClass(norm);
+      state.studentId = "";
       state.playerName = norm;
       state.playerClass = parsed.className || "";
       state.isEditingName = false;
+      safeStorageRemove(STORAGE_KEYS.STUDENT_ID);
       safeStorageSet(STORAGE_KEYS.PLAYER_NAME, norm);
+      safeStorageSet(STORAGE_KEYS.PLAYER_CLASS, state.playerClass);
       if (parsed.grade && window.APP_DATA?.grades?.[parsed.grade] && parsed.grade !== state.selectedGrade) {
         selectGrade(parsed.grade);
       }
@@ -8946,6 +9573,18 @@
               triggerConfettiBurst();
             }
             recordGameCompletionProgress({ mode: "listening", grade });
+            const stListen = loadStreakState();
+            postPracticeLogToSheet({
+              student_id: state.studentId,
+              student_name: state.playerName,
+              grade,
+              class_name: state.playerClass,
+              unit: unitId,
+              mode: "listening",
+              score,
+              total: 8,
+              streak: stListen.current_streak
+            });
 
             const lbResult = leaderboard.addEntry({
               name: state.playerName,
@@ -9293,6 +9932,100 @@
     }
     if (dom.btnTcStartOral) {
       dom.btnTcStartOral.addEventListener("click", () => startOralCheckSession());
+    }
+    if (dom.btnTcTabRoster) {
+      dom.btnTcTabRoster.addEventListener("click", () => {
+        sound.playClick();
+        switchTeacherTab("roster");
+      });
+    }
+    if (dom.tcRosterClass) {
+      dom.tcRosterClass.addEventListener("change", () => {
+        state.tcRosterClass = dom.tcRosterClass.value || "";
+        loadTeacherClassControl();
+      });
+    }
+    if (dom.btnTcRosterToday) {
+      dom.btnTcRosterToday.addEventListener("click", () => {
+        if (state.tcRosterPeriod === "today") return;
+        sound.playClick();
+        state.tcRosterPeriod = "today";
+        loadTeacherClassControl();
+      });
+    }
+    if (dom.btnTcRosterWeek) {
+      dom.btnTcRosterWeek.addEventListener("click", () => {
+        if (state.tcRosterPeriod === "week") return;
+        sound.playClick();
+        state.tcRosterPeriod = "week";
+        loadTeacherClassControl();
+      });
+    }
+    if (dom.btnTcRosterRefresh) {
+      dom.btnTcRosterRefresh.addEventListener("click", async () => {
+        sound.playClick();
+        await fetchRosterFromSheet();
+        loadTeacherClassControl();
+      });
+    }
+    if (dom.btnTcRosterCopyZalo) {
+      dom.btnTcRosterCopyZalo.addEventListener("click", async () => {
+        const rep = state.tcRosterLastReport;
+        if (!rep) {
+          showGlobalToast("Chưa có báo cáo lớp để copy.");
+          return;
+        }
+        sound.playClick();
+        const periodLabel = state.tcRosterPeriod === "today" ? "Hôm nay" : "Tuần này";
+        const text = buildRosterZaloReminderMessage(rep, { periodLabel });
+        const copied = await copyTextToClipboard(text);
+        if (copied) {
+          showGlobalToast(`📋 Đã copy nhắc bài Zalo lớp ${rep.className}!`);
+        } else if (dom.modalZaloCopy && dom.zaloCopyTextarea) {
+          dom.zaloCopyTextarea.value = text;
+          dom.modalZaloCopy.classList.remove("hidden");
+          renderIcons(dom.modalZaloCopy);
+        }
+      });
+    }
+    if (dom.btnTcRosterOralPick) {
+      dom.btnTcRosterOralPick.addEventListener("click", () => {
+        const rep = state.tcRosterLastReport;
+        if (!rep || !rep.missingStudents || rep.missingStudents.length === 0) {
+          showGlobalToast("Không còn học sinh nào chưa luyện ở lớp này! 🎉");
+          return;
+        }
+        sound.playClick();
+        state.oralUnpracticedPool = [...rep.missingStudents];
+        const g = getGradeFromClassName(rep.className);
+        if (g && window.APP_DATA?.grades?.[g]) {
+          state.oralConfig.grade = g;
+        }
+        if (dom.tcOralPickedStudent) {
+          dom.tcOralPickedStudent.classList.add("hidden");
+          dom.tcOralPickedStudent.textContent = "";
+        }
+        switchTeacherTab("oral");
+        showGlobalToast(`🎯 Đã chuyển ${rep.missingStudents.length} em chưa luyện sang Kiểm tra bài cũ!`);
+      });
+    }
+    if (dom.btnTcOralSpinStudent) {
+      dom.btnTcOralSpinStudent.addEventListener("click", () => {
+        const pool = state.oralUnpracticedPool || [];
+        if (pool.length === 0) return;
+        sound.playClick();
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        if (dom.tcOralPickedStudent && picked) {
+          dom.tcOralPickedStudent.textContent = `🎤 Mời em: ${picked.name}${picked.note ? ` (${picked.note})` : ""} — ${picked.id}`;
+          dom.tcOralPickedStudent.classList.remove("hidden");
+        }
+      });
+    }
+    if (dom.btnTcOralClearPool) {
+      dom.btnTcOralClearPool.addEventListener("click", () => {
+        state.oralUnpracticedPool = [];
+        renderOralUnpracticedBox();
+      });
     }
     if (dom.btnTcTabLb) {
       dom.btnTcTabLb.addEventListener("click", () => {
@@ -9871,6 +10604,8 @@
   function init() {
     normalizeBuiltinAppData();
     srs.migrateFromMistakeBankIfNeeded();
+    loadRosterFromCache();
+    reconcileSavedStudentWithRoster(state.rosterStudents);
     applyUrlParams();
     if (!state.urlExplicitUnit) {
       const initialCampaignUnit = getCampaignUnitIdForGrade(state.selectedGrade);
@@ -9893,6 +10628,7 @@
     bindEvents();
     initInAppBrowserRescue();
     updateInstallAppButtonVisibility();
+    fetchRosterFromSheet();
 
     if (state.playerName) {
       syncStreakFromCloud({ silent: true });
@@ -9949,6 +10685,18 @@
             if (!unit.isComprehensiveReview) {
               unitPath.markStageDone(unit.id, "vocab");
             }
+            const stFc = loadStreakState();
+            postPracticeLogToSheet({
+              student_id: state.studentId,
+              student_name: state.playerName,
+              grade: state.selectedGrade,
+              class_name: state.playerClass,
+              unit: unit.id,
+              mode: "flashcards",
+              score: Array.isArray(unit.vocab) ? unit.vocab.length * 10 : 100,
+              total: Array.isArray(unit.vocab) ? unit.vocab.length : 0,
+              streak: stFc.current_streak
+            });
             renderUnitPathBar();
           }
         },

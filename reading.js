@@ -11,24 +11,43 @@
   }
 
   function highlightEvidences(paragraph, evidences) {
-    let html = escapeHtml(paragraph);
+    const text = String(paragraph || "");
     const list = (Array.isArray(evidences) ? evidences : [])
       .map((e) => String(e || "").trim())
       .filter(Boolean)
       .sort((a, b) => b.length - a.length);
 
+    // Đánh dấu khoảng [start, end] trên văn bản gốc trước khi bọc <mark> để tuyệt đối không làm hỏng thẻ HTML
+    const ranges = [];
     list.forEach((ev) => {
-      const escapedEv = escapeHtml(ev);
-      if (!escapedEv) return;
-      const idx = html.indexOf(escapedEv);
+      const idx = text.indexOf(ev);
       if (idx !== -1) {
-        html =
-          html.slice(0, idx) +
-          `<mark class="bg-amber-200 text-slate-900 px-1 rounded font-bold">${escapedEv}</mark>` +
-          html.slice(idx + escapedEv.length);
+        ranges.push([idx, idx + ev.length]);
       }
     });
-    return html;
+    if (!ranges.length) return escapeHtml(text);
+
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = [ranges[0]];
+    for (let i = 1; i < ranges.length; i++) {
+      const prev = merged[merged.length - 1];
+      const cur = ranges[i];
+      if (cur[0] <= prev[1]) {
+        prev[1] = Math.max(prev[1], cur[1]);
+      } else {
+        merged.push(cur);
+      }
+    }
+
+    let out = "";
+    let cursor = 0;
+    merged.forEach(([s, e]) => {
+      if (s > cursor) out += escapeHtml(text.slice(cursor, s));
+      out += `<mark class="bg-amber-200 text-slate-900 px-1 rounded font-bold">${escapeHtml(text.slice(s, e))}</mark>`;
+      cursor = e;
+    });
+    if (cursor < text.length) out += escapeHtml(text.slice(cursor));
+    return out;
   }
 
   function gradeReadingLesson(lesson, clozeSelections, compSelections) {
@@ -107,14 +126,14 @@
     const btn2 = getEl("rd-tab-part2");
     const isP1 = state.activePart === 1;
     if (btn1) {
-      btn1.className = `btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm transition ${
+      btn1.className = `btn-game min-w-0 py-2.5 px-2.5 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm transition truncate ${
         isP1
           ? "bg-teal-600 text-white border-teal-700 shadow-sm"
           : "bg-white hover:bg-teal-50 text-slate-700 border-slate-200"
       }`;
     }
     if (btn2) {
-      btn2.className = `btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm transition ${
+      btn2.className = `btn-game min-w-0 py-2.5 px-2.5 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm transition truncate ${
         !isP1
           ? "bg-indigo-600 text-white border-indigo-700 shadow-sm"
           : "bg-white hover:bg-indigo-50 text-slate-700 border-slate-200"
@@ -143,7 +162,7 @@
       const cloze = state.lesson.cloze || {};
       if (passageTitle) passageTitle.textContent = cloze.title || "Part 1: Cloze Test (Đọc điền từ)";
       let text = escapeHtml(cloze.passage || "");
-      text = text.replace(/\((\d+)\)/g, (_m, num) => {
+      text = text.replace(/\((\d+)\)\s*_*/g, (_m, num) => {
         const idx = Number(num) - 1;
         const q = (cloze.questions || [])[idx];
         const selIdx = state.clozeSelections[idx];

@@ -6,13 +6,13 @@
   <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
 
   <!-- PWA Manifest & Mobile Web App Meta -->
-  <link rel="manifest" href="manifest.json?v=8.1.0" />
+  <link rel="manifest" href="manifest.json?v=8.1.1" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TA Thầy Bình" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png?v=8.1.0" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=8.1.0" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=8.1.1" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=8.1.1" />
 
   <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
   <script>
@@ -1262,13 +1262,13 @@
         </div>
       </div>
 
-      <!-- Tab chuyển Part 1 / Part 2 -->
-      <div class="flex items-center gap-2">
-        <button id="rd-tab-part1" type="button" class="btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-teal-600 text-white border-teal-700">
-          📝 Part 1: Cloze Test (5 câu)
+      <!-- Tab chuyển Part 1 / Part 2 (gọn 2 cột không tràn ngang trên Mobile 360px) -->
+      <div class="grid grid-cols-2 gap-2">
+        <button id="rd-tab-part1" type="button" class="btn-game min-w-0 py-2.5 px-2.5 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-teal-600 text-white border-teal-700 truncate">
+          📝 P1: Cloze (5 câu)
         </button>
-        <button id="rd-tab-part2" type="button" class="btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-white text-slate-700 border-slate-200">
-          📖 Part 2: Đọc hiểu (5 câu)
+        <button id="rd-tab-part2" type="button" class="btn-game min-w-0 py-2.5 px-2.5 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-white text-slate-700 border-slate-200 truncate">
+          📖 P2: Đọc hiểu (5 câu)
         </button>
       </div>
 
@@ -2240,18 +2240,18 @@
     </div>
   </div>
 
-  <!-- Lazy-load dữ liệu theo Khối lớp (v8.1) & Các module xử lý -->
-  <script src="data.js?v=8.1.0"></script>
-  <script src="data-loader.js?v=8.1.0"></script>
-  <script src="supabase-client.js?v=8.1.0"></script>
-  <script src="export-sheet.js?v=8.1.0"></script>
-  <script src="flashcards.js?v=8.1.0"></script>
-  <script src="grammar-guide.js?v=8.1.0"></script>
-  <script src="listening.js?v=8.1.0"></script>
-  <script src="reading.js?v=8.1.0"></script>
-  <script src="grammar-pro.js?v=8.1.0"></script>
-  <script src="mock-exam.js?v=8.1.0"></script>
-  <script src="quick-dict.js?v=8.1.0"></script>
-  <script src="app.js?v=8.1.0"></script>
+  <!-- Lazy-load dữ liệu theo Khối lớp (v8.1.1) & Các module xử lý -->
+  <script src="data.js?v=8.1.1"></script>
+  <script src="data-loader.js?v=8.1.1"></script>
+  <script src="supabase-client.js?v=8.1.1"></script>
+  <script src="export-sheet.js?v=8.1.1"></script>
+  <script src="flashcards.js?v=8.1.1"></script>
+  <script src="grammar-guide.js?v=8.1.1"></script>
+  <script src="listening.js?v=8.1.1"></script>
+  <script src="reading.js?v=8.1.1"></script>
+  <script src="grammar-pro.js?v=8.1.1"></script>
+  <script src="mock-exam.js?v=8.1.1"></script>
+  <script src="quick-dict.js?v=8.1.1"></script>
+  <script src="app.js?v=8.1.1"></script>
 </body>
 </html>

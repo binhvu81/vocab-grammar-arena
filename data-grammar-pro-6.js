@@ -90,7 +90,7 @@
         {
           id: "g6u1-e2",
           type: "error_fix",
-          prompt: "Tìm và viết lại TỪ ĐÚNG cho lỗi sai trong câu: 'He is late never for class.' (Sửa cụm 'late never')",
+          prompt: "Tìm và viết lại CỤM ĐÚNG (2 từ) cho lỗi sai trong câu: 'He is late never for class.' (Sửa cụm 'late never')",
           answers: ["never late"],
           formula: "S + be + trạng từ tần suất + adj",
           explanation: "Trạng từ tần suất đứng sau 'to be' và trước tính từ: 'never late'."
@@ -1138,7 +1138,7 @@
         {
           id: "g6u9-e2",
           type: "error_fix",
-          prompt: "Tìm và viết lại TỪ ĐÚNG cho lỗi sai: 'What a nice weather we are having!' (Viết từ cần BỎ hoặc cụm đúng 'nice weather')",
+          prompt: "Tìm và viết lại CỤM ĐÚNG (2 từ) cho lỗi sai: 'What a nice weather we are having!' (bỏ mạo từ thừa)",
           answers: ["nice weather"],
           formula: "What + adj + N không đếm được! (không dùng 'a/an')",
           explanation: "'weather' là danh từ không đếm được nên bỏ 'a': 'What nice weather!'."

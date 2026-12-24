@@ -433,30 +433,37 @@
     }
   }
 
+  let isFlushingSyncQueue = false;
   async function flushOfflineSyncQueue() {
+    if (isFlushingSyncQueue) return;
     if (typeof navigator !== "undefined" && navigator.onLine === false) return;
     const queue = readOfflineSyncQueue();
     if (!queue.length) return;
+    isFlushingSyncQueue = true;
     const remaining = [];
     const sb = window.VGASupabase;
 
-    for (const item of queue) {
-      try {
-        if (item.kind === "leaderboard" && sb && typeof sb.submitLeaderboardEntry === "function") {
-          const res = await sb.submitLeaderboardEntry(item.payload);
-          if (!res || res.ok === false) remaining.push(item);
-        } else if (item.kind === "sheet_log") {
-          const r = await postPracticeLogToSheet(item.payload, { skipEnqueue: true });
-          if (!r || !r.ok) remaining.push(item);
-        } else if (item.kind === "streak" && sb && typeof sb.upsertStudentStreak === "function") {
-          const res = await sb.upsertStudentStreak(item.payload);
-          if (!res || res.ok === false) remaining.push(item);
+    try {
+      for (const item of queue) {
+        try {
+          if (item.kind === "leaderboard" && sb && typeof sb.submitLeaderboardEntry === "function") {
+            const res = await sb.submitLeaderboardEntry(item.payload);
+            if (!res || res.ok === false) remaining.push(item);
+          } else if (item.kind === "sheet_log") {
+            const r = await postPracticeLogToSheet(item.payload, { skipEnqueue: true });
+            if (!r || !r.ok) remaining.push(item);
+          } else if (item.kind === "streak" && sb && typeof sb.upsertStudentStreak === "function") {
+            const res = await sb.upsertStudentStreak(item.payload);
+            if (!res || res.ok === false) remaining.push(item);
+          }
+        } catch {
+          remaining.push(item);
         }
-      } catch {
-        remaining.push(item);
       }
+      safeStorageSet(STORAGE_KEYS.SYNC_QUEUE, JSON.stringify(remaining));
+    } finally {
+      isFlushingSyncQueue = false;
     }
-    safeStorageSet(STORAGE_KEYS.SYNC_QUEUE, JSON.stringify(remaining));
   }
 
   async function postPracticeLogToSheet(
@@ -1864,6 +1871,31 @@
           if (k && !map.has(k)) map.set(k, item);
         });
       });
+      // Nạp thêm các từ ngoài SGK đã lưu từ Quick Dict (vga_dict_cache_v1) cho bucket vocab
+      if (bucket === "vocab") {
+        try {
+          const rawDict = safeStorageGet("vga_dict_cache_v1");
+          const dictCache = rawDict ? JSON.parse(rawDict) : null;
+          if (dictCache && typeof dictCache === "object") {
+            Object.keys(dictCache).forEach((wKey) => {
+              const entry = dictCache[wKey];
+              if (!entry || !entry.meaning) return;
+              const idKey = `dict:${wKey}`;
+              if (!map.has(idKey)) {
+                map.set(idKey, {
+                  id: idKey,
+                  word: entry.word || wKey,
+                  meaning: entry.meaning,
+                  ipa: entry.ipa || "",
+                  example: ""
+                });
+              }
+            });
+          }
+        } catch {
+          // ignore dict cache parse error
+        }
+      }
       return map;
     }
 
@@ -3009,16 +3041,20 @@
     }
   }
 
+  let gradeSwitchSeq = 0;
   async function selectGrade(grade, { applyCampaign = true } = {}) {
     const gStr = String(grade || "").trim();
     if (!/^[6-9]$/.test(gStr)) return;
+    const mySeq = ++gradeSwitchSeq;
     if (!window.APP_DATA?.grades?.[gStr] && window.VGADataLoader?.ensureGrade) {
       if (dom.selectUnit) {
         dom.selectUnit.innerHTML = `<option value="">Đang tải dữ liệu Khối ${gStr}...</option>`;
       }
       await window.VGADataLoader.ensureGrade(gStr);
+      if (mySeq !== gradeSwitchSeq) return;
       normalizeBuiltinAppData();
     }
+    if (mySeq !== gradeSwitchSeq) return;
     if (!window.APP_DATA?.grades?.[gStr]) return;
     state.selectedGrade = gStr;
     const campaignUnitId = getCampaignUnitIdForGrade(gStr);
@@ -10356,31 +10392,15 @@
     });
 
     // Result actions
-    dom.btnRetryMistakes.addEventListener("click", startRetryMistakes);
-    dom.btnDownloadMistakeSheet.addEventListener("click", () => {
-      if (!state.lastResultPayload || !window.VGAExportSheet) return;
-      sound.playClick();
-      window.VGAExportSheet.downloadMistakeSheet(state.lastResultPayload, {
-        showToast: showGlobalToast,
-        copyText: copyTextToClipboard
+    if (dom.btnRetryMistakes) dom.btnRetryMistakes.addEventListener("click", startRetryMistakes);
+    if (dom.btnPlayAgain) dom.btnPlayAgain.addEventListener("click", () => startGame());
+    if (dom.btnBackLobby) {
+      dom.btnBackLobby.addEventListener("click", () => {
+        sound.playClick();
+        speech.stop();
+        switchScreen("lobby");
       });
-    });
-    dom.btnCopyMistakeSheet.addEventListener("click", () => {
-      if (!state.lastResultPayload || !window.VGAExportSheet) return;
-      const text = window.VGAExportSheet.buildMistakePlainText(state.lastResultPayload);
-      copyTextToClipboard(text)
-        .then(() => {
-          sound.playClick();
-          showGlobalToast("Đã sao chép Phiếu ôn tập lỗi sai!");
-        })
-        .catch(() => showGlobalToast("Không thể sao chép tự động trong trình duyệt này."));
-    });
-    dom.btnPlayAgain.addEventListener("click", () => startGame());
-    dom.btnBackLobby.addEventListener("click", () => {
-      sound.playClick();
-      speech.stop();
-      switchScreen("lobby");
-    });
+    }
 
     // Modal Leaderboard
     if (dom.btnLbTabScore) {
@@ -11335,7 +11355,7 @@
     }
 
     if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
-      navigator.serviceWorker.register("sw.js?v=8.1.0").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=8.1.1").catch(() => {});
     }
 
     if (state.playerName) {

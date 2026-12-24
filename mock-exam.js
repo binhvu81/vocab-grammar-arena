@@ -348,7 +348,7 @@
     const letters = ["A", "B", "C", "D"];
 
     let clozePassage = escapeHtml(rd.cloze.passage || "");
-    clozePassage = clozePassage.replace(/\((\d+)\)/g, (_m, n) => {
+    clozePassage = clozePassage.replace(/\((\d+)\)\s*_*/g, (_m, n) => {
       const i = Number(n) - 1;
       const q = rd.cloze.questions[i];
       const sel = state.rdCloze[i];
@@ -802,7 +802,9 @@
         clearTimer();
         return;
       }
-      state.remainingSec -= 1;
+      // Tính theo đồng hồ thực để không bị trôi giờ khi chuyển tab trên iOS/Android
+      const elapsed = Math.floor((Date.now() - state.startedAtMs) / 1000);
+      state.remainingSec = Math.max(0, EXAM_DURATION_SEC - elapsed);
       if (timerEl) {
         timerEl.textContent = `⏱ ${formatMMSS(state.remainingSec)}`;
         timerEl.classList.toggle("text-rose-700", state.remainingSec <= 300);

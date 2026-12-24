@@ -89,7 +89,8 @@
 
   function isInsideAllowedContainer(targetEl) {
     if (!targetEl || typeof targetEl.closest !== "function") return false;
-    if (targetEl.closest("input, textarea, select, button[data-no-dict]")) return false;
+    // Không kích hoạt tra từ khi chạm vào nút bấm, ô nhập liệu hoặc liên kết (tránh xung đột nút A/B/C/D)
+    if (targetEl.closest("input, textarea, select, button, a, label")) return false;
     return ALLOWED_CONTAINERS.some((sel) => Boolean(targetEl.closest(sel)));
   }
 

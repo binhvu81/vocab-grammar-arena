@@ -1,20 +1,20 @@
-const CACHE_NAME = "vga-cache-v8.1.0";
+const CACHE_NAME = "vga-cache-v8.1.1";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./manifest.json?v=8.1.0",
-  "./data.js?v=8.1.0",
-  "./data-loader.js?v=8.1.0",
-  "./supabase-client.js?v=8.1.0",
-  "./export-sheet.js?v=8.1.0",
-  "./flashcards.js?v=8.1.0",
-  "./grammar-guide.js?v=8.1.0",
-  "./listening.js?v=8.1.0",
-  "./reading.js?v=8.1.0",
-  "./grammar-pro.js?v=8.1.0",
-  "./mock-exam.js?v=8.1.0",
-  "./quick-dict.js?v=8.1.0",
-  "./app.js?v=8.1.0"
+  "./manifest.json?v=8.1.1",
+  "./data.js?v=8.1.1",
+  "./data-loader.js?v=8.1.1",
+  "./supabase-client.js?v=8.1.1",
+  "./export-sheet.js?v=8.1.1",
+  "./flashcards.js?v=8.1.1",
+  "./grammar-guide.js?v=8.1.1",
+  "./listening.js?v=8.1.1",
+  "./reading.js?v=8.1.1",
+  "./grammar-pro.js?v=8.1.1",
+  "./mock-exam.js?v=8.1.1",
+  "./quick-dict.js?v=8.1.1",
+  "./app.js?v=8.1.1"
 ];
 
 self.addEventListener("install", (event) => {

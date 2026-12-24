@@ -1502,5 +1502,266 @@
     }
   };
 
+  const PART2_DATA = {
+    "g9-u1": {
+      title: "Bài nghe 2: Thông báo Tham quan Làng Gốm Biên Hòa",
+      audioUrl: "audio/listening/g9-u1-p2.mp3",
+      transcript: [
+        { speaker: "Guide", voice: "en-US-JennyNeural", en: "Welcome, Grade 9 students, to our traditional pottery workshop in Bien Hoa!", vi: "Chào mừng các em học sinh Khối 9 đến với xưởng gốm truyền thống tại Biên Hòa!" },
+        { speaker: "Guide", voice: "en-US-JennyNeural", en: "Bien Hoa ceramics have been famous for over a century for their distinctive speckled green glaze.", vi: "Gốm Biên Hòa nổi tiếng hơn một thế kỷ nhờ lớp men xanh trổ bông đặc trưng." },
+        { speaker: "Guide", voice: "en-US-JennyNeural", en: "This morning, master artisan Mr. Hai will demonstrate how to shape a clay vase on a spinning wheel.", vi: "Sáng nay, nghệ nhân bậc thầy chú Hai sẽ trình diễn cách vuốt bình đất sét trên bàn xoay." },
+        { speaker: "Guide", voice: "en-US-JennyNeural", en: "Afterwards, each student can paint a small ceramic mug, which will be fired in the kiln and delivered to your school next Friday.", vi: "Sau đó, mỗi học sinh được vẽ một chiếc cốc gốm nhỏ, nung trong lò và gửi về trường các em thứ Sáu tuần tới." },
+        { speaker: "Guide", voice: "en-US-JennyNeural", en: "Please wear the aprons provided so your uniforms stay clean while you explore this proud local heritage!", vi: "Các em hãy đeo tạp dề đã chuẩn bị sẵn để đồng phục luôn sạch sẽ khi khám phá di sản địa phương đáng tự hào này nhé!" }
+      ],
+      mcq: [
+        { id: "g9-u1-p2-m1", question: "What are Bien Hoa ceramics famous for?", options: ["Red brick tiles", "Their distinctive speckled green glaze", "Wooden frames", "Silk patterns"], correctIndex: 1, explanation: "'famous for over a century for their distinctive speckled green glaze'." },
+        { id: "g9-u1-p2-m2", question: "What will master artisan Mr. Hai demonstrate?", options: ["Painting silk lanterns", "Weaving conical hats", "Shaping a clay vase on a spinning wheel", "Carving bamboo"], correctIndex: 2, explanation: "'demonstrate how to shape a clay vase on a spinning wheel'." },
+        { id: "g9-u1-p2-m3", question: "When will the painted ceramic mugs be delivered to the school?", options: ["This afternoon", "Tomorrow", "Next Friday", "Next month"], correctIndex: 2, explanation: "'delivered to your school next Friday'." }
+      ],
+      gapfill: [
+        { id: "g9-u1-p2-g1", prompt: "Bien Hoa ceramics have been famous for over a _____.", answers: ["century"], explanation: "'famous for over a century'." },
+        { id: "g9-u1-p2-g2", prompt: "The mugs will be fired in the _____.", answers: ["kiln"], explanation: "'fired in the kiln'." },
+        { id: "g9-u1-p2-g3", prompt: "Students should wear _____ to keep uniforms clean.", answers: ["aprons"], explanation: "'wear the aprons provided'." }
+      ]
+    },
+    "g9-u2": {
+      title: "Bài nghe 2: Thông báo hành khách trên Tuyến Metro số 1",
+      audioUrl: "audio/listening/g9-u2-p2.mp3",
+      transcript: [
+        { speaker: "Announcer", voice: "en-GB-SoniaNeural", en: "Welcome aboard Ho Chi Minh City Metro Line 1, heading from Ben Thanh Station to Suoi Tien Terminal.", vi: "Chào mừng quý khách lên Tuyến Metro số 1 TP.HCM, đi từ Ga Bến Thành đến Bến cuối Suối Tiên." },
+        { speaker: "Announcer", voice: "en-GB-SoniaNeural", en: "Our next stop is Opera House Station, where passengers can transfer to electric city buses.", vi: "Trạm tiếp theo là Ga Nhà hát Thành phố, nơi hành khách có thể trung chuyển sang xe buýt điện nội đô." },
+        { speaker: "Announcer", voice: "en-GB-SoniaNeural", en: "During peak hours from 7 to 9 a.m., trains arrive every eight minutes to help commuters avoid road congestion.", vi: "Vào giờ cao điểm từ 7 đến 9 giờ sáng, tàu chạy mỗi tám phút một chuyến giúp hành khách tránh ùn tắc đường bộ." },
+        { speaker: "Announcer", voice: "en-GB-SoniaNeural", en: "Please remember not to eat or drink inside the train carriages, and offer priority seats to elderly passengers and pregnant women.", vi: "Quý khách vui lòng không ăn uống trong toa tàu và nhường ghế ưu tiên cho người cao tuổi, phụ nữ mang thai." },
+        { speaker: "Announcer", voice: "en-GB-SoniaNeural", en: "Thank you for choosing clean public transport to make our city greener and more liveable!", vi: "Cảm ơn quý khách đã chọn giao thông công cộng sạch để thành phố chúng ta xanh và đáng sống hơn!" }
+      ],
+      mcq: [
+        { id: "g9-u2-p2-m1", question: "What is the next stop announced on the train?", options: ["Ben Thanh Station", "Opera House Station", "Suoi Tien Terminal", "Airport Station"], correctIndex: 1, explanation: "'Our next stop is Opera House Station'." },
+        { id: "g9-u2-p2-m2", question: "How often do trains arrive during morning peak hours?", options: ["Every 5 minutes", "Every 8 minutes", "Every 15 minutes", "Every 30 minutes"], correctIndex: 1, explanation: "'trains arrive every eight minutes'." },
+        { id: "g9-u2-p2-m3", question: "What is NOT allowed inside the train carriages?", options: ["Reading books", "Listening with earphones", "Eating or drinking", "Carrying backpacks"], correctIndex: 2, explanation: "'remember not to eat or drink inside the train carriages'." }
+      ],
+      gapfill: [
+        { id: "g9-u2-p2-g1", prompt: "Passengers can transfer to electric city _____.", answers: ["buses"], explanation: "'transfer to electric city buses'." },
+        { id: "g9-u2-p2-g2", prompt: "Offer _____ seats to elderly passengers.", answers: ["priority"], explanation: "'offer priority seats to elderly passengers'." },
+        { id: "g9-u2-p2-g3", prompt: "Public transport makes the city greener and more _____.", answers: ["liveable", "livable"], explanation: "'greener and more liveable'." }
+      ]
+    },
+    "g9-u3": {
+      title: "Bài nghe 2: Podcast Bí quyết Ôn thi Vào 10 Khỏe mạnh",
+      audioUrl: "audio/listening/g9-u3-p2.mp3",
+      transcript: [
+        { speaker: "Host", voice: "en-US-GuyNeural", en: "Welcome to Teen Wellness Podcast! Today we're talking about staying healthy during Grade 9 exam season.", vi: "Chào mừng đến với Podcast Sức khỏe Tuổi teen! Hôm nay chúng ta bàn về cách giữ sức khỏe mùa thi Lớp 9." },
+        { speaker: "Host", voice: "en-US-GuyNeural", en: "First, avoid cramming all night; if you revise forty-five minutes a day per subject, your memory retains far more.", vi: "Thứ nhất, tránh học nhồi nhét thâu đêm; nếu ôn 45 phút mỗi ngày cho mỗi môn, trí nhớ sẽ lưu giữ nhiều hơn hẳn." },
+        { speaker: "Host", voice: "en-US-GuyNeural", en: "Second, spend twenty minutes exercising outdoors every afternoon—even a brisk walk lowers anxiety and boosts mood.", vi: "Thứ hai, dành hai mươi phút vận động ngoài trời mỗi chiều — chỉ cần đi bộ nhanh cũng giảm lo âu và cải thiện tâm trạng." },
+        { speaker: "Host", voice: "en-US-GuyNeural", en: "Third, choose brain-friendly snacks like nuts, bananas, and yoghurt instead of sugary energy drinks.", vi: "Thứ ba, chọn đồ ăn nhẹ tốt cho não như các loại hạt, chuối và sữa chua thay vì nước tăng lực nhiều đường." },
+        { speaker: "Host", voice: "en-US-GuyNeural", en: "Take care of both your body and your mind, and you will walk into the exam room feeling confident!", vi: "Hãy chăm sóc cả cơ thể lẫn tinh thần, và bạn sẽ bước vào phòng thi đầy tự tin!" }
+      ],
+      mcq: [
+        { id: "g9-u3-p2-m1", question: "How long per subject each day does the host suggest revising?", options: ["20 minutes", "30 minutes", "45 minutes", "90 minutes"], correctIndex: 2, explanation: "'if you revise forty-five minutes a day per subject'." },
+        { id: "g9-u3-p2-m2", question: "What benefit does a 20-minute outdoor brisk walk bring?", options: ["It replaces sleep", "It lowers anxiety and boosts mood", "It makes exams shorter", "It cures colds"], correctIndex: 1, explanation: "'even a brisk walk lowers anxiety and boosts mood'." },
+        { id: "g9-u3-p2-m3", question: "What should students avoid drinking during exam prep?", options: ["Plain water", "Milk", "Sugary energy drinks", "Fresh juice"], correctIndex: 2, explanation: "'instead of sugary energy drinks'." }
+      ],
+      gapfill: [
+        { id: "g9-u3-p2-g1", prompt: "Avoid _____ all night before an exam.", answers: ["cramming"], explanation: "'avoid cramming all night'." },
+        { id: "g9-u3-p2-g2", prompt: "Brain-friendly snacks include _____, bananas, and yoghurt.", answers: ["nuts"], explanation: "'nuts, bananas, and yoghurt'." },
+        { id: "g9-u3-p2-g3", prompt: "Care for body and mind to feel _____ in the exam room.", answers: ["confident"], explanation: "'walk into the exam room feeling confident'." }
+      ]
+    },
+    "g9-u4": {
+      title: "Bài nghe 2: Thuyết minh Bảo tàng Ký ức Hà Nội Xưa",
+      audioUrl: "audio/listening/g9-u4-p2.mp3",
+      transcript: [
+        { speaker: "Curator", voice: "en-GB-RyanNeural", en: "Welcome to our special exhibition, 'Memories of Old Ha Noi', showcasing daily life from the 1960s to the 1980s.", vi: "Chào mừng quý khách đến triển lãm đặc biệt 'Ký ức Hà Nội Xưa', tái hiện đời sống thường nhật từ thập niên 1960 đến 1980." },
+        { speaker: "Curator", voice: "en-GB-RyanNeural", en: "In Gallery One, you can see vintage bicycles, hand-painted movie posters, and an electric tram bell that once rang across the Old Quarter.", vi: "Tại Phòng 1, quý khách sẽ thấy xe đạp cổ, áp phích phim vẽ tay và chiếc chuông tàu điện từng vang khắp Phố Cổ." },
+        { speaker: "Curator", voice: "en-GB-RyanNeural", en: "In Gallery Two, visitors can listen to audio recordings of grandparents sharing how families used to gather around one black-and-white TV.", vi: "Tại Phòng 2, khách tham quan có thể nghe bản ghi âm các ông bà kể chuyện cả xóm từng quây quần xem chung một chiếc ti vi đen trắng." },
+        { speaker: "Curator", voice: "en-GB-RyanNeural", en: "Every Sunday at 10 a.m., we also host traditional folk games for teenagers in the museum courtyard.", vi: "Mỗi sáng Chủ nhật lúc 10 giờ, chúng tôi còn tổ chức trò chơi dân gian cho thanh thiếu niên tại sân bảo tàng." },
+        { speaker: "Curator", voice: "en-GB-RyanNeural", en: "Admission is completely free for students showing their school ID card.", vi: "Vé vào cửa hoàn toàn miễn phí cho học sinh xuất trình thẻ học sinh." }
+      ],
+      mcq: [
+        { id: "g9-u4-p2-m1", question: "Which decades does the exhibition cover?", options: ["1920s to 1940s", "1960s to 1980s", "1990s to 2010s", "1800s to 1900s"], correctIndex: 1, explanation: "'showcasing daily life from the 1960s to the 1980s'." },
+        { id: "g9-u4-p2-m2", question: "What can visitors listen to in Gallery Two?", options: ["Rock concerts", "Audio recordings of grandparents sharing memories", "Radio weather reports", "Foreign lectures"], correctIndex: 1, explanation: "'audio recordings of grandparents sharing how families used to gather...'." },
+        { id: "g9-u4-p2-m3", question: "How can students enter the exhibition for free?", options: ["By coming at night", "By showing their school ID card", "By bringing a bicycle", "By booking a year early"], correctIndex: 1, explanation: "'free for students showing their school ID card'." }
+      ],
+      gapfill: [
+        { id: "g9-u4-p2-g1", prompt: "Gallery One displays an electric _____ bell from the Old Quarter.", answers: ["tram"], explanation: "'an electric tram bell that once rang across the Old Quarter'." },
+        { id: "g9-u4-p2-g2", prompt: "Families used to watch one black-and-white _____ together.", answers: ["tv", "television"], explanation: "'one black-and-white TV'." },
+        { id: "g9-u4-p2-g3", prompt: "Folk games are hosted every Sunday at _____ a.m.", answers: ["10", "ten"], explanation: "'Every Sunday at 10 a.m.'." }
+      ]
+    },
+    "g9-u5": {
+      title: "Bài nghe 2: Chia sẻ về Trại Hè Lãnh Đạo Trẻ",
+      audioUrl: "audio/listening/g9-u5-p2.mp3",
+      transcript: [
+        { speaker: "An", voice: "en-US-JennyNeural", en: "Last July, I attended a four-day Youth Leadership Camp in Vung Tau, and it was the best experience I have ever had.", vi: "Tháng Bảy năm ngoái mình tham gia Trại Hè Lãnh Đạo Trẻ bốn ngày ở Vũng Tàu, và đó là trải nghiệm tuyệt nhất mình từng có." },
+        { speaker: "An", voice: "en-US-JennyNeural", en: "On day one, we had to hand in our smartphones and work in teams of six with students we had never met before.", vi: "Ngày đầu tiên chúng mình phải nộp điện thoại và làm việc theo nhóm sáu người với những bạn chưa từng quen biết." },
+        { speaker: "An", voice: "en-US-JennyNeural", en: "Our biggest challenge was building a raft from bamboo poles and ropes, then paddling it safely across a calm bay.", vi: "Thử thách lớn nhất là tự kết bè bằng tre và dây thừng, rồi chèo an toàn qua một vịnh nước êm." },
+        { speaker: "An", voice: "en-US-JennyNeural", en: "Even though our raft tipped over twice during practice, nobody blamed anyone; we laughed, fixed the knots, and succeeded!", vi: "Dù bè bị lật hai lần khi tập, chẳng ai đổ lỗi cho nhau; cả nhóm cùng cười, buộc lại nút dây và đã thành công!" },
+        { speaker: "An", voice: "en-US-JennyNeural", en: "Since returning home, I have stayed close friends with my teammates and felt much braver facing new challenges.", vi: "Từ khi về nhà, mình vẫn giữ tình bạn thân với cả đội và thấy dũng cảm hơn hẳn trước mọi thử thách mới." }
+      ],
+      mcq: [
+        { id: "g9-u5-p2-m1", question: "How long was the Youth Leadership Camp in Vung Tau?", options: ["Two days", "Three days", "Four days", "One week"], correctIndex: 2, explanation: "'attended a four-day Youth Leadership Camp in Vung Tau'." },
+        { id: "g9-u5-p2-m2", question: "What did students have to hand in on day one?", options: ["Their passports", "Their smartphones", "Their cameras", "Their books"], correctIndex: 1, explanation: "'we had to hand in our smartphones'." },
+        { id: "g9-u5-p2-m3", question: "How did the team react when their raft tipped over twice?", options: ["They argued loudly", "They quit the challenge", "They laughed, fixed the knots, and succeeded", "They asked for a motorboat"], correctIndex: 2, explanation: "'nobody blamed anyone; we laughed, fixed the knots, and succeeded!'." }
+      ],
+      gapfill: [
+        { id: "g9-u5-p2-g1", prompt: "Students worked in teams of _____.", answers: ["six", "6"], explanation: "'work in teams of six'." },
+        { id: "g9-u5-p2-g2", prompt: "They built a raft from _____ poles and ropes.", answers: ["bamboo"], explanation: "'from bamboo poles and ropes'." },
+        { id: "g9-u5-p2-g3", prompt: "An now feels much _____ facing new challenges.", answers: ["braver"], explanation: "'felt much braver facing new challenges'." }
+      ]
+    },
+    "g9-u6": {
+      title: "Bài nghe 2: Phỏng vấn ngắn về Lối sống Gia đình Xưa và Nay",
+      audioUrl: "audio/listening/g9-u6-p2.mp3",
+      transcript: [
+        { speaker: "Grandpa", voice: "en-GB-RyanNeural", en: "When I was a boy in the 1970s, life in our village was much simpler than it is today.", vi: "Khi ông còn nhỏ vào thập niên 1970, cuộc sống ở làng giản dị hơn ngày nay rất nhiều." },
+        { speaker: "Grandpa", voice: "en-GB-RyanNeural", en: "Eight of us—grandparents, parents, and four children—lived together in an extended family and shared every single meal.", vi: "Tám người chúng tôi — ông bà, bố mẹ và bốn anh em — sống chung trong một đại gia đình và dùng chung mọi bữa cơm." },
+        { speaker: "Grandpa", voice: "en-GB-RyanNeural", en: "Back then, we had no smartphones or air conditioners, so neighbours sat outside on woven mats chatting under the moonlight.", vi: "Hồi đó không có điện thoại thông minh hay máy lạnh, nên hàng xóm trải chiếu ngồi ngoài sân trò chuyện dưới ánh trăng." },
+        { speaker: "Grandpa", voice: "en-GB-RyanNeural", en: "Today, I admire how modern teenagers are independent and can learn languages online from anywhere in the world.", vi: "Ngày nay, ông rất khâm phục các cháu thiếu niên hiện đại tự lập và có thể học ngoại ngữ trực tuyến từ khắp thế giới." },
+        { speaker: "Grandpa", voice: "en-GB-RyanNeural", en: "My only wish is that busy families still put away their phones at dinner to talk and listen to one another.", vi: "Ước muốn duy nhất của ông là các gia đình bận rộn vẫn cất điện thoại trong bữa tối để trò chuyện và lắng nghe nhau." }
+      ],
+      mcq: [
+        { id: "g9-u6-p2-m1", question: "How many people lived in the speaker's extended family in the 1970s?", options: ["Four", "Six", "Eight", "Ten"], correctIndex: 2, explanation: "'Eight of us—grandparents, parents, and four children—lived together'." },
+        { id: "g9-u6-p2-m2", question: "What does the grandfather admire about modern teenagers?", options: ["Their expensive phones", "They are independent and can learn languages online", "They stay up late", "They live in tall flats"], correctIndex: 1, explanation: "'admire how modern teenagers are independent and can learn languages online'." },
+        { id: "g9-u6-p2-m3", question: "What is the grandfather's only wish for busy families today?", options: ["To move back to the village", "To put away phones at dinner to talk and listen to each other", "To buy bigger TVs", "To stop using the internet"], correctIndex: 1, explanation: "'put away their phones at dinner to talk and listen to one another'." }
+      ],
+      gapfill: [
+        { id: "g9-u6-p2-g1", prompt: "Neighbours used to sit outside on woven _____.", answers: ["mats"], explanation: "'sat outside on woven mats'." },
+        { id: "g9-u6-p2-g2", prompt: "Modern teenagers are more _____.", answers: ["independent"], explanation: "'modern teenagers are independent'." },
+        { id: "g9-u6-p2-g3", prompt: "Grandpa hopes families talk and listen at _____.", answers: ["dinner"], explanation: "'put away their phones at dinner'." }
+      ]
+    },
+    "g9-u7": {
+      title: "Bài nghe 2: Hướng dẫn Bảo tồn tại Vịnh Hạ Long",
+      audioUrl: "audio/listening/g9-u7-p2.mp3",
+      transcript: [
+        { speaker: "Captain", voice: "en-GB-SoniaNeural", en: "Good morning, passengers, and welcome aboard our eco-cruise through Ha Long Bay, a UNESCO World Natural Heritage Site!", vi: "Chào buổi sáng quý khách và chào mừng lên du thuyền sinh thái tham quan Vịnh Hạ Long — Di sản Thiên nhiên Thế giới UNESCO!" },
+        { speaker: "Captain", voice: "en-GB-SoniaNeural", en: "Today we will sail past hundreds of majestic limestone islands and stop at Sung Sot Cave and Luon Cave for kayaking.", vi: "Hôm nay chúng ta sẽ đi qua hàng trăm đảo đá vôi hùng vĩ và dừng ở Hang Sửng Sốt cùng Hang Luồn để chèo kayak." },
+        { speaker: "Captain", voice: "en-GB-SoniaNeural", en: "As part of the bay's green policy, single-use plastic bottles are banned on all tourist boats.", vi: "Theo chính sách xanh của vịnh, chai nhựa dùng một lần bị cấm trên tất cả các tàu du lịch." },
+        { speaker: "Captain", voice: "en-GB-SoniaNeural", en: "You will find chilled filtered water in glass pitchers on every deck, and please never throw food or litter into the emerald water.", vi: "Quý khách sẽ thấy nước lọc mát trong bình thủy tinh ở mỗi boong tàu, và xin tuyệt đối không ném thức ăn hay rác xuống làn nước xanh ngọc." },
+        { speaker: "Captain", voice: "en-GB-SoniaNeural", en: "Thank you for helping us protect this breathtaking natural wonder for future generations!", vi: "Cảm ơn quý khách đã chung tay bảo vệ kỳ quan thiên nhiên ngoạn mục này cho thế hệ tương lai!" }
+      ],
+      mcq: [
+        { id: "g9-u7-p2-m1", question: "Where will passengers stop for kayaking?", options: ["Cat Ba Island", "Luon Cave", "Son Doong Cave", "Phu Quoc"], correctIndex: 1, explanation: "'stop at Sung Sot Cave and Luon Cave for kayaking'." },
+        { id: "g9-u7-p2-m2", question: "What is banned on all tourist boats in Ha Long Bay?", options: ["Cameras", "Single-use plastic bottles", "Sunhats", "Glass pitchers"], correctIndex: 1, explanation: "'single-use plastic bottles are banned on all tourist boats'." },
+        { id: "g9-u7-p2-m3", question: "How is drinking water provided on the eco-cruise?", options: ["In plastic cups", "In glass pitchers on every deck", "In metal cans", "Only at the harbour"], correctIndex: 1, explanation: "'chilled filtered water in glass pitchers on every deck'." }
+      ],
+      gapfill: [
+        { id: "g9-u7-p2-g1", prompt: "The cruise sails past majestic _____ islands.", answers: ["limestone"], explanation: "'majestic limestone islands'." },
+        { id: "g9-u7-p2-g2", prompt: "Never throw food or _____ into the emerald water.", answers: ["litter"], explanation: "'never throw food or litter into the emerald water'." },
+        { id: "g9-u7-p2-g3", prompt: "Ha Long Bay is a UNESCO World Natural _____ Site.", answers: ["heritage"], explanation: "'a UNESCO World Natural Heritage Site'." }
+      ]
+    },
+    "g9-u8": {
+      title: "Bài nghe 2: Thông báo Khởi hành Tour Du lịch Sinh thái",
+      audioUrl: "audio/listening/g9-u8-p2.mp3",
+      transcript: [
+        { speaker: "Tour Guide", voice: "en-US-GuyNeural", en: "Good morning, travellers! Here is the itinerary for our two-day eco-tour to Cat Tien National Park.", vi: "Chào buổi sáng quý du khách! Đây là lịch trình tour sinh thái hai ngày đến Vườn Quốc gia Cát Tiên." },
+        { speaker: "Tour Guide", voice: "en-US-GuyNeural", en: "Our coach leaves Bien Hoa at 6:30 a.m. and arrives at the park ferry dock around 9:15.", vi: "Xe khách rời Biên Hòa lúc 6 giờ 30 sáng và tới bến phà vườn quốc gia khoảng 9 giờ 15." },
+        { speaker: "Tour Guide", voice: "en-US-GuyNeural", en: "After checking into our eco-lodges, we will cycle five kilometres to Crocodile Lake with a local ranger who knows every bird call.", vi: "Sau khi nhận phòng nhà nghỉ sinh thái, chúng ta sẽ đạp xe năm ki-lô-mét tới Bàu Sấu cùng kiểm lâm địa phương am hiểu mọi tiếng chim." },
+        { speaker: "Tour Guide", voice: "en-US-GuyNeural", en: "In the evening, join our night safari by open-top jeep to spot deer and wild civets under the stars.", vi: "Buổi tối, hãy tham gia chuyến tham quan rừng đêm bằng xe jeep mui trần để ngắm nai và cầy hoang dã dưới bầu trời sao." },
+        { speaker: "Tour Guide", voice: "en-US-GuyNeural", en: "Don't forget long-sleeved clothes, sturdy walking shoes, and insect repellent!", vi: "Đừng quên quần áo dài tay, giày đi bộ chắc chắn và thuốc chống côn trùng nhé!" }
+      ],
+      mcq: [
+        { id: "g9-u8-p2-m1", question: "How long is the eco-tour to Cat Tien National Park?", options: ["One day", "Two days", "Three days", "Five days"], correctIndex: 1, explanation: "'our two-day eco-tour to Cat Tien National Park'." },
+        { id: "g9-u8-p2-m2", question: "How will the group travel to Crocodile Lake?", options: ["By boat", "By cycling five kilometres", "By helicopter", "By motorbike"], correctIndex: 1, explanation: "'we will cycle five kilometres to Crocodile Lake'." },
+        { id: "g9-u8-p2-m3", question: "What vehicle is used for the evening night safari?", options: ["A bus", "A ferry", "An open-top jeep", "A train"], correctIndex: 2, explanation: "'join our night safari by open-top jeep'." }
+      ],
+      gapfill: [
+        { id: "g9-u8-p2-g1", prompt: "The coach leaves Bien Hoa at _____ a.m.", answers: ["6:30"], explanation: "'leaves Bien Hoa at 6:30 a.m.'." },
+        { id: "g9-u8-p2-g2", prompt: "Guests will stay in _____.", answers: ["eco-lodges", "eco lodges"], explanation: "'checking into our eco-lodges'." },
+        { id: "g9-u8-p2-g3", prompt: "Remember to pack long-sleeved clothes and insect _____.", answers: ["repellent"], explanation: "'and insect repellent'." }
+      ]
+    },
+    "g9-u9": {
+      title: "Bài nghe 2: Chia sẻ Cách Học Tiếng Anh Toàn Cầu Hiệu Quả",
+      audioUrl: "audio/listening/g9-u9-p2.mp3",
+      transcript: [
+        { speaker: "Mentor", voice: "en-GB-SoniaNeural", en: "Hi Grade 9 learners! Many students ask me why native speakers sound so different across countries.", vi: "Chào các bạn học sinh Khối 9! Nhiều bạn hỏi cô vì sao người bản ngữ ở các nước lại có giọng khác nhau đến vậy." },
+        { speaker: "Mentor", voice: "en-GB-SoniaNeural", en: "Whether you hear British, American, Australian, or Singaporean English, they are all valid varieties of World Englishes.", vi: "Dù bạn nghe tiếng Anh-Anh, Anh-Mỹ, Anh-Úc hay Anh-Singapore, tất cả đều là những biến thể hợp lệ của Tiếng Anh toàn cầu." },
+        { speaker: "Mentor", voice: "en-GB-SoniaNeural", en: "To train your ears for exams and real travel, spend ten minutes each day listening to short podcasts from different countries.", vi: "Để luyện tai cho kỳ thi và du lịch thực tế, hãy dành mười phút mỗi ngày nghe podcast ngắn từ nhiều quốc gia khác nhau." },
+        { speaker: "Mentor", voice: "en-GB-SoniaNeural", en: "When you meet an unfamiliar phrase, try guessing its meaning from context before looking it up in a learner's dictionary.", vi: "Khi gặp cụm từ lạ, hãy thử đoán nghĩa qua ngữ cảnh trước khi tra từ điển dành cho người học." },
+        { speaker: "Mentor", voice: "en-GB-SoniaNeural", en: "Speak clearly, stay curious, and enjoy connecting with the world through English!", vi: "Hãy nói rõ ràng, giữ sự tò mò và tận hưởng niềm vui kết nối thế giới qua Tiếng Anh!" }
+      ],
+      mcq: [
+        { id: "g9-u9-p2-m1", question: "How many minutes a day does the mentor recommend listening to diverse podcasts?", options: ["Five minutes", "Ten minutes", "Thirty minutes", "Sixty minutes"], correctIndex: 1, explanation: "'spend ten minutes each day listening to short podcasts from different countries'." },
+        { id: "g9-u9-p2-m2", question: "What should learners do FIRST when they meet an unfamiliar phrase?", options: ["Skip the whole text", "Guess its meaning from context", "Translate word by word", "Ask a friend immediately"], correctIndex: 1, explanation: "'try guessing its meaning from context before looking it up'." },
+        { id: "g9-u9-p2-m3", question: "What is the mentor's attitude toward Australian or Singaporean English?", options: ["They are incorrect", "They are too hard", "They are all valid varieties of World Englishes", "Only British English matters"], correctIndex: 2, explanation: "'they are all valid varieties of World Englishes'." }
+      ],
+      gapfill: [
+        { id: "g9-u9-p2-g1", prompt: "Different countries have valid _____ of World Englishes.", answers: ["varieties"], explanation: "'valid varieties of World Englishes'." },
+        { id: "g9-u9-p2-g2", prompt: "Guess unfamiliar phrases from _____ first.", answers: ["context"], explanation: "'guessing its meaning from context'." },
+        { id: "g9-u9-p2-g3", prompt: "Look up new words in a learner's _____.", answers: ["dictionary"], explanation: "'looking it up in a learner's dictionary'." }
+      ]
+    },
+    "g9-u10": {
+      title: "Bài nghe 2: Thông điệp Ngày Trái Đất tại Trường",
+      audioUrl: "audio/listening/g9-u10-p2.mp3",
+      transcript: [
+        { speaker: "Speaker", voice: "en-GB-RyanNeural", en: "Happy Earth Day, everyone! Every April 22nd, over one billion people across 190 countries unite to protect Planet Earth.", vi: "Chúc mừng Ngày Trái Đất mọi người! Mỗi ngày 22 tháng 4, hơn một tỷ người tại 190 quốc gia cùng chung tay bảo vệ Hành tinh Trái Đất." },
+        { speaker: "Speaker", voice: "en-GB-RyanNeural", en: "Our planet, which is the only known world supporting rich life, faces urgent threats from deforestation and ocean plastic.", vi: "Hành tinh của chúng ta — thế giới duy nhất được biết có sự sống phong phú — đang đối mặt mối đe dọa cấp bách từ nạn phá rừng và rác thải nhựa đại dương." },
+        { speaker: "Speaker", voice: "en-GB-RyanNeural", en: "This afternoon, our school's Eco-Club is planting one hundred native trees along the sports field to create shade and absorb carbon dioxide.", vi: "Chiều nay, Câu lạc bộ Sinh thái trường ta sẽ trồng một trăm cây bản địa dọc sân thể thao để tạo bóng mát và hấp thụ CO2." },
+        { speaker: "Speaker", voice: "en-GB-RyanNeural", en: "We are also collecting old textbooks and notebooks to recycle into fresh paper for the new school year.", vi: "Chúng ta cũng thu gom sách giáo khoa và vở cũ để tái chế thành giấy mới cho năm học tới." },
+        { speaker: "Speaker", voice: "en-GB-RyanNeural", en: "Remember: every tree planted and every bottle recycled helps preserve Earth's delicate ecological balance!", vi: "Hãy nhớ: mỗi cây được trồng và mỗi chai được tái chế đều góp phần gìn giữ cân bằng sinh thái mong manh của Trái Đất!" }
+      ],
+      mcq: [
+        { id: "g9-u10-p2-m1", question: "When is Earth Day celebrated every year?", options: ["March 22nd", "April 22nd", "May 22nd", "June 5th"], correctIndex: 1, explanation: "'Every April 22nd, over one billion people across 190 countries unite'." },
+        { id: "g9-u10-p2-m2", question: "How many native trees is the school Eco-Club planting this afternoon?", options: ["Fifty", "One hundred", "One hundred and ninety", "Two hundred"], correctIndex: 1, explanation: "'planting one hundred native trees along the sports field'." },
+        { id: "g9-u10-p2-m3", question: "What will the collected old textbooks and notebooks be used for?", options: ["Sold online", "Recycled into fresh paper", "Burned for heat", "Used for origami"], correctIndex: 1, explanation: "'to recycle into fresh paper for the new school year'." }
+      ],
+      gapfill: [
+        { id: "g9-u10-p2-g1", prompt: "Over one billion people across _____ countries celebrate Earth Day.", answers: ["190"], explanation: "'across 190 countries'." },
+        { id: "g9-u10-p2-g2", prompt: "Trees create shade and absorb carbon _____.", answers: ["dioxide"], explanation: "'absorb carbon dioxide'." },
+        { id: "g9-u10-p2-g3", prompt: "Small actions help preserve Earth's ecological _____.", answers: ["balance"], explanation: "'Earth's delicate ecological balance'." }
+      ]
+    },
+    "g9-u11": {
+      title: "Bài nghe 2: Tư vấn Chọn Máy tính bảng Học tập tại Cửa hàng",
+      audioUrl: "audio/listening/g9-u11-p2.mp3",
+      transcript: [
+        { speaker: "Advisor", voice: "en-US-JennyNeural", en: "Welcome to TechSmart Store! If you are a Grade 9 student looking for a study tablet, let me recommend our EcoTab 10.", vi: "Chào mừng đến với Cửa hàng TechSmart! Nếu bạn là học sinh Lớp 9 đang tìm máy tính bảng học tập, để tôi giới thiệu mẫu EcoTab 10 nhé." },
+        { speaker: "Advisor", voice: "en-US-JennyNeural", en: "It weighs only 450 grams, making it ultra-portable to carry between home and extra classes.", vi: "Máy chỉ nặng 450 gam, cực kỳ gọn nhẹ để mang theo giữa nhà và lớp học thêm." },
+        { speaker: "Advisor", voice: "en-US-JennyNeural", en: "Its anti-glare eye-care screen reduces blue light, and the battery lasts up to twelve hours on a single charge.", vi: "Màn hình chống chói bảo vệ mắt giúp giảm ánh sáng xanh, và pin dùng tới mười hai giờ chỉ sau một lần sạc." },
+        { speaker: "Advisor", voice: "en-US-JennyNeural", en: "The box includes a smooth digital stylus for taking Maths notes and comes with an eighteen-month warranty.", vi: "Trong hộp có sẵn bút cảm ứng mượt để ghi chép Toán và đi kèm bảo hành mười tám tháng." },
+        { speaker: "Advisor", voice: "en-US-JennyNeural", en: "We also suggest bringing in any old broken devices for our free e-waste recycling bin near the entrance!", vi: "Chúng tôi cũng khuyến khích bạn mang các thiết bị cũ hỏng bỏ vào thùng tái chế rác thải điện tử miễn phí gần cửa vào!" }
+      ],
+      mcq: [
+        { id: "g9-u11-p2-m1", question: "How much does the EcoTab 10 weigh?", options: ["250 grams", "450 grams", "650 grams", "1 kilogram"], correctIndex: 1, explanation: "'It weighs only 450 grams'." },
+        { id: "g9-u11-p2-m2", question: "How long does the battery last on a single charge?", options: ["Up to 6 hours", "Up to 8 hours", "Up to 12 hours", "Up to 18 hours"], correctIndex: 2, explanation: "'the battery lasts up to twelve hours on a single charge'." },
+        { id: "g9-u11-p2-m3", question: "How long is the warranty for the EcoTab 10?", options: ["Six months", "Twelve months", "Eighteen months", "Twenty-four months"], correctIndex: 2, explanation: "'comes with an eighteen-month warranty'." }
+      ],
+      gapfill: [
+        { id: "g9-u11-p2-g1", prompt: "Its anti-glare screen reduces _____ light.", answers: ["blue"], explanation: "'reduces blue light'." },
+        { id: "g9-u11-p2-g2", prompt: "The box includes a smooth digital _____.", answers: ["stylus"], explanation: "'includes a smooth digital stylus'." },
+        { id: "g9-u11-p2-g3", prompt: "There is a free _____ recycling bin near the entrance.", answers: ["e-waste", "ewaste"], explanation: "'our free e-waste recycling bin near the entrance'." }
+      ]
+    },
+    "g9-u12": {
+      title: "Bài nghe 2: Thông báo Ngày hội Tư vấn Hướng nghiệp Khối 9",
+      audioUrl: "audio/listening/g9-u12-p2.mp3",
+      transcript: [
+        { speaker: "Counsellor", voice: "en-US-GuyNeural", en: "Attention, Grade 9 students and parents! Next Sunday morning, our school is hosting Career Orientation Day from 8 to 11:30 a.m.", vi: "Các em học sinh Khối 9 và phụ huynh chú ý! Sáng Chủ nhật tới trường ta tổ chức Ngày hội Định hướng Nghề nghiệp từ 8 đến 11 giờ 30 sáng." },
+        { speaker: "Counsellor", voice: "en-US-GuyNeural", en: "In the main hall, guest speakers—including a software engineer, a pediatric nurse, and a hotel chef—will share their real career journeys.", vi: "Tại hội trường chính, các diễn giả khách mời — gồm kỹ sư phần mềm, điều dưỡng nhi và bếp trưởng khách sạn — sẽ chia sẻ hành trình nghề nghiệp thực tế." },
+        { speaker: "Counsellor", voice: "en-US-GuyNeural", en: "Representatives from both public high schools and vocational colleges will answer questions about entrance exams and practical training.", vi: "Đại diện từ cả trường THPT công lập lẫn trường cao đẳng nghề sẽ giải đáp thắc mắc về kỳ thi tuyển sinh và đào tạo thực hành." },
+        { speaker: "Counsellor", voice: "en-US-GuyNeural", en: "Every student can also take a free ten-minute personality quiz at Booth A to discover careers that fit their strengths.", vi: "Mỗi học sinh còn có thể làm bài trắc nghiệm tính cách mười phút miễn phí tại Gian hàng A để khám phá nghề phù hợp thế mạnh." },
+        { speaker: "Counsellor", voice: "en-US-GuyNeural", en: "Come prepared with your questions so you can plan your future with confidence!", vi: "Hãy chuẩn bị sẵn câu hỏi để tự tin hoạch định tương lai của mình nhé!" }
+      ],
+      mcq: [
+        { id: "g9-u12-p2-m1", question: "When is Career Orientation Day taking place?", options: ["Next Saturday morning", "Next Sunday morning", "Tomorrow afternoon", "Next Friday evening"], correctIndex: 1, explanation: "'Next Sunday morning, our school is hosting Career Orientation Day'." },
+        { id: "g9-u12-p2-m2", question: "Which guest speaker is NOT mentioned?", options: ["A software engineer", "A pediatric nurse", "A hotel chef", "A pilot"], correctIndex: 3, explanation: "Ba khách mời gồm kỹ sư phần mềm, điều dưỡng nhi và bếp trưởng khách sạn; phi công ('pilot') không được nhắc tới." },
+        { id: "g9-u12-p2-m3", question: "What can students do at Booth A?", options: ["Buy textbooks", "Take a free ten-minute personality quiz", "Apply for a job", "Watch a movie"], correctIndex: 1, explanation: "'take a free ten-minute personality quiz at Booth A'." }
+      ],
+      gapfill: [
+        { id: "g9-u12-p2-g1", prompt: "The event runs from 8 to _____ a.m.", answers: ["11:30"], explanation: "'from 8 to 11:30 a.m.'." },
+        { id: "g9-u12-p2-g2", prompt: "Both public high schools and _____ colleges will attend.", answers: ["vocational"], explanation: "'public high schools and vocational colleges'." },
+        { id: "g9-u12-p2-g3", prompt: "The quiz helps students discover careers fitting their _____.", answers: ["strengths"], explanation: "'careers that fit their strengths'." }
+      ]
+    }
+  };
+
+  Object.keys(PART2_DATA).forEach(function (k) {
+    if (LISTENING_DATA[k]) {
+      LISTENING_DATA[k].part2 = PART2_DATA[k];
+    }
+  });
+
   global.LISTENING_DATA = Object.assign(global.LISTENING_DATA || {}, LISTENING_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

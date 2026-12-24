@@ -1416,5 +1416,266 @@
     }
   };
 
+  const PART2_DATA = {
+    "g6-u1": {
+      title: "Bài nghe 2: Thông báo đầu tuần của trường",
+      audioUrl: "audio/listening/g6-u1-p2.mp3",
+      transcript: [
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Good morning, Grade 6 students! Welcome to Sunrise Secondary School.", vi: "Chào buổi sáng các em học sinh Khối 6! Chào mừng các em đến với Trường THCS Sunrise." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Classes begin at 7:15 every morning, so please arrive ten minutes early.", vi: "Các tiết học bắt đầu lúc 7 giờ 15 mỗi sáng, vì vậy các em hãy đến sớm mười phút nhé." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Remember to wear your school uniform and bring your textbooks, compass, and calculator.", vi: "Hãy nhớ mặc đồng phục trường và mang theo sách giáo khoa, compa và máy tính cầm tay." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Our new library on the second floor is open until 4:30 in the afternoon.", vi: "Thư viện mới ở tầng hai mở cửa đến 4 giờ 30 chiều." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "We hope you have a happy and successful school year!", vi: "Thầy chúc các em có một năm học vui vẻ và thành công!" }
+      ],
+      mcq: [
+        { id: "g6-u1-p2-m1", question: "What time do classes begin every morning?", options: ["At 7:05", "At 7:15", "At 7:30", "At 8:00"], correctIndex: 1, explanation: "Thầy hiệu trưởng nói: 'Classes begin at 7:15 every morning'." },
+        { id: "g6-u1-p2-m2", question: "Where is the new school library?", options: ["On the first floor", "On the second floor", "Behind the playground", "Next to the gate"], correctIndex: 1, explanation: "Thầy nói: 'Our new library on the second floor'." },
+        { id: "g6-u1-p2-m3", question: "When does the library close?", options: ["At 3:30 p.m.", "At 4:00 p.m.", "At 4:30 p.m.", "At 5:00 p.m."], correctIndex: 2, explanation: "Thư viện mở cửa đến 4:30 chiều ('until 4:30 in the afternoon')." }
+      ],
+      gapfill: [
+        { id: "g6-u1-p2-g1", prompt: "Students should arrive _____ minutes early.", answers: ["ten", "10"], explanation: "'please arrive ten minutes early'." },
+        { id: "g6-u1-p2-g2", prompt: "Students must wear their school _____.", answers: ["uniform"], explanation: "'Remember to wear your school uniform'." },
+        { id: "g6-u1-p2-g3", prompt: "They should bring textbooks, a compass, and a _____.", answers: ["calculator"], explanation: "'bring your textbooks, compass, and calculator'." }
+      ]
+    },
+    "g6-u2": {
+      title: "Bài nghe 2: Giới thiệu ngôi nhà mới của Vy",
+      audioUrl: "audio/listening/g6-u2-p2.mp3",
+      transcript: [
+        { speaker: "Vy", voice: "en-GB-SoniaNeural", en: "Hello everyone! Today I want to tell you about my family's new town house.", vi: "Xin chào mọi người! Hôm nay mình muốn kể về ngôi nhà phố mới của gia đình mình." },
+        { speaker: "Vy", voice: "en-GB-SoniaNeural", en: "It has five rooms: a living room, a kitchen, two bedrooms, and a bathroom.", vi: "Nhà có năm phòng: một phòng khách, một nhà bếp, hai phòng ngủ và một phòng tắm." },
+        { speaker: "Vy", voice: "en-GB-SoniaNeural", en: "In the living room, there is a soft grey sofa in front of the television.", vi: "Trong phòng khách có một chiếc ghế sofa màu xám êm ái ở phía trước ti vi." },
+        { speaker: "Vy", voice: "en-GB-SoniaNeural", en: "My favourite room is my bedroom because there is a big window next to my desk.", vi: "Phòng yêu thích của mình là phòng ngủ vì có một cửa sổ lớn cạnh bàn học." },
+        { speaker: "Vy", voice: "en-GB-SoniaNeural", en: "I always keep my room tidy and put my books on the wooden shelf.", vi: "Mình luôn giữ phòng gọn gàng và xếp sách lên chiếc kệ gỗ." }
+      ],
+      mcq: [
+        { id: "g6-u2-p2-m1", question: "What type of house does Vy's family live in?", options: ["A country house", "A stilt house", "A town house", "A flat"], correctIndex: 2, explanation: "Vy nói: 'my family's new town house'." },
+        { id: "g6-u2-p2-m2", question: "How many rooms are there in Vy's house?", options: ["Four", "Five", "Six", "Seven"], correctIndex: 1, explanation: "Vy kể: 'It has five rooms'." },
+        { id: "g6-u2-p2-m3", question: "What is next to Vy's desk?", options: ["A wardrobe", "A big window", "A grey sofa", "A television"], correctIndex: 1, explanation: "'there is a big window next to my desk'." }
+      ],
+      gapfill: [
+        { id: "g6-u2-p2-g1", prompt: "There is a soft _____ sofa in the living room.", answers: ["grey", "gray"], explanation: "'a soft grey sofa in front of the television'." },
+        { id: "g6-u2-p2-g2", prompt: "Vy's favourite room is her _____.", answers: ["bedroom"], explanation: "'My favourite room is my bedroom'." },
+        { id: "g6-u2-p2-g3", prompt: "She puts her books on the wooden _____.", answers: ["shelf"], explanation: "'put my books on the wooden shelf'." }
+      ]
+    },
+    "g6-u3": {
+      title: "Bài nghe 2: Thông báo trại hè Tiếng Anh",
+      audioUrl: "audio/listening/g6-u3-p2.mp3",
+      transcript: [
+        { speaker: "Coach", voice: "en-GB-RyanNeural", en: "Attention, campers! Here is our plan for Saturday morning at the English summer camp.", vi: "Các bạn trại sinh chú ý! Đây là kế hoạch sáng thứ Bảy tại trại hè Tiếng Anh." },
+        { speaker: "Coach", voice: "en-GB-RyanNeural", en: "At 8 o'clock, Group A is playing team games on the grass near the lake.", vi: "Lúc 8 giờ, Nhóm A sẽ chơi các trò chơi đồng đội trên bãi cỏ gần hồ." },
+        { speaker: "Coach", voice: "en-GB-RyanNeural", en: "At 9:30, our creative leader, Miss Anna, is teaching a drawing and poster workshop.", vi: "Lúc 9 giờ 30, cô hướng dẫn sáng tạo Anna sẽ dạy lớp vẽ và làm áp phích." },
+        { speaker: "Coach", voice: "en-GB-RyanNeural", en: "Please wear comfortable sports shoes and bring a bottle of water.", vi: "Các bạn hãy đi giày thể thao thoải mái và mang theo một chai nước." },
+        { speaker: "Coach", voice: "en-GB-RyanNeural", en: "Everyone is working together and making lots of new friends today!", vi: "Hôm nay mọi người sẽ cùng làm việc nhóm và kết thật nhiều bạn mới!" }
+      ],
+      mcq: [
+        { id: "g6-u3-p2-m1", question: "When are the camp activities taking place?", options: ["Friday afternoon", "Saturday morning", "Sunday morning", "Monday morning"], correctIndex: 1, explanation: "'our plan for Saturday morning at the English summer camp'." },
+        { id: "g6-u3-p2-m2", question: "What is Miss Anna teaching at 9:30?", options: ["A swimming class", "A cooking lesson", "A drawing and poster workshop", "A chess game"], correctIndex: 2, explanation: "'teaching a drawing and poster workshop'." },
+        { id: "g6-u3-p2-m3", question: "Which adjective describes Miss Anna?", options: ["Shy", "Creative", "Strict", "Quiet"], correctIndex: 1, explanation: "Người thông báo gọi cô là 'our creative leader, Miss Anna'." }
+      ],
+      gapfill: [
+        { id: "g6-u3-p2-g1", prompt: "Group A is playing team games near the _____.", answers: ["lake"], explanation: "'on the grass near the lake'." },
+        { id: "g6-u3-p2-g2", prompt: "Campers should wear comfortable sports _____.", answers: ["shoes"], explanation: "'wear comfortable sports shoes'." },
+        { id: "g6-u3-p2-g3", prompt: "They also need to bring a bottle of _____.", answers: ["water"], explanation: "'bring a bottle of water'." }
+      ]
+    },
+    "g6-u4": {
+      title: "Bài nghe 2: Hướng dẫn đường đến bảo tàng khu phố",
+      audioUrl: "audio/listening/g6-u4-p2.mp3",
+      transcript: [
+        { speaker: "Guide", voice: "en-GB-SoniaNeural", en: "Welcome to Green Park Neighbourhood! Let me tell you how to get to our local museum.", vi: "Chào mừng đến với Khu phố Công viên Xanh! Để tôi chỉ bạn cách đi đến bảo tàng địa phương nhé." },
+        { speaker: "Guide", voice: "en-GB-SoniaNeural", en: "From the bus stop, go straight along Flower Street for about two hundred metres.", vi: "Từ trạm xe buýt, hãy đi thẳng dọc đường Flower khoảng hai trăm mét." },
+        { speaker: "Guide", voice: "en-GB-SoniaNeural", en: "Then turn right at the traffic lights next to the bakery.", vi: "Sau đó rẽ phải ở đèn giao thông cạnh tiệm bánh." },
+        { speaker: "Guide", voice: "en-GB-SoniaNeural", en: "Walk past the post office, and you will see the museum on your left.", vi: "Đi qua bưu điện, bạn sẽ thấy bảo tàng ở phía bên trái." },
+        { speaker: "Guide", voice: "en-GB-SoniaNeural", en: "Our neighbourhood is quieter and greener than the city centre, so it is lovely for walking.", vi: "Khu phố của chúng tôi yên tĩnh và xanh mát hơn trung tâm thành phố nên rất tuyệt để đi bộ." }
+      ],
+      mcq: [
+        { id: "g6-u4-p2-m1", question: "Where does the route start?", options: ["At the post office", "At the bus stop", "At the bakery", "At the square"], correctIndex: 1, explanation: "'From the bus stop, go straight along Flower Street'." },
+        { id: "g6-u4-p2-m2", question: "What should you do at the traffic lights?", options: ["Turn left", "Turn right", "Go back", "Cross the bridge"], correctIndex: 1, explanation: "'turn right at the traffic lights next to the bakery'." },
+        { id: "g6-u4-p2-m3", question: "Which side is the museum on?", options: ["On the right", "On the left", "Opposite the bus stop", "Behind the bakery"], correctIndex: 1, explanation: "'you will see the museum on your left'." }
+      ],
+      gapfill: [
+        { id: "g6-u4-p2-g1", prompt: "Go straight along _____ Street for 200 metres.", answers: ["flower"], explanation: "'go straight along Flower Street'." },
+        { id: "g6-u4-p2-g2", prompt: "The traffic lights are next to the _____.", answers: ["bakery"], explanation: "'at the traffic lights next to the bakery'." },
+        { id: "g6-u4-p2-g3", prompt: "The neighbourhood is quieter and _____ than the city centre.", answers: ["greener"], explanation: "'quieter and greener than the city centre'." }
+      ]
+    },
+    "g6-u5": {
+      title: "Bài nghe 2: Nội quy tham quan Vườn Quốc gia",
+      audioUrl: "audio/listening/g6-u5-p2.mp3",
+      transcript: [
+        { speaker: "Ranger", voice: "en-GB-RyanNeural", en: "Welcome to Cuc Phuong National Park! Before we start our hike, please listen to these rules.", vi: "Chào mừng đến với Vườn Quốc gia Cúc Phương! Trước khi bắt đầu chuyến đi bộ, vui lòng nghe các nội quy sau." },
+        { speaker: "Ranger", voice: "en-GB-RyanNeural", en: "First, you must stay on the marked paths and follow your guide.", vi: "Đầu tiên, các bạn phải đi đúng lối mòn đã đánh dấu và đi theo hướng dẫn viên." },
+        { speaker: "Ranger", voice: "en-GB-RyanNeural", en: "Second, you mustn't pick wild flowers or feed any animals in the forest.", vi: "Thứ hai, các bạn không được hái hoa dại hay cho bất kỳ động vật nào trong rừng ăn." },
+        { speaker: "Ranger", voice: "en-GB-RyanNeural", en: "Please put all your rubbish in your backpack until we return to the gate.", vi: "Hãy bỏ toàn bộ rác vào ba lô cho đến khi chúng ta quay lại cổng." },
+        { speaker: "Ranger", voice: "en-GB-RyanNeural", en: "Don't forget to put on suncream and carry plenty of drinking water.", vi: "Đừng quên bôi kem chống nắng và mang theo thật nhiều nước uống nhé." }
+      ],
+      mcq: [
+        { id: "g6-u5-p2-m1", question: "Where is this announcement given?", options: ["At Ha Long Bay", "At Cuc Phuong National Park", "On Phu Quoc Island", "At Mui Ne"], correctIndex: 1, explanation: "'Welcome to Cuc Phuong National Park!'." },
+        { id: "g6-u5-p2-m2", question: "What mustn't visitors do?", options: ["Take photos", "Drink water", "Feed animals", "Wear hats"], correctIndex: 2, explanation: "'you mustn't pick wild flowers or feed any animals'." },
+        { id: "g6-u5-p2-m3", question: "Where should visitors keep their rubbish during the hike?", options: ["Under a tree", "In their backpack", "On the path", "At the river"], correctIndex: 1, explanation: "'put all your rubbish in your backpack'." }
+      ],
+      gapfill: [
+        { id: "g6-u5-p2-g1", prompt: "Visitors must stay on the marked _____.", answers: ["paths"], explanation: "'stay on the marked paths'." },
+        { id: "g6-u5-p2-g2", prompt: "Visitors mustn't pick wild _____.", answers: ["flowers"], explanation: "'mustn't pick wild flowers'." },
+        { id: "g6-u5-p2-g3", prompt: "Don't forget to put on _____.", answers: ["suncream", "sun cream"], explanation: "'put on suncream'." }
+      ]
+    },
+    "g6-u6": {
+      title: "Bài nghe 2: Chia sẻ về phong tục ngày Tết",
+      audioUrl: "audio/listening/g6-u6-p2.mp3",
+      transcript: [
+        { speaker: "Mai", voice: "en-GB-SoniaNeural", en: "Tet is my favourite time of the year in Viet Nam.", vi: "Tết là khoảng thời gian yêu thích nhất trong năm của mình ở Việt Nam." },
+        { speaker: "Mai", voice: "en-GB-SoniaNeural", en: "A week before Tet, my parents clean the house and buy yellow apricot blossoms.", vi: "Một tuần trước Tết, bố mẹ mình dọn dẹp nhà cửa và mua hoa mai vàng." },
+        { speaker: "Mai", voice: "en-GB-SoniaNeural", en: "On New Year's Eve, we eat a big dinner together and watch fireworks at midnight.", vi: "Vào đêm Giao thừa, cả nhà ăn một bữa tối thịnh soạn cùng nhau và xem pháo hoa lúc nửa đêm." },
+        { speaker: "Mai", voice: "en-GB-SoniaNeural", en: "On the first day of Tet, children wear new clothes and receive lucky money from adults.", vi: "Vào mùng một Tết, trẻ em mặc quần áo mới và nhận tiền lì xì từ người lớn." },
+        { speaker: "Mai", voice: "en-GB-SoniaNeural", en: "People should smile and say nice wishes, and they shouldn't argue or break anything.", vi: "Mọi người nên mỉm cười và nói những lời chúc tốt đẹp, không nên cãi nhau hay làm vỡ đồ." }
+      ],
+      mcq: [
+        { id: "g6-u6-p2-m1", question: "What flowers do Mai's parents buy before Tet?", options: ["Red roses", "Yellow apricot blossoms", "White lilies", "Sunflowers"], correctIndex: 1, explanation: "'buy yellow apricot blossoms'." },
+        { id: "g6-u6-p2-m2", question: "When does Mai's family watch fireworks?", options: ["At 7 p.m.", "At 9 p.m.", "At midnight", "In the morning"], correctIndex: 2, explanation: "'watch fireworks at midnight'." },
+        { id: "g6-u6-p2-m3", question: "What shouldn't people do at Tet?", options: ["Smile", "Wear new clothes", "Visit grandparents", "Argue or break things"], correctIndex: 3, explanation: "'they shouldn't argue or break anything'." }
+      ],
+      gapfill: [
+        { id: "g6-u6-p2-g1", prompt: "Mai's parents clean the house a _____ before Tet.", answers: ["week"], explanation: "'A week before Tet, my parents clean the house'." },
+        { id: "g6-u6-p2-g2", prompt: "Children receive _____ money from adults.", answers: ["lucky"], explanation: "'receive lucky money from adults'." },
+        { id: "g6-u6-p2-g3", prompt: "People should say nice _____ at Tet.", answers: ["wishes"], explanation: "'smile and say nice wishes'." }
+      ]
+    },
+    "g6-u7": {
+      title: "Bài nghe 2: Lịch phát sóng TV cuối tuần",
+      audioUrl: "audio/listening/g6-u7-p2.mp3",
+      transcript: [
+        { speaker: "Announcer", voice: "en-GB-RyanNeural", en: "Good evening, viewers! Here are the best programmes on Channel 3 this Sunday.", vi: "Chào buổi tối quý khán giả! Sau đây là các chương trình hay nhất trên Kênh 3 Chủ nhật này." },
+        { speaker: "Announcer", voice: "en-GB-RyanNeural", en: "At 9 a.m., young viewers can enjoy a funny cartoon called Happy Panda.", vi: "Lúc 9 giờ sáng, các khán giả nhỏ tuổi có thể thưởng thức bộ phim hoạt hình vui nhộn mang tên Gấu Trúc Vui Vẻ." },
+        { speaker: "Announcer", voice: "en-GB-RyanNeural", en: "At 2 p.m., don't miss our educational wildlife documentary about dolphins in the Pacific Ocean.", vi: "Lúc 2 giờ chiều, đừng bỏ lỡ phim tài liệu động vật hoang dã bổ ích về cá heo ở Thái Bình Dương." },
+        { speaker: "Announcer", voice: "en-GB-RyanNeural", en: "At 7:30 p.m., the whole family can watch our live music talent show.", vi: "Lúc 7 giờ 30 tối, cả gia đình có thể xem chương trình tài năng âm nhạc trực tiếp." },
+        { speaker: "Announcer", voice: "en-GB-RyanNeural", en: "Remember to take short breaks so your eyes stay healthy!", vi: "Hãy nhớ nghỉ giải lao ngắn để đôi mắt luôn khỏe mạnh nhé!" }
+      ],
+      mcq: [
+        { id: "g6-u7-p2-m1", question: "Which TV channel is being announced?", options: ["Channel 1", "Channel 2", "Channel 3", "Channel 5"], correctIndex: 2, explanation: "'best programmes on Channel 3 this Sunday'." },
+        { id: "g6-u7-p2-m2", question: "What is the 2 p.m. documentary about?", options: ["Pandas", "Dolphins", "Elephants", "Birds"], correctIndex: 1, explanation: "'wildlife documentary about dolphins in the Pacific Ocean'." },
+        { id: "g6-u7-p2-m3", question: "When is the live music talent show?", options: ["At 9 a.m.", "At 2 p.m.", "At 7:00 p.m.", "At 7:30 p.m."], correctIndex: 3, explanation: "'At 7:30 p.m., the whole family can watch our live music talent show'." }
+      ],
+      gapfill: [
+        { id: "g6-u7-p2-g1", prompt: "Happy Panda is a funny _____ at 9 a.m.", answers: ["cartoon"], explanation: "'a funny cartoon called Happy Panda'." },
+        { id: "g6-u7-p2-g2", prompt: "The wildlife documentary is very _____.", answers: ["educational"], explanation: "'our educational wildlife documentary'." },
+        { id: "g6-u7-p2-g3", prompt: "Viewers should take short _____ to protect their eyes.", answers: ["breaks"], explanation: "'take short breaks so your eyes stay healthy'." }
+      ]
+    },
+    "g6-u8": {
+      title: "Bài nghe 2: Bản tin Ngày hội Thể thao trường",
+      audioUrl: "audio/listening/g6-u8-p2.mp3",
+      transcript: [
+        { speaker: "Reporter", voice: "en-GB-SoniaNeural", en: "Hello from Sunrise School! Yesterday was our annual Sports Day, and it was amazing.", vi: "Xin chào từ Trường Sunrise! Hôm qua là Ngày hội Thể thao thường niên của chúng tôi và thật tuyệt vời." },
+        { speaker: "Reporter", voice: "en-GB-SoniaNeural", en: "More than two hundred students joined races, badminton, and table tennis matches.", vi: "Hơn hai trăm học sinh đã tham gia các cuộc chạy đua, cầu lông và bóng bàn." },
+        { speaker: "Reporter", voice: "en-GB-SoniaNeural", en: "Class 6A won the football final by scoring two goals in the second half.", vi: "Lớp 6A đã giành chiến thắng trận chung kết bóng đá nhờ ghi hai bàn trong hiệp hai." },
+        { speaker: "Reporter", voice: "en-GB-SoniaNeural", en: "Minh from Class 6B came first in the 100-metre running race.", vi: "Bạn Minh lớp 6B đã về nhất ở đường chạy 100 mét." },
+        { speaker: "Reporter", voice: "en-GB-SoniaNeural", en: "Everyone felt tired at the end of the day, but we all had huge smiles.", vi: "Cuối ngày ai cũng thấy mệt nhưng tất cả đều nở nụ cười thật tươi." }
+      ],
+      mcq: [
+        { id: "g6-u8-p2-m1", question: "When was the school's Sports Day?", options: ["Today", "Yesterday", "Last month", "Tomorrow"], correctIndex: 1, explanation: "'Yesterday was our annual Sports Day'." },
+        { id: "g6-u8-p2-m2", question: "Which class won the football final?", options: ["Class 6A", "Class 6B", "Class 6C", "Class 7A"], correctIndex: 0, explanation: "'Class 6A won the football final'." },
+        { id: "g6-u8-p2-m3", question: "What event did Minh win?", options: ["Badminton", "Table tennis", "Swimming", "100-metre running race"], correctIndex: 3, explanation: "'Minh from Class 6B came first in the 100-metre running race'." }
+      ],
+      gapfill: [
+        { id: "g6-u8-p2-g1", prompt: "Over _____ hundred students joined the events.", answers: ["two", "2"], explanation: "'More than two hundred students joined'." },
+        { id: "g6-u8-p2-g2", prompt: "Class 6A scored two _____ in the second half.", answers: ["goals"], explanation: "'scoring two goals in the second half'." },
+        { id: "g6-u8-p2-g3", prompt: "Everyone felt _____ at the end of the day.", answers: ["tired"], explanation: "'Everyone felt tired at the end of the day'." }
+      ]
+    },
+    "g6-u9": {
+      title: "Bài nghe 2: Bưu thiếp âm thanh từ Singapore",
+      audioUrl: "audio/listening/g6-u9-p2.mp3",
+      transcript: [
+        { speaker: "Linh", voice: "en-GB-SoniaNeural", en: "Hi everyone! I am sending this voice postcard from sunny Singapore.", vi: "Chào mọi người! Mình đang gửi bưu thiếp âm thanh này từ Singapore đầy nắng." },
+        { speaker: "Linh", voice: "en-GB-SoniaNeural", en: "This morning, my family visited Merlion Park and took lots of photos by the water.", vi: "Sáng nay, gia đình mình đã thăm Công viên Merlion và chụp rất nhiều ảnh bên bờ nước." },
+        { speaker: "Linh", voice: "en-GB-SoniaNeural", en: "The streets here are super clean, and the public buses are very modern.", vi: "Đường phố ở đây siêu sạch sẽ và xe buýt công cộng rất hiện đại." },
+        { speaker: "Linh", voice: "en-GB-SoniaNeural", en: "For lunch, we tried chicken rice at a local food centre, and it was delicious.", vi: "Bữa trưa chúng mình đã thử cơm gà ở khu ẩm thực địa phương và nó rất ngon." },
+        { speaker: "Linh", voice: "en-GB-SoniaNeural", en: "What an exciting city! I can't wait to show you my souvenirs.", vi: "Thật là một thành phố thú vị! Mình nóng lòng muốn khoe quà lưu niệm với các bạn." }
+      ],
+      mcq: [
+        { id: "g6-u9-p2-m1", question: "Which city is Linh visiting?", options: ["London", "Sydney", "Singapore", "Tokyo"], correctIndex: 2, explanation: "'sending this voice postcard from sunny Singapore'." },
+        { id: "g6-u9-p2-m2", question: "What did Linh's family eat for lunch?", options: ["Noodles", "Chicken rice", "Pizza", "Seafood soup"], correctIndex: 1, explanation: "'For lunch, we tried chicken rice'." },
+        { id: "g6-u9-p2-m3", question: "How does Linh describe the streets?", options: ["Narrow", "Noisy", "Super clean", "Old"], correctIndex: 2, explanation: "'The streets here are super clean'." }
+      ],
+      gapfill: [
+        { id: "g6-u9-p2-g1", prompt: "Linh visited _____ Park this morning.", answers: ["merlion"], explanation: "'my family visited Merlion Park'." },
+        { id: "g6-u9-p2-g2", prompt: "The public buses are very _____.", answers: ["modern"], explanation: "'the public buses are very modern'." },
+        { id: "g6-u9-p2-g3", prompt: "Linh wants to show her friends her _____.", answers: ["souvenirs"], explanation: "'show you my souvenirs'." }
+      ]
+    },
+    "g6-u10": {
+      title: "Bài nghe 2: Ngôi nhà mơ ước năm 2050",
+      audioUrl: "audio/listening/g6-u10-p2.mp3",
+      transcript: [
+        { speaker: "Khang", voice: "en-GB-RyanNeural", en: "In 2050, I think I will live in a smart solar house by the sea.", vi: "Vào năm 2050, mình nghĩ mình sẽ sống trong một ngôi nhà năng lượng mặt trời thông minh bên bờ biển." },
+        { speaker: "Khang", voice: "en-GB-RyanNeural", en: "There will be solar panels on the roof to produce clean electricity all day.", vi: "Sẽ có các tấm pin mặt trời trên mái để tạo ra điện sạch suốt cả ngày." },
+        { speaker: "Khang", voice: "en-GB-RyanNeural", en: "Inside, a smart fridge will order fresh fruit automatically when it is empty.", vi: "Bên trong, một chiếc tủ lạnh thông minh sẽ tự động đặt trái cây tươi khi hết." },
+        { speaker: "Khang", voice: "en-GB-RyanNeural", en: "I might also have a super smart TV that connects to friends around the world.", vi: "Mình cũng có thể có một chiếc ti vi siêu thông minh kết nối với bạn bè khắp thế giới." },
+        { speaker: "Khang", voice: "en-GB-RyanNeural", en: "Outside, there will be a green garden where I can grow vegetables.", vi: "Bên ngoài sẽ có một khu vườn xanh nơi mình có thể trồng rau." }
+      ],
+      mcq: [
+        { id: "g6-u10-p2-m1", question: "Where will Khang's future house be?", options: ["In the mountains", "By the sea", "On the Moon", "Underground"], correctIndex: 1, explanation: "'live in a smart solar house by the sea'." },
+        { id: "g6-u10-p2-m2", question: "What will produce clean electricity?", options: ["Windmills", "Solar panels on the roof", "A robot", "Ocean waves"], correctIndex: 1, explanation: "'solar panels on the roof to produce clean electricity'." },
+        { id: "g6-u10-p2-m3", question: "What will the smart fridge do automatically?", options: ["Cook dinner", "Wash dishes", "Order fresh fruit", "Play music"], correctIndex: 2, explanation: "'a smart fridge will order fresh fruit automatically'." }
+      ],
+      gapfill: [
+        { id: "g6-u10-p2-g1", prompt: "Khang is talking about his house in _____.", answers: ["2050"], explanation: "'In 2050, I think I will live...'." },
+        { id: "g6-u10-p2-g2", prompt: "His super smart _____ will connect to friends worldwide.", answers: ["tv", "television"], explanation: "'a super smart TV that connects to friends around the world'." },
+        { id: "g6-u10-p2-g3", prompt: "He will grow _____ in his green garden.", answers: ["vegetables"], explanation: "'where I can grow vegetables'." }
+      ]
+    },
+    "g6-u11": {
+      title: "Bài nghe 2: Thông báo Ngày Thứ Bảy Xanh",
+      audioUrl: "audio/listening/g6-u11-p2.mp3",
+      transcript: [
+        { speaker: "Club Leader", voice: "en-GB-SoniaNeural", en: "Hello Green Club members! This Saturday is our school's Green Day.", vi: "Xin chào các thành viên Câu lạc bộ Xanh! Thứ Bảy này là Ngày Xanh của trường mình." },
+        { speaker: "Club Leader", voice: "en-GB-SoniaNeural", en: "At 8 a.m., we will collect old newspapers, glass bottles, and plastic cans in the school yard.", vi: "Lúc 8 giờ sáng, chúng ta sẽ thu gom báo cũ, chai thủy tinh và lon nhựa ở sân trường." },
+        { speaker: "Club Leader", voice: "en-GB-SoniaNeural", en: "If you bring ten plastic bottles, you will receive a small green plant for your desk.", vi: "Nếu bạn mang mười chai nhựa, bạn sẽ nhận được một chậu cây xanh nhỏ để bàn." },
+        { speaker: "Club Leader", voice: "en-GB-SoniaNeural", en: "We will also swap old storybooks and school bags so nothing goes to waste.", vi: "Chúng ta cũng sẽ trao đổi truyện cũ và cặp sách để không có gì bị lãng phí." },
+        { speaker: "Club Leader", voice: "en-GB-SoniaNeural", en: "Remember to bring your reusable water bottle instead of buying plastic ones!", vi: "Hãy nhớ mang theo bình nước tái sử dụng thay vì mua chai nhựa nhé!" }
+      ],
+      mcq: [
+        { id: "g6-u11-p2-m1", question: "What time does Green Day start on Saturday?", options: ["At 7 a.m.", "At 8 a.m.", "At 9 a.m.", "At 10 a.m."], correctIndex: 1, explanation: "'At 8 a.m., we will collect old newspapers...'." },
+        { id: "g6-u11-p2-m2", question: "What will you get if you bring ten plastic bottles?", options: ["A new book", "A cloth bag", "A small green plant", "A pen"], correctIndex: 2, explanation: "'you will receive a small green plant for your desk'." },
+        { id: "g6-u11-p2-m3", question: "What will students swap?", options: ["Old phones", "Old storybooks and school bags", "Bicycles", "Shoes"], correctIndex: 1, explanation: "'swap old storybooks and school bags'." }
+      ],
+      gapfill: [
+        { id: "g6-u11-p2-g1", prompt: "They will collect items in the school _____.", answers: ["yard"], explanation: "'in the school yard'." },
+        { id: "g6-u11-p2-g2", prompt: "Bring _____ plastic bottles to get a plant.", answers: ["ten", "10"], explanation: "'If you bring ten plastic bottles'." },
+        { id: "g6-u11-p2-g3", prompt: "Members should bring a _____ water bottle.", answers: ["reusable"], explanation: "'bring your reusable water bottle'." }
+      ]
+    },
+    "g6-u12": {
+      title: "Bài nghe 2: Giới thiệu triển lãm Rô bốt Quốc tế",
+      audioUrl: "audio/listening/g6-u12-p2.mp3",
+      transcript: [
+        { speaker: "Host", voice: "en-GB-RyanNeural", en: "Welcome to the International Robot Show! Let me introduce our three star robots today.", vi: "Chào mừng đến với Triển lãm Rô bốt Quốc tế! Hãy để tôi giới thiệu ba rô bốt ngôi sao hôm nay." },
+        { speaker: "Host", voice: "en-GB-RyanNeural", en: "First is Maxi, the strongest worker robot; it can lift heavy boxes up to 100 kilograms.", vi: "Đầu tiên là Maxi, rô bốt công nhân khỏe nhất; nó có thể nâng những thùng hàng nặng tới 100 ki-lô-gam." },
+        { speaker: "Host", voice: "en-GB-RyanNeural", en: "Next is Bella, the smartest home robot; it can cook meals, iron clothes, and speak five languages.", vi: "Tiếp theo là Bella, rô bốt gia đình thông minh nhất; nó có thể nấu ăn, là quần áo và nói năm thứ tiếng." },
+        { speaker: "Host", voice: "en-GB-RyanNeural", en: "Finally, meet Pico, the smallest doctor robot that helps check patients' temperatures.", vi: "Cuối cùng, hãy gặp Pico, rô bốt bác sĩ nhỏ nhất giúp kiểm tra nhiệt độ bệnh nhân." },
+        { speaker: "Host", voice: "en-GB-RyanNeural", en: "You can test all three robots in Hall B from 10 a.m. to 4 p.m.", vi: "Các bạn có thể trải nghiệm cả ba rô bốt tại Sảnh B từ 10 giờ sáng đến 4 giờ chiều." }
+      ],
+      mcq: [
+        { id: "g6-u12-p2-m1", question: "Which robot is the strongest?", options: ["Maxi", "Bella", "Pico", "Robo-X"], correctIndex: 0, explanation: "'Maxi, the strongest worker robot'." },
+        { id: "g6-u12-p2-m2", question: "How many languages can Bella speak?", options: ["Three", "Four", "Five", "Six"], correctIndex: 2, explanation: "'Bella ... can cook meals, iron clothes, and speak five languages'." },
+        { id: "g6-u12-p2-m3", question: "Where can visitors test the robots?", options: ["In Hall A", "In Hall B", "In Hall C", "In the garden"], correctIndex: 1, explanation: "'test all three robots in Hall B'." }
+      ],
+      gapfill: [
+        { id: "g6-u12-p2-g1", prompt: "Maxi can lift boxes up to _____ kilograms.", answers: ["100", "one hundred", "a hundred"], explanation: "'up to 100 kilograms'." },
+        { id: "g6-u12-p2-g2", prompt: "Pico is the _____ doctor robot.", answers: ["smallest"], explanation: "'Pico, the smallest doctor robot'." },
+        { id: "g6-u12-p2-g3", prompt: "Visitors can test the robots from 10 a.m. to _____ p.m.", answers: ["4", "four"], explanation: "'from 10 a.m. to 4 p.m.'." }
+      ]
+    }
+  };
+
+  Object.keys(PART2_DATA).forEach(function (k) {
+    if (LISTENING_DATA[k]) {
+      LISTENING_DATA[k].part2 = PART2_DATA[k];
+    }
+  });
+
   global.LISTENING_DATA = Object.assign(global.LISTENING_DATA || {}, LISTENING_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

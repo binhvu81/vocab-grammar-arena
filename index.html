@@ -6,13 +6,13 @@
   <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
 
   <!-- PWA Manifest & Mobile Web App Meta -->
-  <link rel="manifest" href="manifest.json?v=6.9.1" />
+  <link rel="manifest" href="manifest.json?v=7.0.0" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="TA Thầy Bình" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png?v=6.9.1" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=6.9.1" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=7.0.0" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=7.0.0" />
 
   <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
   <script>
@@ -778,16 +778,62 @@
                 </div>
                 <div class="min-w-0 pr-5">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-black text-[15px] sm:text-base text-slate-900 leading-snug">6. Luyện nghe hiểu</span>
-                    <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-black uppercase tracking-wide">MỚI</span>
+                    <span id="listening-cta-title" class="font-black text-[15px] sm:text-base text-slate-900 leading-snug">6. Luyện nghe hiểu</span>
+                    <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] font-black uppercase tracking-wide">2 PHẦN</span>
                   </div>
-                  <div class="text-[11px] sm:text-xs font-bold text-slate-500 leading-snug">Hội thoại • Trắc nghiệm &amp; Điền từ (8 câu)</div>
+                  <div class="text-[11px] sm:text-xs font-bold text-slate-500 leading-snug">Hội thoại &amp; Độc thoại • Chế độ Luyện tập / Phòng thi</div>
                 </div>
               </div>
               <span class="shrink-0 w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center" aria-hidden="true">
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </span>
               <span data-done-badge="listening" class="hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-black flex items-center justify-center shadow-xs" title="Đã hoàn thành">✓</span>
+            </button>
+          </div>
+
+          <!-- 7. Luyện đọc hiểu (Reading: Cloze Test + Reading Comprehension) -->
+          <div id="reading-cta-wrap" class="hidden">
+            <button id="btn-start-reading" type="button" data-mode="reading"
+              class="btn-game relative w-full text-left py-3 px-3.5 sm:p-4 min-h-[56px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 bg-white hover:bg-teal-50/70 border-teal-200 transition-all flex items-center justify-between gap-3 shadow-xs">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 pr-5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="reading-cta-title" class="font-black text-[15px] sm:text-base text-slate-900 leading-snug">7. Luyện đọc hiểu</span>
+                    <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-700 text-[10px] font-black uppercase tracking-wide">MỚI</span>
+                  </div>
+                  <div class="text-[11px] sm:text-xs font-bold text-slate-500 leading-snug">Đọc điền từ &amp; Đọc hiểu dẫn chứng (10 câu)</div>
+                </div>
+              </div>
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center" aria-hidden="true">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </span>
+              <span data-done-badge="reading" class="hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-black flex items-center justify-center shadow-xs" title="Đã hoàn thành">✓</span>
+            </button>
+          </div>
+
+          <!-- 8. Tự luận Ngữ pháp mở rộng (Grammar Pro: 4 dạng thi THCS) -->
+          <div id="grammar-pro-cta-wrap" class="hidden">
+            <button id="btn-start-grammar-pro" type="button" data-mode="grammar-pro"
+              class="btn-game relative w-full text-left py-3 px-3.5 sm:p-4 min-h-[56px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 bg-white hover:bg-violet-50/70 border-violet-200 transition-all flex items-center justify-between gap-3 shadow-xs">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0" aria-hidden="true">
+                  <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 pr-5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="grammar-pro-cta-title" class="font-black text-[15px] sm:text-base text-slate-900 leading-snug">8. Tự luận Ngữ pháp</span>
+                    <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[10px] font-black uppercase tracking-wide">MỚI</span>
+                  </div>
+                  <div class="text-[11px] sm:text-xs font-bold text-slate-500 leading-snug">Chia động từ • Word Form • Sửa lỗi • Viết lại câu (15 câu)</div>
+                </div>
+              </div>
+              <span class="shrink-0 w-8 h-8 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center" aria-hidden="true">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </span>
+              <span data-done-badge="grammar-pro" class="hidden absolute top-2 right-2 w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-black flex items-center justify-center shadow-xs" title="Đã hoàn thành">✓</span>
             </button>
           </div>
 
@@ -1050,8 +1096,33 @@
         </div>
       </div>
 
+      <!-- Tab chuyển Bài nghe 1 / Bài nghe 2 (tự hiện khi Unit có part2) -->
+      <div id="ls-part-tabs" class="hidden flex items-center gap-2">
+        <button id="ls-tab-part1" type="button" class="btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-sky-600 text-white border-sky-700">
+          🎧 Bài nghe 1 (Hội thoại)
+        </button>
+        <button id="ls-tab-part2" type="button" class="btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-white text-slate-700 border-slate-200">
+          📢 Bài nghe 2 (Độc thoại)
+        </button>
+      </div>
+
       <!-- Thanh phát âm thanh ghim cố định -->
       <div class="sticky top-0 z-20 card-base bg-white/95 backdrop-blur-sm rounded-2xl p-3 sm:p-4 shadow-md border-2 border-sky-200 space-y-2.5">
+        <!-- Chuyển chế độ Luyện tập / Phòng thi (2 lượt) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-100">
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+            <button id="ls-mode-practice" type="button" class="px-2.5 py-1 rounded-lg font-black text-xs bg-sky-600 text-white shadow-xs transition">
+              Luyện tập
+            </button>
+            <button id="ls-mode-exam" type="button" class="px-2.5 py-1 rounded-lg font-extrabold text-xs text-slate-600 hover:bg-white transition">
+              Phòng thi (2 lượt)
+            </button>
+          </div>
+          <span id="ls-exam-badge" class="hidden px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-xs font-black">
+            Lượt nghe: 0/2
+          </span>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-2">
           <button id="ls-btn-play" type="button"
             class="btn-game inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] rounded-xl bg-sky-600 hover:bg-sky-500 text-white border-b-4 border-sky-800 font-black text-sm shadow-sm">
@@ -1085,7 +1156,7 @@
       <div class="space-y-2.5">
         <div class="flex items-center gap-2 px-1">
           <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-black text-xs">Phần 1</span>
-          <h3 class="font-black text-sm sm:text-base text-slate-900">Nghe và chọn đáp án đúng (4 câu)</h3>
+          <h3 id="ls-mcq-heading" class="font-black text-sm sm:text-base text-slate-900">Nghe và chọn đáp án đúng (4 câu)</h3>
         </div>
         <div id="ls-mcq-list" class="space-y-2.5"></div>
       </div>
@@ -1094,7 +1165,7 @@
       <div class="space-y-2.5">
         <div class="flex items-center gap-2 px-1">
           <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-black text-xs">Phần 2</span>
-          <h3 class="font-black text-sm sm:text-base text-slate-900">Điền 1 từ hoặc con số vào chỗ trống (4 câu)</h3>
+          <h3 id="ls-gap-heading" class="font-black text-sm sm:text-base text-slate-900">Điền 1 từ hoặc con số vào chỗ trống (4 câu)</h3>
         </div>
         <div id="ls-gap-list" class="space-y-2.5"></div>
       </div>
@@ -1128,6 +1199,115 @@
           <div class="font-black text-sm text-indigo-900">📜 Lời thoại &amp; Dịch tiếng Việt</div>
           <div id="ls-transcript-list" class="space-y-2"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 6: LUYỆN ĐỌC HIỂU (READING) ==================== -->
+    <section id="screen-reading" class="hidden max-w-5xl mx-auto space-y-4 pb-8">
+      <div class="flex items-center justify-between gap-2">
+        <button id="rd-btn-back" type="button"
+          class="btn-game inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 text-slate-700 border-2 border-slate-200 font-black text-xs sm:text-sm shadow-sm">
+          <span>←</span>
+          <span>Sảnh chờ</span>
+        </button>
+        <div class="text-right min-w-0">
+          <div id="rd-unit-title" class="font-black text-sm sm:text-base text-slate-900 truncate">Luyện đọc hiểu</div>
+          <div id="rd-unit-subtitle" class="text-[11px] sm:text-xs font-bold text-slate-500 truncate">Cloze Test &amp; Reading Comprehension • 10 câu</div>
+        </div>
+      </div>
+
+      <!-- Tab chuyển Part 1 / Part 2 -->
+      <div class="flex items-center gap-2">
+        <button id="rd-tab-part1" type="button" class="btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-teal-600 text-white border-teal-700">
+          📝 Part 1: Cloze Test (5 câu)
+        </button>
+        <button id="rd-tab-part2" type="button" class="btn-game flex-1 py-2.5 px-3 min-h-[44px] rounded-xl border-2 font-black text-xs sm:text-sm bg-white text-slate-700 border-slate-200">
+          📖 Part 2: Đọc hiểu (5 câu)
+        </button>
+      </div>
+
+      <!-- Thanh ghim thu gọn/mở rộng bài đọc cho Mobile -->
+      <div class="lg:hidden sticky top-0 z-20 flex justify-end">
+        <button id="rd-btn-toggle-passage" type="button"
+          class="btn-game px-3.5 py-2 min-h-[44px] rounded-xl bg-teal-50/95 backdrop-blur-sm text-teal-800 border-2 border-teal-200 font-black text-xs shadow-sm">
+          📖 Thu gọn bài đọc
+        </button>
+      </div>
+
+      <div id="rd-result-banner" class="hidden"></div>
+
+      <!-- Split-screen trên Desktop (lg:grid lg:grid-cols-12 lg:gap-5) -->
+      <div class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 items-start">
+        <div id="rd-passage-card" class="lg:col-span-6 lg:sticky lg:top-20 lg:max-h-[75vh] overflow-y-auto card-base bg-white rounded-2xl p-4 sm:p-5 border-2 border-teal-200 shadow-sm space-y-3">
+          <div id="rd-passage-title" class="font-black text-sm sm:text-base text-teal-900 border-b border-teal-100 pb-2">Bài đọc</div>
+          <div id="rd-passage-content" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <div id="rd-questions-list" class="space-y-3"></div>
+
+          <div id="rd-submit-wrap" class="pt-1">
+            <button id="rd-btn-submit" type="button"
+              class="btn-game w-full py-3.5 px-5 min-h-[52px] rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white border-2 border-emerald-700 border-b-4 font-black text-base shadow-md">
+              ✅ Nộp bài &amp; Chấm điểm (10 câu)
+            </button>
+          </div>
+
+          <div id="rd-post-actions" class="hidden flex flex-wrap items-center gap-2.5">
+            <button id="rd-btn-retry" type="button"
+              class="btn-game flex-1 py-3 px-4 min-h-[48px] rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 border-b-4 font-black text-sm">
+              🔄 Làm lại
+            </button>
+            <button id="rd-btn-lobby" type="button"
+              class="btn-game flex-1 py-3 px-4 min-h-[48px] rounded-2xl bg-slate-800 hover:bg-slate-700 text-white border-2 border-slate-900 border-b-4 font-black text-sm">
+              🏠 Về Sảnh chờ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN HÌNH 7: TỰ LUẬN NGỮ PHÁP MỞ RỘNG (GRAMMAR PRO) ==================== -->
+    <section id="screen-grammar-pro" class="hidden max-w-3xl mx-auto space-y-4 pb-8">
+      <div class="flex items-center justify-between gap-2">
+        <button id="gp-btn-back" type="button"
+          class="btn-game inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 text-slate-700 border-2 border-slate-200 font-black text-xs sm:text-sm shadow-sm">
+          <span>←</span>
+          <span>Sảnh chờ</span>
+        </button>
+        <div class="text-right min-w-0">
+          <div id="gp-unit-title" class="font-black text-sm sm:text-base text-slate-900 truncate">Tự luận Ngữ pháp</div>
+          <div id="gp-unit-subtitle" class="text-[11px] sm:text-xs font-bold text-slate-500 truncate">4 dạng tự luận chuẩn đề thi THCS • 15 câu</div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc nhanh theo dạng bài -->
+      <div id="gp-filter-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
+
+      <div id="gp-result-banner" class="hidden"></div>
+
+      <div id="gp-items-list" class="space-y-3"></div>
+
+      <div id="gp-submit-wrap" class="pt-1">
+        <button id="gp-btn-submit" type="button"
+          class="btn-game w-full py-3.5 px-5 min-h-[52px] rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white border-2 border-indigo-800 border-b-4 font-black text-base shadow-md">
+          ✅ Nộp bài &amp; Chấm điểm
+        </button>
+      </div>
+
+      <div id="gp-post-actions" class="hidden flex flex-wrap items-center gap-2.5">
+        <button id="gp-btn-retry-wrong" type="button"
+          class="hidden btn-game flex-1 min-w-[180px] py-3 px-4 min-h-[48px] rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 border-b-4 font-black text-sm">
+          🔄 Làm lại các câu sai
+        </button>
+        <button id="gp-btn-retry-all" type="button"
+          class="btn-game py-3 px-4 min-h-[48px] rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 border-b-4 font-black text-sm">
+          🔁 Làm lại toàn bộ
+        </button>
+        <button id="gp-btn-lobby" type="button"
+          class="btn-game py-3 px-4 min-h-[48px] rounded-2xl bg-slate-800 hover:bg-slate-700 text-white border-2 border-slate-900 border-b-4 font-black text-sm">
+          🏠 Về Sảnh chờ
+        </button>
       </div>
     </section>
 
@@ -1231,6 +1411,8 @@
             <option value="all">Tất cả Chế độ</option>
             <option value="mixed-lesson">Kiểm tra Unit</option>
             <option value="listening">Luyện nghe hiểu</option>
+            <option value="reading">Luyện đọc hiểu</option>
+            <option value="grammar-pro">Tự luận Ngữ pháp</option>
             <option value="speed-match">Speed Match</option>
             <option value="audio-spelling">Nghe &amp; Ghép từ</option>
             <option value="grammar-ninja">Grammar Ninja</option>
@@ -1523,6 +1705,8 @@
                 <option value="all">Tất cả Chế độ</option>
                 <option value="mixed-lesson">Kiểm tra Unit</option>
                 <option value="listening">Luyện nghe hiểu</option>
+            <option value="reading">Luyện đọc hiểu</option>
+            <option value="grammar-pro">Tự luận Ngữ pháp</option>
                 <option value="speed-match">Speed Match</option>
                 <option value="audio-spelling">Nghe &amp; Ghép từ</option>
                 <option value="grammar-ninja">Grammar Ninja</option>
@@ -1940,20 +2124,30 @@
   </div>
 
   <!-- Dữ liệu tách biệt theo 4 Khối lớp & Các module xử lý -->
-  <script src="data.js?v=6.9.1"></script>
-  <script src="data-6.js?v=6.9.1"></script>
-  <script src="data-7.js?v=6.9.1"></script>
-  <script src="data-8.js?v=6.9.1"></script>
-  <script src="data-9.js?v=6.9.1"></script>
-  <script src="data-listening-6.js?v=6.9.1"></script>
-  <script src="data-listening-7.js?v=6.9.1"></script>
-  <script src="data-listening-8.js?v=6.9.1"></script>
-  <script src="data-listening-9.js?v=6.9.1"></script>
-  <script src="supabase-client.js?v=6.9.1"></script>
-  <script src="export-sheet.js?v=6.9.1"></script>
-  <script src="flashcards.js?v=6.9.1"></script>
-  <script src="grammar-guide.js?v=6.9.1"></script>
-  <script src="listening.js?v=6.9.1"></script>
-  <script src="app.js?v=6.9.1"></script>
+  <script src="data.js?v=7.0.0"></script>
+  <script src="data-6.js?v=7.0.0"></script>
+  <script src="data-7.js?v=7.0.0"></script>
+  <script src="data-8.js?v=7.0.0"></script>
+  <script src="data-9.js?v=7.0.0"></script>
+  <script src="data-listening-6.js?v=7.0.0"></script>
+  <script src="data-listening-7.js?v=7.0.0"></script>
+  <script src="data-listening-8.js?v=7.0.0"></script>
+  <script src="data-listening-9.js?v=7.0.0"></script>
+  <script src="data-reading-6.js?v=7.0.0"></script>
+  <script src="data-reading-7.js?v=7.0.0"></script>
+  <script src="data-reading-8.js?v=7.0.0"></script>
+  <script src="data-reading-9.js?v=7.0.0"></script>
+  <script src="data-grammar-pro-6.js?v=7.0.0"></script>
+  <script src="data-grammar-pro-7.js?v=7.0.0"></script>
+  <script src="data-grammar-pro-8.js?v=7.0.0"></script>
+  <script src="data-grammar-pro-9.js?v=7.0.0"></script>
+  <script src="supabase-client.js?v=7.0.0"></script>
+  <script src="export-sheet.js?v=7.0.0"></script>
+  <script src="flashcards.js?v=7.0.0"></script>
+  <script src="grammar-guide.js?v=7.0.0"></script>
+  <script src="listening.js?v=7.0.0"></script>
+  <script src="reading.js?v=7.0.0"></script>
+  <script src="grammar-pro.js?v=7.0.0"></script>
+  <script src="app.js?v=7.0.0"></script>
 </body>
 </html>

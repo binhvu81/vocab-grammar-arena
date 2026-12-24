@@ -20,7 +20,7 @@
    * 1. CONFIG, UTILS, HASH, TOKENIZER & SANITIZER
    * -------------------------------------------------------------------------- */
   const ROSTER_SHEET_API_URL =
-    "https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuosNtsY767JUbOVEWcs_lfNeeuTlqssrMdJ0tL0AYrBwuszYSP5x10y9dWb6tvGDFmDowKnLz_cJa2RZmWOFqJeRTrAcYa74SM_LOo70tIIODnRXmy43RH1bNKctG7ODalV_DvZY_Br8-Jt_QSmLOB2JZiAvFJK9jaWLaFgBxxhkq6SZXiqfECQ_v_n4JjeKzMkKw7jZhP9ITkUqXgBbu3CDPZGUI38dCKhtvqo_LfPPFHfot1GUlcK8TtDJNg2KULZR2RLj0kg2cE0iLQK92XJaujlXA&lib=MFvVjC3E2sdLVOmV119T-bhz2aiC72MHv";
+    "https://script.google.com/macros/library/d/1bfrHBkuga3HqoL73ak0LKOwKPJ1VWht_XgLH-j8MbsRZx1tJwYfTprBS/3";
 
   const DEFAULT_ROSTER_CLASSES = [
     "Trảng Dài - 6A",
@@ -458,6 +458,16 @@
       name: "Luyện nghe hiểu",
       shortName: "Nghe hiểu",
       badgeClass: "bg-sky-100 text-sky-700"
+    },
+    "reading": {
+      name: "Luyện đọc hiểu",
+      shortName: "Đọc hiểu",
+      badgeClass: "bg-teal-100 text-teal-800"
+    },
+    "grammar-pro": {
+      name: "Tự luận Ngữ pháp",
+      shortName: "Tự luận NP",
+      badgeClass: "bg-violet-100 text-violet-800"
     },
     "speed-match": {
       name: "Speed Match",
@@ -1908,6 +1918,8 @@
     screenResult: document.getElementById("screen-result"),
     screenOralCheck: document.getElementById("screen-oral-check"),
     screenListening: document.getElementById("screen-listening"),
+    screenReading: document.getElementById("screen-reading"),
+    screenGrammarPro: document.getElementById("screen-grammar-pro"),
 
     lobbyNotice: document.getElementById("lobby-notice"),
     lobbyNoticeIcon: document.getElementById("lobby-notice-icon"),
@@ -1948,6 +1960,13 @@
     unitPathTrack: document.getElementById("unit-path-track"),
     listeningCtaWrap: document.getElementById("listening-cta-wrap"),
     btnStartListening: document.getElementById("btn-start-listening"),
+    listeningCtaTitle: document.getElementById("listening-cta-title"),
+    readingCtaWrap: document.getElementById("reading-cta-wrap"),
+    btnStartReading: document.getElementById("btn-start-reading"),
+    readingCtaTitle: document.getElementById("reading-cta-title"),
+    grammarProCtaWrap: document.getElementById("grammar-pro-cta-wrap"),
+    btnStartGrammarPro: document.getElementById("btn-start-grammar-pro"),
+    grammarProCtaTitle: document.getElementById("grammar-pro-cta-title"),
     mixedLessonCtaWrap: document.getElementById("mixed-lesson-cta-wrap"),
     btnStartMixedLesson: document.getElementById("btn-start-mixed-lesson"),
     mixedLessonTitle: document.getElementById("mixed-lesson-title"),
@@ -2470,6 +2489,12 @@
     }
     if (dom.screenListening) {
       dom.screenListening.classList.toggle("hidden", target !== "listening");
+    }
+    if (dom.screenReading) {
+      dom.screenReading.classList.toggle("hidden", target !== "reading");
+    }
+    if (dom.screenGrammarPro) {
+      dom.screenGrammarPro.classList.toggle("hidden", target !== "grammar-pro");
     }
     if (target === "lobby") {
       renderDailyQuestAndStreak();
@@ -3137,7 +3162,12 @@
       dq.grammarDone = true;
     } else if (mode === "speed-match" || mode === "audio-spelling" || mode === "listening") {
       dq.vocabDone = true;
-    } else if (mode === "grammar-ninja" || mode === "sentence-builder") {
+    } else if (
+      mode === "grammar-ninja" ||
+      mode === "sentence-builder" ||
+      mode === "reading" ||
+      mode === "grammar-pro"
+    ) {
       dq.grammarDone = true;
     }
     saveDailyQuest(dq);
@@ -3648,13 +3678,41 @@
         window.LISTENING_DATA &&
         Object.prototype.hasOwnProperty.call(window.LISTENING_DATA, unit.id)
     );
+    const hasReading = Boolean(
+      unit &&
+        window.READING_DATA &&
+        Object.prototype.hasOwnProperty.call(window.READING_DATA, unit.id)
+    );
+    const hasGrammarPro = Boolean(
+      unit &&
+        window.GRAMMAR_PRO_DATA &&
+        Object.prototype.hasOwnProperty.call(window.GRAMMAR_PRO_DATA, unit.id)
+    );
+
+    let nextNum = 6;
     if (dom.listeningCtaWrap) {
       dom.listeningCtaWrap.classList.toggle("hidden", !hasListening);
+      if (hasListening) {
+        if (dom.listeningCtaTitle) dom.listeningCtaTitle.textContent = `${nextNum}. Luyện nghe hiểu`;
+        nextNum += 1;
+      }
+    }
+    if (dom.readingCtaWrap) {
+      dom.readingCtaWrap.classList.toggle("hidden", !hasReading);
+      if (hasReading) {
+        if (dom.readingCtaTitle) dom.readingCtaTitle.textContent = `${nextNum}. Luyện đọc hiểu`;
+        nextNum += 1;
+      }
+    }
+    if (dom.grammarProCtaWrap) {
+      dom.grammarProCtaWrap.classList.toggle("hidden", !hasGrammarPro);
+      if (hasGrammarPro) {
+        if (dom.grammarProCtaTitle) dom.grammarProCtaTitle.textContent = `${nextNum}. Tự luận Ngữ pháp`;
+        nextNum += 1;
+      }
     }
     if (dom.mixedLessonTitle) {
-      dom.mixedLessonTitle.textContent = hasListening
-        ? "7. Kiểm tra Unit (Trộn 12 câu)"
-        : "6. Kiểm tra Unit (Trộn 12 câu)";
+      dom.mixedLessonTitle.textContent = `${nextNum}. Kiểm tra Unit (Trộn 12 câu)`;
     }
   }
 
@@ -9524,6 +9582,111 @@
       renderUnitPathBar();
     });
 
+    const ensurePlayerNameBeforeSkill = () => {
+      const rawInput = state.isEditingName
+        ? dom.inputPlayerName.value
+        : (state.playerName || dom.inputPlayerName.value);
+      const name = normalizeStudentName(rawInput);
+      if (!name) {
+        state.isEditingName = true;
+        renderPlayerNameUI();
+        dom.nameError.classList.remove("hidden");
+        if (dom.inputPlayerName) {
+          dom.inputPlayerName.classList.add("animate-shake", "border-rose-500", "ring-4", "ring-rose-100");
+          dom.inputPlayerName.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => dom.inputPlayerName.focus(), 180);
+          setTimeout(() => dom.inputPlayerName.classList.remove("animate-shake"), 450);
+        }
+        showGlobalToast("Con hãy chọn hoặc nhập Họ tên & Lớp trước nhé!");
+        sound.playWrong();
+        return false;
+      }
+      dom.nameError.classList.add("hidden");
+      if (dom.inputPlayerName) {
+        dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
+        dom.inputPlayerName.value = name;
+      }
+      state.playerName = name;
+      if (!state.playerClass) {
+        state.playerClass = parseNameAndClass(name).className || "";
+      }
+      state.isEditingName = false;
+      safeStorageSet(STORAGE_KEYS.PLAYER_NAME, name);
+      renderPlayerNameUI();
+      syncStreakFromCloud();
+      return true;
+    };
+
+    const handleSkillCompletion = ({ unitId, grade, mode, score, accuracy, total, elapsedSec }) => {
+      if (accuracy >= 50) {
+        if (mode === "listening") unitPath.markStageDone(unitId, "spelling");
+        if (mode === "reading" || mode === "grammar-pro") unitPath.markStageDone(unitId, "grammar");
+        markActivityDone(unitId, mode);
+      }
+      if (accuracy >= 80) {
+        triggerConfettiBurst();
+      }
+      recordGameCompletionProgress({ mode, grade });
+      const stNow = loadStreakState();
+      postPracticeLogToSheet({
+        student_id: state.studentId,
+        student_name: state.playerName,
+        grade,
+        class_name: state.playerClass,
+        unit: unitId,
+        mode,
+        score,
+        total: Number(total) || 0,
+        streak: stNow.current_streak
+      });
+
+      const lbResult = leaderboard.addEntry({
+        name: state.playerName,
+        avatar: state.playerAvatar,
+        grade,
+        unitId,
+        mode,
+        score,
+        accuracy,
+        timeSec: elapsedSec
+      });
+      const localEntryId = lbResult?.entry?.id || `local-${Date.now()}`;
+
+      const sb = window.VGASupabase;
+      if (sb && typeof sb.submitLeaderboardEntry === "function") {
+        sb.submitLeaderboardEntry({
+          student_name: state.playerName,
+          class_name: state.playerClass || null,
+          avatar: state.playerAvatar,
+          grade: String(grade),
+          unit: String(unitId),
+          mode,
+          score,
+          accuracy,
+          time_seconds: elapsedSec
+        })
+          .then((submitRes) => {
+            if (typeof sb.pushRecordToGoogleSheets === "function") {
+              const sheetRow = buildSheetRowPayload({
+                id: submitRes?.id || localEntryId,
+                createdAt: submitRes?.created_at || Date.now(),
+                student_name: state.playerName,
+                class_name: state.playerClass || "",
+                avatar: state.playerAvatar,
+                grade: String(grade),
+                unit: String(unitId),
+                mode,
+                score,
+                accuracy,
+                time_seconds: elapsedSec
+              });
+              sb.pushRecordToGoogleSheets(sheetRow).catch(() => {});
+            }
+          })
+          .catch(() => {});
+      }
+    };
+
     if (dom.btnStartListening) {
       dom.btnStartListening.addEventListener("click", () => {
         const unit = getSelectedUnit();
@@ -9533,31 +9696,7 @@
           showGlobalToast("Unit này chưa có bài Luyện nghe hiểu!");
           return;
         }
-        const rawInput = state.isEditingName
-          ? dom.inputPlayerName.value
-          : (state.playerName || dom.inputPlayerName.value);
-        const name = normalizeStudentName(rawInput);
-        if (!name) {
-          state.isEditingName = true;
-          renderPlayerNameUI();
-          dom.nameError.classList.remove("hidden");
-          dom.inputPlayerName.classList.add("animate-shake", "border-rose-500", "ring-4", "ring-rose-100");
-          dom.inputPlayerName.scrollIntoView({ behavior: "smooth", block: "center" });
-          setTimeout(() => dom.inputPlayerName.focus(), 180);
-          setTimeout(() => dom.inputPlayerName.classList.remove("animate-shake"), 450);
-          showGlobalToast("Con nhập Họ tên & Lớp ở Bước 1 trước nhé!");
-          sound.playWrong();
-          return;
-        }
-        dom.nameError.classList.add("hidden");
-        dom.inputPlayerName.classList.remove("border-rose-500", "ring-4", "ring-rose-100");
-        dom.inputPlayerName.value = name;
-        state.playerName = name;
-        state.playerClass = parseNameAndClass(name).className || "";
-        state.isEditingName = false;
-        safeStorageSet(STORAGE_KEYS.PLAYER_NAME, name);
-        renderPlayerNameUI();
-        syncStreakFromCloud();
+        if (!ensurePlayerNameBeforeSkill()) return;
 
         speech.stop();
         sound.playClick();
@@ -9565,74 +9704,51 @@
         window.VGAListening.startLesson(lesson, {
           grade: state.selectedGrade,
           onExit: () => switchScreen("lobby"),
-          onComplete: ({ unitId, grade, mode, score, accuracy, elapsedSec }) => {
-            if (accuracy >= 50) {
-              unitPath.markStageDone(unitId, "spelling");
-              markActivityDone(unitId, "listening");
-            }
-            if (accuracy >= 80) {
-              triggerConfettiBurst();
-            }
-            recordGameCompletionProgress({ mode: "listening", grade });
-            const stListen = loadStreakState();
-            postPracticeLogToSheet({
-              student_id: state.studentId,
-              student_name: state.playerName,
-              grade,
-              class_name: state.playerClass,
-              unit: unitId,
-              mode: "listening",
-              score,
-              total: 8,
-              streak: stListen.current_streak
-            });
+          onComplete: handleSkillCompletion
+        });
+      });
+    }
 
-            const lbResult = leaderboard.addEntry({
-              name: state.playerName,
-              avatar: state.playerAvatar,
-              grade,
-              unitId,
-              mode: "listening",
-              score,
-              accuracy,
-              timeSec: elapsedSec
-            });
-            const localEntryId = lbResult?.entry?.id || `local-${Date.now()}`;
+    if (dom.btnStartReading) {
+      dom.btnStartReading.addEventListener("click", () => {
+        const unit = getSelectedUnit();
+        const lesson = unit && window.READING_DATA ? window.READING_DATA[unit.id] : null;
+        if (!lesson || !window.VGAReading) {
+          sound.playWrong();
+          showGlobalToast("Unit này chưa có bài Luyện đọc hiểu!");
+          return;
+        }
+        if (!ensurePlayerNameBeforeSkill()) return;
 
-            const sb = window.VGASupabase;
-            if (sb && typeof sb.submitLeaderboardEntry === "function") {
-              sb.submitLeaderboardEntry({
-                student_name: state.playerName,
-                class_name: state.playerClass || null,
-                avatar: state.playerAvatar,
-                grade: String(grade),
-                unit: String(unitId),
-                mode: "listening",
-                score,
-                accuracy,
-                time_seconds: elapsedSec
-              })
-                .then((submitRes) => {
-                  if (typeof sb.pushRecordToGoogleSheets === "function") {
-                    const sheetRow = buildSheetRowPayload({
-                      id: submitRes?.id || localEntryId,
-                      createdAt: submitRes?.created_at || Date.now(),
-                      student_name: state.playerName,
-                      class_name: state.playerClass || "",
-                      avatar: state.playerAvatar,
-                      grade: String(grade),
-                      unit: String(unitId),
-                      mode: "listening",
-                      score,
-                      accuracy,
-                      time_seconds: elapsedSec
-                    });
-                    sb.pushRecordToGoogleSheets(sheetRow).catch(() => {});
-                  }
-                })
-                .catch(() => {});
-            }
-          }
+        speech.stop();
+        sound.playClick();
+        switchScreen("reading");
+        window.VGAReading.startLesson(lesson, {
+          grade: state.selectedGrade,
+          onExit: () => switchScreen("lobby"),
+          onComplete: handleSkillCompletion
+        });
+      });
+    }
+
+    if (dom.btnStartGrammarPro) {
+      dom.btnStartGrammarPro.addEventListener("click", () => {
+        const unit = getSelectedUnit();
+        const lesson = unit && window.GRAMMAR_PRO_DATA ? window.GRAMMAR_PRO_DATA[unit.id] : null;
+        if (!lesson || !window.VGAGrammarPro) {
+          sound.playWrong();
+          showGlobalToast("Unit này chưa có bài Tự luận Ngữ pháp!");
+          return;
+        }
+        if (!ensurePlayerNameBeforeSkill()) return;
+
+        speech.stop();
+        sound.playClick();
+        switchScreen("grammar-pro");
+        window.VGAGrammarPro.startLesson(lesson, {
+          grade: state.selectedGrade,
+          onExit: () => switchScreen("lobby"),
+          onComplete: handleSkillCompletion
         });
       });
     }

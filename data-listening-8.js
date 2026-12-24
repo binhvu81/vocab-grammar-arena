@@ -1526,5 +1526,266 @@
     }
   };
 
+  const PART2_DATA = {
+    "g8-u1": {
+      title: "Bài nghe 2: Thông báo Ngày hội Câu lạc bộ Cuối tuần",
+      audioUrl: "audio/listening/g8-u1-p2.mp3",
+      transcript: [
+        { speaker: "Host", voice: "en-US-JennyNeural", en: "Good morning, Grade 8 students! This Saturday morning, our school is hosting a Leisure Fair in the main yard.", vi: "Chào buổi sáng học sinh Khối 8! Sáng thứ Bảy này trường ta tổ chức Ngày hội Giải trí tại sân chính." },
+        { speaker: "Host", voice: "en-US-JennyNeural", en: "Over twelve clubs will set up booths, including Origami, Board Games, Acoustic Guitar, and Outdoor Cycling.", vi: "Hơn mười hai câu lạc bộ sẽ dựng gian hàng, gồm Gấp giấy Origami, Cờ bàn, Guitar Acoustic và Đạp xe ngoài trời." },
+        { speaker: "Host", voice: "en-US-JennyNeural", en: "If you are keen on DIY crafts, visit Booth 4 to fold a paper lotus for free.", vi: "Nếu bạn thích làm đồ thủ công DIY, hãy ghé Gian hàng số 4 để gấp hoa sen giấy miễn phí." },
+        { speaker: "Host", voice: "en-US-JennyNeural", en: "The fair runs from 8 a.m. to 11:30 a.m., and every student who joins two workshops will receive a colourful bookmark.", vi: "Ngày hội diễn ra từ 8 giờ đến 11 giờ 30 sáng, và mỗi bạn tham gia hai workshop sẽ nhận một kẹp sách đầy màu sắc." },
+        { speaker: "Host", voice: "en-US-JennyNeural", en: "Put down your phone for one morning and discover a relaxing new hobby!", vi: "Hãy đặt điện thoại xuống một buổi sáng và khám phá một sở thích thư giãn mới nhé!" }
+      ],
+      mcq: [
+        { id: "g8-u1-p2-m1", question: "Where is the Leisure Fair taking place?", options: ["In the library", "In the main yard", "In Room 204", "At the city park"], correctIndex: 1, explanation: "'hosting a Leisure Fair in the main yard'." },
+        { id: "g8-u1-p2-m2", question: "What can students do at Booth 4?", options: ["Play acoustic guitar", "Join a cycling race", "Fold a paper lotus for free", "Play chess"], correctIndex: 2, explanation: "'visit Booth 4 to fold a paper lotus for free'." },
+        { id: "g8-u1-p2-m3", question: "What prize do students get for joining two workshops?", options: ["A free book", "A colourful bookmark", "A T-shirt", "A guitar pick"], correctIndex: 1, explanation: "'receive a colourful bookmark'." }
+      ],
+      gapfill: [
+        { id: "g8-u1-p2-g1", prompt: "Over _____ clubs will set up booths.", answers: ["twelve", "12"], explanation: "'Over twelve clubs will set up booths'." },
+        { id: "g8-u1-p2-g2", prompt: "The fair ends at _____ a.m.", answers: ["11:30"], explanation: "'from 8 a.m. to 11:30 a.m.'." },
+        { id: "g8-u1-p2-g3", prompt: "Students are encouraged to discover a _____ new hobby.", answers: ["relaxing"], explanation: "'discover a relaxing new hobby'." }
+      ]
+    },
+    "g8-u2": {
+      title: "Bài nghe 2: Chia sẻ về chuyến thăm quê mùa gặt",
+      audioUrl: "audio/listening/g8-u2-p2.mp3",
+      transcript: [
+        { speaker: "Huy", voice: "en-GB-RyanNeural", en: "Last October, I spent four days at my grandparents' village in Dong Thap during the rice harvest.", vi: "Tháng Mười năm ngoái, mình đã ở bốn ngày tại quê ông bà ở Đồng Tháp đúng mùa gặt lúa." },
+        { speaker: "Huy", voice: "en-GB-RyanNeural", en: "Every morning, we woke up at 5:30 to breathe the crisp, fresh air and watch the sun rise over the golden fields.", vi: "Mỗi sáng chúng mình dậy lúc 5 giờ 30 để hít thở không khí trong lành và ngắm mặt trời mọc trên cánh đồng vàng." },
+        { speaker: "Huy", voice: "en-GB-RyanNeural", en: "Thanks to modern combine harvesters, the villagers finished cutting the rice much faster than they used to.", vi: "Nhờ máy gặt đập liên hợp hiện đại, người dân gặt xong lúa nhanh hơn trước rất nhiều." },
+        { speaker: "Huy", voice: "en-GB-RyanNeural", en: "In the afternoons, I rode a bicycle along the village paths and learned how to fly a bamboo kite with my cousins.", vi: "Buổi chiều mình đạp xe dọc đường làng và học cách thả diều tre cùng các anh chị em họ." },
+        { speaker: "Huy", voice: "en-GB-RyanNeural", en: "The warmth and hospitality of the villagers made me want to return every autumn.", vi: "Sự ấm áp và hiếu khách của người dân làng khiến mình muốn quay lại vào mỗi mùa thu." }
+      ],
+      mcq: [
+        { id: "g8-u2-p2-m1", question: "Where is Huy's grandparents' village?", options: ["In Da Nang", "In Dong Thap", "In Yen Bai", "In Hue"], correctIndex: 1, explanation: "'at my grandparents' village in Dong Thap'." },
+        { id: "g8-u2-p2-m2", question: "What helped villagers cut the rice much faster?", options: ["Extra buffaloes", "Modern combine harvesters", "Rainy weather", "More trucks"], correctIndex: 1, explanation: "'Thanks to modern combine harvesters'." },
+        { id: "g8-u2-p2-m3", question: "What did Huy learn to do in the afternoons?", options: ["Row a boat", "Milk cows", "Fly a bamboo kite", "Bake rice cakes"], correctIndex: 2, explanation: "'learned how to fly a bamboo kite with my cousins'." }
+      ],
+      gapfill: [
+        { id: "g8-u2-p2-g1", prompt: "Huy spent _____ days at his grandparents' village.", answers: ["four", "4"], explanation: "'I spent four days at my grandparents' village'." },
+        { id: "g8-u2-p2-g2", prompt: "They woke up at _____ every morning.", answers: ["5:30"], explanation: "'woke up at 5:30'." },
+        { id: "g8-u2-p2-g3", prompt: "Huy loved the warmth and _____ of the villagers.", answers: ["hospitality"], explanation: "'The warmth and hospitality of the villagers'." }
+      ]
+    },
+    "g8-u3": {
+      title: "Bài nghe 2: Lời khuyên quản lý áp lực từ chuyên viên tâm lý",
+      audioUrl: "audio/listening/g8-u3-p2.mp3",
+      transcript: [
+        { speaker: "Counsellor", voice: "en-GB-SoniaNeural", en: "Hello teenagers! With midterm exams coming up, it is completely normal to feel a bit stressed.", vi: "Chào các bạn tuổi teen! Khi kỳ thi giữa kỳ đang tới gần, việc cảm thấy hơi căng thẳng là hoàn toàn bình thường." },
+        { speaker: "Counsellor", voice: "en-GB-SoniaNeural", en: "To stay calm, divide your revision into short 25-minute blocks, followed by a five-minute break.", vi: "Để giữ bình tĩnh, hãy chia thời gian ôn tập thành các khối 25 phút ngắn, sau đó nghỉ năm phút." },
+        { speaker: "Counsellor", voice: "en-GB-SoniaNeural", en: "Keep your smartphone in another room while studying; otherwise, constant notifications will break your focus.", vi: "Hãy để điện thoại ở phòng khác khi học; nếu không, thông báo liên tục sẽ làm mất tập trung." },
+        { speaker: "Counsellor", voice: "en-GB-SoniaNeural", en: "Never stay up past 10:30 p.m., because a tired brain forgets what you revised.", vi: "Đừng bao giờ thức quá 10 giờ 30 tối vì bộ não mệt mỏi sẽ quên những gì bạn vừa ôn." },
+        { speaker: "Counsellor", voice: "en-GB-SoniaNeural", en: "If you ever feel overwhelmed, drop by Room 108 to chat with our school counselling team.", vi: "Nếu khi nào cảm thấy quá tải, hãy ghé Phòng 108 trò chuyện với đội ngũ tư vấn trường học nhé." }
+      ],
+      mcq: [
+        { id: "g8-u3-p2-m1", question: "How long should each study block be?", options: ["15 minutes", "25 minutes", "45 minutes", "60 minutes"], correctIndex: 1, explanation: "'divide your revision into short 25-minute blocks'." },
+        { id: "g8-u3-p2-m2", question: "Why should students keep their smartphone in another room?", options: ["To save battery", "Because constant notifications break their focus", "Because Wi-Fi is slow", "To avoid losing it"], correctIndex: 1, explanation: "'otherwise, constant notifications will break your focus'." },
+        { id: "g8-u3-p2-m3", question: "Where is the school counselling team located?", options: ["In Room 102", "In Room 108", "In Room 204", "In the library"], correctIndex: 1, explanation: "'drop by Room 108 to chat with our school counselling team'." }
+      ],
+      gapfill: [
+        { id: "g8-u3-p2-g1", prompt: "Take a _____-minute break after each study block.", answers: ["five", "5"], explanation: "'followed by a five-minute break'." },
+        { id: "g8-u3-p2-g2", prompt: "Never stay up past _____ p.m.", answers: ["10:30"], explanation: "'Never stay up past 10:30 p.m.'." },
+        { id: "g8-u3-p2-g3", prompt: "A tired _____ forgets what you revised.", answers: ["brain"], explanation: "'a tired brain forgets what you revised'." }
+      ]
+    },
+    "g8-u4": {
+      title: "Bài nghe 2: Thuyết minh tại Bảo tàng Dân tộc học",
+      audioUrl: "audio/listening/g8-u4-p2.mp3",
+      transcript: [
+        { speaker: "Guide", voice: "en-US-GuyNeural", en: "Welcome to the Viet Nam Museum of Ethnology in Ha Noi, where we celebrate all 54 ethnic groups!", vi: "Chào mừng đến với Bảo tàng Dân tộc học Việt Nam tại Hà Nội, nơi tôn vinh cả 54 dân tộc anh em!" },
+        { speaker: "Guide", voice: "en-US-GuyNeural", en: "In the outdoor garden, you can walk inside full-sized traditional houses built by skilled ethnic craftsmen.", vi: "Trong khu vườn ngoài trời, quý khách có thể bước vào những ngôi nhà truyền thống kích thước thật do chính nghệ nhân các dân tộc dựng nên." },
+        { speaker: "Guide", voice: "en-US-GuyNeural", en: "Don't miss the towering Bana communal house, whose steep thatched roof reaches nineteen metres into the sky.", vi: "Đừng bỏ lỡ ngôi nhà Rông cao vút của người Ba Na với mái tranh dốc vươn cao mười chín mét." },
+        { speaker: "Guide", voice: "en-US-GuyNeural", en: "Inside the main hall, displays feature hand-woven costumes, bamboo musical instruments, and farming tools.", vi: "Trong sảnh chính, các khu trưng bày giới thiệu trang phục dệt tay, nhạc cụ tre nứa và nông cụ." },
+        { speaker: "Guide", voice: "en-US-GuyNeural", en: "Our museum is open Tuesday through Sunday from 8:30 a.m. to 5:30 p.m.", vi: "Bảo tàng mở cửa từ thứ Ba đến Chủ nhật, từ 8 giờ 30 sáng đến 5 giờ 30 chiều." }
+      ],
+      mcq: [
+        { id: "g8-u4-p2-m1", question: "How tall is the roof of the Bana communal house?", options: ["9 metres", "15 metres", "19 metres", "29 metres"], correctIndex: 2, explanation: "'whose steep thatched roof reaches nineteen metres into the sky'." },
+        { id: "g8-u4-p2-m2", question: "Which day of the week is the museum CLOSED?", options: ["Monday", "Tuesday", "Saturday", "Sunday"], correctIndex: 0, explanation: "Bảo tàng mở từ thứ Ba đến Chủ nhật -> đóng cửa thứ Hai ('Monday')." },
+        { id: "g8-u4-p2-m3", question: "Who built the traditional houses in the outdoor garden?", options: ["Foreign architects", "Skilled ethnic craftsmen", "University students", "Museum guards"], correctIndex: 1, explanation: "'built by skilled ethnic craftsmen'." }
+      ],
+      gapfill: [
+        { id: "g8-u4-p2-g1", prompt: "The museum celebrates all _____ ethnic groups.", answers: ["54", "fifty-four", "fifty four"], explanation: "'celebrate all 54 ethnic groups'." },
+        { id: "g8-u4-p2-g2", prompt: "Inside the main hall, there are hand-woven _____.", answers: ["costumes"], explanation: "'feature hand-woven costumes'." },
+        { id: "g8-u4-p2-g3", prompt: "The museum closes at _____ p.m.", answers: ["5:30"], explanation: "'from 8:30 a.m. to 5:30 p.m.'." }
+      ]
+    },
+    "g8-u5": {
+      title: "Bài nghe 2: Giới thiệu Lễ hội Ok Om Bok ở Đồng bằng sông Cửu Long",
+      audioUrl: "audio/listening/g8-u5-p2.mp3",
+      transcript: [
+        { speaker: "Presenter", voice: "en-GB-SoniaNeural", en: "Every year on the full moon of the tenth lunar month, the Khmer community in southern Viet Nam celebrates Ok Om Bok.", vi: "Mỗi năm vào đêm rằm tháng Mười âm lịch, cộng đồng người Khmer ở miền Nam Việt Nam tổ chức lễ hội Ok Om Bok." },
+        { speaker: "Presenter", voice: "en-GB-SoniaNeural", en: "Also known as the Moon Worshipping Festival, this tradition thanks the Moon God for a rich harvest.", vi: "Còn gọi là Lễ Cúng Trăng, truyền thống này nhằm tạ ơn Thần Mặt Trăng cho mùa màng bội thu." },
+        { speaker: "Presenter", voice: "en-GB-SoniaNeural", en: "Families prepare flattened green rice, coconuts, and bananas as offerings in their courtyards.", vi: "Các gia đình chuẩn bị cốm dẹp, dừa và chuối làm lễ vật bày ngoài sân." },
+        { speaker: "Presenter", voice: "en-GB-SoniaNeural", en: "During the daytime, thousands of spectators cheer along the riverbanks for the thrilling Ngo boat races.", vi: "Vào ban ngày, hàng nghìn khán giả reo hò dọc hai bờ sông cổ vũ cho cuộc đua ghe Ngo đầy kịch tính." },
+        { speaker: "Presenter", voice: "en-GB-SoniaNeural", en: "At night, floating paper lanterns light up the river, carrying everyone's wishes for peace and good health.", vi: "Ban đêm, đèn hoa đăng thả trôi thắp sáng dòng sông, mang theo ước nguyện bình an và sức khỏe của mọi người." }
+      ],
+      mcq: [
+        { id: "g8-u5-p2-m1", question: "Which ethnic community celebrates Ok Om Bok?", options: ["The Hmong", "The Khmer", "The Tay", "The Bana"], correctIndex: 1, explanation: "'the Khmer community in southern Viet Nam celebrates Ok Om Bok'." },
+        { id: "g8-u5-p2-m2", question: "What exciting daytime event happens on the river?", options: ["Swimming contests", "Ngo boat races", "Fishing competitions", "Water puppetry"], correctIndex: 1, explanation: "'cheer along the riverbanks for the thrilling Ngo boat races'." },
+        { id: "g8-u5-p2-m3", question: "What is the purpose of the Moon Worshipping Festival?", options: ["To welcome winter", "To thank the Moon God for a rich harvest", "To celebrate New Year", "To honour teachers"], correctIndex: 1, explanation: "'thanks the Moon God for a rich harvest'." }
+      ],
+      gapfill: [
+        { id: "g8-u5-p2-g1", prompt: "Ok Om Bok is held in the _____ lunar month.", answers: ["tenth", "10th"], explanation: "'on the full moon of the tenth lunar month'." },
+        { id: "g8-u5-p2-g2", prompt: "Offerings include flattened green _____, coconuts, and bananas.", answers: ["rice"], explanation: "'flattened green rice, coconuts, and bananas'." },
+        { id: "g8-u5-p2-g3", prompt: "At night, floating paper _____ light up the river.", answers: ["lanterns"], explanation: "'floating paper lanterns light up the river'." }
+      ]
+    },
+    "g8-u6": {
+      title: "Bài nghe 2: Một ngày ở trường học trực tuyến vùng núi",
+      audioUrl: "audio/listening/g8-u6-p2.mp3",
+      transcript: [
+        { speaker: "Thao", voice: "en-US-JennyNeural", en: "Hi! My name is Thao, and I live in a small mountain town where winters can be very foggy.", vi: "Xin chào! Mình tên là Thảo, mình sống ở một thị trấn miền núi nhỏ nơi mùa đông rất nhiều sương mù." },
+        { speaker: "Thao", voice: "en-US-JennyNeural", en: "Twice a week, our class joins an interactive English speaking session online with a volunteer teacher in Ho Chi Minh City.", vi: "Hai lần một tuần, lớp mình tham gia tiết nói Tiếng Anh tương tác trực tuyến với một cô giáo tình nguyện ở TP.HCM." },
+        { speaker: "Thao", voice: "en-US-JennyNeural", en: "At first, I was shy in front of the webcam, but now I love practising pronunciation with games and quizzes.", vi: "Ban đầu mình khá ngại trước webcam, nhưng giờ mình rất thích luyện phát âm qua trò chơi và câu đố." },
+        { speaker: "Thao", voice: "en-US-JennyNeural", en: "Unless the mountain storm cuts our Wi-Fi, we never miss a single session.", vi: "Trừ khi bão núi làm gián đoạn Wi-Fi, chúng mình không bao giờ bỏ lỡ một buổi học nào." },
+        { speaker: "Thao", voice: "en-US-JennyNeural", en: "Combining local classroom lessons with online learning has opened a whole new world for us.", vi: "Kết hợp tiết học trực tiếp tại lớp với học trực tuyến đã mở ra cả một thế giới mới cho chúng mình." }
+      ],
+      mcq: [
+        { id: "g8-u6-p2-m1", question: "How often does Thao's class join the online English session?", options: ["Once a week", "Twice a week", "Every day", "Once a month"], correctIndex: 1, explanation: "'Twice a week, our class joins an interactive English speaking session online'." },
+        { id: "g8-u6-p2-m2", question: "Where is the volunteer teacher based?", options: ["In Ha Noi", "In Da Nang", "In Ho Chi Minh City", "In Australia"], correctIndex: 2, explanation: "'a volunteer teacher in Ho Chi Minh City'." },
+        { id: "g8-u6-p2-m3", question: "What is the only thing that makes them miss a session?", options: ["Too much homework", "A mountain storm cutting their Wi-Fi", "Heavy traffic", "Broken desks"], correctIndex: 1, explanation: "'Unless the mountain storm cuts our Wi-Fi, we never miss a single session'." }
+      ],
+      gapfill: [
+        { id: "g8-u6-p2-g1", prompt: "Winters in Thao's town can be very _____.", answers: ["foggy"], explanation: "'winters can be very foggy'." },
+        { id: "g8-u6-p2-g2", prompt: "At first, Thao was _____ in front of the webcam.", answers: ["shy"], explanation: "'At first, I was shy in front of the webcam'." },
+        { id: "g8-u6-p2-g3", prompt: "She loves practising _____ with games and quizzes.", answers: ["pronunciation"], explanation: "'practising pronunciation with games and quizzes'." }
+      ]
+    },
+    "g8-u7": {
+      title: "Bài nghe 2: Phát động Chiến dịch Trường Học Không Nhựa",
+      audioUrl: "audio/listening/g8-u7-p2.mp3",
+      transcript: [
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Good morning, everyone! Starting next Monday, our school is launching the Plastic-Free Campus campaign.", vi: "Chào buổi sáng mọi người! Bắt đầu từ thứ Hai tới, trường ta phát động chiến dịch Khuôn viên Không Nhựa." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Our school canteen will stop giving out single-use plastic cups and straws completely.", vi: "Căn-tin trường sẽ ngừng phát cốc nhựa và ống hút dùng một lần hoàn toàn." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Instead, we have installed four clean drinking-water stations so students can refill their own bottles for free.", vi: "Thay vào đó, nhà trường đã lắp bốn trạm nước uống sạch để học sinh tự châm đầy bình miễn phí." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "Every classroom now has three colour-coded recycling bins: green for food waste, blue for paper, and yellow for cans.", vi: "Mỗi lớp học nay có ba thùng rác phân loại theo màu: xanh lá cho rác thực phẩm, xanh dương cho giấy và vàng cho lon." },
+        { speaker: "Principal", voice: "en-GB-RyanNeural", en: "As soon as we cut down our plastic waste, we lower our carbon footprint and protect local rivers!", vi: "Ngay khi cắt giảm rác thải nhựa, chúng ta sẽ giảm dấu chân carbon và bảo vệ các dòng sông địa phương!" }
+      ],
+      mcq: [
+        { id: "g8-u7-p2-m1", question: "When does the Plastic-Free Campus campaign begin?", options: ["Today", "Tomorrow", "Next Monday", "Next month"], correctIndex: 2, explanation: "'Starting next Monday, our school is launching the Plastic-Free Campus campaign'." },
+        { id: "g8-u7-p2-m2", question: "How many drinking-water stations has the school installed?", options: ["Two", "Three", "Four", "Six"], correctIndex: 2, explanation: "'we have installed four clean drinking-water stations'." },
+        { id: "g8-u7-p2-m3", question: "Which bin colour is used for paper?", options: ["Green", "Blue", "Yellow", "Red"], correctIndex: 1, explanation: "'blue for paper'." }
+      ],
+      gapfill: [
+        { id: "g8-u7-p2-g1", prompt: "The canteen will stop using single-use plastic cups and _____.", answers: ["straws"], explanation: "'single-use plastic cups and straws'." },
+        { id: "g8-u7-p2-g2", prompt: "Students can refill their own bottles for _____.", answers: ["free"], explanation: "'refill their own bottles for free'." },
+        { id: "g8-u7-p2-g3", prompt: "Cutting plastic waste lowers our carbon _____.", answers: ["footprint"], explanation: "'lower our carbon footprint'." }
+      ]
+    },
+    "g8-u8": {
+      title: "Bài nghe 2: Thông báo loa phát thanh tại Trung tâm Thương mại",
+      audioUrl: "audio/listening/g8-u8-p2.mp3",
+      transcript: [
+        { speaker: "Announcer", voice: "en-US-JennyNeural", en: "Attention, shoppers! Welcome to Green Mall's Back-to-School Weekend Sale.", vi: "Quý khách mua sắm chú ý! Chào mừng đến với Đợt giảm giá Cuối tuần Tựu trường tại Green Mall." },
+        { speaker: "Announcer", voice: "en-US-JennyNeural", en: "On the second floor, all school backpacks and sports shoes are 25 percent off until 6 p.m. today.", vi: "Tại tầng hai, toàn bộ ba lô học sinh và giày thể thao được giảm 25 phần trăm đến 6 giờ chiều nay." },
+        { speaker: "Announcer", voice: "en-US-JennyNeural", en: "Meanwhile, the Smart Bookstore on the third floor is offering a buy-two-get-one-free deal on English notebooks.", vi: "Trong khi đó, Nhà sách Smart ở tầng ba đang có ưu đãi mua hai tặng một cho vở Tiếng Anh." },
+        { speaker: "Announcer", voice: "en-US-JennyNeural", en: "Please remember that all items at Green Mall have fixed prices and come with a seven-day return policy.", vi: "Quý khách lưu ý toàn bộ sản phẩm tại Green Mall đều có giá niêm yết cố định và chính sách đổi trả trong bảy ngày." },
+        { speaker: "Announcer", voice: "en-US-JennyNeural", en: "The mall closes at 9:30 p.m. tonight—happy shopping!", vi: "Trung tâm thương mại đóng cửa lúc 9 giờ 30 tối nay — chúc quý khách mua sắm vui vẻ!" }
+      ],
+      mcq: [
+        { id: "g8-u8-p2-m1", question: "What discount is offered on backpacks and sports shoes?", options: ["15 percent", "20 percent", "25 percent", "50 percent"], correctIndex: 2, explanation: "'all school backpacks and sports shoes are 25 percent off'." },
+        { id: "g8-u8-p2-m2", question: "Where is the Smart Bookstore located?", options: ["On the first floor", "On the second floor", "On the third floor", "In the basement"], correctIndex: 2, explanation: "'the Smart Bookstore on the third floor'." },
+        { id: "g8-u8-p2-m3", question: "How long is the mall's return policy?", options: ["Three days", "Five days", "Seven days", "Thirty days"], correctIndex: 2, explanation: "'come with a seven-day return policy'." }
+      ],
+      gapfill: [
+        { id: "g8-u8-p2-g1", prompt: "The backpack discount lasts until _____ p.m. today.", answers: ["6", "six"], explanation: "'until 6 p.m. today'." },
+        { id: "g8-u8-p2-g2", prompt: "All items at Green Mall have _____ prices.", answers: ["fixed"], explanation: "'have fixed prices'." },
+        { id: "g8-u8-p2-g3", prompt: "The mall closes at _____ p.m. tonight.", answers: ["9:30"], explanation: "'The mall closes at 9:30 p.m. tonight'." }
+      ]
+    },
+    "g8-u9": {
+      title: "Bài nghe 2: Bản tin Cảnh báo Bão miền Trung",
+      audioUrl: "audio/listening/g8-u9-p2.mp3",
+      transcript: [
+        { speaker: "Forecaster", voice: "en-US-GuyNeural", en: "This is an urgent weather update for central coastal provinces. Typhoon Koto is moving westward toward the shore.", vi: "Đây là bản tin thời tiết khẩn cho các tỉnh ven biển miền Trung. Bão Koto đang di chuyển theo hướng tây về phía đất liền." },
+        { speaker: "Forecaster", voice: "en-US-GuyNeural", en: "Heavy rain and strong winds of up to 110 kilometres per hour are expected to hit the coast by midnight tonight.", vi: "Mưa lớn và gió giật mạnh tới 110 ki-lô-mét một giờ dự kiến đổ bộ vào bờ trước nửa đêm nay." },
+        { speaker: "Forecaster", voice: "en-US-GuyNeural", en: "Local authorities are evacuating families from low-lying areas to safe community shelters before 6 p.m.", vi: "Chính quyền địa phương đang sơ tán các hộ dân ở vùng trũng thấp đến nơi trú ẩn cộng đồng an toàn trước 6 giờ chiều." },
+        { speaker: "Forecaster", voice: "en-US-GuyNeural", en: "Residents should charge their mobile phones, prepare a flashlight, and store enough drinking water for three days.", vi: "Người dân nên sạc đầy điện thoại, chuẩn bị đèn pin và dự trữ đủ nước uống cho ba ngày." },
+        { speaker: "Forecaster", voice: "en-US-GuyNeural", en: "Stay indoors and keep listening to official updates every hour.", vi: "Hãy ở yên trong nhà và tiếp tục theo dõi các bản tin chính thức mỗi giờ." }
+      ],
+      mcq: [
+        { id: "g8-u9-p2-m1", question: "When is Typhoon Koto expected to hit the coast?", options: ["By 6 p.m.", "By midnight tonight", "Tomorrow afternoon", "Next week"], correctIndex: 1, explanation: "'expected to hit the coast by midnight tonight'." },
+        { id: "g8-u9-p2-m2", question: "Who is being evacuated to community shelters?", options: ["Tourists only", "Families from low-lying areas", "Mountain hikers", "Shop owners"], correctIndex: 1, explanation: "'evacuating families from low-lying areas to safe community shelters'." },
+        { id: "g8-u9-p2-m3", question: "How many days of drinking water should residents store?", options: ["One day", "Two days", "Three days", "Seven days"], correctIndex: 2, explanation: "'store enough drinking water for three days'." }
+      ],
+      gapfill: [
+        { id: "g8-u9-p2-g1", prompt: "Strong winds may reach _____ kilometres per hour.", answers: ["110"], explanation: "'strong winds of up to 110 kilometres per hour'." },
+        { id: "g8-u9-p2-g2", prompt: "Evacuation finishes before _____ p.m.", answers: ["6", "six"], explanation: "'to safe community shelters before 6 p.m.'." },
+        { id: "g8-u9-p2-g3", prompt: "Residents should prepare a _____ and charge their phones.", answers: ["flashlight"], explanation: "'prepare a flashlight'." }
+      ]
+    },
+    "g8-u10": {
+      title: "Bài nghe 2: Hướng dẫn Phép lịch sự Giao tiếp Trực tuyến",
+      audioUrl: "audio/listening/g8-u10-p2.mp3",
+      transcript: [
+        { speaker: "Teacher", voice: "en-GB-SoniaNeural", en: "Before our international video call with students in Singapore tomorrow, let's review four rules of online netiquette.", vi: "Trước buổi gọi video quốc tế với học sinh Singapore ngày mai, chúng ta hãy ôn lại bốn quy tắc lịch sự trực tuyến nhé." },
+        { speaker: "Teacher", voice: "en-GB-SoniaNeural", en: "First, log in five minutes early to test your microphone and webcam so the call starts smoothly.", vi: "Thứ nhất, đăng nhập sớm năm phút để kiểm tra micrô và webcam giúp buổi gọi bắt đầu suôn sẻ." },
+        { speaker: "Teacher", voice: "en-GB-SoniaNeural", en: "Second, mute your microphone when someone else is speaking to avoid background noise.", vi: "Thứ hai, tắt tiếng micrô khi người khác đang nói để tránh tạp âm." },
+        { speaker: "Teacher", voice: "en-GB-SoniaNeural", en: "Third, look into the camera when you speak and smile—good eye contact builds warm connections.", vi: "Thứ ba, hãy nhìn vào camera khi nói và mỉm cười — ánh mắt thiện cảm tạo nên sự kết nối ấm áp." },
+        { speaker: "Teacher", voice: "en-GB-SoniaNeural", en: "Finally, avoid typing in all capital letters in the chat box, because online that looks like shouting!", vi: "Cuối cùng, tránh gõ toàn chữ in hoa trong khung chat vì trên mạng điều đó giống như đang quát mắng!" }
+      ],
+      mcq: [
+        { id: "g8-u10-p2-m1", question: "Who will the students have a video call with tomorrow?", options: ["Students in Japan", "Students in Singapore", "Students in England", "Students in Canada"], correctIndex: 1, explanation: "'international video call with students in Singapore tomorrow'." },
+        { id: "g8-u10-p2-m2", question: "Why should students mute their microphone when others speak?", options: ["To save internet data", "To avoid background noise", "To record the call", "To translate faster"], correctIndex: 1, explanation: "'to avoid background noise'." },
+        { id: "g8-u10-p2-m3", question: "What does typing in all capital letters look like online?", options: ["Whispering", "Laughing", "Shouting", "Smiling"], correctIndex: 2, explanation: "'online that looks like shouting!'." }
+      ],
+      gapfill: [
+        { id: "g8-u10-p2-g1", prompt: "Log in _____ minutes early to test your audio.", answers: ["five", "5"], explanation: "'log in five minutes early'." },
+        { id: "g8-u10-p2-g2", prompt: "Test your microphone and _____ before the call.", answers: ["webcam"], explanation: "'test your microphone and webcam'." },
+        { id: "g8-u10-p2-g3", prompt: "Good eye _____ builds warm connections.", answers: ["contact"], explanation: "'good eye contact builds warm connections'." }
+      ]
+    },
+    "g8-u11": {
+      title: "Bài nghe 2: Báo cáo Cuộc thi Sáng tạo Khoa học Học sinh",
+      audioUrl: "audio/listening/g8-u11-p2.mp3",
+      transcript: [
+        { speaker: "Reporter", voice: "en-US-GuyNeural", en: "Welcome to the Dong Nai Youth Science Fair! Today, over eighty middle school teams are presenting their inventions.", vi: "Chào mừng đến với Cuộc thi Khoa học Trẻ Đồng Nai! Hôm nay hơn tám mươi đội THCS đang trình bày các phát minh của mình." },
+        { speaker: "Reporter", voice: "en-US-GuyNeural", en: "The first prize went to Team GreenTech for a smart plant-watering system powered by solar energy.", vi: "Giải nhất thuộc về Đội GreenTech với hệ thống tưới cây thông minh chạy bằng năng lượng mặt trời." },
+        { speaker: "Reporter", voice: "en-US-GuyNeural", en: "Their sensors measure soil moisture and automatically send an alert to a farmer's phone when crops need water.", vi: "Cảm biến của nhóm đo độ ẩm đất và tự động gửi cảnh báo tới điện thoại nông dân khi cây cần nước." },
+        { speaker: "Reporter", voice: "en-US-GuyNeural", en: "The team leader said that they built the entire prototype in three weeks using recycled parts.", vi: "Đội trưởng cho biết cả nhóm đã chế tạo toàn bộ mô hình mẫu trong ba tuần bằng các linh kiện tái chế." },
+        { speaker: "Reporter", voice: "en-US-GuyNeural", en: "Judges praised the students for using science to solve practical local farming problems.", vi: "Ban giám khảo khen ngợi các em đã dùng khoa học để giải quyết vấn đề nông nghiệp thực tế tại địa phương." }
+      ],
+      mcq: [
+        { id: "g8-u11-p2-m1", question: "How many middle school teams presented inventions?", options: ["About 20", "About 50", "Over 80", "Over 200"], correctIndex: 2, explanation: "'over eighty middle school teams are presenting their inventions'." },
+        { id: "g8-u11-p2-m2", question: "What powers Team GreenTech's plant-watering system?", options: ["Wind power", "Solar energy", "Petrol", "Coal"], correctIndex: 1, explanation: "'powered by solar energy'." },
+        { id: "g8-u11-p2-m3", question: "How long did it take Team GreenTech to build the prototype?", options: ["One week", "Two weeks", "Three weeks", "Three months"], correctIndex: 2, explanation: "'built the entire prototype in three weeks'." }
+      ],
+      gapfill: [
+        { id: "g8-u11-p2-g1", prompt: "Their sensors measure soil _____.", answers: ["moisture"], explanation: "'sensors measure soil moisture'." },
+        { id: "g8-u11-p2-g2", prompt: "Alerts are sent to a farmer's _____.", answers: ["phone"], explanation: "'send an alert to a farmer's phone'." },
+        { id: "g8-u11-p2-g3", prompt: "The team used _____ parts to build the prototype.", answers: ["recycled"], explanation: "'using recycled parts'." }
+      ]
+    },
+    "g8-u12": {
+      title: "Bài nghe 2: Thông báo Đêm Ngắm Sao tại Đài Thiên văn",
+      audioUrl: "audio/listening/g8-u12-p2.mp3",
+      transcript: [
+        { speaker: "Astronomer", voice: "en-GB-RyanNeural", en: "Good evening, young space explorers! Tonight is our Star-Gazing Night at the City Planetarium.", vi: "Chào buổi tối các nhà thám hiểm vũ trụ nhí! Tối nay là Đêm Ngắm Sao tại Đài Thiên văn Thành phố." },
+        { speaker: "Astronomer", voice: "en-GB-RyanNeural", en: "At 7 p.m., we will begin with a 30-minute dome movie about NASA's robotic rovers on Mars.", vi: "Lúc 7 giờ tối, chúng ta sẽ bắt đầu với bộ phim màn hình vòm dài 30 phút về các xe tự hành của NASA trên Sao Hỏa." },
+        { speaker: "Astronomer", voice: "en-GB-RyanNeural", en: "After the film, step onto the rooftop terrace to observe Saturn's icy rings and Jupiter's four bright moons through our telescopes.", vi: "Sau bộ phim, hãy bước lên sân thượng để ngắm các vành đai băng của Sao Thổ và bốn mặt trăng sáng của Sao Mộc qua kính thiên văn." },
+        { speaker: "Astronomer", voice: "en-GB-RyanNeural", en: "Because the sky is completely clear tonight, visibility is excellent.", vi: "Vì bầu trời tối nay hoàn toàn quang đãng nên tầm nhìn cực kỳ rõ nét." },
+        { speaker: "Astronomer", voice: "en-GB-RyanNeural", en: "Please avoid shining bright phone screens near the telescopes so everyone's eyes stay adjusted to the dark!", vi: "Vui lòng không chiếu màn hình điện thoại sáng gần kính thiên văn để mắt mọi người quen với bóng tối nhé!" }
+      ],
+      mcq: [
+        { id: "g8-u12-p2-m1", question: "What is the 7 p.m. dome movie about?", options: ["Life on the Moon", "NASA's robotic rovers on Mars", "The Milky Way", "Space food"], correctIndex: 1, explanation: "'a 30-minute dome movie about NASA's robotic rovers on Mars'." },
+        { id: "g8-u12-p2-m2", question: "How many bright moons of Jupiter can visitors observe tonight?", options: ["Two", "Three", "Four", "Eight"], correctIndex: 2, explanation: "'Jupiter's four bright moons through our telescopes'." },
+        { id: "g8-u12-p2-m3", question: "Why should visitors avoid shining bright phone screens?", options: ["It breaks the telescopes", "So everyone's eyes stay adjusted to the dark", "It wastes Wi-Fi", "It scares the birds"], correctIndex: 1, explanation: "'so everyone's eyes stay adjusted to the dark'." }
+      ],
+      gapfill: [
+        { id: "g8-u12-p2-g1", prompt: "The dome movie lasts _____ minutes.", answers: ["30", "thirty"], explanation: "'a 30-minute dome movie'." },
+        { id: "g8-u12-p2-g2", prompt: "Visitors will observe Saturn's icy _____.", answers: ["rings"], explanation: "'observe Saturn's icy rings'." },
+        { id: "g8-u12-p2-g3", prompt: "Because the sky is _____, visibility is excellent.", answers: ["clear"], explanation: "'the sky is completely clear tonight'." }
+      ]
+    }
+  };
+
+  Object.keys(PART2_DATA).forEach(function (k) {
+    if (LISTENING_DATA[k]) {
+      LISTENING_DATA[k].part2 = PART2_DATA[k];
+    }
+  });
+
   global.LISTENING_DATA = Object.assign(global.LISTENING_DATA || {}, LISTENING_DATA);
 })(typeof window !== "undefined" ? window : globalThis);

@@ -86,6 +86,22 @@
     return document.getElementById(id);
   }
 
+  function countAnsweredReading() {
+    if (!state.lesson) return { answered: 0, total: 0, p1Ans: 0, p2Ans: 0, p2Total: 0 };
+    const p1Ans = state.clozeSelections.filter((v) => Number.isInteger(v) && v >= 0).length;
+    const p2Ans = state.compSelections.filter((v) => Number.isInteger(v) && v >= 0).length;
+    const p1Total = state.lesson.cloze?.questions?.length || 0;
+    const p2Total = state.lesson.comprehension?.questions?.length || 0;
+    return { answered: p1Ans + p2Ans, total: p1Total + p2Total, p1Ans, p2Ans, p2Total };
+  }
+
+  function updateSubmitProgressUI() {
+    const btn = getEl("rd-btn-submit");
+    if (!btn || state.submitted) return;
+    const { answered, total } = countAnsweredReading();
+    btn.textContent = `✅ Nộp bài & Chấm điểm (Đã làm ${answered}/${total} câu)`;
+  }
+
   function renderTabs() {
     const btn1 = getEl("rd-tab-part1");
     const btn2 = getEl("rd-tab-part2");
@@ -279,6 +295,24 @@
 
   function handleSubmit() {
     if (!state.lesson || state.submitted) return;
+    const prog = countAnsweredReading();
+    if (prog.answered === 0) {
+      if (typeof window !== "undefined" && typeof window.alert === "function") {
+        window.alert("Con chưa chọn đáp án nào! Hãy đọc bài và làm ít nhất 1 câu trước khi nộp nhé.");
+      }
+      return;
+    }
+    if (prog.answered < prog.total && typeof window !== "undefined" && typeof window.confirm === "function") {
+      const missing = prog.total - prog.answered;
+      const p2Note =
+        prog.p2Total > 0 && prog.p2Ans === 0
+          ? "\n⚠️ Lưu ý: Con chưa làm câu nào ở Part 2 (Đọc hiểu)!"
+          : "";
+      const ok = window.confirm(
+        `Con mới làm ${prog.answered}/${prog.total} câu (còn ${missing} câu bỏ trống).${p2Note}\nCon vẫn muốn nộp bài ngay chứ?`
+      );
+      if (!ok) return;
+    }
     const res = gradeReadingLesson(state.lesson, state.clozeSelections, state.compSelections);
     state.submitted = true;
     state.lastResult = res;
@@ -336,6 +370,7 @@
         renderTabs();
         renderPassage();
         renderQuestions();
+        updateSubmitProgressUI();
       });
     }
     const btn2 = getEl("rd-tab-part2");
@@ -346,6 +381,7 @@
         renderTabs();
         renderPassage();
         renderQuestions();
+        updateSubmitProgressUI();
       });
     }
 
@@ -372,6 +408,7 @@
           state.compSelections[qIdx] = oIdx;
         }
         renderQuestions();
+        updateSubmitProgressUI();
       });
     }
 
@@ -404,6 +441,7 @@
     renderResultBanner();
     renderPassage();
     renderQuestions();
+    updateSubmitProgressUI();
   }
 
   global.VGAReading = {

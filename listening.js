@@ -121,6 +121,47 @@
     return state.mode === "exam" && !state.submitted;
   }
 
+  function hasStartedPlayback() {
+    return (
+      (state.playCounts[1] || 0) > 0 ||
+      (state.playCounts[2] || 0) > 0 ||
+      Boolean(state.inProgress[1]) ||
+      Boolean(state.inProgress[2]) ||
+      (state.savedTime[1] || 0) > 0.5 ||
+      (state.savedTime[2] || 0) > 0.5
+    );
+  }
+
+  function countAnsweredListening() {
+    if (!state.lesson) return { answered: 0, total: 0, p1Ans: 0, p2Ans: 0, p2Total: 0 };
+    const p1Mcq = state.mcqSelections[1].filter((v) => Number.isInteger(v) && v >= 0).length;
+    const p1Gap = state.gapInputs[1].filter((v) => String(v || "").trim().length > 0).length;
+    const p1Total = (state.lesson.mcq?.length || 0) + (state.lesson.gapfill?.length || 0);
+    const p2Total = hasPart2()
+      ? (state.lesson.part2?.mcq?.length || 0) + (state.lesson.part2?.gapfill?.length || 0)
+      : 0;
+    const p2Mcq = hasPart2()
+      ? state.mcqSelections[2].filter((v) => Number.isInteger(v) && v >= 0).length
+      : 0;
+    const p2Gap = hasPart2()
+      ? state.gapInputs[2].filter((v) => String(v || "").trim().length > 0).length
+      : 0;
+    return {
+      answered: p1Mcq + p1Gap + p2Mcq + p2Gap,
+      total: p1Total + p2Total,
+      p1Ans: p1Mcq + p1Gap,
+      p2Ans: p2Mcq + p2Gap,
+      p2Total
+    };
+  }
+
+  function updateSubmitProgressUI() {
+    const btn = getEl("ls-btn-submit");
+    if (!btn || state.submitted) return;
+    const { answered, total } = countAnsweredListening();
+    btn.textContent = `✅ Nộp bài & Chấm điểm (Đã làm ${answered}/${total} câu)`;
+  }
+
   function ensureAudio() {
     if (state.audio) return state.audio;
     const audio = new Audio();
@@ -225,22 +266,23 @@
 
     const locked = isExamLocked();
     const isExam = state.mode === "exam";
+    const modeSwitchLocked = state.submitted || hasStartedPlayback();
 
     if (btnPractice) {
       btnPractice.className = `px-2.5 py-1 rounded-lg text-xs transition ${
         !isExam
           ? "font-black bg-sky-600 text-white shadow-xs"
           : "font-extrabold text-slate-600 hover:bg-slate-100"
-      }`;
-      btnPractice.disabled = state.submitted;
+      }${modeSwitchLocked ? " opacity-60 cursor-not-allowed" : ""}`;
+      btnPractice.disabled = modeSwitchLocked;
     }
     if (btnExam) {
       btnExam.className = `px-2.5 py-1 rounded-lg text-xs transition ${
         isExam
           ? "font-black bg-rose-600 text-white shadow-xs"
           : "font-extrabold text-slate-600 hover:bg-slate-100"
-      }`;
-      btnExam.disabled = state.submitted;
+      }${modeSwitchLocked ? " opacity-60 cursor-not-allowed" : ""}`;
+      btnExam.disabled = modeSwitchLocked;
     }
     if (badge) {
       badge.classList.toggle("hidden", !locked);
@@ -409,7 +451,7 @@
 
           const inputHtml = `<input type="text" data-ls-gap="${qIdx}" value="${escapeHtml(
             val
-          )}" ${state.submitted ? "readonly" : ""} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="..." class="inline-block w-32 sm:w-36 px-2.5 py-1 mx-1 rounded-xl border-2 font-black text-sm sm:text-base text-center outline-none transition ${inputCls}" />`;
+          )}" ${state.submitted ? "readonly" : ""} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="..." class="inline-block min-w-[132px] max-w-[180px] w-36 sm:w-44 px-2.5 py-1.5 mx-1 rounded-xl border-2 font-black text-sm sm:text-base text-center outline-none transition ${inputCls}" />`;
 
           const promptHtml =
             parts.length >= 2
@@ -520,6 +562,25 @@
 
   function handleSubmit() {
     if (!state.lesson || state.submitted) return;
+    const prog = countAnsweredListening();
+    if (prog.answered === 0) {
+      if (typeof window !== "undefined" && typeof window.alert === "function") {
+        window.alert("Con chưa làm câu nào! Hãy nghe bài và chọn/điền ít nhất 1 câu trước khi nộp nhé.");
+      }
+      return;
+    }
+    if (prog.answered < prog.total && typeof window !== "undefined" && typeof window.confirm === "function") {
+      const missing = prog.total - prog.answered;
+      const p2Note =
+        prog.p2Total > 0 && prog.p2Ans === 0
+          ? "\n⚠️ Lưu ý: Con chưa làm câu nào ở Bài nghe 2 (Độc thoại)!"
+          : "";
+      const ok = window.confirm(
+        `Con mới làm ${prog.answered}/${prog.total} câu (còn ${missing} câu bỏ trống).${p2Note}\nCon vẫn muốn nộp bài ngay chứ?`
+      );
+      if (!ok) return;
+    }
+    stopAudio();
     const res = gradeListeningLesson(
       state.lesson,
       state.mcqSelections[1],
@@ -616,7 +677,7 @@
     const btnModePractice = getEl("ls-mode-practice");
     if (btnModePractice) {
       btnModePractice.addEventListener("click", () => {
-        if (state.submitted || state.mode === "practice") return;
+        if (state.submitted || hasStartedPlayback() || state.mode === "practice") return;
         state.mode = "practice";
         updateModeControlsUI();
       });
@@ -625,7 +686,7 @@
     const btnModeExam = getEl("ls-mode-exam");
     if (btnModeExam) {
       btnModeExam.addEventListener("click", () => {
-        if (state.submitted || state.mode === "exam") return;
+        if (state.submitted || hasStartedPlayback() || state.mode === "exam") return;
         state.mode = "exam";
         updateModeControlsUI();
       });
@@ -649,6 +710,7 @@
           if (!state.inProgress[p]) {
             state.inProgress[p] = true;
           }
+          updateModeControlsUI();
           audio.playbackRate = state.speed;
           audio.play().catch(() => {});
         } else {
@@ -716,6 +778,7 @@
         const oIdx = Number(btn.getAttribute("data-ls-opt"));
         state.mcqSelections[state.activePart][qIdx] = oIdx;
         renderQuestions();
+        updateSubmitProgressUI();
       });
     }
 
@@ -726,6 +789,7 @@
         if (!inp || state.submitted) return;
         const qIdx = Number(inp.getAttribute("data-ls-gap"));
         state.gapInputs[state.activePart][qIdx] = inp.value;
+        updateSubmitProgressUI();
       });
     }
 
@@ -792,6 +856,7 @@
     renderResultBanner();
     renderQuestions();
     renderTranscript();
+    updateSubmitProgressUI();
   }
 
   global.VGAListening = {

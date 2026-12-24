@@ -66,7 +66,7 @@
         {
           id: "g6u1-w3",
           type: "word_form",
-          prompt: "We wear our school _____ every Monday. (UNIFORMS -> số ít)",
+          prompt: "We wear our school _____ every Monday. (UNIFORM)",
           answers: ["uniform"],
           formula: "school uniform (n): đồng phục học sinh",
           explanation: "Cụm danh từ quen thuộc 'school uniform' (đồng phục trường)."
@@ -205,7 +205,7 @@
         {
           id: "g6u2-w4",
           type: "word_form",
-          prompt: "There is a big _____ in our kitchen to keep food cold. (FRIDGE -> đầy đủ hoặc ngắn)",
+          prompt: "There is a big _____ in our kitchen to keep food cold. (REFRIGERATE)",
           answers: ["refrigerator", "fridge"],
           formula: "a + adj + N (fridge / refrigerator)",
           explanation: "Tủ lạnh trong tiếng Anh là 'fridge' hoặc 'refrigerator'."
@@ -213,7 +213,7 @@
         {
           id: "g6u2-e1",
           type: "error_fix",
-          prompt: "Tìm và viết lại CỤM ĐÚNG cho lỗi sai: 'This is the bedroom of Elena.' -> dùng sở hữu cách 's cho 'Elena bedroom'.",
+          prompt: "Tìm và viết lại CỤM ĐÚNG cho lỗi sai: 'This is Elena bedroom.' (dùng sở hữu cách 's)",
           answers: ["Elena's bedroom"],
           formula: "Tên riêng + 's + Danh từ",
           explanation: "Sở hữu cách cho người dùng dấu phẩy trên + s: 'Elena's bedroom'."
@@ -221,7 +221,7 @@
         {
           id: "g6u2-e2",
           type: "error_fix",
-          prompt: "Tìm và viết lại TỪ ĐÚNG cho lỗi sai: 'The cat is sleeping under of the table.' (bỏ từ thừa -> chỉ viết giới từ đúng)",
+          prompt: "Tìm và viết lại TỪ ĐÚNG cho lỗi sai: 'The cat is sleeping under of the table.' (chỉ viết giới từ đúng)",
           answers: ["under"],
           formula: "under + N (không có 'of')",
           explanation: "Giới từ 'under' không đi kèm 'of': 'under the table'."
@@ -614,7 +614,7 @@
         {
           id: "g6u5-e2",
           type: "error_fix",
-          prompt: "Tìm và viết lại TỪ ĐÚNG cho lỗi sai: 'You must to arrive at school on time.' (Bỏ từ thừa -> viết động từ đúng sau must)",
+          prompt: "Tìm và viết lại TỪ ĐÚNG cho lỗi sai: 'You must to arrive at school on time.' (viết động từ đúng sau must)",
           answers: ["arrive"],
           formula: "must + V-inf (không có 'to')",
           explanation: "Sau 'must' dùng thẳng 'arrive', không thêm 'to'."

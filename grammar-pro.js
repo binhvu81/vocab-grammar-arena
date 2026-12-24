@@ -85,6 +85,7 @@
     lesson: null,
     activeItems: [],
     isRetryWrongMode: false,
+    isSrsReview: false,
     grade: 6,
     onExit: null,
     onComplete: null,
@@ -98,6 +99,19 @@
 
   function getEl(id) {
     return document.getElementById(id);
+  }
+
+  function countAnsweredGP() {
+    const total = state.activeItems.length;
+    const answered = state.userInputs.filter((v) => String(v || "").trim().length > 0).length;
+    return { answered, total };
+  }
+
+  function updateSubmitProgressUI() {
+    const btn = getEl("gp-btn-submit");
+    if (!btn || state.submitted) return;
+    const { answered, total } = countAnsweredGP();
+    btn.textContent = `✅ Nộp bài & Chấm điểm (Đã làm ${answered}/${total} câu)`;
   }
 
   function renderFilterBar() {
@@ -167,10 +181,11 @@
             ? "Gõ từ đã sửa đúng..."
             : "Gõ đáp án đúng...";
 
-        const formulaHtml =
-          formulaOpen && q.formula
-            ? `<div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900">💡 Công thức: ${escapeHtml(q.formula)}</div>`
-            : "";
+        const formulaHtml = q.formula
+          ? `<div data-gp-formula-box="${idx}" class="${
+              formulaOpen ? "" : "hidden "
+            }px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900">💡 Công thức: ${escapeHtml(q.formula)}</div>`
+          : "";
 
         const expHtml = graded
           ? `<div class="px-3 py-2 rounded-xl text-xs font-bold ${
@@ -207,7 +222,7 @@
 
             <input type="text" data-gp-input="${idx}" value="${escapeHtml(val)}"
               ${state.submitted ? "readonly" : ""}
-              autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
+              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
               placeholder="${hintPlaceholder}"
               class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border-2 font-bold text-sm sm:text-base outline-none transition ${inputCls}" />
             ${expHtml}
@@ -267,6 +282,20 @@
 
   function handleSubmit() {
     if (!state.lesson || state.submitted) return;
+    const prog = countAnsweredGP();
+    if (prog.answered === 0) {
+      if (typeof window !== "undefined" && typeof window.alert === "function") {
+        window.alert("Con chưa nhập đáp án nào! Hãy làm ít nhất 1 câu trước khi nộp bài nhé.");
+      }
+      return;
+    }
+    if (prog.answered < prog.total && typeof window !== "undefined" && typeof window.confirm === "function") {
+      const missing = prog.total - prog.answered;
+      const ok = window.confirm(
+        `Con mới làm ${prog.answered}/${prog.total} câu (còn ${missing} câu bỏ trống).\nCon vẫn muốn nộp bài ngay chứ?`
+      );
+      if (!ok) return;
+    }
     const res = gradeGrammarPro(state.activeItems, state.userInputs);
     state.submitted = true;
     state.lastResult = res;
@@ -275,6 +304,9 @@
     renderItems();
 
     const elapsedSec = Math.max(1, Math.round((Date.now() - state.startedAtMs) / 1000));
+    const wrongItems = state.activeItems.filter((_, idx) => !res.results[idx]?.isCorrect);
+    const correctItems = state.activeItems.filter((_, idx) => res.results[idx]?.isCorrect);
+
     if (!state.isRetryWrongMode && typeof state.onComplete === "function") {
       state.onComplete({
         unitId: state.lesson.unitId,
@@ -285,7 +317,10 @@
         accuracy: res.accuracy,
         correctCount: res.correctCount,
         total: res.total,
-        elapsedSec
+        elapsedSec,
+        isSrsReview: state.isSrsReview,
+        wrongItems,
+        correctItems
       });
     }
 
@@ -310,6 +345,7 @@
     renderFilterBar();
     renderResultBanner();
     renderItems();
+    updateSubmitProgressUI();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -353,15 +389,20 @@
         const fBtn = e.target.closest("[data-gp-formula]");
         if (!fBtn) return;
         const idx = Number(fBtn.getAttribute("data-gp-formula"));
-        if (state.openFormulas.has(idx)) state.openFormulas.delete(idx);
-        else state.openFormulas.add(idx);
-        renderItems();
+        const isNowOpen = !state.openFormulas.has(idx);
+        if (isNowOpen) state.openFormulas.add(idx);
+        else state.openFormulas.delete(idx);
+        // Toggle in-place to avoid re-rendering inputs & dismissing mobile keyboard
+        const box = listWrap.querySelector(`[data-gp-formula-box="${idx}"]`);
+        if (box) box.classList.toggle("hidden", !isNowOpen);
+        fBtn.textContent = isNowOpen ? "💡 Ẩn công thức" : "💡 Xem công thức";
       });
       listWrap.addEventListener("input", (e) => {
         const inp = e.target.closest("[data-gp-input]");
         if (!inp || state.submitted) return;
         const idx = Number(inp.getAttribute("data-gp-input"));
         state.userInputs[idx] = inp.value;
+        updateSubmitProgressUI();
       });
     }
 
@@ -377,6 +418,7 @@
     state.lesson = lesson;
     state.activeItems = items;
     state.isRetryWrongMode = false;
+    state.isSrsReview = Boolean(opts.isSrsReview);
     state.grade = Number(opts.grade) || 6;
     state.onExit = opts.onExit || null;
     state.onComplete = opts.onComplete || null;
@@ -395,6 +437,7 @@
     renderFilterBar();
     renderResultBanner();
     renderItems();
+    updateSubmitProgressUI();
   }
 
   global.VGAGrammarPro = {

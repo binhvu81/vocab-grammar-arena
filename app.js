@@ -20,7 +20,7 @@
    * 1. CONFIG, UTILS, HASH, TOKENIZER & SANITIZER
    * -------------------------------------------------------------------------- */
   const ROSTER_SHEET_API_URL =
-    "https://script.google.com/macros/library/d/1bfrHBkuga3HqoL73ak0LKOwKPJ1VWht_XgLH-j8MbsRZx1tJwYfTprBS/3";
+    "https://script.google.com/macros/s/AKfycbxxTRvTLDKgdzxiy9KeIMVz01Eq5pSi2YfZ_HsYLEr1HbZpQ4UGsDRjc1_fOp6eqN3x/exec";
 
   const DEFAULT_ROSTER_CLASSES = [
     "Trảng Dài - 6A",
@@ -46,6 +46,7 @@
     SRS: "vga_srs_v1",
     UNIT_PATH: "vga_unit_path_v1",
     ACTIVITY_DONE: "vga_activity_done_v1",
+    SYNC_QUEUE: "vga_sync_queue_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
   };
 
@@ -204,6 +205,18 @@
       const gradeRaw = String(item.grade ?? item.khoi ?? item["Khối"] ?? "").trim();
       const grade = /^[6-9]$/.test(gradeRaw) ? gradeRaw : (getGradeFromClassName(className) || "");
       const note = String(item.note ?? item.ghi_chu ?? item["Ghi chú"] ?? "").trim();
+      const statusRaw = normalizeVietnameseKey(
+        item.status ?? item.trang_thai ?? item["Trạng thái"] ?? item["Trang thai"] ?? ""
+      );
+      if (
+        statusRaw &&
+        (statusRaw.includes("nghi") ||
+          statusRaw.includes("inactive") ||
+          statusRaw.includes("dropped") ||
+          statusRaw.includes("bao luu"))
+      ) {
+        return;
+      }
 
       const dedupeKey = id || `${normalizeVietnameseKey(name)}|${normalizeClassKey(className)}`;
       if (seen.has(dedupeKey)) return;
@@ -267,6 +280,8 @@
         fullKey,
         rowClassKey,
         rowGrade,
+        mode: String(r.mode || ""),
+        accuracy: Number.isFinite(Number(r.accuracy)) ? Number(r.accuracy) : null,
         score: Math.round(Number(r.score) || 0)
       };
       if (!practicedMap.has(strippedKey)) practicedMap.set(strippedKey, []);
@@ -281,15 +296,39 @@
       const sClassKey = normalizeClassKey(stu.className);
       const sGrade = String(stu.grade || getGradeFromClassName(stu.className) || "");
       const candidates = practicedMap.get(sNameKey) || [];
-      const matched = candidates.find((c) => {
+      const matchedList = candidates.filter((c) => {
         if (c.rowGrade && sGrade && c.rowGrade !== sGrade) return false;
         if (!c.rowClassKey) return true; // Bản ghi cũ chưa có class_name
         if (c.rowClassKey === sClassKey) return true;
         if (shortClassKey && c.rowClassKey === shortClassKey) return true;
         return false;
       });
-      if (matched) {
-        doneStudents.push({ ...stu, bestScore: matched.score });
+      if (matchedList.length > 0) {
+        const bestScore = Math.max(...matchedList.map((m) => m.score));
+        const modeStats = {};
+        matchedList.forEach((m) => {
+          if (!m.mode || m.accuracy === null) return;
+          if (!modeStats[m.mode]) modeStats[m.mode] = { sum: 0, count: 0 };
+          modeStats[m.mode].sum += m.accuracy;
+          modeStats[m.mode].count += 1;
+        });
+        let weakSkill = "";
+        let lowestAcc = 50;
+        const skillLabels = {
+          listening: "Nghe",
+          reading: "Đọc",
+          "grammar-pro": "Tự luận",
+          "grammar-ninja": "Ngữ pháp",
+          "mock-exam": "Thi thử"
+        };
+        Object.keys(modeStats).forEach((mKey) => {
+          const avg = Math.round(modeStats[mKey].sum / modeStats[mKey].count);
+          if (avg < lowestAcc && skillLabels[mKey]) {
+            lowestAcc = avg;
+            weakSkill = `${skillLabels[mKey]} ${avg}%`;
+          }
+        });
+        doneStudents.push({ ...stu, bestScore, attempts: matchedList.length, weakSkill });
       } else {
         missingStudents.push(stu);
       }
@@ -347,37 +386,94 @@
     return /^https?:\/\/.+/i.test(s) && !s.includes("[DÁN_LINK");
   }
 
-  async function postPracticeLogToSheet({
-    student_id,
-    student_name,
-    grade,
-    class_name,
-    unit,
-    mode,
-    score,
-    total,
-    streak
-  }) {
+  function readOfflineSyncQueue() {
+    try {
+      const raw = safeStorageGet(STORAGE_KEYS.SYNC_QUEUE);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function enqueueOfflineSync(kind, payload) {
+    try {
+      const q = readOfflineSyncQueue();
+      q.push({ kind, payload, queuedAt: Date.now() });
+      // Giữ tối đa 40 bản ghi chờ để tránh đầy localStorage
+      const trimmed = q.slice(-40);
+      safeStorageSet(STORAGE_KEYS.SYNC_QUEUE, JSON.stringify(trimmed));
+    } catch {
+      // ignore
+    }
+  }
+
+  async function flushOfflineSyncQueue() {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    const queue = readOfflineSyncQueue();
+    if (!queue.length) return;
+    const remaining = [];
+    const sb = window.VGASupabase;
+
+    for (const item of queue) {
+      try {
+        if (item.kind === "leaderboard" && sb && typeof sb.submitLeaderboardEntry === "function") {
+          const res = await sb.submitLeaderboardEntry(item.payload);
+          if (!res || res.ok === false) remaining.push(item);
+        } else if (item.kind === "sheet_log") {
+          const r = await postPracticeLogToSheet(item.payload, { skipEnqueue: true });
+          if (!r || !r.ok) remaining.push(item);
+        } else if (item.kind === "streak" && sb && typeof sb.upsertStudentStreak === "function") {
+          const res = await sb.upsertStudentStreak(item.payload);
+          if (!res || res.ok === false) remaining.push(item);
+        }
+      } catch {
+        remaining.push(item);
+      }
+    }
+    safeStorageSet(STORAGE_KEYS.SYNC_QUEUE, JSON.stringify(remaining));
+  }
+
+  async function postPracticeLogToSheet(
+    {
+      student_id,
+      student_name,
+      grade,
+      class_name,
+      unit,
+      mode,
+      score,
+      total,
+      streak
+    },
+    { skipEnqueue = false } = {}
+  ) {
     if (!isValidRosterApiUrl(ROSTER_SHEET_API_URL)) return { ok: false, skipped: true };
+    const payload = {
+      student_id: String(student_id || "").trim(),
+      student_name: String(student_name || "").trim(),
+      grade: String(grade || "").trim(),
+      class_name: String(class_name || "").trim(),
+      unit: String(unit || "").trim(),
+      mode: String(mode || "").trim(),
+      score: Math.round(Number(score) || 0),
+      total: Math.round(Number(total) || 0),
+      streak: Math.max(0, Math.round(Number(streak) || 0))
+    };
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (!skipEnqueue) enqueueOfflineSync("sheet_log", payload);
+      return { ok: false, offline: true };
+    }
     try {
       await fetch(ROSTER_SHEET_API_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          student_id: String(student_id || "").trim(),
-          student_name: String(student_name || "").trim(),
-          grade: String(grade || "").trim(),
-          class_name: String(class_name || "").trim(),
-          unit: String(unit || "").trim(),
-          mode: String(mode || "").trim(),
-          score: Math.round(Number(score) || 0),
-          total: Math.round(Number(total) || 0),
-          streak: Math.max(0, Math.round(Number(streak) || 0))
-        })
+        body: JSON.stringify(payload)
       });
       return { ok: true };
     } catch {
+      if (!skipEnqueue) enqueueOfflineSync("sheet_log", payload);
       return { ok: false };
     }
   }
@@ -468,6 +564,11 @@
       name: "Tự luận Ngữ pháp",
       shortName: "Tự luận NP",
       badgeClass: "bg-violet-100 text-violet-800"
+    },
+    "mock-exam": {
+      name: "Thi thử 45 phút",
+      shortName: "Thi thử 45p",
+      badgeClass: "bg-purple-100 text-purple-800"
     },
     "speed-match": {
       name: "Speed Match",
@@ -1688,8 +1789,21 @@
     }
 
     resolveCanonicalMap(grade, bucket) {
-      const units = window.APP_DATA?.grades?.[String(grade)]?.units || [];
       const map = new Map();
+      if (bucket === "grammar_pro") {
+        const prefix = `g${String(grade)}-u`;
+        const allGp = window.GRAMMAR_PRO_DATA || {};
+        Object.keys(allGp).forEach((uId) => {
+          if (!uId.startsWith(prefix)) return;
+          const items = Array.isArray(allGp[uId]?.items) ? allGp[uId].items : [];
+          items.forEach((item) => {
+            const k = this._entityKey(bucket, item);
+            if (k && !map.has(k)) map.set(k, item);
+          });
+        });
+        return map;
+      }
+      const units = window.APP_DATA?.grades?.[String(grade)]?.units || [];
       units.forEach((u) => {
         const list = Array.isArray(u?.[bucket]) ? u[bucket] : [];
         list.forEach((item) => {
@@ -1737,9 +1851,14 @@
       const todayKey = getVietnamDateKey();
       const data = this._readAll();
       const g = data.grades?.[String(grade)] || {};
-      const counts = { totalTracked: 0, vocabDue: 0, grammarDue: 0, sentencesDue: 0, totalDue: 0 };
+      const counts = { totalTracked: 0, vocabDue: 0, grammarDue: 0, sentencesDue: 0, gpDue: 0, totalDue: 0 };
 
-      [["vocab", "vocabDue"], ["grammar", "grammarDue"], ["sentences", "sentencesDue"]].forEach(([bucket, dueKey]) => {
+      [
+        ["vocab", "vocabDue"],
+        ["grammar", "grammarDue"],
+        ["sentences", "sentencesDue"],
+        ["grammar_pro", "gpDue"]
+      ].forEach(([bucket, dueKey]) => {
         const recMap = g[bucket] || {};
         const canonical = this.resolveCanonicalMap(grade, bucket);
         Object.keys(recMap).forEach((k) => {
@@ -1920,6 +2039,10 @@
     screenListening: document.getElementById("screen-listening"),
     screenReading: document.getElementById("screen-reading"),
     screenGrammarPro: document.getElementById("screen-grammar-pro"),
+    screenMockExam: document.getElementById("screen-mock-exam"),
+    skillsTierWrap: document.getElementById("skills-tier-wrap"),
+    btnStartMockExam: document.getElementById("btn-start-mock-exam"),
+    mockExamCtaTitle: document.getElementById("mock-exam-cta-title"),
 
     lobbyNotice: document.getElementById("lobby-notice"),
     lobbyNoticeIcon: document.getElementById("lobby-notice-icon"),
@@ -1948,6 +2071,8 @@
     srGrammarCount: document.getElementById("sr-grammar-count"),
     btnSrSentence: document.getElementById("btn-sr-sentence"),
     srSentenceCount: document.getElementById("sr-sentence-count"),
+    btnSrGrammarPro: document.getElementById("btn-sr-grammar-pro"),
+    srGpCount: document.getElementById("sr-gp-count"),
 
     unitProgressCard: document.getElementById("unit-progress-card"),
     unitProgressDivider: document.getElementById("unit-progress-divider"),
@@ -2096,6 +2221,7 @@
     btnTcRosterWeek: document.getElementById("btn-tc-roster-week"),
     btnTcRosterRefresh: document.getElementById("btn-tc-roster-refresh"),
     tcRosterSummary: document.getElementById("tc-roster-summary"),
+    tcRosterOverviewGrid: document.getElementById("tc-roster-overview-grid"),
     btnTcRosterCopyZalo: document.getElementById("btn-tc-roster-copy-zalo"),
     btnTcRosterOralPick: document.getElementById("btn-tc-roster-oral-pick"),
     tcRosterMissingTitle: document.getElementById("tc-roster-missing-title"),
@@ -2480,6 +2606,11 @@
         window.VGAListening.stopAudio();
       }
     }
+    if (state.screen === "mock-exam" && target !== "mock-exam") {
+      if (window.VGAMockExam && typeof window.VGAMockExam.stopAudio === "function") {
+        window.VGAMockExam.stopAudio();
+      }
+    }
     state.screen = target;
     dom.screenLobby.classList.toggle("hidden", target !== "lobby");
     dom.screenArena.classList.toggle("hidden", target !== "arena");
@@ -2495,6 +2626,9 @@
     }
     if (dom.screenGrammarPro) {
       dom.screenGrammarPro.classList.toggle("hidden", target !== "grammar-pro");
+    }
+    if (dom.screenMockExam) {
+      dom.screenMockExam.classList.toggle("hidden", target !== "mock-exam");
     }
     if (target === "lobby") {
       renderDailyQuestAndStreak();
@@ -2810,9 +2944,17 @@
     }
   }
 
-  function selectGrade(grade, { applyCampaign = true } = {}) {
+  async function selectGrade(grade, { applyCampaign = true } = {}) {
     const gStr = String(grade || "").trim();
-    if (!gStr || !window.APP_DATA?.grades?.[gStr]) return;
+    if (!/^[6-9]$/.test(gStr)) return;
+    if (!window.APP_DATA?.grades?.[gStr] && window.VGADataLoader?.ensureGrade) {
+      if (dom.selectUnit) {
+        dom.selectUnit.innerHTML = `<option value="">Đang tải dữ liệu Khối ${gStr}...</option>`;
+      }
+      await window.VGADataLoader.ensureGrade(gStr);
+      normalizeBuiltinAppData();
+    }
+    if (!window.APP_DATA?.grades?.[gStr]) return;
     state.selectedGrade = gStr;
     const campaignUnitId = getCampaignUnitIdForGrade(gStr);
     if (applyCampaign && campaignUnitId && !state.campaignAppliedGrades.has(gStr)) {
@@ -2835,7 +2977,7 @@
   }
 
   function renderGradeSelector() {
-    const grades = Object.keys(window.APP_DATA.grades);
+    const grades = ["6", "7", "8", "9"];
     dom.gradeSelector.innerHTML = grades
       .map((g) => {
         const active = g === state.selectedGrade;
@@ -3157,7 +3299,7 @@
     const dq = loadDailyQuest();
     const wasAllDone = dq.vocabDone && dq.grammarDone;
 
-    if (mode === "mixed-lesson") {
+    if (mode === "mixed-lesson" || mode === "mock-exam") {
       dq.vocabDone = true;
       dq.grammarDone = true;
     } else if (mode === "speed-match" || mode === "audio-spelling" || mode === "listening") {
@@ -3220,17 +3362,21 @@
 
     const cleanName = normalizeStudentName(state.playerName);
     if (cleanName && window.VGASupabase && typeof window.VGASupabase.upsertStudentStreak === "function") {
+      const streakPayload = {
+        student_name: cleanName,
+        grade: String(grade || state.selectedGrade),
+        class_name: state.playerClass || null,
+        avatar: state.playerAvatar,
+        current_streak: st.current_streak,
+        best_streak: st.best_streak,
+        last_active_date: todayKey
+      };
       window.VGASupabase
-        .upsertStudentStreak({
-          student_name: cleanName,
-          grade: String(grade || state.selectedGrade),
-          class_name: state.playerClass || null,
-          avatar: state.playerAvatar,
-          current_streak: st.current_streak,
-          best_streak: st.best_streak,
-          last_active_date: todayKey
+        .upsertStudentStreak(streakPayload)
+        .then((res) => {
+          if (!res || res.ok === false) enqueueOfflineSync("streak", streakPayload);
         })
-        .catch(() => {});
+        .catch(() => enqueueOfflineSync("streak", streakPayload));
     }
   }
 
@@ -3519,6 +3665,7 @@
     const vocabCap = Math.min(MAX_SMART_REVIEW_ITEMS, ov.vocabDue);
     const grammarCap = Math.min(MAX_SMART_REVIEW_ITEMS, ov.grammarDue);
     const sentenceCap = Math.min(MAX_SMART_REVIEW_ITEMS, ov.sentencesDue);
+    const gpCap = Math.min(MAX_SMART_REVIEW_ITEMS, ov.gpDue || 0);
 
     if (dom.srGradeSubtitle) {
       dom.srGradeSubtitle.textContent = `Khối ${state.selectedGrade} • Tối đa ${MAX_SMART_REVIEW_ITEMS} mục ưu tiên/phiên`;
@@ -3528,10 +3675,12 @@
     }
     if (dom.srGrammarCount) dom.srGrammarCount.textContent = String(grammarCap);
     if (dom.srSentenceCount) dom.srSentenceCount.textContent = String(sentenceCap);
+    if (dom.srGpCount) dom.srGpCount.textContent = String(gpCap);
 
     if (dom.btnSrVocab) dom.btnSrVocab.disabled = ov.vocabDue < 1;
     if (dom.btnSrGrammar) dom.btnSrGrammar.disabled = ov.grammarDue < 1;
     if (dom.btnSrSentence) dom.btnSrSentence.disabled = ov.sentencesDue < 1;
+    if (dom.btnSrGrammarPro) dom.btnSrGrammarPro.disabled = (ov.gpDue || 0) < 1;
 
     if (dom.modalSmartReview) {
       dom.modalSmartReview.classList.remove("hidden");
@@ -3689,6 +3838,15 @@
         Object.prototype.hasOwnProperty.call(window.GRAMMAR_PRO_DATA, unit.id)
     );
 
+    if (dom.skillsTierWrap) {
+      dom.skillsTierWrap.classList.toggle("hidden", !hasListening && !hasReading && !hasGrammarPro);
+    }
+    if (dom.mockExamCtaTitle) {
+      dom.mockExamCtaTitle.textContent =
+        String(state.selectedGrade) === "9"
+          ? "Đề Thi Thử Vào 10 (30 câu)"
+          : `Đề Thi Thử Tổng Hợp Khối ${state.selectedGrade} (30 câu)`;
+    }
     let nextNum = 6;
     if (dom.listeningCtaWrap) {
       dom.listeningCtaWrap.classList.toggle("hidden", !hasListening);
@@ -9152,21 +9310,51 @@
     }
 
     dom.tcRosterSummary.textContent = "Đang đối chiếu với Supabase...";
-    const targetGrade = getGradeFromClassName(state.tcRosterClass) || "all";
     const sinceIso = isToday ? getVietnamTodayStartIso() : getVietnamWeekStartIso().iso;
-    let lbRows = [];
+    let allLbRows = [];
     const sb = window.VGASupabase;
     if (sb && typeof sb.fetchRawLeaderboard === "function") {
       const res = await sb.fetchRawLeaderboard({
-        grade: targetGrade,
+        grade: "all",
         unit: "all",
         mode: "all",
         sinceIso
       });
-      if (res && res.ok) lbRows = res.entries;
+      if (res && res.ok) allLbRows = res.entries;
     }
 
-    const report = computeClassControlReport(state.rosterStudents, lbRows, state.tcRosterClass);
+    if (dom.tcRosterOverviewGrid) {
+      dom.tcRosterOverviewGrid.innerHTML = classOptions
+        .map((cls) => {
+          const rCls = computeClassControlReport(state.rosterStudents, allLbRows, cls);
+          const isCur = cls === state.tcRosterClass;
+          const pctCls =
+            rCls.percent >= 80
+              ? "text-emerald-700"
+              : rCls.percent >= 40
+              ? "text-amber-700"
+              : "text-rose-700";
+          return `
+            <button type="button" data-tc-overview-cls="${escapeHtml(cls)}"
+              class="text-left px-2.5 py-2 rounded-xl border-2 transition ${
+                isCur
+                  ? "bg-indigo-50 border-indigo-400 shadow-xs"
+                  : "bg-white hover:bg-slate-50 border-slate-200"
+              }">
+              <div class="text-[11px] font-black text-slate-800 truncate">${escapeHtml(cls)}</div>
+              <div class="text-[11px] font-black ${pctCls}">${rCls.doneCount}/${rCls.total} (${rCls.percent}%)</div>
+            </button>`;
+        })
+        .join("");
+      dom.tcRosterOverviewGrid.querySelectorAll("[data-tc-overview-cls]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tcRosterClass = btn.getAttribute("data-tc-overview-cls") || state.tcRosterClass;
+          loadTeacherClassControl();
+        });
+      });
+    }
+
+    const report = computeClassControlReport(state.rosterStudents, allLbRows, state.tcRosterClass);
     state.tcRosterLastReport = report;
 
     dom.tcRosterSummary.textContent = `Đã luyện: ${report.doneCount}/${report.total} em (${report.percent}%) • Chưa luyện: ${report.missingCount} em`;
@@ -9200,7 +9388,14 @@
               .map(
                 (s) => `
               <div class="px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2 text-xs">
-                <span class="font-black text-emerald-950 truncate">${escapeHtml(s.name)}</span>
+                <div class="min-w-0">
+                  <span class="font-black text-emerald-950 truncate block">${escapeHtml(s.name)}</span>
+                  ${
+                    s.weakSkill
+                      ? `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-black">⚠️ Yếu ${escapeHtml(s.weakSkill)}</span>`
+                      : ""
+                  }
+                </div>
                 <span class="text-[10px] font-black text-emerald-700 shrink-0">${escapeHtml(s.id)}</span>
               </div>`
               )
@@ -9617,16 +9812,43 @@
       return true;
     };
 
-    const handleSkillCompletion = ({ unitId, grade, mode, score, accuracy, total, elapsedSec }) => {
+    const handleSkillCompletion = ({
+      unitId,
+      grade,
+      mode,
+      score,
+      accuracy,
+      total,
+      elapsedSec,
+      isSrsReview = false,
+      wrongItems = [],
+      correctItems = []
+    }) => {
+      // SRS v2 cho Tự luận Ngữ pháp (grammar-pro & mock-exam)
+      if (Array.isArray(wrongItems) && wrongItems.length > 0) {
+        wrongItems.forEach((it) => srs.recordWrong(grade, "grammar_pro", it));
+      }
+      if (Array.isArray(correctItems) && correctItems.length > 0) {
+        correctItems.forEach((it) =>
+          srs.recordCorrect(grade, "grammar_pro", it, { isSmartReview: Boolean(isSrsReview) })
+        );
+      }
+      renderSmartReviewCard();
+
       if (accuracy >= 50) {
         if (mode === "listening") unitPath.markStageDone(unitId, "spelling");
         if (mode === "reading" || mode === "grammar-pro") unitPath.markStageDone(unitId, "grammar");
-        markActivityDone(unitId, mode);
+        if (!isSrsReview) markActivityDone(unitId, mode);
+        recordGameCompletionProgress({ mode, grade });
+      } else {
+        showGlobalToast("Đạt từ 50% trở lên để tính Nhiệm vụ hôm nay & giữ chuỗi nhé! 💪");
       }
       if (accuracy >= 80) {
         triggerConfettiBurst();
       }
-      recordGameCompletionProgress({ mode, grade });
+
+      if (isSrsReview) return;
+
       const stNow = loadStreakState();
       postPracticeLogToSheet({
         student_id: state.studentId,
@@ -9654,7 +9876,7 @@
 
       const sb = window.VGASupabase;
       if (sb && typeof sb.submitLeaderboardEntry === "function") {
-        sb.submitLeaderboardEntry({
+        const sbPayload = {
           student_name: state.playerName,
           class_name: state.playerClass || null,
           avatar: state.playerAvatar,
@@ -9664,8 +9886,13 @@
           score,
           accuracy,
           time_seconds: elapsedSec
-        })
+        };
+        sb.submitLeaderboardEntry(sbPayload)
           .then((submitRes) => {
+            if (!submitRes || submitRes.ok === false) {
+              enqueueOfflineSync("leaderboard", sbPayload);
+              return;
+            }
             if (typeof sb.pushRecordToGoogleSheets === "function") {
               const sheetRow = buildSheetRowPayload({
                 id: submitRes?.id || localEntryId,
@@ -9683,7 +9910,7 @@
               sb.pushRecordToGoogleSheets(sheetRow).catch(() => {});
             }
           })
-          .catch(() => {});
+          .catch(() => enqueueOfflineSync("leaderboard", sbPayload));
       }
     };
 
@@ -9750,6 +9977,58 @@
           onExit: () => switchScreen("lobby"),
           onComplete: handleSkillCompletion
         });
+      });
+    }
+
+    if (dom.btnStartMockExam) {
+      dom.btnStartMockExam.addEventListener("click", () => {
+        if (!window.VGAMockExam) return;
+        if (!ensurePlayerNameBeforeSkill()) return;
+        speech.stop();
+        sound.playClick();
+        const ok = window.VGAMockExam.startMockExam({
+          grade: state.selectedGrade,
+          studentName: state.playerName,
+          studentClass: state.playerClass,
+          onExit: () => switchScreen("lobby"),
+          onComplete: handleSkillCompletion
+        });
+        if (!ok) {
+          sound.playWrong();
+          showGlobalToast("Dữ liệu đề thi thử cho Khối này đang tải, vui lòng thử lại sau 1 giây!");
+          return;
+        }
+        switchScreen("mock-exam");
+      });
+    }
+
+    if (dom.btnSrGrammarPro) {
+      dom.btnSrGrammarPro.addEventListener("click", () => {
+        const gStr = String(state.selectedGrade);
+        const { items } = srs.getDueItems(gStr, "grammar_pro", MAX_SMART_REVIEW_ITEMS);
+        if (!items.length || !window.VGAGrammarPro) {
+          showGlobalToast("Không còn câu Tự luận nào đến hạn!");
+          renderSmartReviewCard();
+          return;
+        }
+        closeSmartReviewModal();
+        speech.stop();
+        sound.playClick();
+        switchScreen("grammar-pro");
+        window.VGAGrammarPro.startLesson(
+          {
+            unitId: `g${gStr}-srs-gp`,
+            title: `Ôn Tự luận đến hạn (Khối ${gStr})`,
+            subtitle: `SRS 5 bậc • ${items.length} câu cần củng cố`,
+            items
+          },
+          {
+            grade: Number(gStr),
+            isSrsReview: true,
+            onExit: () => switchScreen("lobby"),
+            onComplete: handleSkillCompletion
+          }
+        );
       });
     }
 
@@ -10008,9 +10287,14 @@
     }
     if (dom.tcOralGradeSelector) {
       dom.tcOralGradeSelector.querySelectorAll(".oral-grade-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           sound.playClick();
-          state.oralConfig.grade = btn.dataset.oralGrade || "8";
+          const g = btn.dataset.oralGrade || "8";
+          state.oralConfig.grade = g;
+          if (!window.APP_DATA?.grades?.[g] && window.VGADataLoader?.ensureGrade) {
+            await window.VGADataLoader.ensureGrade(g);
+            normalizeBuiltinAppData();
+          }
           renderOralConfigUI();
         });
       });
@@ -10718,10 +11002,25 @@
     });
   }
 
-  function init() {
+  async function init() {
+    loadRosterFromCache();
+    // Xác định khối ban đầu từ URL hoặc lớp đã lưu trước khi lazy-load
+    const urlParamsInit = new URLSearchParams(window.location.search || "");
+    const urlG = String(urlParamsInit.get("grade") || "").trim();
+    const savedClsGrade = getGradeFromClassName(state.playerClass);
+    const initialGrade = /^[6-9]$/.test(urlG)
+      ? urlG
+      : /^[6-9]$/.test(savedClsGrade)
+      ? savedClsGrade
+      : state.selectedGrade || "6";
+    state.selectedGrade = initialGrade;
+
+    if (window.VGADataLoader && typeof window.VGADataLoader.ensureGrade === "function") {
+      await window.VGADataLoader.ensureGrade(initialGrade);
+    }
+
     normalizeBuiltinAppData();
     srs.migrateFromMistakeBankIfNeeded();
-    loadRosterFromCache();
     reconcileSavedStudentWithRoster(state.rosterStudents);
     applyUrlParams();
     if (!state.urlExplicitUnit) {
@@ -10746,6 +11045,14 @@
     initInAppBrowserRescue();
     updateInstallAppButtonVisibility();
     fetchRosterFromSheet();
+    flushOfflineSyncQueue();
+    window.addEventListener("online", () => {
+      flushOfflineSyncQueue();
+    });
+
+    if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
+      navigator.serviceWorker.register("sw.js?v=8.0.0").catch(() => {});
+    }
 
     if (state.playerName) {
       syncStreakFromCloud({ silent: true });

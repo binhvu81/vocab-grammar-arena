@@ -47,16 +47,41 @@
     UNIT_PATH: "vga_unit_path_v1",
     ACTIVITY_DONE: "vga_activity_done_v1",
     SYNC_QUEUE: "vga_sync_queue_v1",
+    MOCK_8PLUS: "vga_mock_8plus_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
   };
 
-  const ACTIVE_CAMPAIGN = {
-    enabled: true,
-    id: "hk1-final-2026",
-    unitSuffix: "fin1",
-    badge: "🔥 ÔN THI CUỐI HK1",
-    subtitle: "Unit 1–6"
-  };
+  function getActiveCampaignForMonth(monthNum) {
+    const m = Number(monthNum);
+    if (m === 10) {
+      return { enabled: true, id: "hk1-mid", unitSuffix: "mid1", badge: "🔥 ÔN THI GIỮA HK1", subtitle: "Unit 1–3" };
+    }
+    if (m === 12) {
+      return { enabled: true, id: "hk1-final", unitSuffix: "fin1", badge: "🔥 ÔN THI CUỐI HK1", subtitle: "Unit 1–6" };
+    }
+    if (m === 3) {
+      return { enabled: true, id: "hk2-mid", unitSuffix: "mid2", badge: "🔥 ÔN THI GIỮA HK2", subtitle: "Unit 7–9" };
+    }
+    if (m === 5) {
+      return { enabled: true, id: "hk2-final", unitSuffix: "fin2", badge: "🔥 ÔN THI CUỐI HK2", subtitle: "Unit 7–12" };
+    }
+    return { enabled: false, id: "", unitSuffix: "", badge: "", subtitle: "" };
+  }
+
+  function getVietnamMonthNumber() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        month: "numeric"
+      }).formatToParts(new Date());
+      const m = Number(parts.find((p) => p.type === "month")?.value);
+      return Number.isFinite(m) && m >= 1 && m <= 12 ? m : new Date().getMonth() + 1;
+    } catch {
+      return new Date().getMonth() + 1;
+    }
+  }
+
+  const ACTIVE_CAMPAIGN = getActiveCampaignForMonth(getVietnamMonthNumber());
 
   const CLASS_OPTIONS_BY_GRADE = {
     "6": ["6A", "6B"],
@@ -543,6 +568,34 @@
   ];
   const AVATARS = AVATAR_CHOICES;
   const DEFAULT_AVATAR = "🦁";
+
+  function getAvatarUnlockRequirement(icon) {
+    if (!icon || ORIGINAL_AVATARS_12.includes(icon)) return 0;
+    const sports = AVATAR_CATEGORIES.find((c) => c.id === "sports")?.icons || [];
+    const food = AVATAR_CATEGORIES.find((c) => c.id === "food")?.icons || [];
+    if (sports.includes(icon) || food.includes(icon)) return 3;
+    return 7;
+  }
+
+  function isAvatarUnlocked(icon, streakState, currentSelectedAvatar = "") {
+    if (!icon) return false;
+    if (icon === currentSelectedAvatar) return true;
+    const req = getAvatarUnlockRequirement(icon);
+    if (req <= 0) return true;
+    const maxStreak = Math.max(
+      Number(streakState?.current_streak || 0),
+      Number(streakState?.best_streak || 0)
+    );
+    return maxStreak >= req;
+  }
+
+  function hasMock8PlusBadge() {
+    return safeStorageGet(STORAGE_KEYS.MOCK_8PLUS) === "1";
+  }
+
+  function markMock8PlusBadge() {
+    safeStorageSet(STORAGE_KEYS.MOCK_8PLUS, "1");
+  }
 
   const MODE_META = {
     "mixed-lesson": {
@@ -2050,6 +2103,13 @@
     btnCloseLobbyNotice: document.getElementById("btn-close-lobby-notice"),
 
     soloNameWrap: document.getElementById("solo-name-wrap"),
+    heroBadge8Plus: document.getElementById("hero-badge-8plus"),
+    heroRankNudge: document.getElementById("hero-rank-nudge"),
+    btnQuickDailyQuest: document.getElementById("btn-quick-daily-quest"),
+    quickDailyCtaTitle: document.getElementById("quick-daily-cta-title"),
+    quickDailyCtaSub: document.getElementById("quick-daily-cta-sub"),
+    btnLbToggleAdvanced: document.getElementById("btn-lb-toggle-advanced"),
+    lbAdvancedFilters: document.getElementById("lb-advanced-filters"),
     dqStreakBadge: document.getElementById("dq-streak-badge"),
     dqShieldBadge: document.getElementById("dq-shield-badge"),
     dqChipVocab: document.getElementById("dq-chip-vocab"),
@@ -2632,12 +2692,17 @@
     }
     if (target === "lobby") {
       renderDailyQuestAndStreak();
+      renderQuickDailyCta();
       renderSmartReviewCard();
       renderUnitMasteryBar();
       renderUnitPathBar();
       renderActivityCompletionBadges();
       renderCampaignBanner();
       renderPlayerNameUI();
+      refreshHeroRankNudge();
+    }
+    if (window.VGAQuickDict && typeof window.VGAQuickDict.closePopup === "function") {
+      window.VGAQuickDict.closePopup();
     }
     updateInstallAppButtonVisibility();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3500,11 +3565,23 @@
     if (dom.soloNameEditWrap) dom.soloNameEditWrap.classList.toggle("hidden", hasLocked);
     if (dom.soloAvatarWrap) dom.soloAvatarWrap.classList.toggle("hidden", hasLocked);
     if (hasLocked) {
-      if (dom.soloLockedAvatar) dom.soloLockedAvatar.textContent = state.playerAvatar;
+      const stHero = loadStreakState();
+      const maxSt = Math.max(Number(stHero.current_streak || 0), Number(stHero.best_streak || 0));
+      if (dom.soloLockedAvatar) {
+        dom.soloLockedAvatar.textContent = state.playerAvatar;
+        dom.soloLockedAvatar.className = `w-12 h-12 rounded-2xl text-2xl flex items-center justify-center shrink-0 shadow-xs ${
+          maxSt >= 7
+            ? "bg-amber-50 ring-2 ring-amber-400"
+            : "bg-indigo-50 ring-2 ring-indigo-100"
+        }`;
+      }
       if (dom.soloLockedName) {
         const clsPart = state.playerClass ? ` • ${state.playerClass}` : "";
         const idPart = state.studentId ? ` (${state.studentId})` : "";
         dom.soloLockedName.textContent = `${state.playerName}${clsPart}${idPart}`;
+      }
+      if (dom.heroBadge8Plus) {
+        dom.heroBadge8Plus.classList.toggle("hidden", !hasMock8PlusBadge());
       }
       if (dom.nameError) dom.nameError.classList.add("hidden");
     } else {
@@ -3512,6 +3589,145 @@
         dom.inputPlayerName.value = state.playerName;
       }
       renderRosterPickerUI();
+    }
+  }
+
+  function renderQuickDailyCta() {
+    if (!dom.btnQuickDailyQuest) return;
+    const dq = loadDailyQuest();
+    const isAllDone = Boolean(dq.vocabDone && dq.grammarDone);
+    const ov = srs.getGradeOverview(state.selectedGrade);
+
+    if (isAllDone) {
+      dom.btnQuickDailyQuest.className =
+        "btn-game w-full text-left py-3.5 px-4 sm:p-4 min-h-[56px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 border-emerald-700 text-white shadow-md transition-all flex items-center justify-between gap-3";
+      if (dom.quickDailyCtaTitle) {
+        dom.quickDailyCtaTitle.textContent = "✅ Đã hoàn thành mục tiêu hôm nay — Luyện thêm 1 bài?";
+      }
+      if (dom.quickDailyCtaSub) {
+        dom.quickDailyCtaSub.textContent =
+          ov.totalDue > 0
+            ? `Còn ${ov.totalDue} mục đến hạn trong Ôn tập thông minh`
+            : "Chạm để luyện tiếp bài học của Unit đang chọn";
+      }
+    } else {
+      dom.btnQuickDailyQuest.className =
+        "btn-game w-full text-left py-3.5 px-4 sm:p-4 min-h-[56px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 border-indigo-800 text-white shadow-md transition-all flex items-center justify-between gap-3";
+      if (dom.quickDailyCtaTitle) {
+        dom.quickDailyCtaTitle.textContent = "⚡ Nhiệm vụ 5 phút hôm nay";
+      }
+      if (dom.quickDailyCtaSub) {
+        dom.quickDailyCtaSub.textContent =
+          ov.totalDue > 0
+            ? `Ưu tiên ôn ${ov.totalDue} mục đến hạn (SRS) để nhớ sâu hơn`
+            : "1 chạm vào thẳng bài học ngắn tiếp theo của Unit";
+      }
+    }
+  }
+
+  function startQuickDailyQuest() {
+    if (!state.playerName) {
+      if (dom.soloNameWrap) dom.soloNameWrap.scrollIntoView({ behavior: "smooth", block: "center" });
+      showGlobalToast("Chọn tên của con trước khi bắt đầu nhé!");
+      return;
+    }
+    const gStr = String(state.selectedGrade);
+    const ov = srs.getGradeOverview(gStr);
+    // Ưu tiên 1: Có mục đến hạn trong SRS
+    if (ov.totalDue > 0) {
+      if (ov.vocabDue > 0) {
+        startSmartReviewMode("audio-spelling");
+        return;
+      }
+      if (ov.grammarDue > 0) {
+        startSmartReviewMode("grammar-ninja");
+        return;
+      }
+      if (ov.sentencesDue > 0) {
+        startSmartReviewMode("sentence-builder");
+        return;
+      }
+      if ((ov.gpDue || 0) > 0 && dom.btnSrGrammarPro) {
+        dom.btnSrGrammarPro.click();
+        return;
+      }
+    }
+    // Ưu tiên 2: Hoạt động ngắn tiếp theo chưa hoàn thành của Unit đang chọn
+    const unit = getSelectedUnit();
+    const doneMap = unit ? getUnitActivityDoneMap(unit.id) : {};
+    if (unit && Array.isArray(unit.vocab) && unit.vocab.length > 0 && !doneMap.flashcards && dom.btnOpenFlashcards) {
+      dom.btnOpenFlashcards.click();
+      return;
+    }
+    if (unit && Array.isArray(unit.vocab) && unit.vocab.length > 0 && !doneMap["audio-spelling"]) {
+      startGame({ grade: gStr, mode: "audio-spelling", unit });
+      return;
+    }
+    if (unit && Array.isArray(unit.grammar) && unit.grammar.length > 0 && !doneMap["grammar-ninja"]) {
+      startGame({ grade: gStr, mode: "grammar-ninja", unit });
+      return;
+    }
+    if (unit && window.READING_DATA?.[unit.id] && !doneMap.reading && dom.btnStartReading) {
+      dom.btnStartReading.click();
+      return;
+    }
+    if (dom.btnStartMixedLesson) {
+      dom.btnStartMixedLesson.click();
+    }
+  }
+
+  async function refreshHeroRankNudge() {
+    if (!dom.heroRankNudge) return;
+    if (!state.playerName || !window.VGASupabase || typeof window.VGASupabase.fetchLeaderboard !== "function") {
+      dom.heroRankNudge.classList.add("hidden");
+      return;
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      dom.heroRankNudge.classList.add("hidden");
+      return;
+    }
+    try {
+      const gStr = String(state.selectedGrade || "6");
+      const res = await window.VGASupabase.fetchLeaderboard({
+        grade: gStr,
+        unit: "all",
+        mode: "all",
+        sinceIso: getVietnamWeekStartIso().iso
+      });
+      if (!res || !res.ok || !Array.isArray(res.entries) || res.entries.length === 0) {
+        dom.heroRankNudge.classList.add("hidden");
+        return;
+      }
+      const clsKey = normalizeClassKey(state.playerClass);
+      const scoped = clsKey
+        ? res.entries.filter((e) => {
+            const c = normalizeClassKey(e.class_name || parseNameAndClass(e.name || e.student_name).className);
+            return c === clsKey;
+          })
+        : res.entries;
+      const ranked = scoped
+        .slice()
+        .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+      const myKey = normalizeVietnameseKey(stripClassSuffixFromName(state.playerName));
+      const myIdx = ranked.findIndex(
+        (e) => normalizeVietnameseKey(stripClassSuffixFromName(e.name || e.student_name || "")) === myKey
+      );
+      if (myIdx === -1) {
+        dom.heroRankNudge.classList.add("hidden");
+        return;
+      }
+      const label = state.playerClass ? `lớp ${state.playerClass}` : `Khối ${gStr}`;
+      if (myIdx === 0) {
+        dom.heroRankNudge.textContent = `👑 Đang giữ Hạng #1 ${label} tuần này! Tiếp tục giữ vững nhé!`;
+      } else {
+        const above = ranked[myIdx - 1];
+        const diff = Math.max(1, Math.round((Number(above.score) || 0) - (Number(ranked[myIdx].score) || 0) + 1));
+        const aboveName = stripClassSuffixFromName(above.name || above.student_name || "bạn trên");
+        dom.heroRankNudge.textContent = `🏆 Hạng #${myIdx + 1} ${label} tuần này — thêm ${diff}đ để vượt ${aboveName} (#${myIdx})!`;
+      }
+      dom.heroRankNudge.classList.remove("hidden");
+    } catch {
+      dom.heroRankNudge.classList.add("hidden");
     }
   }
 
@@ -3755,19 +3971,31 @@
 
     const activeCategory = AVATAR_CATEGORIES.find((c) => c.id === state.avatarCategory);
     const visibleIcons = activeCategory ? activeCategory.icons : AVATAR_CHOICES;
+    const stNow = loadStreakState();
 
     dom.avatarSelector.innerHTML = visibleIcons
       .map((emoji) => {
         const active = emoji === state.playerAvatar;
+        const unlocked = isAvatarUnlocked(emoji, stNow, state.playerAvatar);
+        const reqDays = getAvatarUnlockRequirement(emoji);
         return `
-          <button type="button" data-avatar="${emoji}" role="radio" aria-checked="${active ? "true" : "false"}"
-            aria-label="Chọn avatar ${emoji}"
-            class="avatar-btn btn-game min-h-[40px] rounded-xl border-2 text-xl sm:text-2xl flex items-center justify-center transition ${
+          <button type="button" data-avatar="${emoji}" data-locked="${unlocked ? "0" : "1"}" data-req-days="${reqDays}"
+            role="radio" aria-checked="${active ? "true" : "false"}"
+            title="${unlocked ? `Chọn avatar ${emoji}` : `Giữ chuỗi ${reqDays} ngày để mở khóa!`}"
+            aria-label="${unlocked ? `Chọn avatar ${emoji}` : `Avatar ${emoji} khóa (${reqDays} ngày)`}"
+            class="avatar-btn btn-game relative min-h-[40px] rounded-xl border-2 text-xl sm:text-2xl flex items-center justify-center transition ${
               active
                 ? "ring-2 ring-indigo-500 bg-indigo-50 border-indigo-500 scale-105 shadow-sm"
-                : "bg-white hover:bg-indigo-50/70 border-slate-200"
+                : unlocked
+                ? "bg-white hover:bg-indigo-50/70 border-slate-200"
+                : "bg-slate-100 border-slate-200 opacity-45"
             }">
             ${emoji}
+            ${
+              unlocked
+                ? ""
+                : `<span class="absolute -top-1 -right-1 text-[10px] leading-none bg-white rounded-full px-0.5 shadow-xs" aria-hidden="true">🔒</span>`
+            }
           </button>
         `;
       })
@@ -3781,6 +4009,11 @@
       btn.addEventListener("click", () => {
         const picked = btn.dataset.avatar;
         if (!picked || !AVATAR_CHOICES.includes(picked)) return;
+        if (btn.dataset.locked === "1") {
+          sound.playWrong();
+          showGlobalToast(`🔒 Giữ chuỗi ${btn.dataset.reqDays || 3} ngày để mở khóa avatar này!`);
+          return;
+        }
         sound.playClick();
         state.playerAvatar = picked;
         safeStorageSet(STORAGE_KEYS.PLAYER_AVATAR, picked);
@@ -7793,16 +8026,21 @@
 
   function openLeaderboardModal(
     defaultGrade = state.selectedGrade,
-    defaultUnitId = state.selectedUnitId || "all",
-    defaultMode = state.selectedMode || "all"
+    defaultUnitId = "all",
+    defaultMode = "all"
   ) {
     if (state.screen === "arena") return;
     sound.playClick();
     state.modalLbGrade = String(defaultGrade || state.selectedGrade);
     state.modalLbUnit = String(defaultUnitId || "all");
     state.modalLbMode = String(defaultMode || "all");
+    state.modalLbPeriod = "week";
+    state.modalLbClass = state.playerClass || "all";
     if (dom.lbFilterMode) {
       dom.lbFilterMode.value = state.modalLbMode;
+    }
+    if (dom.lbAdvancedFilters) {
+      dom.lbAdvancedFilters.classList.add("hidden");
     }
     dom.modalLeaderboard.classList.remove("hidden");
     switchLeaderboardTab(state.modalLbTab || "score");
@@ -7852,8 +8090,11 @@
         else if (rank === 2) rankBadge = `<span class="w-8 h-8 rounded-xl bg-slate-300 text-slate-800 font-black text-sm flex items-center justify-center shrink-0">2</span>`;
         else if (rank === 3) rankBadge = `<span class="w-8 h-8 rounded-xl bg-orange-300 text-orange-950 font-black text-sm flex items-center justify-center shrink-0">3</span>`;
 
+        const isGoldStreak = Math.max(Number(entry.current_streak || 0), Number(entry.best_streak || 0)) >= 7;
         return `
-          <div class="p-3 rounded-2xl border-2 bg-slate-50/80 border-slate-100 flex items-center justify-between gap-3">
+          <div class="p-3 rounded-2xl border-2 ${
+            isGoldStreak ? "bg-amber-50/70 border-amber-300 ring-1 ring-amber-200" : "bg-slate-50/80 border-slate-100"
+          } flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               ${rankBadge}
               <div class="min-w-0">
@@ -9843,6 +10084,10 @@
       } else {
         showGlobalToast("Đạt từ 50% trở lên để tính Nhiệm vụ hôm nay & giữ chuỗi nhé! 💪");
       }
+      if (mode === "mock-exam" && accuracy >= 80) {
+        markMock8PlusBadge();
+        renderPlayerNameUI();
+      }
       if (accuracy >= 80) {
         triggerConfettiBurst();
       }
@@ -9977,6 +10222,19 @@
           onExit: () => switchScreen("lobby"),
           onComplete: handleSkillCompletion
         });
+      });
+    }
+
+    if (dom.btnQuickDailyQuest) {
+      dom.btnQuickDailyQuest.addEventListener("click", () => {
+        sound.playClick();
+        startQuickDailyQuest();
+      });
+    }
+    if (dom.btnLbToggleAdvanced && dom.lbAdvancedFilters) {
+      dom.btnLbToggleAdvanced.addEventListener("click", () => {
+        sound.playClick();
+        dom.lbAdvancedFilters.classList.toggle("hidden");
       });
     }
 
@@ -11032,6 +11290,7 @@
     }
     renderPlayerNameUI();
     renderDailyQuestAndStreak();
+    renderQuickDailyCta();
     renderCampaignBanner();
     renderSmartReviewCard();
     renderAvatarSelector();
@@ -11046,12 +11305,37 @@
     updateInstallAppButtonVisibility();
     fetchRosterFromSheet();
     flushOfflineSyncQueue();
+    refreshHeroRankNudge();
     window.addEventListener("online", () => {
       flushOfflineSyncQueue();
     });
 
+    if (window.VGAQuickDict && typeof window.VGAQuickDict.init === "function") {
+      window.VGAQuickDict.init({
+        getGrade: () => state.selectedGrade,
+        getCurrentScreen: () => state.screen,
+        getActiveGameMode: () => state.game?.mode || "",
+        speak: (word, audioPath) => speech.speak(word, audioPath),
+        showToast: showGlobalToast,
+        onSaveToSrs: (entry) => {
+          if (!entry || !entry.word) return false;
+          const rawObj = entry.raw || {
+            id: `dict:${String(entry.word).toLowerCase()}`,
+            word: entry.word,
+            meaning: entry.meaning || "",
+            ipa: entry.ipa || ""
+          };
+          srs.recordWrong(state.selectedGrade, "vocab", rawObj);
+          renderSmartReviewCard();
+          renderQuickDailyCta();
+          showGlobalToast(`➕ Đã lưu "${entry.word}" vào Ôn tập thông minh!`);
+          return true;
+        }
+      });
+    }
+
     if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
-      navigator.serviceWorker.register("sw.js?v=8.0.0").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=8.1.0").catch(() => {});
     }
 
     if (state.playerName) {
@@ -11080,7 +11364,10 @@
       buildComprehensiveReviewUnit,
       detectInAppBrowser,
       buildAndroidChromeIntentUrl,
-      isRunningStandalone
+      isRunningStandalone,
+      getActiveCampaignForMonth,
+      getAvatarUnlockRequirement,
+      isAvatarUnlocked
     };
 
     if (window.VGAFlashcards && typeof window.VGAFlashcards.init === "function") {

@@ -838,6 +838,51 @@
     }
   }
 
+  // ==================== WEB PUSH SUBSCRIPTIONS (v8.2.0) ====================
+  async function savePushSubscription({
+    student_id = "",
+    student_name = "",
+    grade = "",
+    class_name = "",
+    subscription = null
+  } = {}) {
+    const client = getClient();
+    if (!client) {
+      return { ok: false, reason: "unavailable", error: "Supabase SDK chưa sẵn sàng." };
+    }
+    const subJson =
+      subscription && typeof subscription.toJSON === "function"
+        ? subscription.toJSON()
+        : subscription;
+    const endpoint = String(subJson?.endpoint || "").trim();
+    const p256dh = String(subJson?.keys?.p256dh || "").trim();
+    const auth = String(subJson?.keys?.auth || "").trim();
+    if (!endpoint || !p256dh || !auth) {
+      return { ok: false, reason: "invalid_subscription", error: "Subscription không hợp lệ." };
+    }
+    try {
+      const row = {
+        endpoint,
+        p256dh,
+        auth,
+        student_id: String(student_id || "").trim() || null,
+        student_name: normalizeStudentNameDisplay(student_name) || null,
+        grade: String(grade || "").trim() || null,
+        class_name: String(class_name || "").trim() || null,
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await client
+        .from("push_subscriptions")
+        .upsert(row, { onConflict: "endpoint" });
+      if (error) {
+        return { ok: false, error: error.message || "Không lưu được push subscription." };
+      }
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: err?.message || String(err) };
+    }
+  }
+
   window.VGASupabase = {
     isAvailable,
     getConfig,
@@ -866,6 +911,7 @@
     syncRowsToGoogleSheets,
     upsertStudentStreak,
     fetchStudentStreaks,
-    fetchStudentStreakSingle
+    fetchStudentStreakSingle,
+    savePushSubscription
   };
 })();

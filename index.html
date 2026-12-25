@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luyện tập Tiếng Anh cùng thầy Bình</title>
+  <title>Anh Ngữ Thanh Bình</title>
 
   <!-- PWA Manifest & Mobile Web App Meta -->
-  <link rel="manifest" href="manifest.json?v=8.1.1" />
+  <link rel="manifest" href="manifest.json?v=8.2.0" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="TA Thầy Bình" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png?v=8.1.1" />
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=8.1.1" />
+  <meta name="apple-mobile-web-app-title" content="Thanh Bình" />
+  <link rel="apple-touch-icon" href="assets/logo-thay-binh.png?v=8.2.0" />
+  <link rel="icon" type="image/png" href="assets/logo-thay-binh.png?v=8.2.0" />
 
   <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
   <script>
@@ -455,13 +455,16 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6 min-h-[3.75rem] sm:min-h-[4.25rem] py-1.5 flex items-center justify-between gap-2">
       <!-- Logo -->
       <button id="btn-header-home" type="button" aria-label="Về Sảnh chờ"
-        class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0 min-h-[48px]">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+        class="flex items-center gap-2 text-left group focus:outline-none min-w-0 min-h-[48px]">
+        <img src="assets/logo-thay-binh.png?v=8.2.0" alt="Logo Anh Ngữ Thanh Bình"
+          onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-indigo-200 shadow-sm shrink-0 group-hover:scale-105 transition-transform bg-white" />
+        <div class="hidden w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white flex items-center justify-center shadow-md shrink-0">
           <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
-        <div class="leading-tight min-w-0">
-          <h1 class="font-black text-base sm:text-xl tracking-tight text-slate-900 truncate">
-            Luyện tập Tiếng Anh <span class="text-indigo-600">cùng thầy Bình</span>
+        <div class="leading-tight">
+          <h1 class="font-black text-[15px] sm:text-xl leading-tight tracking-tight text-slate-900 whitespace-nowrap">
+            Anh Ngữ <span class="text-indigo-600">Thanh Bình</span>
           </h1>
         </div>
       </button>
@@ -551,6 +554,10 @@
                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-black whitespace-nowrap">
                         🛡️ 0/2
                       </span>
+                      <button id="btn-enable-push" type="button"
+                        class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-black whitespace-nowrap transition">
+                        🔔 Bật nhắc học
+                      </button>
                     </div>
                     <div id="hero-rank-nudge"
                       class="hidden mt-1.5 px-2.5 py-1 rounded-xl bg-amber-50/90 border border-amber-200 text-[11px] font-extrabold text-amber-950 leading-snug">
@@ -635,37 +642,44 @@
               </div>
             </div>
 
-            <!-- Hàng dưới: Nhiệm vụ 5 phút hôm nay tích hợp gọn trong Hero Card -->
-            <div id="daily-quest-card" class="pt-2.5 border-t border-slate-100 space-y-1.5">
-              <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-extrabold">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-slate-500 font-black">🎯 Hôm nay:</span>
-                  <span id="dq-chip-vocab" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                    Từ vựng / Nghe (0/1)
-                  </span>
-                  <span id="dq-chip-grammar" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                    Ngữ pháp/Câu (0/1)
-                  </span>
-                </div>
-                <span id="dq-progress-text" class="text-indigo-600 font-black tabular-nums shrink-0">0/2</span>
+            <!-- Hàng dưới: Mục tiêu 30 phút học thực tế hằng ngày (v8.2) -->
+            <div id="daily-quest-card" class="pt-2.5 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold">
+                <span class="text-slate-800 font-black">
+                  ⏱️ Mục tiêu hôm nay: <span id="st-minutes-text" class="text-indigo-700">0 / 30 phút</span>
+                </span>
+                <span id="st-percent-text" class="text-indigo-600 font-black tabular-nums shrink-0 text-xs">0%</span>
               </div>
-              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80">
-                <div id="dq-progress-bar" class="h-full bg-gradient-to-r from-amber-400 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+
+              <!-- Thanh tiến độ 0-100% có đánh dấu mốc 15p (50%) và 30p (100%) -->
+              <div class="relative w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80">
+                <div id="st-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                <div class="absolute inset-y-0 left-1/2 w-0.5 bg-white/90" title="Mốc 15 phút: Giữ chuỗi 🔥"></div>
               </div>
+
+              <div class="flex items-center justify-between gap-2 text-[11px] font-extrabold">
+                <span id="st-milestone-15" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                  15p: Giữ chuỗi 🔥
+                </span>
+                <span id="st-milestone-30" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                  30p: Hoàn thành 🏆
+                </span>
+              </div>
+
               <div id="dq-complete-banner" class="hidden px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-black text-xs text-center">
-                Hoàn thành mục tiêu hôm nay! 🔥
+                🏆 Xuất sắc! Con đã hoàn thành 30 phút học hôm nay!
               </div>
             </div>
           </div>
         </div>
 
-        <!-- NÚT 1 CHẠM: NHIỆM VỤ 5 PHÚT HÔM NAY (v8.1) -->
+        <!-- NÚT 1 CHẠM: TIẾP TỤC MỤC TIÊU 30 PHÚT HÔM NAY (v8.2) -->
         <div id="quick-daily-cta-wrap">
           <button id="btn-quick-daily-quest" type="button"
             class="btn-game w-full text-left py-3.5 px-4 sm:p-4 min-h-[56px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 border-indigo-800 text-white shadow-md transition-all flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div id="quick-daily-cta-title" class="font-black text-[15px] sm:text-base leading-snug">⚡ Nhiệm vụ 5 phút hôm nay</div>
-              <div id="quick-daily-cta-sub" class="text-[11px] sm:text-xs font-bold text-indigo-100 leading-snug truncate">1 chạm bắt đầu ngay bài học ưu tiên nhất</div>
+              <div id="quick-daily-cta-title" class="font-black text-[15px] sm:text-base leading-snug">⚡ Tiếp tục mục tiêu 30 phút hôm nay</div>
+              <div id="quick-daily-cta-sub" class="text-[11px] sm:text-xs font-bold text-indigo-100 leading-snug truncate">Còn 30 phút nữa • 1 chạm vào học ngay</div>
             </div>
             <span class="shrink-0 w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-black text-base" aria-hidden="true">→</span>
           </button>
@@ -2240,18 +2254,18 @@
     </div>
   </div>
 
-  <!-- Lazy-load dữ liệu theo Khối lớp (v8.1.1) & Các module xử lý -->
-  <script src="data.js?v=8.1.1"></script>
-  <script src="data-loader.js?v=8.1.1"></script>
-  <script src="supabase-client.js?v=8.1.1"></script>
-  <script src="export-sheet.js?v=8.1.1"></script>
-  <script src="flashcards.js?v=8.1.1"></script>
-  <script src="grammar-guide.js?v=8.1.1"></script>
-  <script src="listening.js?v=8.1.1"></script>
-  <script src="reading.js?v=8.1.1"></script>
-  <script src="grammar-pro.js?v=8.1.1"></script>
-  <script src="mock-exam.js?v=8.1.1"></script>
-  <script src="quick-dict.js?v=8.1.1"></script>
-  <script src="app.js?v=8.1.1"></script>
+  <!-- Lazy-load dữ liệu theo Khối lớp (v8.2.0) & Các module xử lý -->
+  <script src="data.js?v=8.2.0"></script>
+  <script src="data-loader.js?v=8.2.0"></script>
+  <script src="supabase-client.js?v=8.2.0"></script>
+  <script src="export-sheet.js?v=8.2.0"></script>
+  <script src="flashcards.js?v=8.2.0"></script>
+  <script src="grammar-guide.js?v=8.2.0"></script>
+  <script src="listening.js?v=8.2.0"></script>
+  <script src="reading.js?v=8.2.0"></script>
+  <script src="grammar-pro.js?v=8.2.0"></script>
+  <script src="mock-exam.js?v=8.2.0"></script>
+  <script src="quick-dict.js?v=8.2.0"></script>
+  <script src="app.js?v=8.2.0"></script>
 </body>
 </html>

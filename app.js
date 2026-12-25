@@ -22,6 +22,9 @@
   const ROSTER_SHEET_API_URL =
     "https://script.google.com/macros/s/AKfycbxxTRvTLDKgdzxiy9KeIMVz01Eq5pSi2YfZ_HsYLEr1HbZpQ4UGsDRjc1_fOp6eqN3x/exec";
 
+  // Dán VAPID Public Key (tạo bằng `npx web-push generate-vapid-keys`) vào đây để kích hoạt Web Push tự động
+  const VAPID_PUBLIC_KEY = "";
+
   const DEFAULT_ROSTER_CLASSES = [
     "Trảng Dài - 6A",
     "Trảng Dài - 6B",
@@ -48,6 +51,8 @@
     ACTIVITY_DONE: "vga_activity_done_v1",
     SYNC_QUEUE: "vga_sync_queue_v1",
     MOCK_8PLUS: "vga_mock_8plus_v1",
+    STUDY_TIME: "vga_study_time_v1",
+    PUSH_ENABLED: "vga_push_enabled_v1",
     TEACHER_AUTH: "vga_teacher_auth_v3"
   };
 
@@ -2137,6 +2142,12 @@
     soloNameWrap: document.getElementById("solo-name-wrap"),
     heroBadge8Plus: document.getElementById("hero-badge-8plus"),
     heroRankNudge: document.getElementById("hero-rank-nudge"),
+    btnEnablePush: document.getElementById("btn-enable-push"),
+    stMinutesText: document.getElementById("st-minutes-text"),
+    stPercentText: document.getElementById("st-percent-text"),
+    stProgressBar: document.getElementById("st-progress-bar"),
+    stMilestone15: document.getElementById("st-milestone-15"),
+    stMilestone30: document.getElementById("st-milestone-30"),
     btnQuickDailyQuest: document.getElementById("btn-quick-daily-quest"),
     quickDailyCtaTitle: document.getElementById("quick-daily-cta-title"),
     quickDailyCtaSub: document.getElementById("quick-daily-cta-sub"),
@@ -2724,7 +2735,8 @@
     }
     if (target === "lobby") {
       renderDailyQuestAndStreak();
-      renderQuickDailyCta();
+      studyTimeTracker.renderUI();
+      syncPushButtonUI();
       renderSmartReviewCard();
       renderUnitMasteryBar();
       renderUnitPathBar();
@@ -3391,7 +3403,8 @@
         : "px-2 py-0.5 sm:px-2.5 text-[11px] sm:text-xs rounded-full bg-slate-100 text-slate-600 border border-slate-200";
     }
     if (dom.dqCompleteBanner) {
-      dom.dqCompleteBanner.classList.toggle("hidden", doneCount < 2);
+      const stToday = studyTimeTracker ? studyTimeTracker.getTodayState() : { seconds: 0 };
+      dom.dqCompleteBanner.classList.toggle("hidden", (stToday.seconds || 0) < STUDY_GOAL_MIN * 60);
     }
   }
 
@@ -3630,15 +3643,17 @@
 
   function renderQuickDailyCta() {
     if (!dom.btnQuickDailyQuest) return;
-    const dq = loadDailyQuest();
-    const isAllDone = Boolean(dq.vocabDone && dq.grammarDone);
+    const stData = studyTimeTracker.getTodayState();
+    const mins = Math.floor((stData.seconds || 0) / 60);
+    const remainMins = Math.max(0, 30 - mins);
+    const is30Done = mins >= 30;
     const ov = srs.getGradeOverview(state.selectedGrade);
 
-    if (isAllDone) {
+    if (is30Done) {
       dom.btnQuickDailyQuest.className =
         "btn-game w-full text-left py-3.5 px-4 sm:p-4 min-h-[56px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 border-emerald-700 text-white shadow-md transition-all flex items-center justify-between gap-3";
       if (dom.quickDailyCtaTitle) {
-        dom.quickDailyCtaTitle.textContent = "✅ Đã hoàn thành mục tiêu hôm nay — Luyện thêm 1 bài?";
+        dom.quickDailyCtaTitle.textContent = "✅ Đã hoàn thành 30 phút hôm nay — Luyện thêm 1 bài?";
       }
       if (dom.quickDailyCtaSub) {
         dom.quickDailyCtaSub.textContent =
@@ -3650,14 +3665,242 @@
       dom.btnQuickDailyQuest.className =
         "btn-game w-full text-left py-3.5 px-4 sm:p-4 min-h-[56px] rounded-2xl border-2 border-b-4 active:translate-y-0.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 border-indigo-800 text-white shadow-md transition-all flex items-center justify-between gap-3";
       if (dom.quickDailyCtaTitle) {
-        dom.quickDailyCtaTitle.textContent = "⚡ Nhiệm vụ 5 phút hôm nay";
+        dom.quickDailyCtaTitle.textContent = `⚡ Tiếp tục mục tiêu 30 phút hôm nay (còn ${remainMins}p)`;
       }
       if (dom.quickDailyCtaSub) {
         dom.quickDailyCtaSub.textContent =
           ov.totalDue > 0
             ? `Ưu tiên ôn ${ov.totalDue} mục đến hạn (SRS) để nhớ sâu hơn`
-            : "1 chạm vào thẳng bài học ngắn tiếp theo của Unit";
+            : mins < 15
+            ? `Còn ${15 - mins} phút để chạm mốc giữ chuỗi 🔥 hôm nay`
+            : "Đã giữ chuỗi 🔥! Cố thêm chút nữa để đạt 100% mục tiêu 🏆";
       }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * STUDY TIME TRACKER (30 PHÚT THỰC TẾ — v8.2.0)
+   * -------------------------------------------------------------------------- */
+  const STUDY_GOAL_MIN = 30;
+  const STUDY_STREAK_MIN = 15;
+  const STUDY_IDLE_TIMEOUT_MS = 60 * 1000;
+
+  const studyTimeTracker = (() => {
+    let lastActivityMs = Date.now();
+    let tickCount = 0;
+    let intervalId = null;
+
+    function getTodayState() {
+      const todayKey = getVietnamDateKey();
+      try {
+        const raw = safeStorageGet(STORAGE_KEYS.STUDY_TIME);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && parsed.date === todayKey) {
+          return {
+            date: todayKey,
+            seconds: Math.max(0, Number(parsed.seconds) || 0),
+            streak15Awarded: Boolean(parsed.streak15Awarded),
+            goal30Celebrated: Boolean(parsed.goal30Celebrated)
+          };
+        }
+      } catch {
+        // ignore
+      }
+      return { date: todayKey, seconds: 0, streak15Awarded: false, goal30Celebrated: false };
+    }
+
+    function saveTodayState(st) {
+      safeStorageSet(STORAGE_KEYS.STUDY_TIME, JSON.stringify(st));
+    }
+
+    function isLearningActiveNow() {
+      if (typeof document !== "undefined" && document.hidden) return false;
+      if (Date.now() - lastActivityMs > STUDY_IDLE_TIMEOUT_MS) return false;
+      const activeScreens = new Set(["arena", "listening", "reading", "grammar-pro", "mock-exam"]);
+      if (activeScreens.has(state.screen)) return true;
+      const fcModal = typeof document !== "undefined" ? document.getElementById("modal-flashcards") : null;
+      if (fcModal && !fcModal.classList.contains("hidden")) return true;
+      return false;
+    }
+
+    function renderUI() {
+      const st = getTodayState();
+      const mins = Math.floor(st.seconds / 60);
+      const pct = Math.min(100, Math.round((st.seconds / (STUDY_GOAL_MIN * 60)) * 100));
+      const reached15 = st.seconds >= STUDY_STREAK_MIN * 60;
+      const reached30 = st.seconds >= STUDY_GOAL_MIN * 60;
+
+      if (dom.stMinutesText) dom.stMinutesText.textContent = `${mins} / ${STUDY_GOAL_MIN} phút`;
+      if (dom.stPercentText) dom.stPercentText.textContent = `${pct}%`;
+      if (dom.stProgressBar) dom.stProgressBar.style.width = `${pct}%`;
+      if (dom.stMilestone15) {
+        dom.stMilestone15.className = reached15
+          ? "px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 border border-orange-300 font-black"
+          : "px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+        dom.stMilestone15.textContent = reached15 ? "✓ 15p: Đã giữ chuỗi 🔥" : "15p: Giữ chuỗi 🔥";
+      }
+      if (dom.stMilestone30) {
+        dom.stMilestone30.className = reached30
+          ? "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-black"
+          : "px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+        dom.stMilestone30.textContent = reached30 ? "✓ 30p: Hoàn thành 🏆" : "30p: Hoàn thành 🏆";
+      }
+      if (dom.dqCompleteBanner) {
+        dom.dqCompleteBanner.classList.toggle("hidden", !reached30);
+      }
+      renderQuickDailyCta();
+    }
+
+    function touchActivity() {
+      lastActivityMs = Date.now();
+    }
+
+    function start() {
+      if (intervalId || typeof document === "undefined") return;
+      ["pointerdown", "keydown", "input"].forEach((ev) => {
+        document.addEventListener(ev, touchActivity, { passive: true });
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) touchActivity();
+        renderUI();
+      });
+
+      let cached = getTodayState();
+      renderUI();
+
+      intervalId = setInterval(() => {
+        const todayKey = getVietnamDateKey();
+        if (cached.date !== todayKey) {
+          cached = getTodayState();
+          renderUI();
+        }
+        if (!isLearningActiveNow()) return;
+
+        cached.seconds += 1;
+        tickCount += 1;
+
+        let changedMilestone = false;
+        if (!cached.streak15Awarded && cached.seconds >= STUDY_STREAK_MIN * 60) {
+          cached.streak15Awarded = true;
+          changedMilestone = true;
+          saveTodayState(cached);
+          recordGameCompletionProgress({ mode: "study-15m", grade: state.selectedGrade });
+          showGlobalToast("🔥 Đạt mốc 15 phút học thực tế! Chuỗi ngày học hôm nay đã được giữ!");
+        }
+        if (!cached.goal30Celebrated && cached.seconds >= STUDY_GOAL_MIN * 60) {
+          cached.goal30Celebrated = true;
+          changedMilestone = true;
+          saveTodayState(cached);
+          triggerConfettiBurst();
+          showGlobalToast("🏆 Xuất sắc! Con đã hoàn thành 30 phút học hôm nay!");
+        }
+
+        if (changedMilestone || tickCount % 5 === 0) {
+          saveTodayState(cached);
+        }
+        if (changedMilestone || cached.seconds % 15 === 0) {
+          renderUI();
+        }
+      }, 1000);
+    }
+
+    return { getTodayState, saveTodayState, renderUI, start, touchActivity };
+  })();
+
+  /* --------------------------------------------------------------------------
+   * PWA WEB PUSH NOTIFICATIONS (v8.2.0)
+   * -------------------------------------------------------------------------- */
+  function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; ++i) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  }
+
+  function isIosSafariNotStandalone() {
+    if (typeof navigator === "undefined") return false;
+    const ua = String(navigator.userAgent || "");
+    const isIOS = /iPhone|iPad|iPod/i.test(ua);
+    const standalone =
+      window.matchMedia?.("(display-mode: standalone)")?.matches || window.navigator.standalone === true;
+    return isIOS && !standalone;
+  }
+
+  function syncPushButtonUI() {
+    if (!dom.btnEnablePush) return;
+    if (isIosSafariNotStandalone()) {
+      dom.btnEnablePush.classList.remove("hidden");
+      dom.btnEnablePush.textContent = "🔔 Bật nhắc học";
+      return;
+    }
+    const supported = typeof window !== "undefined" && "Notification" in window && "serviceWorker" in navigator;
+    if (!supported) {
+      dom.btnEnablePush.classList.add("hidden");
+      return;
+    }
+    const alreadyGranted = Notification.permission === "granted" && safeStorageGet(STORAGE_KEYS.PUSH_ENABLED) === "1";
+    dom.btnEnablePush.classList.toggle("hidden", alreadyGranted);
+  }
+
+  async function handleEnablePushNotifications() {
+    if (isIosSafariNotStandalone()) {
+      showGlobalToast("📲 Cài app ra màn hình chính (Chia sẻ → Thêm vào MH chính) để bật thông báo nhắc học nhé!");
+      return;
+    }
+    if (!("Notification" in window)) {
+      showGlobalToast("Trình duyệt này chưa hỗ trợ thông báo nhắc học.");
+      return;
+    }
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        showGlobalToast("Bạn đã tắt quyền thông báo. Có thể bật lại trong Cài đặt trình duyệt nhé!");
+        return;
+      }
+
+      const reg = ("serviceWorker" in navigator) ? await navigator.serviceWorker.ready.catch(() => null) : null;
+      if (VAPID_PUBLIC_KEY && reg && reg.pushManager) {
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          });
+        }
+        if (sub && window.VGASupabase && typeof window.VGASupabase.savePushSubscription === "function") {
+          await window.VGASupabase.savePushSubscription({
+            student_id: state.studentId,
+            student_name: state.playerName,
+            grade: state.selectedGrade,
+            class_name: state.playerClass,
+            subscription: sub
+          });
+        }
+      }
+
+      safeStorageSet(STORAGE_KEYS.PUSH_ENABLED, "1");
+      syncPushButtonUI();
+      showGlobalToast("🔔 Đã bật thông báo nhắc học hàng ngày!");
+
+      // Bắn 1 thông báo test ngay qua Service Worker để xác nhận hoạt động
+      const title = "Anh Ngữ Thanh Bình 🔔";
+      const options = {
+        body: "Đã bật nhắc học thành công! Cùng giữ vững 30 phút Tiếng Anh mỗi ngày nhé 🔥",
+        icon: "assets/icon-192.png",
+        badge: "assets/icon-192.png",
+        data: { url: "./index.html" }
+      };
+      if (reg && typeof reg.showNotification === "function") {
+        await reg.showNotification(title, options);
+      } else {
+        new Notification(title, options);
+      }
+    } catch {
+      showGlobalToast("Không thể bật thông báo lúc này. Vui lòng thử lại!");
     }
   }
 
@@ -10267,6 +10510,12 @@
         startQuickDailyQuest();
       });
     }
+    if (dom.btnEnablePush) {
+      dom.btnEnablePush.addEventListener("click", () => {
+        sound.playClick();
+        handleEnablePushNotifications();
+      });
+    }
     if (dom.btnLbToggleAdvanced && dom.lbAdvancedFilters) {
       dom.btnLbToggleAdvanced.addEventListener("click", () => {
         sound.playClick();
@@ -11310,7 +11559,8 @@
     }
     renderPlayerNameUI();
     renderDailyQuestAndStreak();
-    renderQuickDailyCta();
+    studyTimeTracker.start();
+    syncPushButtonUI();
     renderCampaignBanner();
     renderSmartReviewCard();
     renderAvatarSelector();
@@ -11355,7 +11605,7 @@
     }
 
     if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
-      navigator.serviceWorker.register("sw.js?v=8.1.1").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=8.2.0").catch(() => {});
     }
 
     if (state.playerName) {

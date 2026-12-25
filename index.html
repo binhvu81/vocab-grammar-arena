@@ -6,13 +6,13 @@
   <title>Anh Ngữ Thanh Bình</title>
 
   <!-- PWA Manifest & Mobile Web App Meta -->
-  <link rel="manifest" href="manifest.json?v=8.2.0" />
+  <link rel="manifest" href="manifest.json?v=8.2.1" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Thanh Bình" />
-  <link rel="apple-touch-icon" href="assets/logo-thay-binh.png?v=8.2.0" />
-  <link rel="icon" type="image/png" href="assets/logo-thay-binh.png?v=8.2.0" />
+  <meta name="apple-mobile-web-app-title" content="Anh Ngữ Thanh Bình" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=8.2.1" />
+  <link rel="icon" type="image/png" href="assets/logo-thay-binh.png?v=8.2.1" />
 
   <!-- Tự động chuyển hướng sớm sang Chrome trên Android khi mở từ Zalo / Messenger / Instagram / Line -->
   <script>
@@ -456,7 +456,7 @@
       <!-- Logo -->
       <button id="btn-header-home" type="button" aria-label="Về Sảnh chờ"
         class="flex items-center gap-2 text-left group focus:outline-none min-w-0 min-h-[48px]">
-        <img src="assets/logo-thay-binh.png?v=8.2.0" alt="Logo Anh Ngữ Thanh Bình"
+        <img src="assets/logo-thay-binh.png?v=8.2.1" alt="Logo Anh Ngữ Thanh Bình"
           onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');"
           class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-indigo-200 shadow-sm shrink-0 group-hover:scale-105 transition-transform bg-white" />
         <div class="hidden w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white flex items-center justify-center shadow-md shrink-0">
@@ -1239,6 +1239,10 @@
             class="btn-game flex-1 min-w-[200px] py-3 px-4 min-h-[48px] rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-2 border-indigo-200 border-b-4 font-black text-sm">
             📜 Xem lời thoại &amp; Dịch tiếng Việt
           </button>
+          <button id="ls-btn-next" type="button"
+            class="hidden btn-game py-3 px-4 min-h-[48px] rounded-2xl bg-sky-600 hover:bg-sky-500 text-white border-2 border-sky-800 border-b-4 font-black text-sm">
+            🔀 Bài nghe tiếp theo
+          </button>
           <button id="ls-btn-retry" type="button"
             class="btn-game py-3 px-4 min-h-[48px] rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 border-b-4 font-black text-sm">
             🔄 Nghe lại
@@ -1318,6 +1322,10 @@
           </div>
 
           <div id="rd-post-actions" class="hidden flex flex-wrap items-center gap-2.5">
+            <button id="rd-btn-next" type="button"
+              class="hidden btn-game flex-1 py-3 px-4 min-h-[48px] rounded-2xl bg-teal-600 hover:bg-teal-500 text-white border-2 border-teal-800 border-b-4 font-black text-sm">
+              🔀 Bài đọc tiếp theo
+            </button>
             <button id="rd-btn-retry" type="button"
               class="btn-game flex-1 py-3 px-4 min-h-[48px] rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 border-b-4 font-black text-sm">
               🔄 Làm lại
@@ -1360,6 +1368,10 @@
       </div>
 
       <div id="gp-post-actions" class="hidden flex flex-wrap items-center gap-2.5">
+        <button id="gp-btn-next" type="button"
+          class="hidden btn-game py-3 px-4 min-h-[48px] rounded-2xl bg-violet-600 hover:bg-violet-500 text-white border-2 border-violet-800 border-b-4 font-black text-sm">
+          🔀 Bộ tự luận tiếp theo
+        </button>
         <button id="gp-btn-retry-wrong" type="button"
           class="hidden btn-game flex-1 min-w-[180px] py-3 px-4 min-h-[48px] rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 border-b-4 font-black text-sm">
           🔄 Làm lại các câu sai
@@ -2254,18 +2266,18 @@
     </div>
   </div>
 
-  <!-- Lazy-load dữ liệu theo Khối lớp (v8.2.0) & Các module xử lý -->
-  <script src="data.js?v=8.2.0"></script>
-  <script src="data-loader.js?v=8.2.0"></script>
-  <script src="supabase-client.js?v=8.2.0"></script>
-  <script src="export-sheet.js?v=8.2.0"></script>
-  <script src="flashcards.js?v=8.2.0"></script>
-  <script src="grammar-guide.js?v=8.2.0"></script>
-  <script src="listening.js?v=8.2.0"></script>
-  <script src="reading.js?v=8.2.0"></script>
-  <script src="grammar-pro.js?v=8.2.0"></script>
-  <script src="mock-exam.js?v=8.2.0"></script>
-  <script src="quick-dict.js?v=8.2.0"></script>
-  <script src="app.js?v=8.2.0"></script>
+  <!-- Lazy-load dữ liệu theo Khối lớp (v8.2.1) & Các module xử lý -->
+  <script src="data.js?v=8.2.1"></script>
+  <script src="data-loader.js?v=8.2.1"></script>
+  <script src="supabase-client.js?v=8.2.1"></script>
+  <script src="export-sheet.js?v=8.2.1"></script>
+  <script src="flashcards.js?v=8.2.1"></script>
+  <script src="grammar-guide.js?v=8.2.1"></script>
+  <script src="listening.js?v=8.2.1"></script>
+  <script src="reading.js?v=8.2.1"></script>
+  <script src="grammar-pro.js?v=8.2.1"></script>
+  <script src="mock-exam.js?v=8.2.1"></script>
+  <script src="quick-dict.js?v=8.2.1"></script>
+  <script src="app.js?v=8.2.1"></script>
 </body>
 </html>

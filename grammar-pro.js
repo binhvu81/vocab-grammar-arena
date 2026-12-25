@@ -89,6 +89,7 @@
     grade: 6,
     onExit: null,
     onComplete: null,
+    onNext: null,
     filterType: "all",
     openFormulas: new Set(),
     userInputs: [],
@@ -278,6 +279,10 @@
 
     submitWrap.classList.add("hidden");
     postActions.classList.remove("hidden");
+    const btnNext = getEl("gp-btn-next");
+    if (btnNext) {
+      btnNext.classList.toggle("hidden", typeof state.onNext !== "function");
+    }
   }
 
   function handleSubmit() {
@@ -408,6 +413,13 @@
 
     const btnSubmit = getEl("gp-btn-submit");
     if (btnSubmit) btnSubmit.addEventListener("click", handleSubmit);
+
+    const btnNext = getEl("gp-btn-next");
+    if (btnNext) {
+      btnNext.addEventListener("click", () => {
+        if (typeof state.onNext === "function") state.onNext();
+      });
+    }
   }
 
   function startLesson(lesson, opts = {}) {
@@ -422,6 +434,7 @@
     state.grade = Number(opts.grade) || 6;
     state.onExit = opts.onExit || null;
     state.onComplete = opts.onComplete || null;
+    state.onNext = typeof opts.onNext === "function" ? opts.onNext : null;
     state.filterType = "all";
     state.openFormulas = new Set();
     state.userInputs = new Array(items.length).fill("");

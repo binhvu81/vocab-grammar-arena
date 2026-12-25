@@ -3946,7 +3946,7 @@
       startGame({ grade: gStr, mode: "grammar-ninja", unit });
       return;
     }
-    if (unit && window.READING_DATA?.[unit.id] && !doneMap.reading && dom.btnStartReading) {
+    if (unit && getReadingLessonForUnit(unit) && !doneMap.reading && dom.btnStartReading) {
       dom.btnStartReading.click();
       return;
     }
@@ -4328,27 +4328,134 @@
     syncLobbyActionAvailability();
   }
 
+  function getComprehensiveSpecForUnitId(unitId) {
+    const m = String(unitId || "").match(/^g([6-9])-(mid1|fin1|mid2|fin2)$/);
+    if (!m) return null;
+    const spec = COMPREHENSIVE_REVIEW_SPECS.find((s) => s.suffix === m[2]);
+    return spec ? { grade: m[1], spec } : null;
+  }
+
+  function getListeningLessonForUnit(unit) {
+    if (!unit || !window.LISTENING_DATA) return null;
+    if (Object.prototype.hasOwnProperty.call(window.LISTENING_DATA, unit.id)) {
+      return window.LISTENING_DATA[unit.id];
+    }
+    const comp = getComprehensiveSpecForUnitId(unit.id);
+    if (!comp) return null;
+    const pool = comp.spec.unitNums
+      .map((n) => window.LISTENING_DATA[`g${comp.grade}-u${n}`])
+      .filter((ls) => ls && Array.isArray(ls.mcq) && ls.mcq.length > 0 && Array.isArray(ls.gapfill));
+    if (!pool.length) return null;
+
+    const p1 = pool[Math.floor(Math.random() * pool.length)];
+    const p2Pool = pool.filter((ls) => ls !== p1 && ls.part2 && Array.isArray(ls.part2.mcq) && ls.part2.mcq.length > 0);
+    const p2Source = p2Pool.length
+      ? p2Pool[Math.floor(Math.random() * p2Pool.length)]
+      : pool.find((ls) => ls.part2 && Array.isArray(ls.part2.mcq) && ls.part2.mcq.length > 0);
+
+    return {
+      unitId: unit.id,
+      title: unit.title || `Tổng ôn Nghe hiểu Khối ${comp.grade}`,
+      subtitle: p2Source
+        ? "Tổng ôn Nghe hiểu (2 phần • 14 câu)"
+        : "Tổng ôn Nghe hiểu (8 câu)",
+      audioUrl: p1.audioUrl,
+      transcript: p1.transcript || [],
+      mcq: p1.mcq || [],
+      gapfill: p1.gapfill || [],
+      part2: p2Source ? p2Source.part2 : undefined
+    };
+  }
+
+  function getReadingLessonForUnit(unit) {
+    if (!unit || !window.READING_DATA) return null;
+    if (Object.prototype.hasOwnProperty.call(window.READING_DATA, unit.id)) {
+      return window.READING_DATA[unit.id];
+    }
+    const comp = getComprehensiveSpecForUnitId(unit.id);
+    if (!comp) return null;
+    const pool = comp.spec.unitNums
+      .map((n) => window.READING_DATA[`g${comp.grade}-u${n}`])
+      .filter((rd) => rd && rd.cloze?.questions?.length > 0 && rd.comprehension?.questions?.length > 0);
+    if (!pool.length) return null;
+
+    const clozeSrc = pool[Math.floor(Math.random() * pool.length)];
+    const compPool = pool.filter((rd) => rd !== clozeSrc);
+    const compSrc = compPool.length
+      ? compPool[Math.floor(Math.random() * compPool.length)]
+      : clozeSrc;
+
+    return {
+      unitId: unit.id,
+      title: unit.title || `Tổng ôn Đọc hiểu Khối ${comp.grade}`,
+      subtitle: "Tổng ôn Cloze Test & Đọc hiểu • 10 câu",
+      cloze: clozeSrc.cloze,
+      comprehension: compSrc.comprehension
+    };
+  }
+
+  function getGrammarProLessonForUnit(unit) {
+    if (!unit || !window.GRAMMAR_PRO_DATA) return null;
+    if (Object.prototype.hasOwnProperty.call(window.GRAMMAR_PRO_DATA, unit.id)) {
+      return window.GRAMMAR_PRO_DATA[unit.id];
+    }
+    const comp = getComprehensiveSpecForUnitId(unit.id);
+    if (!comp) return null;
+    const byType = { verb_form: [], word_form: [], error_fix: [], rewrite: [] };
+    comp.spec.unitNums.forEach((n) => {
+      const gp = window.GRAMMAR_PRO_DATA[`g${comp.grade}-u${n}`];
+      if (!gp || !Array.isArray(gp.items)) return;
+      gp.items.forEach((it) => {
+        if (byType[it.type]) byType[it.type].push(it);
+      });
+    });
+    const combined = [
+      ...shuffleArray([...byType.verb_form]).slice(0, 6),
+      ...shuffleArray([...byType.word_form]).slice(0, 5),
+      ...shuffleArray([...byType.error_fix]).slice(0, 3),
+      ...shuffleArray([...byType.rewrite]).slice(0, 6)
+    ];
+    if (!combined.length) return null;
+
+    return {
+      unitId: unit.id,
+      title: unit.title || `Tổng ôn Tự luận Khối ${comp.grade}`,
+      subtitle: `Tổng ôn 4 dạng tự luận • ${combined.length} câu`,
+      items: combined
+    };
+  }
+
+  function advanceToNextRegularUnit(currentUnit) {
+    if (!currentUnit) return null;
+    if (getComprehensiveSpecForUnitId(currentUnit.id)) {
+      return currentUnit;
+    }
+    const m = String(currentUnit.id || "").match(/^g([6-9])-u(\d+)$/);
+    if (!m) return currentUnit;
+    const gStr = m[1];
+    const nextNum = (Number(m[2]) % 12) + 1;
+    const nextId = `g${gStr}-u${nextNum}`;
+    const entries = getDisplayUnitEntriesForGrade(gStr);
+    if (entries.some((e) => e.id === nextId)) {
+      state.selectedUnitId = nextId;
+      if (dom.selectUnit) dom.selectUnit.value = nextId;
+      syncLobbyActionAvailability();
+      renderUnitMasteryBar();
+      renderUnitPathBar();
+      renderActivityCompletionBadges();
+    }
+    return getSelectedUnit();
+  }
+
   function syncLobbyActionAvailability() {
     const unit = getSelectedUnit();
     const vLen = unit && Array.isArray(unit.vocab) ? unit.vocab.length : 0;
     if (dom.btnOpenFlashcards) {
       dom.btnOpenFlashcards.disabled = vLen === 0;
     }
-    const hasListening = Boolean(
-      unit &&
-        window.LISTENING_DATA &&
-        Object.prototype.hasOwnProperty.call(window.LISTENING_DATA, unit.id)
-    );
-    const hasReading = Boolean(
-      unit &&
-        window.READING_DATA &&
-        Object.prototype.hasOwnProperty.call(window.READING_DATA, unit.id)
-    );
-    const hasGrammarPro = Boolean(
-      unit &&
-        window.GRAMMAR_PRO_DATA &&
-        Object.prototype.hasOwnProperty.call(window.GRAMMAR_PRO_DATA, unit.id)
-    );
+    const hasListening = Boolean(getListeningLessonForUnit(unit));
+    const hasReading = Boolean(getReadingLessonForUnit(unit));
+    const hasGrammarPro = Boolean(getGrammarProLessonForUnit(unit));
 
     if (dom.skillsTierWrap) {
       dom.skillsTierWrap.classList.toggle("hidden", !hasListening && !hasReading && !hasGrammarPro);
@@ -10438,69 +10545,87 @@
       }
     };
 
+    const openListeningForUnit = (targetUnit) => {
+      const lesson = getListeningLessonForUnit(targetUnit);
+      if (!lesson || !window.VGAListening) {
+        sound.playWrong();
+        showGlobalToast("Unit này chưa có bài Luyện nghe hiểu!");
+        return;
+      }
+      speech.stop();
+      sound.playClick();
+      switchScreen("listening");
+      window.VGAListening.startLesson(lesson, {
+        grade: state.selectedGrade,
+        onExit: () => switchScreen("lobby"),
+        onComplete: handleSkillCompletion,
+        onNext: () => {
+          const nextUnit = advanceToNextRegularUnit(targetUnit);
+          openListeningForUnit(nextUnit);
+        }
+      });
+    };
+
+    const openReadingForUnit = (targetUnit) => {
+      const lesson = getReadingLessonForUnit(targetUnit);
+      if (!lesson || !window.VGAReading) {
+        sound.playWrong();
+        showGlobalToast("Unit này chưa có bài Luyện đọc hiểu!");
+        return;
+      }
+      speech.stop();
+      sound.playClick();
+      switchScreen("reading");
+      window.VGAReading.startLesson(lesson, {
+        grade: state.selectedGrade,
+        onExit: () => switchScreen("lobby"),
+        onComplete: handleSkillCompletion,
+        onNext: () => {
+          const nextUnit = advanceToNextRegularUnit(targetUnit);
+          openReadingForUnit(nextUnit);
+        }
+      });
+    };
+
+    const openGrammarProForUnit = (targetUnit) => {
+      const lesson = getGrammarProLessonForUnit(targetUnit);
+      if (!lesson || !window.VGAGrammarPro) {
+        sound.playWrong();
+        showGlobalToast("Unit này chưa có bài Tự luận Ngữ pháp!");
+        return;
+      }
+      speech.stop();
+      sound.playClick();
+      switchScreen("grammar-pro");
+      window.VGAGrammarPro.startLesson(lesson, {
+        grade: state.selectedGrade,
+        onExit: () => switchScreen("lobby"),
+        onComplete: handleSkillCompletion,
+        onNext: () => {
+          const nextUnit = advanceToNextRegularUnit(targetUnit);
+          openGrammarProForUnit(nextUnit);
+        }
+      });
+    };
+
     if (dom.btnStartListening) {
       dom.btnStartListening.addEventListener("click", () => {
-        const unit = getSelectedUnit();
-        const lesson = unit && window.LISTENING_DATA ? window.LISTENING_DATA[unit.id] : null;
-        if (!lesson || !window.VGAListening) {
-          sound.playWrong();
-          showGlobalToast("Unit này chưa có bài Luyện nghe hiểu!");
-          return;
-        }
         if (!ensurePlayerNameBeforeSkill()) return;
-
-        speech.stop();
-        sound.playClick();
-        switchScreen("listening");
-        window.VGAListening.startLesson(lesson, {
-          grade: state.selectedGrade,
-          onExit: () => switchScreen("lobby"),
-          onComplete: handleSkillCompletion
-        });
+        openListeningForUnit(getSelectedUnit());
       });
     }
 
     if (dom.btnStartReading) {
       dom.btnStartReading.addEventListener("click", () => {
-        const unit = getSelectedUnit();
-        const lesson = unit && window.READING_DATA ? window.READING_DATA[unit.id] : null;
-        if (!lesson || !window.VGAReading) {
-          sound.playWrong();
-          showGlobalToast("Unit này chưa có bài Luyện đọc hiểu!");
-          return;
-        }
         if (!ensurePlayerNameBeforeSkill()) return;
-
-        speech.stop();
-        sound.playClick();
-        switchScreen("reading");
-        window.VGAReading.startLesson(lesson, {
-          grade: state.selectedGrade,
-          onExit: () => switchScreen("lobby"),
-          onComplete: handleSkillCompletion
-        });
+        openReadingForUnit(getSelectedUnit());
       });
     }
 
     if (dom.btnStartGrammarPro) {
       dom.btnStartGrammarPro.addEventListener("click", () => {
-        const unit = getSelectedUnit();
-        const lesson = unit && window.GRAMMAR_PRO_DATA ? window.GRAMMAR_PRO_DATA[unit.id] : null;
-        if (!lesson || !window.VGAGrammarPro) {
-          sound.playWrong();
-          showGlobalToast("Unit này chưa có bài Tự luận Ngữ pháp!");
-          return;
-        }
         if (!ensurePlayerNameBeforeSkill()) return;
-
-        speech.stop();
-        sound.playClick();
-        switchScreen("grammar-pro");
-        window.VGAGrammarPro.startLesson(lesson, {
-          grade: state.selectedGrade,
-          onExit: () => switchScreen("lobby"),
-          onComplete: handleSkillCompletion
-        });
+        openGrammarProForUnit(getSelectedUnit());
       });
     }
 
@@ -11605,7 +11730,7 @@
     }
 
     if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
-      navigator.serviceWorker.register("sw.js?v=8.2.0").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=8.2.1").catch(() => {});
     }
 
     if (state.playerName) {

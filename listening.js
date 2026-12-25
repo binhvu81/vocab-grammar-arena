@@ -87,6 +87,7 @@
     grade: 6,
     onExit: null,
     onComplete: null,
+    onNext: null,
     audio: null,
     speed: 1.0,
     mode: "practice", // "practice" | "exam"
@@ -558,6 +559,10 @@
 
     submitWrap.classList.add("hidden");
     postActions.classList.remove("hidden");
+    const btnNext = getEl("ls-btn-next");
+    if (btnNext) {
+      btnNext.classList.toggle("hidden", typeof state.onNext !== "function");
+    }
   }
 
   function handleSubmit() {
@@ -806,6 +811,14 @@
         renderTranscript();
       });
     }
+
+    const btnNext = getEl("ls-btn-next");
+    if (btnNext) {
+      btnNext.addEventListener("click", () => {
+        stopAudio();
+        if (typeof state.onNext === "function") state.onNext();
+      });
+    }
   }
 
   function startLesson(lesson, opts = {}) {
@@ -816,6 +829,7 @@
     state.grade = Number(opts.grade) || 6;
     state.onExit = opts.onExit || null;
     state.onComplete = opts.onComplete || null;
+    state.onNext = typeof opts.onNext === "function" ? opts.onNext : null;
     state.speed = 1.0;
     state.mode = "practice";
     state.activePart = 1;

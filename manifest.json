@@ -1,6 +1,6 @@
 {
   "name": "Anh Ngữ Thanh Bình",
-  "short_name": "Thanh Bình",
+  "short_name": "Anh Ngữ Thanh Bình",
   "description": "Ứng dụng luyện tập Từ vựng, Ngữ pháp và Phát âm Tiếng Anh THCS (Khối 6–9).",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,22 +1,22 @@
-const CACHE_NAME = "vga-cache-v8.2.1";
+const CACHE_NAME = "vga-cache-v8.2.2";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./manifest.json?v=8.2.1",
-  "./assets/logo-thay-binh.png?v=8.2.1",
-  "./assets/icon-192.png?v=8.2.1",
-  "./data.js?v=8.2.1",
-  "./data-loader.js?v=8.2.1",
-  "./supabase-client.js?v=8.2.1",
-  "./export-sheet.js?v=8.2.1",
-  "./flashcards.js?v=8.2.1",
-  "./grammar-guide.js?v=8.2.1",
-  "./listening.js?v=8.2.1",
-  "./reading.js?v=8.2.1",
-  "./grammar-pro.js?v=8.2.1",
-  "./mock-exam.js?v=8.2.1",
-  "./quick-dict.js?v=8.2.1",
-  "./app.js?v=8.2.1"
+  "./manifest.json?v=8.2.2",
+  "./assets/logo-thay-binh.png?v=8.2.2",
+  "./assets/icon-192.png?v=8.2.2",
+  "./data.js?v=8.2.2",
+  "./data-loader.js?v=8.2.2",
+  "./supabase-client.js?v=8.2.2",
+  "./export-sheet.js?v=8.2.2",
+  "./flashcards.js?v=8.2.2",
+  "./grammar-guide.js?v=8.2.2",
+  "./listening.js?v=8.2.2",
+  "./reading.js?v=8.2.2",
+  "./grammar-pro.js?v=8.2.2",
+  "./mock-exam.js?v=8.2.2",
+  "./quick-dict.js?v=8.2.2",
+  "./app.js?v=8.2.2"
 ];
 
 self.addEventListener("install", (event) => {
@@ -70,7 +70,7 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
-// ==================== WEB PUSH NOTIFICATIONS (v8.2.1) ====================
+// ==================== WEB PUSH NOTIFICATIONS (v8.2.2) ====================
 self.addEventListener("push", (event) => {
   let payload = {
     title: "Anh Ngữ Thanh Bình",

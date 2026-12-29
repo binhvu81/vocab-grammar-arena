@@ -109,7 +109,7 @@
           type: "rewrite",
           prompt: "Viết lại câu giữ nguyên nghĩa: 'There are 35 students in my class.'",
           prefix: "My class ",
-          answers: ["has 35 students", "has 35 students.", "has thirty-five students"],
+          answers: ["has 35 students", "has 35 students.", "has thirty-five students", "has thirty five students"],
           formula: "There are + N + in + X = X + has + N",
           explanation: "Chuyển cấu trúc 'There are' sang 'My class has 35 students'."
         },
@@ -1035,7 +1035,7 @@
           type: "rewrite",
           prompt: "Viết lại câu giữ nguyên nghĩa: 'Nam plays football very well.'",
           prefix: "Nam is ",
-          answers: ["a very good football player", "good at playing football"],
+          answers: ["a very good football player", "good at playing football", "very good at playing football", "good at football", "very good at football"],
           formula: "play X well = be a good X player / be good at playing X",
           explanation: "Chuyển sang 'Nam is a very good football player' hoặc 'good at playing football'."
         },
@@ -1428,7 +1428,7 @@
           type: "rewrite",
           prompt: "Viết câu điều kiện loại 1: 'We cycle more. The air becomes cleaner.'",
           prefix: "If we ",
-          answers: ["cycle more, the air will become cleaner"],
+          answers: ["cycle more, the air will become cleaner", "cycle more, the air becomes cleaner"],
           formula: "If + V(hiện tại đơn), S + will + V-inf",
           explanation: "Mệnh đề chính chia 'will become'."
         },

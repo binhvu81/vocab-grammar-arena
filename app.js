@@ -22,8 +22,9 @@
   const ROSTER_SHEET_API_URL =
     "https://script.google.com/macros/s/AKfycbxxTRvTLDKgdzxiy9KeIMVz01Eq5pSi2YfZ_HsYLEr1HbZpQ4UGsDRjc1_fOp6eqN3x/exec";
 
-  // Dán VAPID Public Key (tạo bằng `npx web-push generate-vapid-keys`) vào đây để kích hoạt Web Push tự động
-  const VAPID_PUBLIC_KEY = "";
+  // VAPID Public Key cho Web Push tự động (v8.2.2)
+  const VAPID_PUBLIC_KEY =
+    "BPdyI5dbeGmKbXx_HFyfGhiFlGRLtEOLQegVEMgwBdLohEFvzzjyixooGI4oz8nd_YyQ56OMvs9de-V3TuN22SU";
 
   const DEFAULT_ROSTER_CLASSES = [
     "Trảng Dài - 6A",
@@ -11730,7 +11731,7 @@
     }
 
     if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
-      navigator.serviceWorker.register("sw.js?v=8.2.1").catch(() => {});
+      navigator.serviceWorker.register("sw.js?v=8.2.2").catch(() => {});
     }
 
     if (state.playerName) {

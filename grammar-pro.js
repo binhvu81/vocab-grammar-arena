@@ -21,6 +21,8 @@
     [/\bwon't\b/g, "will not"],
     [/\bcan't\b/g, "cannot"],
     [/\bcan not\b/g, "cannot"],
+    [/\bcouldn't\b/g, "could not"],
+    [/\bmustn't\b/g, "must not"],
     [/\bhaven't\b/g, "have not"],
     [/\bhasn't\b/g, "has not"],
     [/\bhadn't\b/g, "had not"],
@@ -29,14 +31,29 @@
     [/\bi'm\b/g, "i am"],
     [/\bit's\b/g, "it is"],
     [/\bthat's\b/g, "that is"],
-    [/\bthere's\b/g, "there is"]
+    [/\bthere's\b/g, "there is"],
+    [/\bwe're\b/g, "we are"],
+    [/\bthey're\b/g, "they are"],
+    [/\byou're\b/g, "you are"],
+    [/\bi've\b/g, "i have"],
+    [/\bwe've\b/g, "we have"],
+    [/\bthey've\b/g, "they have"],
+    [/\bi'll\b/g, "i will"],
+    [/\bwe'll\b/g, "we will"],
+    [/\bthey'll\b/g, "they will"],
+    [/\bhe'll\b/g, "he will"],
+    [/\bshe'll\b/g, "she will"],
+    [/\byou'll\b/g, "you will"]
   ];
 
-  function normalizeGrammarAnswer(raw) {
+  function normalizeBaseGrammar(raw) {
     let s = String(raw || "")
       .replace(/[’‘`´]/g, "'")
       .trim()
       .toLowerCase()
+      .replace(/\b(\d*)\s*a\.m\.?(?=\s|$|[.,;?!])/g, (_, d) => (d ? `${d} am` : "am"))
+      .replace(/\b(\d*)\s*p\.m\.?(?=\s|$|[.,;?!])/g, (_, d) => (d ? `${d} pm` : "pm"))
+      .replace(/\s+([,;])/g, "$1")
       .replace(/\s+/g, " ")
       .replace(/[.?!]+$/g, "")
       .trim();
@@ -47,14 +64,31 @@
     return s.replace(/\s+/g, " ").trim();
   }
 
+  function normalizeGrammarAnswer(raw, prefix) {
+    let s = normalizeBaseGrammar(raw);
+    if (prefix) {
+      const pNorm = normalizeBaseGrammar(prefix).replace(/[.,;:?!]+$/g, "").trim();
+      if (pNorm && s.startsWith(pNorm)) {
+        const tail = s.slice(pNorm.length);
+        if (/^[\s.,;:?!]/.test(tail)) {
+          const stripped = tail.replace(/^[\s.,;:?!]+/, "").trim();
+          if (stripped) s = stripped;
+        }
+      }
+    }
+    return s;
+  }
+
   function gradeGrammarPro(items, userInputs) {
     const list = Array.isArray(items) ? items : [];
     const inputs = Array.isArray(userInputs) ? userInputs : [];
 
     const results = list.map((q, idx) => {
       const userRaw = String(inputs[idx] || "");
-      const userNorm = normalizeGrammarAnswer(userRaw);
-      const accepted = (Array.isArray(q.answers) ? q.answers : []).map(normalizeGrammarAnswer);
+      const userNorm = normalizeGrammarAnswer(userRaw, q.prefix);
+      const accepted = (Array.isArray(q.answers) ? q.answers : []).map((a) =>
+        normalizeGrammarAnswer(a, q.prefix)
+      );
       const isCorrect = Boolean(userNorm) && accepted.includes(userNorm);
       return {
         id: q.id,

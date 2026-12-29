@@ -868,8 +868,7 @@
         student_id: String(student_id || "").trim() || null,
         student_name: normalizeStudentNameDisplay(student_name) || null,
         grade: String(grade || "").trim() || null,
-        class_name: String(class_name || "").trim() || null,
-        updated_at: new Date().toISOString()
+        class_name: String(class_name || "").trim() || null
       };
       const { error } = await client
         .from("push_subscriptions")

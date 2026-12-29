@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  const VERSION = "8.2.1";
+  const VERSION = "8.2.2";
   const loadedGrades = new Set();
   const pendingGrades = new Map();
 

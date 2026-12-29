@@ -33,9 +33,9 @@
     return String(raw || "").trim().toLowerCase().replace(/\s+/g, " ");
   }
 
-  function normalizeGrammar(raw) {
+  function normalizeGrammar(raw, prefix) {
     if (global.VGAGrammarPro && typeof global.VGAGrammarPro.normalizeGrammarAnswer === "function") {
-      return global.VGAGrammarPro.normalizeGrammarAnswer(raw);
+      return global.VGAGrammarPro.normalizeGrammarAnswer(raw, prefix);
     }
     return normalizeGap(raw).replace(/[.?!]+$/g, "").trim();
   }
@@ -548,8 +548,8 @@
     const rdClozeRes = p.reading.cloze.questions.map((q, i) => ({ isCorrect: state.rdCloze[i] === q.correctIndex }));
     const rdCompRes = p.reading.comprehension.questions.map((q, i) => ({ isCorrect: state.rdComp[i] === q.correctIndex }));
     const gpRes = p.grammarItems.map((q, i) => {
-      const u = normalizeGrammar(state.gpInputs[i]);
-      const acc = q.answers.map(normalizeGrammar);
+      const u = normalizeGrammar(state.gpInputs[i], q.prefix);
+      const acc = q.answers.map((a) => normalizeGrammar(a, q.prefix));
       return { isCorrect: Boolean(u) && acc.includes(u) };
     });
 
